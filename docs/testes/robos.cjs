@@ -10,7 +10,7 @@ const chk = (c, m) => { if (c) ok++; else falhas.push(m); console.log(c ? 'OK ' 
   console.log('ehGestor', await p.evaluate('ehGestor'));
   const casos = await p.evaluate(() => Object.fromEntries(RO_RECEITAS.map(r => [r.nome, roCasos(r.quando, r.n).length])));
   console.log(casos); chk(Object.values(casos).every(n => n >= 0), 'Todos os gatilhos calculam os casos sem erro');
-  chk(await p.locator('#ro-receitas .item').count() === 9, '9 receitas de robôs da operação');
+  chk(await p.locator('#ro-receitas .item').count() === 10, '10 receitas de robôs da operação');
   // usar a receita do aluguel atrasado
   await p.click('[data-act="ro-receita"][data-i="0"]'); await p.waitForTimeout(300);
   chk(await p.inputValue('#ro-nome') === 'Aluguel 3 dias atrasado: lembrete cordial', 'Receita abre o editor preenchido');

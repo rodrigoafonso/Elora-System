@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 77). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 78). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -4931,6 +4931,7 @@ function viewProsp(soC) {
     <div><span>Mapeados hoje</span><b class="num">${r.mapeadosHoje} de ${m.mapear}</b><em>imóveis e proprietários novos</em></div>
     <div><span>Na fila de hoje</span><b class="num">${r.fila.length}</b><em>tentativas vencidas ou para hoje</em></div>
     <div><span>Mapeado → captado</span><b class="num">${r.conv == null ? '—' : String(r.conv).replace('.', ',') + '%'}</b><em>${r.captadosPer} captado(s) em 30 dias</em></div></div>
+  ${soC ? '' : painelLacunas()}
   ${painelAchados(soC)}
   <section class="panel"><h2>Fila de hoje · ${r.fila.length}</h2>${r.fila.length ? `<div class="list" id="pr-fila">${r.fila.slice(0, 40).map(p => itemProsp(p, true)).join('')}</div>` : vazio('Nenhum contato pendente hoje. Mapeie imóveis novos: placas, anúncios diretos de proprietários, condomínios e indicações.')}</section>
   <div class="grid two"><section class="panel"><h2>Funil dos últimos 30 dias</h2>${barrasH(r.funil.map(([nome, v]) => ({ nome, v, sub: 'imóveis' })), v => String(v))}
@@ -5302,7 +5303,8 @@ const RO_QUANDO = {
   chamado_aberto: ['Pós-venda', 'Solicitação aberta sem solução', 'dias aberta', 2, 4],
   imovel_parado: ['Imóveis', 'Imóvel muito tempo em oferta', 'dias em oferta', 45, 6],
   achado_quente: ['Imóveis', 'Achado dos portais com nota alta', 'nota mínima', 75, 6],
-  empresa_nova: ['Comercial', 'Empresa nova nas parcerias de relocação', '', 0, 7] };
+  empresa_nova: ['Comercial', 'Empresa nova nas parcerias de relocação', '', 0, 7],
+  estoque_falta: ['Imóveis', 'Falta estoque numa faixa de preço', 'clientes sem imóvel, no mínimo', 2, 6] };
 const RO_ACOES = { tarefa: 'Criar tarefa na agenda', mensagem: 'Preparar mensagem ao cliente (vai para aprovação)', aviso: 'Avisar no chat do departamento', ticket: 'Abrir ticket para o departamento' };
 const RO_PARA = { locatario: 'Inquilino', proprietario: 'Proprietário' };
 const roCanal = depto => semAcento(depto).replace(/[^a-z]/g, '');
@@ -5324,6 +5326,7 @@ function roCasos(q, n) {
     out.push({ chave: `parado:${x.id}:${x.publicadoEm}:${n}`, rotulo: `${x.id} · ${desc(x)}`, imovel: desc(x), codigo: x.id, proprietario: x.proprietarioId, dias: d, valor: x.precoVenda && aVenda(x) && !paraLocacao(x) ? brl(cent(x.precoVenda)) : x.pedido ? brl(cent(x.pedido)) : '' }); }
   if (q === 'achado_quente') for (const p of lista('prospects')) { if (!p.achado || p.etapa !== 'mapeado') continue; const s = achadoScore(p).s; if (s < n) continue;
     out.push({ chave: `achado:${p.id}`, rotulo: `Achado ${p.descricao || p.id} · nota ${s}`, imovel: [p.descricao, String(p.bairro || '').split(',')[0]].filter(Boolean).join(', '), codigo: p.id, nota: s, valor: p.preco ? brl(cent(p.preco)) : '' }); }
+  if (q === 'estoque_falta') for (const x of lacunasEstoque()) { if (x.falta < Math.max(1, n)) continue; out.push({ chave: `falta:${x.k}:${x.falta}:${REF.slice(0, 7)}`, rotulo: lcTexto(x), imovel: lcTexto(x), valor: x.teto ? brl(cent(x.teto)) : '', dias: x.falta, titulo: `${x.clientes} cliente(s) com renda de ${x.faixa}`, nota: x.falta }); }
   if (q === 'empresa_nova') for (const e of lista('empresas')) { if ((e.status || 'nova') !== 'nova') continue; out.push({ chave: `emp:${e.id}`, rotulo: `${e.nome}${e.cidade ? ' · ' + e.cidade : ''}`, empresa: e.nome, cidade: e.cidade || '', titulo: String(e.resumo || '').slice(0, 160) }); }
   return out;
 }
@@ -5361,6 +5364,7 @@ const RO_RECEITAS = [
   { nome: 'Solicitação parada 2 dias: ticket e retorno ao inquilino', quando: 'chamado_aberto', n: 2, para: 'locatario', entao: [{ t: 'ticket', titulo: 'Solicitação "{titulo}" aberta há {dias} dias · {imovel}' }, { t: 'mensagem', texto: 'Olá, {nome}! Sobre a sua solicitação "{titulo}": já estamos cuidando e voltamos com uma previsão até amanhã. {quem}' }] },
   { nome: 'Imóvel 45 dias em oferta: conversar com o proprietário', quando: 'imovel_parado', n: 45, para: 'proprietario', entao: [{ t: 'tarefa', titulo: 'Revisar anúncio e preço do {codigo} ({dias} dias em oferta)', prazo: 1 }, { t: 'mensagem', texto: 'Olá, {nome}! Seu imóvel {imovel} está há {dias} dias em oferta. Preparamos uma análise com o que o mercado está pedindo no bairro e sugestões para acelerar. Podemos conversar esta semana? {quem}' }] },
   { nome: 'Achado com nota 75 ou mais: ligar hoje', quando: 'achado_quente', n: 75, entao: [{ t: 'tarefa', titulo: 'Captar hoje: {imovel} (nota {nota}, {valor})', prazo: 0 }, { t: 'aviso', texto: 'Achado quente nos portais: {imovel}, nota {nota}. Ligar para o anunciante hoje.' }] },
+  { nome: 'Falta de estoque: captar na faixa', quando: 'estoque_falta', n: 2, entao: [{ t: 'tarefa', titulo: 'Captar {imovel}: faltam {dias} imóvel(is) para clientes da Elora', prazo: 1 }, { t: 'aviso', texto: 'Falta estoque: {imovel}. {titulo} sem imóvel que caiba. Achados desta faixa sobem na nota.' }] },
   { nome: 'Empresa nova na relocação: falar com o RH', quando: 'empresa_nova', n: 0, entao: [{ t: 'tarefa', titulo: 'Contato com o RH da {empresa} ({cidade})', prazo: 2 }, { t: 'aviso', texto: 'Empresa nova para parceria de relocação: {empresa}, {cidade}. {titulo}' }] }];
 const roResumo = r => { const Q = RO_QUANDO[r.quando] || ['', r.quando, '']; return `<b>Quando</b> ${esc(Q[1].toLowerCase())}${Q[2] ? ` (${+r.n || 0} ${esc(Q[2])})` : ''} · <b>então</b> ${(r.entao || []).map(a => esc((RO_ACOES[a.t] || a.t).toLowerCase().replace(' (vai para aprovação)', '') + (a.t === 'mensagem' ? ' ao ' + (RO_PARA[r.para || 'locatario'] || '').toLowerCase() : ''))).join(', ')} · ${esc(Q[0])}`; };
 function roPainel() {
@@ -5953,6 +5957,7 @@ function achadoScore(p) {
   if (d >= 60) { s += 15; mot.push(`${d} dias anunciado`); } else if (d >= 30) { s += 10; mot.push(`${d} dias anunciado`); } else if (d >= 15) s += 5;
   if (p.precoCaiu) { s += 10; mot.push('preço reduzido'); }
   if (preco && ref) { const r = preco / ref; if (r <= 1) { s += 20; mot.push('preço igual ou abaixo do bairro'); } else if (r <= 1.1) s += 10; else mot.push('preço acima do bairro'); } else s += 5;
+  { const lc = lacunaDoAchado(p); if (lc) { s += 15; mot.push(`cobre falta de estoque (${lc.falta} cliente(s) sem imóvel nesta faixa)`); } }
   s = Math.min(100, Math.round(s)); const faixa = s >= 75 ? ['bad', 'Captar já'] : s >= 55 ? ['gold', 'Quente'] : s >= 35 ? ['', 'Morno'] : ['', 'Frio'];
   return { s, faixa, mot, clientes: cl.length };
 }
@@ -6587,6 +6592,45 @@ function pbPainel() {
       <p>${DB.imoveis[l.imovelId] ? `Queria ${esc(l.imovelId)}: ${esc(cabeNoBolso(l, DB.imoveis[l.imovelId]).mot.join('; '))}` : esc(String(l.quer || '').slice(0, 120))}</p>
       <p>${r.ops.length ? `${r.troca === 'locacao' ? 'Aluguel que cabe enquanto organiza a compra: ' : 'Cabem: '}${r.ops.map(x => esc(x.im.id)).join(', ')}` : 'Nenhum imóvel cabe hoje: fica no radar com prioridade.'} · ${pbEnviados(l)} alternativa(s) já enviada(s)</p>
       <div class="acts">${bt('pb-agora', 'Preparar o Plano B', { id: l.id }, 'elora')}${bt('atendimento', 'Atendimento', { id: l.id })}</div><div class="side-r">${st ? pill(st[0], st[1]) : l.telefone ? pill('gold', 'Sem plano B') : pill('bad', 'Sem telefone')}</div></div>`; }).join('')}</div>` : vazio('Nenhum cliente fora do bolso agora.')}</section>`;
+}
+// ---------- Falta de estoque por faixa: monitorada o tempo todo e entregue aos agentes de captação ----------
+// Cada linha da demanda por renda com clientes sem imóvel que caiba vira uma "falta". A lista vai para config.lacunas,
+// o agente diário de captação lê e busca nos portais primeiro o que falta, e os achados que cobrem a falta sobem na nota.
+function lacunasEstoque() {
+  const ab = lista('leads').filter(l => PROB[l.etapa]), out = [];
+  for (const r of demandaRenda().linhas.filter(r => r.falta > 0)) {
+    const [a, b] = FAIXAS_RENDA[r.fx] || [0, 1e12], tp = TIPOLOGIA.indexOf(r.tipologia);
+    const ls = ab.filter(l => (l.tipo === 'Compra') === (r.negocio === 'venda') && rendaDe(l) >= a && rendaDe(l) < b && ((tp < 0 && tipologiaLead(l) == null) || (tipologiaLead(l) ?? (DB.imoveis[l.imovelId] ? tipologiaIm(DB.imoveis[l.imovelId]) : null)) === (tp < 0 ? null : tp)));
+    const bc = {}; for (const l of ls) for (const x of String(l.regiao || '').split(',').map(s => s.trim()).filter(Boolean)) bc[x] = (bc[x] || 0) + 1;
+    const bairros = Object.entries(bc).sort((x, y) => y[1] - x[1]).slice(0, 4).map(x => x[0]);
+    out.push({ k: auHash(r.negocio + '|' + r.fx + '|' + r.tipologia), negocio: r.negocio, tipologia: r.tipologia, tp: tp < 0 ? null : tp, faixa: r.faixa, teto: r.teto, clientes: r.clientes, cabem: r.cabem, falta: r.falta, bairros });
+  }
+  return out;
+}
+const LC_MOD = { venda: 'à venda', locacao: 'para alugar' };
+const lcTexto = x => `${x.tipologia === 'Tipo não informado' ? 'Imóvel' : x.tipologia} ${LC_MOD[x.negocio]}${x.teto ? ' até ' + brl(cent(x.teto)) + (x.negocio === 'locacao' ? '/mês' : '') : ''}${x.bairros.length ? ' em ' + x.bairros.join(', ') : ''}`;
+// Achado que cobre uma falta: mesmo negócio, mesma tipologia e preço dentro do teto (5% de folga).
+function lacunaDoAchado(p) {
+  const its = ((DB.config || {}).lacunas || {}).itens || []; if (!its.length || !p) return null; const tp = tipologiaIm({ descricao: p.descricao || '', tipo: p.tipo }), neg = p.negocio === 'venda' ? 'venda' : 'locacao', preco = +p.preco || 0;
+  return its.find(x => x.negocio === neg && (x.tp == null || x.tp === tp) && (!x.teto || (preco > 0 && preco <= x.teto * 1.05))) || null;
+}
+// Grava a lista quando muda (no máximo a cada 30 minutos) e guarda o histórico diário do total que falta.
+async function lacunasGravar(forcar = false) {
+  if (!podeGravar || estado.perfil !== 'equipe' || !ehGestor) return; const atual = (DB.config || {}).lacunas || {}, its = lacunasEstoque(), h = auHash(JSON.stringify(its.map(x => [x.k, x.falta, x.teto, x.bairros])));
+  if (!forcar && atual.h === h && atual.em && Date.now() - tMs2(atual.em) < 1800000) return; if (!forcar && atual.h === h && (atual.hist || []).some(x => x.d === REF)) return;
+  const tot = its.reduce((s, x) => s + x.falta, 0), hist = [...(atual.hist || []).filter(x => x.d !== REF), { d: REF, falta: tot, faixas: its.length }].slice(-60);
+  await salvarConfig({ lacunas: { em: new Date(AGORA()).toISOString(), h, itens: its, hist } });
+}
+setInterval(() => { lacunasGravar().catch(() => {}); }, 600000);
+setTimeout(() => { lacunasGravar().catch(() => {}); }, 7000);
+function painelLacunas() {
+  const L = (DB.config || {}).lacunas || {}, its = lacunasEstoque(), hist = L.hist || [], tot = its.reduce((s, x) => s + x.falta, 0), sem = hist.length > 7 ? hist[hist.length - 8] : hist[0];
+  const ach = lista('prospects').filter(p => p.achado && prAberto(p)), cobre = x => ach.filter(p => { const c = lacunaDoAchado(p); return c && c.k === x.k; }).length;
+  const ag = (DB.config || {}).captacaoAgente || {};
+  return `<section class="panel" id="lac"><h2>Falta de estoque · ${tot} cliente(s) sem imóvel que caiba</h2>
+    <p class="sub">Monitorado o tempo todo: cada faixa onde a procura passa a oferta vai para o agente de captação, que busca primeiro esses imóveis nos portais. ${sem && sem.d !== REF ? `Em ${fmtData(sem.d)} eram ${sem.falta}.` : ''} ${ag.em ? `Última busca do agente: ${fmtDataHora(ag.em)}.` : ''}</p>
+    ${its.length ? `<div class="list" id="lac-lista">${its.map(x => { const c = cobre(x); return `<div class="item"><h3>${esc(lcTexto(x))}</h3><p>${x.clientes} cliente(s) com renda de ${esc(x.faixa)} · ${x.cabem} imóvel(is) em oferta cabem · <b>faltam ${x.falta}</b></p><p>${c ? `${c} achado(s) dos portais já cobrem esta faixa: ligue primeiro para eles.` : 'Nenhum achado cobre ainda: o agente procura na próxima busca.'}</p>
+      <div class="acts">${bt('lac-mapear', 'Mapear imóvel desta faixa', { k: x.k })}</div><div class="side-r">${pill(x.falta >= 3 ? 'bad' : 'gold', 'Faltam ' + x.falta)}${c ? pill('ok', c + ' achado(s)') : ''}</div></div>`; }).join('')}</div>` : vazio('O estoque cobre toda a procura com renda informada. O monitoramento continua.')}</section>`;
 }
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
@@ -13017,7 +13061,7 @@ document.addEventListener('change', e => { const t = e.target; if (!t.classList 
 
 // Prospecção, sequências, chat e reuniões: ações e formulários.
 Object.assign(ACOES, {
-  'pr-novo': () => abrirProsp(null), 'pr-editar': d => abrirProsp(d.id), 'pr-f': d => { estado.prF = d.v; render(); },
+  'pr-novo': () => abrirProsp(null), 'lac-mapear': d => { const x = lacunasEstoque().find(y => y.k === d.k); if (!x) return; abrirProsp(null); setTimeout(() => { const put = (i, v) => { const el = $(i); if (el && v != null && v !== '') el.value = v; }; put('pr-desc', `${x.tipologia === 'Tipo não informado' ? 'Imóvel' : x.tipologia} até ${brl(cent(x.teto || 0))}`); put('pr-neg', x.negocio === 'venda' ? 'venda' : 'locacao'); put('pr-bai', x.bairros[0] || ''); }, 50); }, 'pr-editar': d => abrirProsp(d.id), 'pr-f': d => { estado.prF = d.v; render(); },
   'pr-res': d => { const p = DB.prospects[d.id]; if (!p) return;
     if (d.r === 'retornar') return abrirDlg(`<h2>Retorno combinado</h2><form id="frm-pr-ret" data-id="${esc(d.id)}"><div class="fgrid"><div class="f"><label for="prr-d">Data</label><input id="prr-d" type="date" required value="${somaDias(REF, 2)}"></div><div class="f"><label for="prr-c">Canal</label><select id="prr-c"><option value="ligacao">Ligação</option><option value="whatsapp">WhatsApp</option><option value="visita">Visita</option></select></div></div><div class="acts" style="margin-top:12px">${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Marcar</button></div></form>`);
     if (d.r === 'recusou') return abrirDlg(`<h2>Por que não?</h2><form id="frm-pr-perda" data-id="${esc(d.id)}"><div class="f"><label for="prp-m">Motivo</label><select id="prp-m">${Object.entries(PR_PERDA).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></div><div class="acts" style="margin-top:12px">${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Registrar</button></div></form>`);
