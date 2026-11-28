@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 73). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 74). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -506,6 +506,11 @@ button.ax-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inhe
 @media (prefers-reduced-motion:reduce){.tm-fita>div,.tm-live{animation:none}}
 .rev{display:grid;gap:6px;margin-top:8px}.rev>div{display:grid;gap:2px;border-radius:8px;padding:8px 10px;font-size:12.5px}.rev .bad{background:var(--bad-bg);color:var(--bad)}.rev .warn{background:var(--warn-bg);color:var(--warn)}.rev.ok>div,.rev.ok{color:var(--ok)}.rev span{color:var(--ink);opacity:.85}.rev code{font-size:11.5px}
 .rd-t{color:var(--bad);font-size:13px;margin:0}
+.lb-bar{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 40px 40px;gap:8px;align-items:center;font-size:12.5px;margin:4px 0}.lb-bar span{color:var(--muted)}.lb-bar i{height:10px;background:var(--gold,#c8a24a);border-radius:3px;display:block}.lb-bar b{text-align:right}.lb-bar em{font-style:normal;color:var(--muted);font-size:11.5px}
+.lb-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}@media (max-width:760px){.lb-g2{grid-template-columns:1fr}.lb-bar{grid-template-columns:minmax(0,1fr) 70px 36px 34px}}
+.lb-faixa{position:relative;height:14px;background:var(--line);border-radius:7px;margin:14px 0 8px}.lb-faixa i{position:absolute;top:0;bottom:0;background:var(--ok,#2e7d32);border-radius:7px;opacity:.75}.lb-faixa b{position:absolute;top:-4px;width:3px;height:22px;background:var(--ink,#111);border-radius:2px;transform:translateX(-1px)}
+.lb-lente h3 small{font-weight:400}
+
 /* Mensagens do app (estilo WhatsApp) */
 .ax-tabs button{position:relative} .ax-nb{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#25D366;color:#fff;font:700 10.5px/18px var(--ui)}
 .wz{display:flex;flex-direction:column;min-height:calc(100dvh - 190px)}
@@ -3440,7 +3445,7 @@ const VIEWS = {
     ['#', 'Dinheiro'], ['locacao', 'Contratos de locação'], ['financeiro', 'Financeiro'], ['posvenda', 'Elora Casa+'],
     ['#', 'Marketing'], ['marketing', 'Marketing'], ['campanhas', 'Campanhas'], ['paginas', 'Páginas de bairro'], ['relocacao', 'Parcerias de relocação'],
     ['#', 'Empresa'], ['mapa', 'Mapa da empresa'], ['reunioes', 'Reuniões'], ['tickets', 'Tickets e Kanban'], ['rede', 'Corretores'], ['rodizio', 'Rodízio e funil'], ['ideias', 'Projeto Boa Ideia'],
-    ['#', 'Análises'], ['central', 'Dashboard'], ['desempenho', 'Comercial'], ['resultados', 'Resultados e OKRs'], ['inteligencia', 'Inteligência'], ['guerra', 'Sala de guerra'], ['terminal', 'Terminal Elora'],
+    ['#', 'Análises'], ['central', 'Dashboard'], ['desempenho', 'Comercial'], ['resultados', 'Resultados e OKRs'], ['inteligencia', 'Inteligência'], ['guerra', 'Sala de guerra'], ['terminal', 'Terminal Elora'], ['laboratorio', 'Laboratório de negócios'],
     ['#', 'Configurações'], ['automacoes', 'Robôs'], ['fontes', 'Fontes de captação'], ['integracoes', 'Integrações'], ['juridico', 'Empresa e jurídico'], ['acessos', 'Acessos'], ['dados', 'Dados']],
   corretor: [['#', 'Hoje'], ['inicio', 'Início'], ['agenda-c', 'Agenda'], ['flows-c', 'Mensagens do dia'], ['radar-c', 'Radar'], ['chat-c', 'Chat da equipe'],
     ['#', 'Clientes'], ['crm-c', 'Funil'], ['leads-c', 'Meus leads'], ['compradores-c', 'Compradores'],
@@ -3453,7 +3458,7 @@ const VIEWS = {
 // Telas irmãs: uma entrada no menu e abas no alto da tela.
 const GRUPOS_TELA = [['Hoje', ['meudia', 'aprovacoes', 'agenda']], ['Clientes', ['comercial', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'prospeccao', 'investimento']],
   ['Dinheiro', ['locacao', 'financeiro', 'posvenda']], ['Marketing', ['marketing', 'campanhas', 'paginas', 'relocacao']], ['Empresa', ['mapa', 'reunioes', 'tickets', 'rede', 'rodizio', 'ideias']],
-  ['Análises', ['central', 'desempenho', 'resultados', 'inteligencia', 'guerra', 'terminal']], ['Configurações', ['automacoes', 'fontes', 'integracoes', 'juridico', 'acessos', 'dados']],
+  ['Análises', ['central', 'desempenho', 'resultados', 'inteligencia', 'guerra', 'terminal', 'laboratorio']], ['Configurações', ['automacoes', 'fontes', 'integracoes', 'juridico', 'acessos', 'dados']],
   ['Hoje', ['inicio', 'agenda-c', 'flows-c', 'radar-c']], ['Clientes', ['crm-c', 'leads-c', 'compradores-c']], ['Imóveis', ['imoveis-c', 'capt-c', 'prosp-c']],
   ['Meus ganhos', ['carteira', 'extrato', 'poschaves-c']], ['Elora', ['treino-c', 'ideias-c', 'ia']]];
 const grupoDe = v => GRUPOS_TELA.find(g => g[1].includes(v)) || null;
@@ -6178,6 +6183,208 @@ Data de referência: ${REF}`, { nota: 'Escrito pela Elora AI só com os dados da
 document.addEventListener('input', ev => { const t = ev.target; if (!t || !t.id || !t.id.startsWith('inv-') || estado.view !== 'investimento') return;
   if (t.id === 'inv-im') { estado.invIm = t.value; estado.invO = null; render(); return; }
   estado.invO = { ...estado.invO, [t.dataset.k]: t.value === '' ? '' : +t.value }; clearTimeout(estado.invT); estado.invT = setTimeout(() => { const f = document.activeElement && document.activeElement.id; render(); if (f && $(f)) { const el = $(f); el.focus(); try { const v = el.value; el.value = ''; el.value = v; } catch (e) {} } }, 500); });
+// ---------- Laboratório de negócios: testar uma ideia, um serviço ou um preço antes de gastar ----------
+// Método adaptado do founder-skill (MIT, Jake Schincariol): CFO (economia por unidade), conselho de 3 lentes, painel de clientes simulado e faixa de preço (Van Westendorp).
+const lbCfg = () => (DB.config || {}).laboratorio || {};
+const lbGravar = patch => salvarConfig({ laboratorio: { ...lbCfg(), ...patch } });
+const lbNum = s => { let t = String(s == null ? '' : s).replace(/R\$|\s|%/g, ''); if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ''); const v = parseFloat(t); return isFinite(v) ? v : 0; };
+const lbFmt = v => (Math.round((+v || 0) * 100) / 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+const lbLinhas = txt => String(txt || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = Math.max(l.lastIndexOf('='), l.lastIndexOf(':')); return i < 0 ? { r: l, v: lbNum(l) } : { r: l.slice(0, i).trim(), v: lbNum(l.slice(i + 1)) }; });
+const lbTexto = itens => itens.map(x => `${x.r} = ${lbFmt(x.v)}`).join('\n');
+const lbR = v => brl(cent(v));
+const lbIn = (k, padrao) => estado.lbIn && estado.lbIn[k] != null ? estado.lbIn[k] : padrao;
+function lbPadraoAdm() {
+  const s = receitaSistema(), fl = fluxo(3, 0).slice(0, 3).filter(x => x.real), med = f => fl.length ? fl.reduce((a, x) => a + f(x.real), 0) / fl.length / 100 : 0;
+  const taxa = med(r => r.taxaC), partPct = taxa > 0 ? Math.round(med(r => r.partC) / taxa * 1000) / 10 : 0, preco = reR2(s.aluguelX * s.taxaAdm / 100), atual = s.contratos;
+  return { nome: 'Administração de aluguéis', unidade: 'contrato administrado', preco, precoUn: '% do aluguel', precoPitch: s.taxaAdm,
+    variaveis: lbTexto([{ r: `Participação do corretor (${lbFmt(partPct)}% da taxa, média de 3 meses)`, v: reR2(preco * partPct / 100) }, { r: 'Tarifa de cobrança (boleto ou PIX)', v: 0 }]),
+    fixos: lbTexto([{ r: 'Despesas lançadas no financeiro (média de 3 meses)', v: reR2(med(r => r.despC)) }, { r: 'Campanhas (média de 3 meses)', v: reR2(med(r => r.campC)) }]),
+    inicial: lbTexto([{ r: 'Investimento inicial', v: 0 }]), atual, meta: Math.max(atual * 2, atual + 10), rampa: '', capacidade: '' };
+}
+const lbO = () => estado.lbO || (estado.lbO = { ...lbPadraoAdm(), ...(lbCfg().cfo || {}) });
+// 12 meses: a rampa digitada ou uma reta do volume de hoje até a meta
+function lbRampa(o) { const txt = String(o.rampa || '').trim(), r = txt ? txt.split(/[;\s]+/).filter(Boolean).map(lbNum) : []; if (r.length === 12) return r; const a = +o.atual || 0, m = +o.meta || 0; return Array.from({ length: 12 }, (_, i) => Math.round((a + (m - a) * (i + 1) / 12) * 10) / 10); }
+function lbCalc(o, x = {}) {
+  const p = (+o.preco || 0) * (x.preco || 1), varU = lbLinhas(o.variaveis).reduce((s, l) => s + l.v, 0) * (x.custo || 1), fixo = lbLinhas(o.fixos).reduce((s, l) => s + l.v, 0), ini = lbLinhas(o.inicial).reduce((s, l) => s + l.v, 0);
+  const ramp = lbRampa(o).map(v => v * (x.volume || 1)), meta = (+o.meta || ramp[11] || 0) * (x.volume || 1), cap = o.capacidade === '' || o.capacidade == null ? null : +o.capacidade;
+  const contrib = p - varU, eq = contrib > 0 ? fixo / contrib : Infinity, margem = p > 0 && meta > 0 ? (contrib - fixo / meta) / p : null;
+  let acum = -ini, payback = null; const meses = ramp.map((u, i) => { const rec = u * p, lucro = rec - u * varU - fixo; acum += lucro; if (payback == null && acum >= 0) payback = i + 1; return { m: i + 1, u, rec, lucro, acum }; });
+  const ano = meses.reduce((s, m) => s + m.lucro, 0), caixa = -Math.min(-ini, ...meses.map(m => m.acum)), alertas = [];
+  if (p <= 0) alertas.push('Informe o preço por unidade.');
+  if (p > 0 && contrib <= 0) alertas.push('Cada unidade dá prejuízo antes dos custos fixos: o preço não cobre o custo variável.');
+  if (cap != null && eq > cap) alertas.push(`O ponto de equilíbrio pede ${Math.ceil(eq)} por mês e a capacidade é ${cap}.`);
+  if (cap != null && meta > cap) alertas.push(`A meta (${lbFmt(meta)} por mês) passa da capacidade (${cap}).`);
+  if (ano < 0) alertas.push(`O ano 1 fecha no prejuízo na operação (${lbR(ano)}).`);
+  if (payback == null && ini > 0) alertas.push('O investimento inicial não volta dentro do ano 1.');
+  return { p, varU, fixo, ini, contrib, contribPct: p ? contrib / p : 0, eq, margem, meses, ano, caixa, payback, meta, cap, alertas };
+}
+function lbVeredito() {
+  const o = lbO(), r = lbCalc(o), pn = lbCfg().painel, t = pn && pn.respostas && pn.respostas.length ? lbApurar(pn) : null, min = 25;
+  const ck = [['Cada unidade deixa dinheiro antes dos custos fixos', r.p > 0 ? r.contrib > 0 : null], ['O ano 1 dá lucro na operação', r.p > 0 ? r.ano > 0 : null],
+    ['O ponto de equilíbrio cabe na capacidade', r.cap == null ? 'na' : r.eq <= r.cap], [`Pelo menos ${min}% do painel compraria`, t ? t.taxa >= min : null]];
+  const v = ck.filter(c => c[1] !== 'na'), st = v.some(c => c[1] === null) ? 'Incompleto' : v.every(c => c[1]) ? 'Lucrativo' : 'Ainda não';
+  return { st, ck, r, t };
+}
+function lbResultado() {
+  const o = lbO(), r = lbCalc(o), un = esc(o.unidade || 'unidade'), pc = v => v == null || !isFinite(v) ? '—' : (Math.round(v * 1000) / 10).toLocaleString('pt-BR') + '%';
+  const ses = [['Plano', lbCalc(o)], ['Preço −10%', lbCalc(o, { preco: .9 })], ['Volume −20%', lbCalc(o, { volume: .8 })], ['Custo variável +15%', lbCalc(o, { custo: 1.15 })]];
+  return `<div class="kpis six"><div><span>Sobra por ${un}</span><b>${lbR(r.contrib)}</b><em>${pc(r.contribPct)} do preço, antes dos fixos</em></div><div><span>Ponto de equilíbrio</span><b>${isFinite(r.eq) ? lbFmt(Math.ceil(r.eq * 10) / 10) : '—'}</b><em>${un} por mês para pagar os fixos</em></div>
+    <div><span>Margem na meta</span><b>${pc(r.margem)}</b><em>com ${lbFmt(r.meta)} por mês</em></div><div><span>Resultado do ano 1</span><b style="color:${r.ano < 0 ? 'var(--bad)' : 'inherit'}">${lbR(r.ano)}</b><em>operação, mês a mês</em></div>
+    <div><span>Caixa necessário</span><b>${lbR(r.caixa)}</b><em>investimento + o maior buraco do ano</em></div><div><span>Investimento volta em</span><b>${r.payback ? 'mês ' + r.payback : r.ini > 0 ? 'mais de 12 meses' : '—'}</b><em>${lbR(r.ini)} investidos</em></div></div>
+  ${r.alertas.length ? `<section class="panel" id="lb-alertas">${r.alertas.map(a => `<p class="rd-t">⚠️ ${esc(a)}</p>`).join('')}</section>` : ''}
+  <section class="panel"><h2>Ano 1, mês a mês</h2><div class="tbl"><table id="lb-meses"><thead><tr><th>Mês</th><th class="r">${un}</th><th class="r">Receita</th><th class="r">Resultado</th><th class="r">Acumulado</th></tr></thead><tbody>
+    ${r.meses.map(m => `<tr><td>${m.m}</td><td class="r num">${lbFmt(m.u)}</td><td class="r num">${lbR(m.rec)}</td><td class="r num"${m.lucro < 0 ? ' style="color:var(--bad)"' : ''}>${lbR(m.lucro)}</td><td class="r num"${m.acum < 0 ? ' style="color:var(--bad)"' : ''}>${lbR(m.acum)}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="panel"><h2>E se</h2><div class="tbl"><table id="lb-ese"><thead><tr><th>Cenário</th><th class="r">Sobra por unidade</th><th class="r">Equilíbrio</th><th class="r">Ano 1</th><th class="r">Caixa necessário</th></tr></thead><tbody>
+    ${ses.map(([t, x]) => `<tr><td>${t}</td><td class="r num">${lbR(x.contrib)}</td><td class="r num">${isFinite(x.eq) ? lbFmt(Math.ceil(x.eq * 10) / 10) : '—'}</td><td class="r num"${x.ano < 0 ? ' style="color:var(--bad)"' : ''}>${lbR(x.ano)}</td><td class="r num">${lbR(x.caixa)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="sub">Todo número sai das premissas acima. Mudou um custo ou o preço, o quadro refaz a conta na hora.</p></section>`;
+}
+function lbAbaCfo() {
+  const o = lbO(), ta = (k, t, d) => `<div class="f w"><label for="lb-${k}">${t}</label><textarea id="lb-${k}" data-k="${k}" rows="3" class="inp">${esc(o[k] || '')}</textarea>${d ? `<small>${d}</small>` : ''}</div>`;
+  const ca = (k, t, d, tipo = 'number') => `<div class="f"><label for="lb-${k}">${t}</label><input id="lb-${k}" data-k="${k}" type="${tipo}" step="any" min="0" value="${esc(o[k] == null ? '' : o[k])}">${d ? `<small>${d}</small>` : ''}</div>`;
+  return `<section class="panel"><h2>Premissas</h2><div class="fgrid">${ca('nome', 'O que está sendo testado', '', 'text')}${ca('unidade', 'Uma venda é', 'ex.: contrato administrado, venda, pacote Casa+', 'text')}${ca('preco', 'Preço por unidade, por mês (R$)', 'o que a Elora recebe')}
+    ${ca('atual', 'Volume hoje (por mês)')}${ca('meta', 'Meta em 12 meses (por mês)')}${ca('capacidade', 'Capacidade por mês', 'deixe vazio se não há limite')}
+    ${ta('variaveis', 'Custo de UMA unidade (uma linha por custo: descrição = valor)', 'participação do corretor, tarifa do banco, vistoria, comissão de indicação')}
+    ${ta('fixos', 'Custos fixos por mês (descrição = valor)', 'aluguel do escritório, salários, sistema, contador, anúncios fixos')}
+    ${ta('inicial', 'Investimento antes de começar (descrição = valor)', 'CRECI-J, abertura, site, equipamentos, primeira campanha')}
+    ${ca('rampa', 'Volume mês a mês (opcional, 12 números)', 'vazio: sobe em linha reta de hoje até a meta', 'text')}</div>
+    <div class="acts">${bt('lb-salvar', 'Salvar premissas', {}, 'elora')}${bt('lb-sistema', 'Recarregar com os dados do sistema')}</div></section><div id="lb-res">${lbResultado()}</div>`;
+}
+// ---------- Conselho: três lentes de frameworks publicados (nunca falam como os autores) ----------
+const LB_LENTES = [
+  ['oferta', 'Lente Oferta', 'framework do livro $100M Offers', 'Escolha do mercado primeiro: a dor é grande, o cliente tem dinheiro, é fácil de achar e o mercado cresce. Equação de valor: o valor percebido sobe com o resultado sonhado e a chance percebida de conseguir, e cai com o tempo até o resultado e o esforço pedido. Não competir por preço: se a única diferença é ser mais barato, é commodity. Monte a pilha: cada problema do cliente vira uma solução, fique com as baratas de entregar e valiosas para o cliente, some bônus honestos, garantia, urgência real (nunca falsa) e um nome claro. Pergunte: quem tem essa dor e dinheiro? Por que acreditaria que funciona? Quão rápido vê resultado? Qual é a garantia? Dá para dobrar o preço e continuar sendo a escolha óbvia?'],
+  ['monopolio', 'Lente Monopólio', 'framework do livro De Zero a Um', 'Concorrência destrói lucro: o objetivo é dominar um mercado pequeno e depois crescer. Negócio durável tem tecnologia ou saber próprio muito melhor que a alternativa, efeito de rede, economia de escala ou marca. As sete perguntas: é um salto ou melhoria pequena? Por que agora? Começa com grande parte de um mercado pequeno? É a equipe certa? Existe um jeito de chegar ao cliente (distribuição)? Ainda vai se manter daqui a dez anos? Qual é o segredo que o dono sabe e os outros não? Distribuição é metade do negócio: como chegam os primeiros 100 clientes e quanto custa cada um? O que impede um imitador no sexto mês?'],
+  ['produto', 'Lente Produto', 'framework da biografia de Steve Jobs escrita por Walter Isaacson', 'Foco é dizer não: corte até sobrar a única coisa que precisa ser brilhante. Comece pela experiência do cliente e volte para o que precisa ser verdade para entregá-la. Seja dono da experiência inteira: do primeiro anúncio ao recibo e ao acompanhamento; as costuras entre pessoas e sistemas são onde quebra. Capricho até no que ninguém vê. Simplicidade é a parte difícil: se a proposta precisa de um parágrafo, o produto ainda não está claro. Pergunte: qual é a única coisa? Como são os primeiros cinco minutos do cliente? O que cortar? Onde a experiência passa de mão em mão e o que dá errado ali?']];
+const LB_VOTO = { financiar: ['ok', 'Aprova'], financiar_se: ['gold', 'Aprova se'], passar: ['bad', 'Passa'] };
+async function lbConselho() {
+  if (!amostra) return semIA(); const ideia = ($('lb-ideia') ? $('lb-ideia').value : '').trim(); if (ideia.length < 20) return toast('Descreva a ideia em pelo menos uma frase completa.');
+  const s = receitaSistema(), ctx = { empresa: EMPRESA, regiao: 'Vale do Paraíba (SP)', contratos_administrados: s.contratos, aluguel_medio: s.aluguel, taxa_adm_media_pct: s.taxaAdm, vendas_12m: s.vendas, corretores: lista('corretores').length, leads_abertos: lista('leads').filter(l => PROB[l.etapa]).length };
+  estado.lbConsOcupado = true; render();
+  const res = await Promise.all(LB_LENTES.map(async ([k, t, fonte, resumo]) => {
+    try { const r = await amostra.json(`Você é um membro do conselho da ${EMPRESA} e avalia uma ideia de negócio aplicando UMA lente: a ${t}, um resumo do ${fonte}. Você não é o autor do livro, não fala como ele, não o cita e não diz que ele aprovaria nada.
+A lente: ${resumo}
+Seja franco e específico para uma imobiliária no Brasil; nada de elogio vazio. Use só os dados abaixo; se faltar informação, transforme em pergunta.
+Dados da empresa: ${JSON.stringify(ctx)}
+A ideia: """${ideia}"""
+Responda só com JSON: {"nota": inteiro de 1 a 10, "resumo": "duas frases", "forcas": ["até 3 itens curtos"], "riscos_fatais": ["até 3 riscos que matariam a ideia"], "voto": "financiar" | "financiar_se" | "passar", "condicoes": ["o que precisa ser verdade para aprovar, até 3"], "pergunta": "a pergunta mais importante que o dono precisa responder"}`, { modelTier: 'default', cache: false });
+      return [k, r && typeof r === 'object' ? { nota: Math.max(1, Math.min(10, Math.round(+r.nota || 0))) || null, resumo: String(r.resumo || ''), forcas: (r.forcas || []).slice(0, 3).map(String), riscos: (r.riscos_fatais || []).slice(0, 3).map(String), voto: LB_VOTO[r.voto] ? r.voto : 'financiar_se', condicoes: (r.condicoes || []).slice(0, 3).map(String), pergunta: String(r.pergunta || '') } : null];
+    } catch (e) { return [k, { erro: ERROS_IA[e && e.code] || 'Não respondeu.' }]; } }));
+  estado.lbConsOcupado = false; const votos = Object.fromEntries(res);
+  const hist = [{ ideia, em: new Date().toISOString(), votos }, ...(lbCfg().conselhos || [])].slice(0, 6); await lbGravar({ conselhos: hist }); registrar('Análises', `Conselho avaliou a ideia: ${ideia.slice(0, 60)}.`); render();
+}
+function lbAbaConselho() {
+  const hs = lbCfg().conselhos || [], ult = hs[0];
+  const card = (k, t, fonte) => { const v = ult && ult.votos[k]; if (!v) return ''; if (v.erro) return `<div class="item"><h3>${t}</h3><p class="rd-t">${esc(v.erro)}</p></div>`; const vt = LB_VOTO[v.voto];
+    return `<div class="item lb-lente"><h3>${t} <small class="sub">${esc(fonte)}</small></h3><p>${esc(v.resumo)}</p>${v.forcas.length ? `<p><b>A favor:</b> ${v.forcas.map(esc).join(' · ')}</p>` : ''}${v.riscos.length ? `<p class="rd-t"><b>Pode matar:</b> ${v.riscos.map(esc).join(' · ')}</p>` : ''}${v.condicoes.length ? `<p><b>Condições:</b> ${v.condicoes.map(esc).join(' · ')}</p>` : ''}${v.pergunta ? `<p><b>Pergunta:</b> ${esc(v.pergunta)}</p>` : ''}<div class="side-r">${v.nota ? pill('', v.nota + '/10') : ''}${pill(vt[0], vt[1])}</div></div>`; };
+  const placar = ult ? (() => { const vs = Object.values(ult.votos).filter(v => v && !v.erro), ap = vs.filter(v => v.voto !== 'passar').length; return `${ap} de ${vs.length} aprovam${vs.some(v => v.voto === 'financiar_se') ? ' (com condições)' : ''}`; })() : '';
+  return `<section class="panel"><h2>A ideia</h2><div class="f w"><label for="lb-ideia">O que é, para quem, como ganha dinheiro e quanto custa</label><textarea id="lb-ideia" rows="4" class="inp" placeholder="Ex.: Pacote Elora Casa+ para quem se muda pela parceria de relocação: mudança, ligação de luz, água e internet e limpeza, por R$ 990, vendido ao RH da empresa.">${esc(lbIn('ideia', ult ? ult.ideia : ''))}</textarea></div>
+    <div class="acts">${estado.lbConsOcupado ? '<span class="sub">O conselho está avaliando… (três avaliações em paralelo)</span>' : bt('lb-conselho', 'Levar ao conselho', {}, 'elora')}</div>
+    <p class="sub">Três lentes, cada uma um resumo de um framework publicado. Elas não são os autores, não falam por eles e não citam frases deles.</p></section>
+  ${ult ? `<section class="panel"><h2>Votação · ${esc(placar)}</h2><div class="list" id="lb-votos">${LB_LENTES.map(([k, t, f]) => card(k, t, f)).join('')}</div>${hs.length > 1 ? `<p class="sub">Ideias anteriores: ${hs.slice(1).map(h => esc(h.ideia.slice(0, 50))).join(' · ')}</p>` : ''}</section>` : ''}`;
+}
+// ---------- Painel de clientes simulado: cada pessoa é uma chamada separada à IA; o sistema nunca responde por ela ----------
+const LB_PUBLICOS = {
+  proprietarios: { nome: 'Proprietários que alugam', alvo: 'donos de imóveis residenciais para alugar no Vale do Paraíba',
+    seg: [['Dono de um imóvel, aluga para completar a renda', .45, 4000, 12000], ['Investidor com três ou mais imóveis', .25, 15000, 60000], ['Herdeiro ou espólio com imóvel parado', .15, 5000, 20000], ['Aposentado que vive do aluguel', .15, 3000, 8000]],
+    hab: ['já administra sozinho por anúncio na internet', 'já tem imobiliária e está insatisfeito com o repasse', 'compara a taxa de administração de três imobiliárias', 'só confia em indicação de conhecido', 'quer zero dor de cabeça e paga por isso', 'desconfia de imobiliária nova'],
+    obj: ['a taxa de administração parece alta', 'medo de o inquilino não pagar', 'nunca ouviu falar da Elora', 'já tem contrato com outra imobiliária', 'acha que consegue alugar sozinho', 'medo de demora no repasse', 'medo de o imóvel voltar estragado'] },
+  inquilinos: { nome: 'Pessoas procurando aluguel', alvo: 'famílias e profissionais procurando imóvel para alugar no Vale do Paraíba',
+    seg: [['Jovem profissional, primeiro aluguel', .3, 3000, 7000], ['Família com filhos', .35, 6000, 15000], ['Transferido pela empresa', .2, 8000, 25000], ['Estudante ou recém-formado', .15, 1500, 4000]],
+    hab: ['procura só no Zap e no OLX', 'quer resolver tudo pelo celular', 'compara o custo total com condomínio', 'tem pressa para se mudar', 'pede indicação no grupo do trabalho'],
+    obj: ['não tem fiador', 'acha o seguro-fiança caro', 'medo de burocracia e papelada', 'quer ver o imóvel pessoalmente várias vezes', 'desconfia de taxas escondidas', 'renda é informal'] },
+  compradores: { nome: 'Compradores de imóvel', alvo: 'pessoas querendo comprar o primeiro imóvel ou trocar de imóvel no Vale do Paraíba',
+    seg: [['Primeiro imóvel, renda até R$ 3.500', .3, 2000, 3500], ['Casal trocando de imóvel', .3, 8000, 20000], ['Investidor para renda de aluguel', .2, 15000, 50000], ['Quem vende um para comprar outro', .2, 6000, 18000]],
+    hab: ['pesquisa meses antes de decidir', 'segue o que o banco aprovar', 'quer negociar desconto', 'confia no corretor que já conhece'],
+    obj: ['não sabe se o crédito será aprovado', 'medo de pagar caro', 'juros altos', 'não quer sair do aluguel agora', 'desconfia de corretor'] } };
+function lbRand(seed) { let a = parseInt(auHash(seed), 36) || 1; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function lbCartas(pub, n, seed) {
+  const P = LB_PUBLICOS[pub], rnd = lbRand(pub + '|' + seed), pega = a => a[Math.floor(rnd() * a.length)], nomes = ['Ana', 'Bruno', 'Carla', 'Diego', 'Elaine', 'Fábio', 'Gisele', 'Hugo', 'Isabela', 'João', 'Kátia', 'Luís', 'Marta', 'Nilton', 'Olívia', 'Paulo', 'Renata', 'Sérgio', 'Tânia', 'Vítor'];
+  return Array.from({ length: n }, (_, i) => { let x = rnd(), sg = P.seg[P.seg.length - 1]; for (const s of P.seg) { if (x < s[1]) { sg = s; break; } x -= s[1]; }
+    return { id: 'P' + String(i + 1).padStart(2, '0'), nome: pega(nomes), idade: 24 + Math.floor(rnd() * 46), seg: sg[0], renda: Math.round((sg[2] + rnd() * (sg[3] - sg[2])) / 100) * 100, hab: pega(P.hab), obj: pega(P.obj) }; });
+}
+const LB_MOT = { preco: 'Preço', confianca: 'Confiança', ja_tem: 'Já tem quem faça', nao_precisa: 'Não precisa', momento: 'Não é o momento', valor: 'Não viu valor', conveniencia: 'Conveniência', outro: 'Outro' };
+async function lbRodarPainel() {
+  if (!amostra) return semIA(); const pub = ($('lb-pub') || {}).value || 'proprietarios', pitch = (($('lb-pitch') || {}).value || '').trim(), un = (($('lb-un') || {}).value || 'R$').trim(), n = +(($('lb-n') || {}).value || 20);
+  if (pitch.length < 30) return toast('Escreva a oferta como o cliente veria (pelo menos uma frase completa com o preço).');
+  const seed = new Date().toISOString().slice(0, 10), cartas = lbCartas(pub, n, seed), resp = [], alvo = LB_PUBLICOS[pub].alvo;
+  estado.lbPainel = { feito: 0, n }; render();
+  for (let i = 0; i < cartas.length; i += 5) {
+    await Promise.all(cartas.slice(i, i + 5).map(async c => { for (let t = 0; t < 2; t++) { try {
+      const r = await amostra.json(`Você vai interpretar UMA pessoa real do público "${alvo}" e reagir a uma oferta. Você é: ${c.nome}, ${c.idade} anos, ${c.seg}, renda familiar de R$ ${c.renda.toLocaleString('pt-BR')} por mês; costuma: ${c.hab}; a dúvida que vem à cabeça: ${c.obj}.
+Regras: não seja agradável por educação; a maioria das pessoas diz não a uma oferta nova. Decida como esta pessoa decidiria, pela renda, pelo hábito e pela dúvida dela. Não invente fatos sobre a empresa além do que está na oferta.
+A oferta, exatamente como a pessoa vê: """${pitch}"""
+Responda só com JSON: {"compra": true ou false, "motivo_codigo": um de ${JSON.stringify(Object.keys(LB_MOT))}, "motivo": "uma frase na voz da pessoa", "objecao": "a principal dúvida, uma frase", "mudaria": "o que faria mudar de ideia, uma frase", "preco_barato_demais": número, "preco_barato": número, "preco_caro": número, "preco_caro_demais": número}
+Os quatro preços em ${un}: a partir de quanto desconfiaria da qualidade por ser barato demais; quanto acharia uma pechincha; quanto começaria a achar caro mas ainda pensaria; quanto não pagaria de jeito nenhum.`, { modelTier: 'quick', cache: false });
+      if (!r || typeof r.compra !== 'boolean') continue; const pr = ['preco_barato_demais', 'preco_barato', 'preco_caro', 'preco_caro_demais'].map(k => lbNum(r[k]));
+      resp.push({ ...c, compra: r.compra, mot: LB_MOT[r.motivo_codigo] ? r.motivo_codigo : 'outro', motivo: String(r.motivo || '').slice(0, 220), objecao: String(r.objecao || '').slice(0, 220), mudaria: String(r.mudaria || '').slice(0, 220), pr: pr.every(v => v > 0) && pr[0] <= pr[1] && pr[1] <= pr[2] && pr[2] <= pr[3] ? pr : null }); return;
+    } catch (e) { if (e && e.code === 'not_granted') { estado.lbPainel = null; render(); return semIA(); } } } }));
+    estado.lbPainel = { feito: Math.min(n, i + 5), n }; const el = $('lb-prog'); if (el) el.textContent = `Ouvindo os clientes… ${estado.lbPainel.feito} de ${n}`;
+  }
+  estado.lbPainel = null; await lbGravar({ painel: { pub, pitch, un, n, seed, em: new Date().toISOString(), falhas: n - resp.length, respostas: resp } }); registrar('Análises', `Painel simulado: ${resp.filter(r => r.compra).length} de ${resp.length} comprariam.`); render();
+}
+function lbApurar(pn) {
+  const rs = pn.respostas || [], sim = rs.filter(r => r.compra), por = k => Object.entries(rs.reduce((m, r) => { const o = m[r[k]] = m[r[k]] || [0, 0]; o[0]++; if (r.compra) o[1]++; return m; }, {})).map(([g, [t, c]]) => ({ g, t, c, taxa: Math.round(c / t * 100) })).sort((a, b) => b.taxa - a.taxa);
+  const mot = Object.entries(rs.filter(r => !r.compra).reduce((m, r) => { (m[r.mot] = m[r.mot] || []).push(r); return m; }, {})).sort((a, b) => b[1].length - a[1].length);
+  return { n: rs.length, sim: sim.length, taxa: rs.length ? Math.round(sim.length / rs.length * 100) : 0, seg: por('seg'), hab: por('hab'), mot, mudaria: [...new Set(rs.filter(r => !r.compra && r.mudaria).map(r => r.mudaria))], vw: lbVW(rs.filter(r => r.pr).map(r => r.pr)) };
+}
+// Van Westendorp: as quatro respostas de preço viram a faixa aceitável (mesma conta do van_westendorp.py)
+function lbVW(rows) {
+  rows = rows.filter(r => r && r.length === 4 && r.every(v => v > 0) && r[0] <= r[1] && r[1] <= r[2] && r[2] <= r[3]); if (rows.length < 5) return null;
+  const lo = Math.min(...rows.map(r => r[0])), hi = Math.max(...rows.map(r => r[3])), step = Math.max(0.01, Math.round((hi - lo) / 400 * 100) / 100), grid = []; for (let p = lo; p <= hi + 1e-9; p += step) grid.push(Math.round(p * 1e4) / 1e4);
+  const n = rows.length, c = (i, ge) => grid.map(p => rows.filter(r => ge ? r[i] >= p : r[i] <= p).length / n), tc = c(0, true), ch = c(1, true), ex = c(2, false), te = c(3, false);
+  const cruza = (cai, sobe) => { for (let i = 1; i < grid.length; i++) { const d0 = sobe[i - 1] - cai[i - 1], d1 = sobe[i] - cai[i]; if (d0 <= 0 && 0 <= d1 && d1 !== d0) return grid[i - 1] + (-d0 / (d1 - d0)) * (grid[i] - grid[i - 1]); if (d0 === 0) return grid[i - 1]; } return null; };
+  const med = i => rows.map(r => r[i]).sort((a, b) => a - b)[Math.floor(n / 2)];
+  return { n, PMC: cruza(tc, ch.map(v => 1 - v)), PME: cruza(ex.map(v => 1 - v), te), OPP: cruza(tc, te), IPP: cruza(ch, ex), med: [0, 1, 2, 3].map(med) };
+}
+function lbAbaPainel() {
+  const pn = lbCfg().painel, t = pn && pn.respostas ? lbApurar(pn) : null, s = receitaSistema(), pubAt = lbIn('pub', (pn && pn.pub) || 'proprietarios'), nAt = +lbIn('n', (pn && pn.n) || 20);
+  const pitch0 = (pn && pn.pitch) || `Elora Inteligência Imobiliária administra o seu imóvel: anúncio, seleção do inquilino com análise de crédito, contrato com assinatura digital, seguro-fiança no lugar do fiador, cobrança, repasse em dia e manutenção acompanhada pelo app, onde você vê tudo. Taxa de administração: ${lbFmt(s.taxaAdm)}% do aluguel por mês.`;
+  const barra = (rows, k) => rows.map(x => `<div class="lb-bar"><span>${esc(String(x.g).slice(0, 80))}</span><i style="width:${Math.max(2, x.taxa)}%"></i><b>${x.taxa}%</b><em>${x.c}/${x.t}</em></div>`).join('');
+  return `<section class="panel"><h2>A oferta</h2><div class="fgrid"><div class="f"><label for="lb-pub">Público</label><select id="lb-pub">${Object.entries(LB_PUBLICOS).map(([k, p]) => `<option value="${k}"${k === pubAt ? ' selected' : ''}>${esc(p.nome)}</option>`).join('')}</select></div>
+    <div class="f"><label for="lb-n">Quantas pessoas</label><select id="lb-n"><option value="20">20 (rápido)</option><option value="40"${nAt === 40 ? ' selected' : ''}>40</option></select></div><div class="f"><label for="lb-un">Unidade do preço</label><input id="lb-un" type="text" value="${esc(lbIn('un', (pn && pn.un) || '% do aluguel por mês'))}"></div>
+    <div class="f w"><label for="lb-pitch">O que o cliente vê (preço incluído, sem exagero, só o que a Elora entrega)</label><textarea id="lb-pitch" rows="4" class="inp">${esc(lbIn('pitch', pitch0))}</textarea></div></div>
+    <div class="acts">${estado.lbPainel ? `<span class="sub" id="lb-prog">Ouvindo os clientes… ${estado.lbPainel.feito} de ${estado.lbPainel.n}</span>` : bt('lb-painel', 'Rodar o painel', {}, 'elora')}</div>
+    <p class="sub">Cada pessoa é uma chamada separada à IA, com renda, hábito e dúvida próprios. É simulação: ótima para achar objeções e palavras, ruim para prever venda (a IA tende a concordar, trate a taxa como teto). Confirme com gente de verdade antes de gastar.</p></section>
+  ${t ? `<section class="panel"><h2>${t.sim} compram · ${t.n - t.sim} passam · ${t.taxa}% <small class="sub">${esc(LB_PUBLICOS[pn.pub].nome)} · ${fmtDataHora(pn.em)}${pn.falhas ? ` · ${pn.falhas} sem resposta válida` : ''}</small></h2>
+    <div class="lb-g2"><div><h3>Por perfil</h3>${barra(t.seg)}</div><div><h3>Por hábito</h3>${barra(t.hab)}</div></div></section>
+  <section class="panel"><h2>Por que passam</h2><div class="list" id="lb-motivos">${t.mot.slice(0, 4).map(([k, rs]) => `<div class="item"><h3>${esc(LB_MOT[k])} · ${rs.length}</h3><p>“${esc(rs[0].motivo)}” <small class="sub">${esc(rs[0].nome)}, ${esc(rs[0].seg)}</small></p>${rs[1] ? `<p>“${esc(rs[1].motivo)}”</p>` : ''}</div>`).join('') || vazio('Ninguém passou.')}</div>
+    ${t.mudaria.length ? `<h3>O que faria mudar de ideia</h3><ul>${t.mudaria.slice(0, 6).map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}<p class="sub">Frases de clientes simulados: servem para pesquisa, nunca como depoimento.</p></section>` : ''}`;
+}
+function lbAbaPreco() {
+  const pn = lbCfg().painel, real = lbCfg().precosReais || '', rr = lbVW(String(real).split('\n').map(l => l.split(/[;,\t]/).map(lbNum)).filter(r => r.length === 4)), sim = pn && pn.respostas ? lbApurar(pn).vw : null, un = (pn && pn.un) || '';
+  const o = lbO(), atual = pn && pn.un && /%/.test(pn.un) ? receitaSistema().taxaAdm : null, f = v => v == null ? '—' : lbFmt(Math.round(v * 100) / 100);
+  const quadro = (vw, t) => { if (!vw) return ''; const dentro = atual != null && vw.PMC != null && vw.PME != null ? (atual < vw.PMC ? 'abaixo' : atual > vw.PME ? 'acima' : 'dentro') : null, lo = Math.min(vw.PMC || vw.OPP || 0, atual || Infinity) * .9, hi = Math.max(vw.PME || 0, atual || 0) * 1.1, x = v => v == null ? null : Math.max(0, Math.min(100, (v - lo) / ((hi - lo) || 1) * 100));
+    return `<section class="panel"><h2>${t} · ${vw.n} respostas</h2><div class="kpis"><div><span>Barato demais abaixo de</span><b>${f(vw.PMC)}</b><em>PMC</em></div><div><span>Menor resistência</span><b>${f(vw.OPP)}</b><em>OPP</em></div><div><span>Tanto faz</span><b>${f(vw.IPP)}</b><em>IPP</em></div><div><span>Caro demais acima de</span><b>${f(vw.PME)}</b><em>PME</em></div></div>
+      ${vw.PMC != null && vw.PME != null ? `<div class="lb-faixa" aria-label="Faixa aceitável de ${f(vw.PMC)} a ${f(vw.PME)}"><i style="left:${x(vw.PMC)}%;width:${x(vw.PME) - x(vw.PMC)}%"></i>${atual != null ? `<b style="left:${x(atual)}%" title="preço atual"></b>` : ''}</div><p><b>Faixa aceitável: ${f(vw.PMC)} a ${f(vw.PME)} ${esc(un)}.</b>${dentro ? ` O preço de hoje (${f(atual)}) está ${dentro} da faixa.` : ''}</p>` : ''}
+      <p class="sub">Medianas: barato demais ${f(vw.med[0])}, pechincha ${f(vw.med[1])}, começa a ficar caro ${f(vw.med[2])}, caro demais ${f(vw.med[3])}.</p></section>`; };
+  return `${quadro(rr, 'Respostas reais')}${quadro(sim, 'Painel simulado')}${!rr && !sim ? `<section class="panel">${vazio('Rode o painel de clientes ou cole respostas reais abaixo.')}</section>` : ''}
+  <section class="panel"><h2>Respostas reais (valem mais que as simuladas)</h2><p class="sub">Pergunte a proprietários de verdade, por WhatsApp ou formulário, as quatro perguntas: a partir de quanto acharia barato demais (desconfia), quanto seria uma pechincha, quanto começa a ficar caro e quanto não pagaria. Cole uma pessoa por linha: barato demais; pechincha; caro; caro demais.</p>
+    <div class="f w"><label for="lb-reais">Respostas</label><textarea id="lb-reais" rows="5" class="inp" placeholder="5; 6; 9; 12">${esc(lbIn('reais', real))}</textarea></div><div class="acts">${bt('lb-reais', 'Calcular com as respostas reais', {}, 'elora')}</div></section>`;
+}
+function lbPlanoMd() {
+  const v = lbVeredito(), o = lbO(), r = v.r, cs = lbCfg().conselhos || [], c = cs[0], pn = lbCfg().painel, t = v.t;
+  const L = [`# ${o.nome || 'Plano'} · ${EMPRESA}`, '', `**Veredito: ${v.st}** (calculado pelos números, não escrito à mão)`, '', ...v.ck.map(([txt, ok]) => `- ${ok === 'na' ? '➖' : ok == null ? '⬜' : ok ? '✅' : '❌'} ${txt}`), '',
+    '## Números', `- Preço por ${o.unidade}: ${lbR(r.p)} · custo variável ${lbR(r.varU)} · sobra ${lbR(r.contrib)}`, `- Custos fixos por mês: ${lbR(r.fixo)} · ponto de equilíbrio: ${isFinite(r.eq) ? lbFmt(Math.ceil(r.eq * 10) / 10) : '—'} por mês`, `- Ano 1: ${lbR(r.ano)} · caixa necessário ${lbR(r.caixa)} · investimento volta ${r.payback ? 'no mês ' + r.payback : 'depois de 12 meses'}`, ...r.alertas.map(a => `- ⚠️ ${a}`)];
+  if (c) L.push('', '## Conselho', `Ideia: ${c.ideia}`, ...LB_LENTES.map(([k, t2]) => { const x = c.votos[k]; return x && !x.erro ? `- ${t2}: ${x.nota || '—'}/10, ${LB_VOTO[x.voto][1].toLowerCase()}. ${x.resumo}${x.condicoes.length ? ' Condições: ' + x.condicoes.join('; ') + '.' : ''}` : `- ${t2}: sem resposta`; }));
+  if (t) L.push('', '## Painel simulado', `${t.sim} de ${t.n} comprariam (${t.taxa}%). Simulação: trate como teto e confirme com clientes reais.`, ...t.mot.slice(0, 3).map(([k, rs]) => `- ${LB_MOT[k]} (${rs.length}): "${rs[0].motivo}"`));
+  if (t && t.vw) L.push('', '## Preço', `Faixa aceitável (painel): ${lbFmt(t.vw.PMC)} a ${lbFmt(t.vw.PME)} ${pn.un}; menor resistência em ${lbFmt(t.vw.OPP)}.`);
+  L.push('', `Gerado em ${new Date().toLocaleString('pt-BR')} pelo Laboratório de negócios do Elora Partner OS.`); return L.join('\n');
+}
+function lbAbaPlano() {
+  const v = lbVeredito(), cor = v.st === 'Lucrativo' ? 'ok' : v.st === 'Ainda não' ? 'bad' : 'gold';
+  return `<section class="panel"><h2>Veredito: ${pill(cor, v.st)}</h2><p class="sub">Calculado, não opinado: só fica "Lucrativo" se cada unidade deixa dinheiro, o ano 1 fecha no lucro, o equilíbrio cabe na capacidade e pelo menos 25% do painel compraria.</p>
+    <div class="list" id="lb-checks">${v.ck.map(([t, ok]) => `<div class="item"><h3>${ok === 'na' ? '➖' : ok == null ? '⬜' : ok ? '✅' : '❌'} ${esc(t)}</h3>${ok == null ? `<p class="sub">Falta: ${t.includes('painel') ? 'rodar o painel de clientes' : 'preencher a viabilidade'}.</p>` : ''}</div>`).join('')}</div>
+    <div class="acts">${bt('lb-baixar', 'Baixar o plano (.md)', {}, 'elora')}${bt('lb-copiar', 'Copiar o plano')}</div></section>`;
+}
+function viewLaboratorio() {
+  if (!souDono) return cab('Laboratório de negócios', 'Área exclusiva do dono.', '') + vazio('Sem acesso.');
+  const aba = estado.lbAba || 'cfo', corpo = { cfo: lbAbaCfo, conselho: lbAbaConselho, painel: lbAbaPainel, preco: lbAbaPreco, plano: lbAbaPlano }[aba] || lbAbaCfo;
+  return cab('Laboratório de negócios', 'Teste uma ideia, um serviço novo ou um preço antes de gastar: a conta do CFO, o conselho de três lentes, um painel de clientes simulado, a faixa de preço e um veredito calculado pelos números.', '') +
+    abas('lb-aba', aba, [['cfo', 'Viabilidade'], ['conselho', 'Conselho'], ['painel', 'Painel de clientes'], ['preco', 'Preço'], ['plano', 'Veredito e plano']]) + corpo();
+}
+document.addEventListener('input', ev => { const t = ev.target; if (!t || !t.id || !t.id.startsWith('lb-') || !t.dataset.k || estado.view !== 'laboratorio') return;
+  estado.lbO = { ...lbO(), [t.dataset.k]: t.value }; clearTimeout(estado.lbT); estado.lbT = setTimeout(() => { const el = $('lb-res'); if (el) el.innerHTML = lbResultado(); }, 300); });
+document.addEventListener('input', ev => { const t = ev.target; if (!t || estado.view !== 'laboratorio') return; const k = { 'lb-ideia': 'ideia', 'lb-pitch': 'pitch', 'lb-un': 'un', 'lb-reais': 'reais' }[t.id]; if (k) estado.lbIn = { ...(estado.lbIn || {}), [k]: t.value }; });
+document.addEventListener('change', ev => { const t = ev.target; if (!t || estado.view !== 'laboratorio') return; const k = { 'lb-pub': 'pub', 'lb-n': 'n' }[t.id]; if (k) estado.lbIn = { ...(estado.lbIn || {}), [k]: t.value }; });
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
 const chatNome = () => estado.perfil === 'corretor' && DB.corretores[eu()] ? DB.corretores[eu()].nome : (prefLer('chatNome') || '');
@@ -11319,7 +11526,7 @@ for (const p of BV_PERFIS) { const ini = AX_VIEWS[p].inicio, mais = AX_VIEWS[p].
   AX_VIEWS[p].inicio = feed => { const h = ini(feed), i = h.indexOf('</section>'); return i < 0 ? bvEntrada() + h : h.slice(0, i + 10) + bvEntrada() + h.slice(i + 10); };
   AX_VIEWS[p].mais = feed => mais(feed).replace('<div class="ax-lista">', `<div class="ax-lista"><button type="button" data-act="app-aba" data-aba="buscar">${ic('busca', 22, 'i')}<b>Buscar imóveis</b><small>Por voz ou por escrito, para comprar ou alugar</small>${ic('seta', 18, 's')}</button>`); }
 
-const RENDER = { investimento: () => viewInvestimento(), terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': viewLeadsCorretor, 'crm-c': viewCrmCorretor, 'imoveis-c': viewImoveisCorretor, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
+const RENDER = { laboratorio: () => viewLaboratorio(), investimento: () => viewInvestimento(), terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': viewLeadsCorretor, 'crm-c': viewCrmCorretor, 'imoveis-c': viewImoveisCorretor, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
   agenda: () => viewAgenda(false), 'agenda-c': () => viewAgenda(true), ideias: () => viewIdeias(false), 'ideias-c': () => viewIdeias(true), inicio: viewInicio, carteira: viewCarteira, extrato: viewExtrato, ia: () => cab('Elora AI', 'Lê a sua carteira, o extrato e as pendências.') + painelIA('corretor'), proprietario: viewProprietario, inquilino: viewInquilino };
 // ---------- Elora Casa+: a venda ou a locação abre uma jornada de serviços ----------
 // O cliente escolhe profissionais parceiros no app; a Elora recebe uma comissão do parceiro quando o serviço é feito
@@ -11875,7 +12082,7 @@ const itensMenu = p => { const xs = VIEWS[p].filter(x => (x[0] !== 'guerra' && x
 // Sem login no sistema, o acesso é por pessoa escolhida neste navegador. O dono da página vê tudo sempre. A trava definitiva depende do login no servidor.
 const PASTAS_EQ = (() => { const o = {}; let g = 'base'; for (const [v, t] of VIEWS.equipe) { if (v === '#') { g = slugPasta(t); if (g === 'hoje') g = 'base'; continue; } (o[g] = o[g] || []).push(v); } return o; })();
 // Telas só do dono (antiga pasta Diretoria), em qualquer área do menu.
-const DONO_SO = ['guerra', 'terminal', 'inteligencia', 'juridico', 'acessos'];
+const DONO_SO = ['guerra', 'terminal', 'laboratorio', 'inteligencia', 'juridico', 'acessos'];
 // Acessos gravados com as pastas antigas continuam valendo (cada pasta antiga vira as áreas novas onde as telas dela estão).
 const PASTAS_ANTIGAS = { comercial: ['clientes', 'marketing', 'equipe', 'analises', 'imoveis'], gestao: ['equipe', 'analises'], tecnologia: ['configuracoes'], diretoria: [] };
 const normPastas = ps => [...new Set((ps || []).flatMap(k => PASTAS_ANTIGAS[k] || [k]))];
@@ -12524,6 +12731,13 @@ Object.assign(ACOES, {
   'fonte-ler': d => { const t = ($('fo-colar') || {}).value || ''; const its = lerColados(t).slice(0, 200); estado.fonteColar = { id: d.id, txt: t, itens: its }; if (!its.length) toast('Não encontrei leads no texto. Confira o formato.'); abrirColarFonte(d.id); },
   'fonte-importar': d => importarDaFonte(d.id),
   'au-tab': d => { estado.auTab = d.tab; render(); }, 'mapa-masc': () => abrirMeuMascote(), 'ach-colar': () => abrirColarAnuncio(), 'an-rev': d => { const v = k => (($('f-' + k) || {}).value || ''); const out = $('an-rev-out'); if (out) out.innerHTML = revAnuncioHtml(revisarAnuncio([v('tituloAnuncio'), v('destaques'), v('detalhes')].join('\n'), d.id ? DB.imoveis[d.id] : null)); },
+  'lb-aba': d => { estado.lbAba = d.tab; render(); }, 'lb-salvar': () => { lbGravar({ cfo: lbO() }); registrar('Análises', `Premissas do laboratório salvas: ${lbO().nome || ''}.`); toast('Premissas salvas.'); },
+  'lb-sistema': () => { estado.lbO = lbPadraoAdm(); render(); toast('Premissas recarregadas com os dados do sistema.'); },
+  'lb-conselho': () => { lbConselho().catch(() => { estado.lbConsOcupado = false; render(); toast('Não consegui ouvir o conselho agora.'); }); },
+  'lb-painel': () => { lbRodarPainel().catch(() => { estado.lbPainel = null; render(); toast('O painel parou no meio. Tente de novo.'); }); },
+  'lb-reais': () => { const v = ($('lb-reais') || {}).value || ''; lbGravar({ precosReais: v }); render(); toast('Faixa de preço calculada com as respostas reais.'); },
+  'lb-baixar': () => entregar('plano-' + semAcento(lbO().nome || 'elora').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.md', lbPlanoMd()),
+  'lb-copiar': () => { const t = lbPlanoMd(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Plano copiado.'), () => abrirDlg(`<h2>Plano</h2><div class="f"><textarea class="ax-code" rows="12">${esc(t)}</textarea></div><div class="acts">${bt('fechar', 'Fechar')}</div>`)); },
   'inv-copiar': () => { const t = invResumo(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Resumo copiado.'), () => abrirDlg(`<h2>Resumo para o cliente</h2><div class="f"><textarea class="ax-code" rows="9">${esc(t)}</textarea></div><div class="acts">${bt('fechar', 'Fechar')}</div>`)); },
   'em-kit': d => kitBoasVindas(d.id), 'em-nova': () => abrirEmpresaRel(null), 'em-editar': d => abrirEmpresaRel(d.id), 'em-f': d => { estado.emF = d.f; render(); }, 'em-st': d => mudarEmpresa(d.id, d.s),
   'em-msg': d => { const e = DB.empresas[d.id]; if (!e) return; abrirDlg(`<h2>Proposta de parceria · ${esc(e.nome)}</h2><p class="sub">Para o RH ou a área de pessoas da empresa (e-mail ou LinkedIn corporativo).</p><div class="f"><textarea id="ach-m" rows="12" class="ax-code">${esc(propostaRelocacao(e))}</textarea></div><div class="acts">${bt('ach-mcop', 'Copiar', {}, '')}${bt('fechar', 'Fechar')}</div>`, true); },

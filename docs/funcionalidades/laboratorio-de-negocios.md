@@ -1,0 +1,15 @@
+# Laboratório de negócios (versão 74)
+
+Análises → Laboratório de negócios. Só o dono acessa.
+
+Serve para testar uma ideia, um serviço novo ou um preço antes de gastar. O método foi adaptado do [founder-skill](https://github.com/Jakeschincariol/founder-skill) (licença MIT, Jake Schincariol).
+
+| Aba | O que faz |
+| --- | --- |
+| Viabilidade | Conta do CFO: sobra por unidade, ponto de equilíbrio, margem na meta, ano 1 mês a mês, caixa necessário, mês em que o investimento volta e o quadro "E se" (preço −10%, volume −20%, custo variável +15%). Vem preenchida com os dados do sistema: aluguel médio × taxa de administração, participação do corretor, despesas e campanhas. Os números conferem com o `unit_economics.py` original. |
+| Conselho | Três lentes avaliam a ideia, cada uma numa chamada separada à IA: Oferta ($100M Offers), Monopólio (De Zero a Um) e Produto (biografia de Steve Jobs). Cada lente dá nota, pontos fortes, riscos fatais, voto (aprova, aprova se ou passa), condições e a pergunta-chave. As lentes nunca falam como os autores. |
+| Painel de clientes | De 20 a 40 pessoas simuladas, com perfil, renda, hábito e dúvida sorteados com semente fixa. São três públicos: proprietários, inquilinos e compradores. Cada pessoa é uma chamada à IA; o sistema nunca responde por ela. O resultado mostra a taxa de compra por perfil e por hábito, os motivos de quem passa e o que faria mudar de ideia. |
+| Preço | Van Westendorp (PMC, OPP, IPP e PME) com as respostas do painel ou com respostas reais coladas. Os resultados conferem com o `van_westendorp.py`. |
+| Veredito e plano | Lucrativo, Ainda não ou Incompleto, calculado por quatro verificações: cada unidade deixa dinheiro, o ano 1 dá lucro, o equilíbrio cabe na capacidade e pelo menos 25% do painel compraria. Gera o plano em .md. |
+
+Os dados ficam em `config.laboratorio`. Teste: `docs/testes/laboratorio.cjs` (28 verificações).
