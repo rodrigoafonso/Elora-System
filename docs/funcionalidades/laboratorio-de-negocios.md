@@ -23,3 +23,16 @@ O painel de clientes do founder-skill agora testa cada anúncio, com 20 clientes
 - **Resultado mostrado:** quantos comprariam, os principais motivos de quem passa e o que faria mudar de ideia. É simulação: trate como teto.
 
 Teste: `docs/testes/anuncioteste.cjs` (11 verificações).
+
+## Versão 79: tela "Testar antes de gastar"
+
+Fica em Marketing → Testar antes de gastar. Há atalhos no Meu dia e no Laboratório, e a tela está aberta aos gestores.
+
+- **O que testar:** anúncio, roteiro de WhatsApp, oferta ou ideia nova.
+- **Para quem:** inquilinos, compradores, proprietários ou RHs de empresas.
+- **Como:** cola o texto e escolhe um dos três botões: Testar com 100 clientes, Teste rápido (20) ou Ouvir o conselho.
+- **Resultado:** comprariam, talvez ("dá para virar") e não comprariam, a faixa de preço aceita (Van Westendorp), quem compra por perfil, por que os outros não compram e o que vira o talvez em compra. O conselho de três lentes aparece na mesma tela.
+- **O painel do motor agora tem três respostas:** compra, talvez ou não (campo `decisao`). O tipo de texto muda o enquadramento: no roteiro de WhatsApp, "comprar" é responder e marcar visita.
+- **Histórico:** os últimos 10 testes ficam em `config.testes`.
+
+Teste: `docs/testes/testar.cjs` (12 verificações).
