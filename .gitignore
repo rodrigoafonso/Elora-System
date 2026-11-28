@@ -22,3 +22,4 @@ backend/.gradle/
 leads/
 __pycache__/
 *.pyc
+founder/
