@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 75). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 76). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -510,6 +510,7 @@ button.ax-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inhe
 .lb-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}@media (max-width:760px){.lb-g2{grid-template-columns:1fr}.lb-bar{grid-template-columns:minmax(0,1fr) 70px 36px 34px}}
 .lb-faixa{position:relative;height:14px;background:var(--line);border-radius:7px;margin:14px 0 8px}.lb-faixa i{position:absolute;top:0;bottom:0;background:var(--ok,#2e7d32);border-radius:7px;opacity:.75}.lb-faixa b{position:absolute;top:-4px;width:3px;height:22px;background:var(--ink,#111);border-radius:2px;transform:translateX(-1px)}
 .lb-lente h3 small{font-weight:400}
+.ta{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--sunken);font-size:13px}.ta p{margin:4px 0}
 
 /* Mensagens do app (estilo WhatsApp) */
 .ax-tabs button{position:relative} .ax-nb{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#25D366;color:#fff;font:700 10.5px/18px var(--ui)}
@@ -3610,6 +3611,7 @@ const store = {
     DB[col] = { ...DB[col], [id]: { ...body, id } }; agendar();
     if (antesAu !== undefined && !AU_RODANDO) setTimeout(() => { auEvento(antesAu, DB.leads[id]).catch(() => {}); }, 0);
     if (col === 'leads' && !MT_RODANDO && ehGestor && podeGravar && estado.perfil === 'equipe') setTimeout(() => { casarLead(DB.leads[id]).catch(() => {}); }, 60);
+    if (col === 'imoveis' && amostra && estado.perfil === 'equipe' && !TA_RODANDO.has(id)) setTimeout(() => { taImovel(id).catch(() => {}); }, 400);
     if (this.modo === 'nuvem') { try { await this.db.doc(col + '/' + id).set(body); } catch (e) { erroDb(e); } } else this.gravarLocal();
   },
   // Várias gravações de uma vez: uma atualização da tela e, no modo local, uma escrita só.
@@ -5416,7 +5418,7 @@ function aqItem(a) {
   const dec = a.decisao ? `<p>${a.status === 'recusado' ? 'Recusado' : 'Aprovado'} por <b>${esc(a.decisao.nome)}</b> em ${fmtDataHora(a.decisao.em)}${a.decisao.motivo ? ' · motivo: ' + esc(a.decisao.motivo) : ''}</p>` : '';
   const env = a.envio ? `<p>${a.status === 'descartado' ? 'Descartado' : 'Enviado'} por ${esc(a.envio.por || '—')} em ${fmtDataHora(a.envio.em)} · ${esc(a.envio.modo || '')}</p>` : '';
   return `<div class="item"><h3>${esc(AQ_TIPO[a.tipo] || a.tipo)} · ${esc(a.titulo || '')}</h3><p>${alvo}${a.origem ? ' · origem: ' + esc(a.origem) : ''} · pedido em ${fmtDataHora(a.criadoEm)}</p>
-    <div class="memo pre">${esc(a.decisao && a.decisao.texto ? a.decisao.texto : a.conteudo || '')}</div>${dec}${env}
+    <div class="memo pre">${esc(a.decisao && a.decisao.texto ? a.decisao.texto : a.conteudo || '')}</div>${a.teste ? taHtml(a.teste, true) : a.tipo === 'post' && a.ref && TA_RODANDO.has(a.ref.id) ? '<p class="sub">Painel de clientes testando o texto…</p>' : ''}${dec}${env}
     <div class="acts">${a.status === 'pendente' && ehGestor ? bt('aq-abrir', 'Revisar e decidir', { id: a.id }, 'elora') : ''}${l ? bt('atendimento', 'Atendimento', { id: l.id }) : ''}${p ? bt('mk-editar', 'Abrir a publicação', { id: p.id }) : ''}${pe && a.status === 'aprovado' ? zapBt(pe.telefone, (a.decisao || {}).texto || a.conteudo, 'Enviar no WhatsApp') + bt('aq-enviado', 'Marcar como enviado', { id: a.id }) : ''}</div>
     <div class="side-r">${pill(st[0], st[1])}</div></div>`;
 }
@@ -5435,7 +5437,7 @@ function abrirAprovacao(id) {
   const l = a.ref && a.ref.col === 'leads' ? DB.leads[a.ref.id] : a.ref && a.ref.col === 'pessoas' && DB.pessoas[a.ref.id] ? { nome: DB.pessoas[a.ref.id].nome, telefone: DB.pessoas[a.ref.id].telefone } : null;
   abrirDlg(`<h2>${esc(AQ_TIPO[a.tipo] || a.tipo)} · ${esc(a.titulo || '')}</h2>
     <p class="sub">${l ? `Para ${esc(l.nome)}${l.telefone ? '' : ' · este lead não tem telefone: a mensagem não poderá ser enviada pelo WhatsApp'}` : ''}${a.origem ? ' · origem: ' + esc(a.origem) : ''}</p>
-    <div class="fgrid"><div class="f w"><label for="aq-txt">Texto que será enviado (pode ajustar antes de aprovar)</label><textarea id="aq-txt" rows="8" maxlength="2000">${esc(a.conteudo || '')}</textarea></div>
+    ${a.teste ? taHtml(a.teste) : ''}<div class="fgrid"><div class="f w"><label for="aq-txt">Texto que será enviado (pode ajustar antes de aprovar)</label><textarea id="aq-txt" rows="8" maxlength="2000">${esc(a.conteudo || '')}</textarea></div>
       <div class="f"><label for="aq-quem">Quem aprova *</label><input id="aq-quem" type="text" maxlength="60" value="${esc(quemOpera())}"></div>
       <div class="f"><label for="aq-motivo">Motivo (obrigatório para recusar)</label><input id="aq-motivo" type="text" maxlength="200"></div></div>
     <p class="sub">Aprovar não envia nada: libera o envio para quem atende, com este texto. O registro guarda o texto aprovado.</p>
@@ -5467,7 +5469,7 @@ async function aqPedirPost(id) {
   const nova = (DB.aprovacoes || {})[apId] ? 'AP-' + auHash(apId + Date.now()) : apId;
   const rvp = revisarAnuncio(p.texto || '').filter(x => x.sev === 'bad' || x.tit === 'Superlativo sem fato' || x.tit === 'Urgência artificial');
   await aqPedir(nova, { tipo: 'post', titulo: p.tema || 'Publicação', conteudo: (p.texto || p.tema || '') + (rvp.length ? `\n\n[Revisão automática: ${rvp.map(x => x.tit + (x.trecho ? ' ("' + x.trecho + '")' : '')).join('; ')}]` : ''), canal: p.canal || '', origem: 'Marketing', pedidoPor: quemOpera() || 'Equipe', ref: { col: 'posts', id } });
-  registrar('Comercial', `Marketing: "${p.tema}" enviado para aprovação.`); toast('Enviado para a Central de aprovações. Depois de aprovado, marque como publicado.');
+  registrar('Comercial', `Marketing: "${p.tema}" enviado para aprovação.`); taPost(id, nova).catch(() => {}); toast('Enviado para a Central de aprovações. O painel de clientes está testando o texto; depois de aprovado, marque como publicado.');
 }
 // ---------- Meu dia: resumo pessoal ----------
 function viewMeuDia() {
@@ -6400,7 +6402,11 @@ const LB_PUBLICOS = {
   compradores: { nome: 'Compradores de imóvel', alvo: 'pessoas querendo comprar o primeiro imóvel ou trocar de imóvel no Vale do Paraíba',
     seg: [['Primeiro imóvel, renda até R$ 3.500', .3, 2000, 3500], ['Casal trocando de imóvel', .3, 8000, 20000], ['Investidor para renda de aluguel', .2, 15000, 50000], ['Quem vende um para comprar outro', .2, 6000, 18000]],
     hab: ['pesquisa meses antes de decidir', 'segue o que o banco aprovar', 'quer negociar desconto', 'confia no corretor que já conhece'],
-    obj: ['não sabe se o crédito será aprovado', 'medo de pagar caro', 'juros altos', 'não quer sair do aluguel agora', 'desconfia de corretor'] } };
+    obj: ['não sabe se o crédito será aprovado', 'medo de pagar caro', 'juros altos', 'não quer sair do aluguel agora', 'desconfia de corretor'] },
+  empresas: { nome: 'RHs de empresas', alvo: 'responsáveis de RH e mobilidade de empresas que trazem funcionários para o Vale do Paraíba',
+    seg: [['RH de indústria grande', .35, 8000, 25000], ['RH de centro de distribuição ou logística', .25, 6000, 15000], ['Gerente de mobilidade de multinacional', .2, 15000, 40000], ['Dono de empresa pequena contratando de fora', .2, 7000, 30000]],
+    hab: ['já usa uma empresa de relocação', 'resolve tudo por planilha e indicação', 'precisa de nota fiscal e contrato com a empresa', 'decide junto com o jurídico e compras', 'quer um único contato para todos os funcionários'],
+    obj: ['não tem verba para isso', 'o funcionário que se vira sozinho', 'medo de responsabilidade se der problema no aluguel', 'já tem fornecedor', 'processo de compras demorado'] } };
 function lbRand(seed) { let a = parseInt(auHash(seed), 36) || 1; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function lbCartas(pub, n, seed) {
   const P = LB_PUBLICOS[pub], rnd = lbRand(pub + '|' + seed), pega = a => a[Math.floor(rnd() * a.length)], nomes = ['Ana', 'Bruno', 'Carla', 'Diego', 'Elaine', 'Fábio', 'Gisele', 'Hugo', 'Isabela', 'João', 'Kátia', 'Luís', 'Marta', 'Nilton', 'Olívia', 'Paulo', 'Renata', 'Sérgio', 'Tânia', 'Vítor'];
@@ -6411,20 +6417,10 @@ const LB_MOT = { preco: 'Preço', confianca: 'Confiança', ja_tem: 'Já tem quem
 async function lbRodarPainel() {
   if (!amostra) return semIA(); const pub = ($('lb-pub') || {}).value || 'proprietarios', pitch = (($('lb-pitch') || {}).value || '').trim(), un = (($('lb-un') || {}).value || 'R$').trim(), n = +(($('lb-n') || {}).value || 20);
   if (pitch.length < 30) return toast('Escreva a oferta como o cliente veria (pelo menos uma frase completa com o preço).');
-  const seed = new Date().toISOString().slice(0, 10), cartas = lbCartas(pub, n, seed), resp = [], alvo = LB_PUBLICOS[pub].alvo;
-  estado.lbPainel = { feito: 0, n }; render();
-  for (let i = 0; i < cartas.length; i += 5) {
-    await Promise.all(cartas.slice(i, i + 5).map(async c => { for (let t = 0; t < 2; t++) { try {
-      const r = await amostra.json(`Você vai interpretar UMA pessoa real do público "${alvo}" e reagir a uma oferta. Você é: ${c.nome}, ${c.idade} anos, ${c.seg}, renda familiar de R$ ${c.renda.toLocaleString('pt-BR')} por mês; costuma: ${c.hab}; a dúvida que vem à cabeça: ${c.obj}.
-Regras: não seja agradável por educação; a maioria das pessoas diz não a uma oferta nova. Decida como esta pessoa decidiria, pela renda, pelo hábito e pela dúvida dela. Não invente fatos sobre a empresa além do que está na oferta.
-A oferta, exatamente como a pessoa vê: """${pitch}"""
-Responda só com JSON: {"compra": true ou false, "motivo_codigo": um de ${JSON.stringify(Object.keys(LB_MOT))}, "motivo": "uma frase na voz da pessoa", "objecao": "a principal dúvida, uma frase", "mudaria": "o que faria mudar de ideia, uma frase", "preco_barato_demais": número, "preco_barato": número, "preco_caro": número, "preco_caro_demais": número}
-Os quatro preços em ${un}: a partir de quanto desconfiaria da qualidade por ser barato demais; quanto acharia uma pechincha; quanto começaria a achar caro mas ainda pensaria; quanto não pagaria de jeito nenhum.`, { modelTier: 'quick', cache: false });
-      if (!r || typeof r.compra !== 'boolean') continue; const pr = ['preco_barato_demais', 'preco_barato', 'preco_caro', 'preco_caro_demais'].map(k => lbNum(r[k]));
-      resp.push({ ...c, compra: r.compra, mot: LB_MOT[r.motivo_codigo] ? r.motivo_codigo : 'outro', motivo: String(r.motivo || '').slice(0, 220), objecao: String(r.objecao || '').slice(0, 220), mudaria: String(r.mudaria || '').slice(0, 220), pr: pr.every(v => v > 0) && pr[0] <= pr[1] && pr[1] <= pr[2] && pr[2] <= pr[3] ? pr : null }); return;
-    } catch (e) { if (e && e.code === 'not_granted') { estado.lbPainel = null; render(); return semIA(); } } } }));
-    estado.lbPainel = { feito: Math.min(n, i + 5), n }; const el = $('lb-prog'); if (el) el.textContent = `Ouvindo os clientes… ${estado.lbPainel.feito} de ${n}`;
-  }
+  const seed = new Date().toISOString().slice(0, 10);
+  estado.lbPainel = { feito: 0, n }; render(); let o;
+  try { o = await lbOuvir(pub, pitch, un, n, (f, t) => { estado.lbPainel = { feito: f, n: t }; const el = $('lb-prog'); if (el) el.textContent = `Ouvindo os clientes… ${f} de ${t}`; }); } catch (e) { estado.lbPainel = null; render(); return semIA(); }
+  const resp = o.resp;
   estado.lbPainel = null; await lbGravar({ painel: { pub, pitch, un, n, seed, em: new Date().toISOString(), falhas: n - resp.length, respostas: resp } }); registrar('Análises', `Painel simulado: ${resp.filter(r => r.compra).length} de ${resp.length} comprariam.`); render();
 }
 function lbApurar(pn) {
@@ -6491,6 +6487,57 @@ document.addEventListener('input', ev => { const t = ev.target; if (!t || !t.id 
   estado.lbO = { ...lbO(), [t.dataset.k]: t.value }; clearTimeout(estado.lbT); estado.lbT = setTimeout(() => { const el = $('lb-res'); if (el) el.innerHTML = lbResultado(); }, 300); });
 document.addEventListener('input', ev => { const t = ev.target; if (!t || estado.view !== 'laboratorio') return; const k = { 'lb-ideia': 'ideia', 'lb-pitch': 'pitch', 'lb-un': 'un', 'lb-reais': 'reais' }[t.id]; if (k) estado.lbIn = { ...(estado.lbIn || {}), [k]: t.value }; });
 document.addEventListener('change', ev => { const t = ev.target; if (!t || estado.view !== 'laboratorio') return; const k = { 'lb-pub': 'pub', 'lb-n': 'n' }[t.id]; if (k) estado.lbIn = { ...(estado.lbIn || {}), [k]: t.value }; });
+// ---------- Todo anúncio passa pelo painel de clientes (método do founder-skill) ----------
+// Núcleo do painel: cada pessoa é uma chamada separada à IA; o sistema nunca responde por ela.
+async function lbOuvir(pub, pitch, un, n, prog) {
+  const cartas = lbCartas(pub, n, new Date().toISOString().slice(0, 10) + '|' + auHash(pitch)), resp = [], alvo = LB_PUBLICOS[pub].alvo;
+  for (let i = 0; i < cartas.length; i += 5) {
+    await Promise.all(cartas.slice(i, i + 5).map(async c => { for (let t = 0; t < 2; t++) { try {
+      const r = await amostra.json(`Você vai interpretar UMA pessoa real do público "${alvo}" e reagir a uma oferta. Você é: ${c.nome}, ${c.idade} anos, ${c.seg}, renda familiar de R$ ${c.renda.toLocaleString('pt-BR')} por mês; costuma: ${c.hab}; a dúvida que vem à cabeça: ${c.obj}.
+Regras: não seja agradável por educação; a maioria das pessoas diz não a uma oferta nova. Decida como esta pessoa decidiria, pela renda, pelo hábito e pela dúvida dela. Não invente fatos sobre a empresa além do que está na oferta.
+A oferta, exatamente como a pessoa vê: """${pitch}"""
+Responda só com JSON: {"compra": true ou false, "motivo_codigo": um de ${JSON.stringify(Object.keys(LB_MOT))}, "motivo": "uma frase na voz da pessoa", "objecao": "a principal dúvida, uma frase", "mudaria": "o que faria mudar de ideia, uma frase", "preco_barato_demais": número, "preco_barato": número, "preco_caro": número, "preco_caro_demais": número}
+Os quatro preços em ${un}: a partir de quanto desconfiaria da qualidade por ser barato demais; quanto acharia uma pechincha; quanto começaria a achar caro mas ainda pensaria; quanto não pagaria de jeito nenhum.`, { modelTier: 'quick', cache: false });
+      if (!r || typeof r.compra !== 'boolean') continue; const pr = ['preco_barato_demais', 'preco_barato', 'preco_caro', 'preco_caro_demais'].map(k => lbNum(r[k]));
+      resp.push({ ...c, compra: r.compra, mot: LB_MOT[r.motivo_codigo] ? r.motivo_codigo : 'outro', motivo: String(r.motivo || '').slice(0, 220), objecao: String(r.objecao || '').slice(0, 220), mudaria: String(r.mudaria || '').slice(0, 220), pr: pr.every(v => v > 0) && pr[0] <= pr[1] && pr[1] <= pr[2] && pr[2] <= pr[3] ? pr : null }); return;
+    } catch (e) { if (e && e.code === 'not_granted') throw e; } } }));
+    if (prog) prog(Math.min(n, i + 5), n);
+  }
+  return { resp, falhas: n - resp.length };
+}
+// Resultado curto de um teste de anúncio: o que cabe guardar no imóvel, no post e na aprovação.
+function taResumo(texto, pub, n, o) {
+  const t = lbApurar({ respostas: o.resp });
+  return { h: auHash(texto), pub, n, em: new Date().toISOString(), ok: t.n, sim: t.sim, taxa: t.taxa, mot: t.mot.slice(0, 3).map(([k, rs]) => [LB_MOT[k], rs.length, rs[0].motivo]), mudaria: t.mudaria.slice(0, 3) };
+}
+const taPub = (txt, dica) => { const m = { 'Proprietários': 'proprietarios', 'Locatários': 'inquilinos', 'Compradores': 'compradores', 'Empresas e RHs': 'empresas' }[dica]; if (m) return m; const s = semAcento(String(dica || '') + ' ' + String(txt || '')); if (/propriet|administr|seu imovel|anuncie|captac/.test(s)) return 'proprietarios'; if (/\brh\b|empresa|colaborador|reloca/.test(s)) return 'empresas'; if (/compr|venda|financ|entrada|escritura|a venda/.test(s)) return 'compradores'; return 'inquilinos'; };
+function taHtml(t, curto) {
+  if (!t) return ''; if (t.rodando) return `<div class="ta" aria-live="polite"><b>Painel de clientes:</b> ouvindo ${t.feito || 0} de ${t.n} pessoas…</div>`;
+  const cor = t.taxa >= 25 ? 'ok' : t.taxa >= 12 ? 'gold' : 'bad';
+  return `<div class="ta"><p><b>Painel de clientes · ${esc(LB_PUBLICOS[t.pub] ? LB_PUBLICOS[t.pub].nome : t.pub)}:</b> ${pill(cor, `${t.sim} de ${t.ok} comprariam · ${t.taxa}%`)} <small class="sub">${fmtDataHora(t.em)} · simulação, trate como teto</small></p>
+    ${t.mot.length ? `<p><b>Por que passam:</b> ${t.mot.map(([m, q, f]) => `${esc(m)} (${q})${curto ? '' : ` “${esc(f)}”`}`).join(' · ')}</p>` : ''}${!curto && t.mudaria.length ? `<p><b>O que faria mudar:</b> ${t.mudaria.map(esc).join(' · ')}</p>` : ''}</div>`;
+}
+const TA_RODANDO = new Set();
+async function testarAnuncio(texto, pub, un, onProg) {
+  if (!amostra) { semIA(); return null; } const n = 20, o = await lbOuvir(pub, texto, un, n, onProg); return taResumo(texto, pub, n, o);
+}
+const taTextoImovel = (o, im) => { const venda = (o.finalidade || (im || {}).finalidade) === 'venda', v = +(venda ? o.precoVenda : o.pedido) || 0;
+  return [o.tituloAnuncio, o.destaques, o.detalhes].filter(Boolean).join('\n') + (v ? `\n${venda ? 'Preço' : 'Aluguel'}: ${brl(cent(v))}${venda ? '' : ' por mês'}` : '') + (o.local ? `\nLocal: ${String(o.local).split(',').slice(-2).join(',')}` : ''); };
+// Imóvel: roda sozinho quando o texto do anúncio muda; o resultado fica no imóvel.
+async function taImovel(id) {
+  const im = DB.imoveis[id]; if (!im || !amostra || TA_RODANDO.has(id) || !podeGravar || estado.perfil !== 'equipe') return; const txt = taTextoImovel(im, im);
+  if (String(im.tituloAnuncio || im.detalhes || '').length < 30 || (im.anuncioTeste && im.anuncioTeste.h === auHash(txt))) return;
+  TA_RODANDO.add(id); const pub = im.finalidade === 'venda' ? 'compradores' : 'inquilinos';
+  try { const t = await testarAnuncio(txt, pub, im.finalidade === 'venda' ? 'R$ (preço do imóvel)' : 'R$ (aluguel por mês)'); if (t) { await store.salvar('imoveis', id, { ...DB.imoveis[id], anuncioTeste: t }); registrar('Imóveis', `Anúncio do ${id} testado com ${t.ok} clientes simulados: ${t.taxa}% comprariam.`); } } catch (e) {} finally { TA_RODANDO.delete(id); }
+}
+// Publicação: todo pedido de aprovação leva o teste junto.
+async function taPost(postId, apId) {
+  const p = DB.posts[postId]; if (!p || !amostra || TA_RODANDO.has(postId)) return; const txt = [p.tema, p.texto].filter(Boolean).join('\n'); if (txt.length < 30) return;
+  TA_RODANDO.add(postId); const pub = taPub(txt, p.publico);
+  try { const t = await testarAnuncio(txt, pub, pub === 'proprietarios' ? '% do aluguel (taxa de administração)' : pub === 'compradores' ? 'R$ (preço do imóvel)' : 'R$ (aluguel por mês)');
+    if (t) { if (DB.posts[postId]) await store.salvar('posts', postId, { ...DB.posts[postId], teste: t }); if (apId && DB.aprovacoes[apId]) await store.salvar('aprovacoes', apId, { ...DB.aprovacoes[apId], teste: t }); }
+  } catch (e) {} finally { TA_RODANDO.delete(postId); }
+}
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
 const chatNome = () => estado.perfil === 'corretor' && DB.corretores[eu()] ? DB.corretores[eu()].nome : (prefLer('chatNome') || '');
@@ -8982,7 +9029,7 @@ function abrirForm(col, id, extra) {
   const campo = c => { const v = o[c.k], idc = 'f-' + c.k, dis = edit && c.trava ? ' disabled' : '';
     if (c.t === 'sec') return `<div class="f w sec">${c.r}</div>`;
     if (c.t === 'galeria') return campoGaleria(o, edit ? id : null);
-    if (c.t === 'copyia') return `<div class="f w"><div class="acts" style="justify-content:flex-start">${bt('gal-ia', 'Escrever título, destaques e texto com a Elora AI', {}, 'elora')}${bt('an-rev', 'Revisar o anúncio', { id: id || '' })}${edit ? bt('anuncio', 'Ver a prévia do anúncio salvo', { id }) : ''}</div><small>A Elora AI usa só o que está preenchido no cadastro. Revise o texto antes de salvar.</small><div id="an-rev-out"></div></div>`;
+    if (c.t === 'copyia') return `<div class="f w"><div class="acts" style="justify-content:flex-start">${bt('gal-ia', 'Escrever título, destaques e texto com a Elora AI', {}, 'elora')}${bt('an-rev', 'Revisar o anúncio', { id: id || '' })}${bt('an-teste', 'Testar com 20 clientes', { id: id || '' })}${edit ? bt('anuncio', 'Ver a prévia do anúncio salvo', { id }) : ''}</div><small>A Elora AI usa só o que está preenchido no cadastro. Ao salvar um anúncio novo ou alterado, o painel de clientes testa o texto sozinho.</small><div id="an-rev-out">${edit && o.anuncioTeste ? taHtml(o.anuncioTeste) : ''}</div></div>`;
     if (c.t === 'tags') { const atuais = tagsDe(o), baixo = atuais.map(x => x.toLowerCase()), todas = [...listaCarac(), ...atuais.filter(x => !listaCarac().some(y => y.toLowerCase() === x.toLowerCase()))];
       return `<div class="f w" id="f-tags"><label for="f-tag-outra">Características especiais</label><div class="tags">${todas.map((x, i) => `<span><input type="checkbox" id="f-tag-${i}" value="${esc(x)}"${baixo.includes(x.toLowerCase()) ? ' checked' : ''}><label for="f-tag-${i}">${esc(x)}</label></span>`).join('')}</div>
         <input id="f-tag-outra" type="text" maxlength="120" placeholder="Outras, separadas por vírgula"><small>Entram na ficha, na busca, no filtro da lista e na sugestão de imóveis. A lista de opções é editada no fim da tela Imóveis.</small></div>`; }
@@ -12858,6 +12905,14 @@ Object.assign(ACOES, {
   'ach-fora': d => { const p = DB.prospects[d.id]; if (!p) return; store.salvar('prospects', p.id, { ...p, etapa: 'perdido', perdaEm: REF, obs: ((p.obs || '') + ' Descartado na triagem dos achados.').trim().slice(0, 400) }); toast('Descartado.'); }, 'mapa-f': d => { estado.mapaF = d.f; render(); }, 'mapa-membro': d => abrirMembro(d.id), 'aq-tab': d => { estado.aqTab = d.tab; render(); }, 'aq-abrir': d => abrirAprovacao(d.id), 'aq-aprovar': d => aqDecidir(d.id, true), 'aq-recusar': d => aqDecidir(d.id, false), 'au-nova': () => abrirAutomacao(null), 'au-editar': d => abrirAutomacao(d.id), 'au-receita': d => abrirAutomacao(null, JSON.parse(JSON.stringify(AU_RECEITAS[+d.i] || AU_RECEITAS[0]))),
   'au-ligar': d => { const r = (DB.automacoes || {})[d.id]; if (!r || !ehGestor) return; store.salvar('automacoes', d.id, { ...r, ativa: !r.ativa }); registrar('Comercial', `Automação ${r.ativa ? 'pausada' : 'ligada'}: ${r.nome}.`); toast(r.ativa ? 'Regra pausada.' : 'Regra ligada.'); if (!r.ativa) setTimeout(() => { auVarredura().catch(() => {}); roVarredura().catch(() => {}); }, 300); },
   'ro-nova': () => abrirRobo(), 'ro-editar': d => abrirRobo(d.id), 'ro-receita': d => { const b = RO_RECEITAS[+d.i]; if (b) abrirRobo(null, JSON.parse(JSON.stringify(b))); },
+  'an-teste': async d => { const v = k => (($('f-' + k) || {}).value || ''), out = $('an-rev-out'), im = d.id ? DB.imoveis[d.id] : null, o = { tituloAnuncio: v('tituloAnuncio'), destaques: v('destaques'), detalhes: v('detalhes'), pedido: v('pedido'), precoVenda: v('precoVenda'), finalidade: v('finalidade') || (im || {}).finalidade, local: v('local') };
+    if ((o.tituloAnuncio + o.detalhes).length < 30) return toast('Escreva o título e o texto do anúncio antes de testar.'); const txt = taTextoImovel(o, im), venda = o.finalidade === 'venda';
+    if (out) out.innerHTML = taHtml({ rodando: 1, feito: 0, n: 20 }); let t; try { t = await testarAnuncio(txt, venda ? 'compradores' : 'inquilinos', venda ? 'R$ (preço do imóvel)' : 'R$ (aluguel por mês)', f => { if ($('an-rev-out')) $('an-rev-out').innerHTML = taHtml({ rodando: 1, feito: f, n: 20 }); }); } catch (e) { if ($('an-rev-out')) $('an-rev-out').innerHTML = ''; return semIA(); }
+    if (!t) return; if ($('an-rev-out')) $('an-rev-out').innerHTML = taHtml(t); if (im && auHash(taTextoImovel(im, im)) === t.h) store.salvar('imoveis', im.id, { ...DB.imoveis[im.id], anuncioTeste: t }); },
+  'mk-teste': async d => { const v = k => (($(k) || {}).value || '').trim(), txt = [v('mp-tema'), v('mp-txt')].filter(Boolean).join('\n'); if (txt.length < 30) return toast('Escreva o tema e o texto antes de testar.');
+    const pub = taPub(txt, v('mp-pub')), out = () => $('mk-teste-out'); if (out()) out().innerHTML = taHtml({ rodando: 1, feito: 0, n: 20 }); let t;
+    try { t = await testarAnuncio(txt, pub, pub === 'proprietarios' ? '% do aluguel (taxa de administração)' : pub === 'compradores' ? 'R$ (preço do imóvel)' : 'R$ (aluguel por mês)', f => { if (out()) out().innerHTML = taHtml({ rodando: 1, feito: f, n: 20 }); }); } catch (e) { if (out()) out().innerHTML = ''; return semIA(); }
+    if (!t) return; if (out()) out().innerHTML = taHtml(t); const p = d.id ? DB.posts[d.id] : null; if (p && auHash([p.tema, p.texto].filter(Boolean).join('\n')) === t.h) store.salvar('posts', p.id, { ...p, teste: t }); },
   'aq-enviado': d => { aqEnviado(d.id, 'WhatsApp aberto pelo sistema com o texto aprovado; enviado pela pessoa').then(() => toast('Marcado como enviado.')); },
   'au-apagar': d => { const r = (DB.automacoes || {})[d.id]; if (!r || !ehGestor) return; if (estado.confirmar !== 'au' + d.id) { estado.confirmar = 'au' + d.id; return render(); } estado.confirmar = null; store.apagar('automacoes', d.id); registrar('Comercial', `Automação apagada: ${r.nome}.`); toast('Regra apagada.'); },
   'gz-tab': d => { estado.gzTab = d.tab; estado.confirmar = null; render(); }, 'gz-cat': d => { estado.gzCat = d.v || ''; render(); },
@@ -13251,7 +13306,7 @@ function abrirPost(id, pre = {}) {
       <div class="f"><label for="mp-cp">Campanha</label><select id="mp-cp"><option value="">Nenhuma</option>${cps.map(c => `<option value="${esc(c.id)}"${c.id === p.campanhaId ? ' selected' : ''}>${esc(c.titulo)}</option>`).join('')}</select></div></div>
       <div class="f"><label for="mp-tema">Tema *</label><input id="mp-tema" type="text" maxlength="120" required value="${esc(p.tema || '')}" list="mp-temas"><datalist id="mp-temas">${MK_TEMAS.map(x => `<option value="${esc(x)}">`).join('')}</datalist></div>
       <div class="f"><label for="mp-txt">Texto e legenda</label><textarea id="mp-txt" rows="6" maxlength="3000">${esc(p.texto || '')}</textarea></div>
-      <div class="acts" style="justify-content:flex-start">${bt('mk-ia-post', 'Escrever com a Elora AI')}</div>
+      <div class="acts" style="justify-content:flex-start">${bt('mk-ia-post', 'Escrever com a Elora AI')}${bt('mk-teste', 'Testar com 20 clientes', { id: id || '' })}</div><div id="mk-teste-out">${p.teste ? taHtml(p.teste) : ''}</div>
       <fieldset class="f"><legend>Resultado (depois de publicado)</legend><div class="fgrid">
         <div class="f"><label for="mp-alc">Alcance</label><input id="mp-alc" type="number" min="0" step="1" value="${r.alcance ?? ''}"></div>
         <div class="f"><label for="mp-int">Interações</label><input id="mp-int" type="number" min="0" step="1" value="${r.interacoes ?? ''}"></div>

@@ -13,3 +13,13 @@ Serve para testar uma ideia, um serviço novo ou um preço antes de gastar. O m�
 | Veredito e plano | Lucrativo, Ainda não ou Incompleto, calculado por quatro verificações: cada unidade deixa dinheiro, o ano 1 dá lucro, o equilíbrio cabe na capacidade e pelo menos 25% do painel compraria. Gera o plano em .md. |
 
 Os dados ficam em `config.laboratorio`. Teste: `docs/testes/laboratorio.cjs` (28 verificações).
+
+## Versão 76: todo anúncio passa pelo painel
+
+O painel de clientes do founder-skill agora testa cada anúncio, com 20 clientes simulados e cada pessoa numa chamada separada à IA.
+
+- **Anúncio de imóvel:** há um botão "Testar com 20 clientes" no cadastro. Além disso, o teste roda sozinho sempre que o texto do anúncio é salvo novo ou alterado; salvar sem mudar o texto não testa de novo. O público é escolhido pela finalidade: compradores para venda, inquilinos para locação. O último resultado fica no imóvel (`anuncioTeste`).
+- **Publicação do Marketing:** há um botão no editor, e todo pedido de aprovação dispara o teste. O resultado aparece na Central de aprovações, ao lado do texto. O público sai do campo Público do post: proprietários, inquilinos, compradores ou RHs de empresas (público novo).
+- **Resultado mostrado:** quantos comprariam, os principais motivos de quem passa e o que faria mudar de ideia. É simulação: trate como teto.
+
+Teste: `docs/testes/anuncioteste.cjs` (11 verificações).
