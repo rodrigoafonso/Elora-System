@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 76). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 77). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -3610,7 +3610,7 @@ const store = {
     const antesAu = col === 'leads' ? DB.leads[id] || null : undefined;
     DB[col] = { ...DB[col], [id]: { ...body, id } }; agendar();
     if (antesAu !== undefined && !AU_RODANDO) setTimeout(() => { auEvento(antesAu, DB.leads[id]).catch(() => {}); }, 0);
-    if (col === 'leads' && !MT_RODANDO && ehGestor && podeGravar && estado.perfil === 'equipe') setTimeout(() => { casarLead(DB.leads[id]).catch(() => {}); }, 60);
+    if (col === 'leads' && !MT_RODANDO && ehGestor && podeGravar && estado.perfil === 'equipe') setTimeout(() => { casarLead(DB.leads[id]).catch(() => {}); planoB(DB.leads[id]).catch(() => {}); }, 60);
     if (col === 'imoveis' && amostra && estado.perfil === 'equipe' && !TA_RODANDO.has(id)) setTimeout(() => { taImovel(id).catch(() => {}); }, 400);
     if (this.modo === 'nuvem') { try { await this.db.doc(col + '/' + id).set(body); } catch (e) { erroDb(e); } } else this.gravarLocal();
   },
@@ -4833,7 +4833,7 @@ function secaoQualif(l) {
     <div class="acts">${zapBt(l.telefone, `Olá, ${tratar(l.nome)}! Separei este imóvel que cabe no que você me passou: ${x.im.descricao}, ${x.im.local}. ${compra ? 'Valor: ' + reais(x.im.precoVenda) : 'Aluguel: ' + reais(x.im.pedido)}${+x.im.condominio && !compra ? ' + condomínio ' + reais(x.im.condominio) : ''}. Código ${x.im.id}. Quer visitar? ${EMPRESA}`, 'Enviar no WhatsApp', { id, t: 'enviado', im: x.im.id })}${bt('at-reg', 'Marcar enviado', { id, im: x.im.id, t: 'enviado' })}</div></div>`;
   return `<section class="qualif" id="qf-sec"><div class="qf-h"><h3>Qualificação · ${q.feitas} de ${q.total}</h3><div class="acts">${pillQualif(l)}</div></div>
     <div class="meter s" role="img" aria-label="${q.pct}% qualificado"><i style="width:${q.pct}%"></i></div>
-    ${im && q.anuncio ? (q.anuncio.cabe === false ? `<div class="banner"><span><b>O imóvel do anúncio (${im.id}) não cabe para este cliente:</b> ${esc(q.anuncio.mot.join('; '))}. Ofereça as opções abaixo, que cabem.</span></div>`
+    ${im && q.anuncio ? (q.anuncio.cabe === false ? `<div class="banner"><span><b>O imóvel do anúncio (${im.id}) não cabe para este cliente:</b> ${esc(q.anuncio.mot.join('; '))}. Não deu aqui, vai dar ali: ofereça as opções que cabem.</span>${bt('pb-agora', 'Preparar o Plano B', { id: l.id }, 'elora')}</div>`
       : q.anuncio.cabe && q.essenciaisOk ? `<div class="banner ok"><span><b>O imóvel do anúncio (${im.id}) cabe no orçamento${q.teto ? ' e na renda' : ''}.</b> Proponha a visita.</span></div>` : '') : ''}
     <ul class="qf-lista">${roteiroDe(l).map(linha).join('')}</ul>
     ${q.faltam.length ? `<div class="memo pre" id="qf-msg">${esc(msg)}</div>` : ''}
@@ -5987,7 +5987,7 @@ function viewCasamento() {
       ${ops.length ? `<div class="mt-ops">${ops.map(x => `<div><b>${x.pct}%</b><span>${esc(x.im.descricao)}, ${esc(bairro(x.im))} (${esc(x.im.id)})</span><small>${esc((x.motivos || []).slice(0, 3).join(' · '))}</small></div>`).join('')}</div>` : '<p class="empty">Nenhum imóvel da carteira cabe hoje no que ele procura. Ele entra na procura do Mapa de oportunidades.</p>'}
       <div class="acts">${ops.length && l.telefone ? bt('mt-agora', 'Preparar a mensagem agora', { id: l.id }, 'elora') : ''}${bt('atendimento', 'Atendimento', { id: l.id })}</div>
       <div class="side-r">${pill(q.temp === 'quente' ? 'bad' : q.temp === 'morno' ? 'gold' : '', q.temp)}${s ? pill(s[0], s[1]) : ''}</div></div>`; }).join('')}</div>` : vazio('Nenhum cliente com as perguntas essenciais respondidas ainda.')}
-    <p class="sub">Roda a cada 5 minutos e ao abrir o sistema, para cliente qualificado com telefone. Mesma combinação de imóveis não gera pedido de novo; imóvel novo na carteira gera uma combinação nova.</p></section>`;
+    <p class="sub">Roda a cada 5 minutos e ao abrir o sistema, para cliente qualificado com telefone. Mesma combinação de imóveis não gera pedido de novo; imóvel novo na carteira gera uma combinação nova.</p></section>` + pbPainel();
 }
 
 document.addEventListener('submit', e => { const f = e.target; if (!f.classList || !f.classList.contains('ach-tel')) return; e.preventDefault(); salvarContatoAchado(f); });
@@ -6537,6 +6537,56 @@ async function taPost(postId, apId) {
   try { const t = await testarAnuncio(txt, pub, pub === 'proprietarios' ? '% do aluguel (taxa de administração)' : pub === 'compradores' ? 'R$ (preço do imóvel)' : 'R$ (aluguel por mês)');
     if (t) { if (DB.posts[postId]) await store.salvar('posts', postId, { ...DB.posts[postId], teste: t }); if (apId && DB.aprovacoes[apId]) await store.salvar('aprovacoes', apId, { ...DB.aprovacoes[apId], teste: t }); }
   } catch (e) {} finally { TA_RODANDO.delete(postId); }
+}
+// ---------- Plano B: não deu aqui, vai dar ali. Nenhuma venda se perde por dinheiro ----------
+// Se o imóvel que o cliente quer não cabe na renda, na entrada ou no financiamento, o sistema separa os que cabem e prepara
+// a mensagem para a Central de aprovações. O lead só pode ser perdido por preço ou crédito depois de receber alternativas.
+const PB_MOTIVOS = ['preco', 'credito'];
+function planoBOpcoes(l, n = 3) {
+  if (!l) return { ops: [], troca: null };
+  // O imóvel que ele quis dá o uso (residencial ou comercial) e o bairro de referência; perdido só recebe imóvel que ainda não viu.
+  const ref = DB.imoveis[l.imovelId], base = ref ? { ...l, regiao: l.regiao || String(bairro(ref) || '').split(',')[0] } : l;   // casa ou apartamento valem como alternativa; residencial nunca vira comercial
+  const pega = lx => sugestoes(lx, 80, 0).map(x => ({ ...x, b: cabeNoBolso(lx, x.im) })).filter(x => x.b.cabe === true && x.im.id !== l.imovelId && (!ref || (x.im.tipo || 'residencial') === (ref.tipo || 'residencial')) && (l.etapa !== 'perdido' || !jaTratado(l, x.im.id))).slice(0, n);
+  let ops = pega(base), troca = null;
+  // Compra que não cabe em nenhum imóvel: o aluguel que cabe na renda segura o cliente até o crédito amadurecer.
+  if (!ops.length && l.tipo === 'Compra') { const renda = +qv(l, 'renda') || 0; if (renda > 0) { const l2 = { ...base, tipo: 'Locação', valorMax: Math.round(renda / QF_RENDA_X) }; ops = pega(l2); if (ops.length) troca = 'locacao'; } }
+  return { ops, troca };
+}
+// O cliente está fora do bolso quando o imóvel de interesse não cabe, ou foi perdido por preço ou crédito.
+const pbFora = l => { if (!l) return false; if (l.etapa === 'perdido') return PB_MOTIVOS.includes(l.perdaMotivo); if (!PROB[l.etapa]) return false; const im = DB.imoveis[l.imovelId]; return !!(im && cabeNoBolso(l, im).cabe === false); };
+const pbEnviados = l => (l.hist || []).filter(h => h.t === 'enviado' && h.im && h.im !== l.imovelId).length;
+const pbAprov = l => lista('aprovacoes').filter(a => a.ref && a.ref.id === l.id && String(a.id).startsWith('AP-PB-')).sort((a, b) => String(b.criadoEm).localeCompare(String(a.criadoEm)));
+const pbOferecido = l => pbEnviados(l) >= 2 || pbAprov(l).some(a => a.status === 'enviado');
+function pbTexto(l, r) {
+  const compra = l.tipo === 'Compra', im = DB.imoveis[l.imovelId], cor = DB.corretores[l.corretorId], quem = cor ? `${tratar(cor.nome)}, da ${EMPRESA}` : `equipe ${EMPRESA}`, oi = `Olá, ${tratar(l.nome)}!`;
+  const val = x => (r.troca === 'locacao' || !compra) ? `aluguel de ${reais(x.im.pedido)}${+x.im.condominio ? ' + condomínio ' + reais(x.im.condominio) : ''}` : x.im.sobConsulta ? 'valor sob consulta' : reais(x.im.precoVenda);
+  const lista_ = r.ops.map((x, i) => `${i + 1}) ${x.im.descricao}, ${String(bairro(x.im) || '').split(',')[0]} (cód. ${x.im.id}): ${val(x)}${(x.motivos || []).filter(m => !/^(fora|acima|sem )/.test(m)).length ? ' · ' + x.motivos.filter(m => !/^(fora|acima|sem )/.test(m)).slice(0, 2).join(', ') : ''}`).join('\n');
+  const abre = l.etapa === 'perdido' ? `${oi} Lembrei de você: entrou imóvel que combina com o que você procurava e cabe no seu orçamento.`
+    : `${oi} ${im ? `O ${im.descricao} (cód. ${im.id}) ficou acima do que faz sentido para você agora${compra ? ', pela entrada e pela parcela' : ''}` : 'O imóvel que você viu ficou acima do seu orçamento'}, e eu prefiro te mostrar algo que feche bem, sem apertar as suas contas.`;
+  if (!r.ops.length) return `${abre}\n\nNo momento não tenho outro imóvel nessa faixa, mas registrei o seu perfil com prioridade: assim que entrar um que caiba, você é o primeiro a saber.${compra ? ' Se quiser, também vejo com o correspondente bancário se FGTS ou subsídio ajudam na entrada.' : ''} ${quem}`;
+  if (r.troca === 'locacao') return `${abre}\n\nUma saída que muitos clientes usam: alugar agora um imóvel bom, que cabe no orçamento, enquanto organizamos a entrada e o crédito para a compra. Separei estes:\n${lista_}\n\nQuer visitar algum esta semana? Seguimos juntos até a compra. ${quem}`;
+  return `${abre}\n\nSeparei ${r.ops.length === 1 ? 'uma opção parecida que cabe' : r.ops.length + ' opções parecidas que cabem'}:\n${lista_}\n\n${compra ? 'Com a sua entrada, a parcela fica dentro do que o banco costuma aprovar. ' : ''}Quer visitar ${r.ops.length === 1 ? 'esta' : 'alguma delas'} esta semana? ${compra ? 'Se preferir insistir no outro, também vejo com o correspondente se FGTS ou subsídio fecham a diferença. ' : ''}${quem}`;
+}
+async function planoB(l, forcar = false) {
+  if (!l || !l.telefone || (!forcar && !pbFora(l)) || !podeGravar || estado.perfil !== 'equipe') return false; const r = planoBOpcoes(l);
+  if (!r.ops.length && !forcar && l.etapa === 'perdido') return false;     // perdido: só volta a falar quando houver imóvel que cabe
+  const id = 'AP-PB-' + auHash(l.id + '|' + l.etapa + '|' + (l.imovelId || '') + '|' + r.ops.map(x => x.im.id).join(',')); if ((DB.aprovacoes || {})[id]) return false;
+  return aqPedir(id, { tipo: 'mensagem', titulo: l.etapa === 'perdido' ? `Voltou a caber: ${l.nome}` : `Plano B para ${l.nome}`, conteudo: pbTexto(l, r), canal: 'whatsapp', origem: 'Plano B · não deu aqui, vai dar ali', pedidoPor: 'Plano B', ref: { col: 'leads', id: l.id, k: 'pb-' + id.slice(6) } });
+}
+let PB_RODANDO = false;
+async function pbVarredura() {
+  if (PB_RODANDO || !podeGravar || estado.perfil !== 'equipe' || !ehGestor) return; PB_RODANDO = true;
+  try { for (const l of lista('leads')) if (pbFora(l)) await planoB(l); } catch (e) {} finally { PB_RODANDO = false; }
+}
+setInterval(() => { pbVarredura().catch(() => {}); }, 300000);
+setTimeout(() => { pbVarredura().catch(() => {}); }, 8000);
+function pbPainel() {
+  const ls = lista('leads').filter(pbFora).map(l => ({ l, r: planoBOpcoes(l), ap: pbAprov(l)[0] })).sort((a, b) => (a.l.etapa === 'perdido') - (b.l.etapa === 'perdido'));
+  return `<section class="panel" id="pb-sec"><h2>Plano B · não deu aqui, vai dar ali · ${ls.length}</h2><p class="sub">Clientes cujo imóvel de interesse não cabe na renda, na entrada ou no financiamento, e perdidos por preço ou crédito. O sistema separa os imóveis que cabem e prepara a mensagem; perdido só volta a ser chamado quando entra imóvel que cabe.</p>
+    ${ls.length ? `<div class="list">${ls.map(({ l, r, ap }) => { const st = ap ? (AQ_ST[ap.status] || ['', ap.status]) : null; return `<div class="item"><h3>${esc(l.nome)} · ${esc(l.tipo || 'Locação')}${l.etapa === 'perdido' ? ' · perdido (' + esc((MOTIVOS_PERDA[l.perdaMotivo] || '').toLowerCase()) + ')' : ''}</h3>
+      <p>${DB.imoveis[l.imovelId] ? `Queria ${esc(l.imovelId)}: ${esc(cabeNoBolso(l, DB.imoveis[l.imovelId]).mot.join('; '))}` : esc(String(l.quer || '').slice(0, 120))}</p>
+      <p>${r.ops.length ? `${r.troca === 'locacao' ? 'Aluguel que cabe enquanto organiza a compra: ' : 'Cabem: '}${r.ops.map(x => esc(x.im.id)).join(', ')}` : 'Nenhum imóvel cabe hoje: fica no radar com prioridade.'} · ${pbEnviados(l)} alternativa(s) já enviada(s)</p>
+      <div class="acts">${bt('pb-agora', 'Preparar o Plano B', { id: l.id }, 'elora')}${bt('atendimento', 'Atendimento', { id: l.id })}</div><div class="side-r">${st ? pill(st[0], st[1]) : l.telefone ? pill('gold', 'Sem plano B') : pill('bad', 'Sem telefone')}</div></div>`; }).join('')}</div>` : vazio('Nenhum cliente fora do bolso agora.')}</section>`;
 }
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
@@ -10678,7 +10728,7 @@ function abrirPerda(id) {
       <div class="f w"><label for="perda-motivo">Por que o negócio não fechou? *</label><select id="perda-motivo">${Object.entries(MOTIVOS_PERDA).map(([k, t]) => `<option value="${k}"${k === l.perdaMotivo ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
       <div class="f w"><label for="perda-obs">Observação</label><textarea id="perda-obs" maxlength="300">${esc(l.perdaObs || '')}</textarea></div></div>
       <div class="acts" style="margin-top:16px">${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Marcar como perdido</button></div></form>
-    <p class="sub">O motivo alimenta as estatísticas de perda em Comercial, Desempenho.</p>`);
+    <p class="sub">O motivo alimenta as estatísticas de perda em Comercial, Desempenho. Por preço ou crédito, o lead só é perdido depois de receber pelo menos duas alternativas que cabem (Plano B): não deu aqui, vai dar ali.</p>`);
 }
 function linhasFunilEd() {
   const f = estado.funilEd, usados = k => lista('leads').filter(l => l.etapa === k).length;
@@ -12913,6 +12963,7 @@ Object.assign(ACOES, {
     const pub = taPub(txt, v('mp-pub')), out = () => $('mk-teste-out'); if (out()) out().innerHTML = taHtml({ rodando: 1, feito: 0, n: 20 }); let t;
     try { t = await testarAnuncio(txt, pub, pub === 'proprietarios' ? '% do aluguel (taxa de administração)' : pub === 'compradores' ? 'R$ (preço do imóvel)' : 'R$ (aluguel por mês)', f => { if (out()) out().innerHTML = taHtml({ rodando: 1, feito: f, n: 20 }); }); } catch (e) { if (out()) out().innerHTML = ''; return semIA(); }
     if (!t) return; if (out()) out().innerHTML = taHtml(t); const p = d.id ? DB.posts[d.id] : null; if (p && auHash([p.tema, p.texto].filter(Boolean).join('\n')) === t.h) store.salvar('posts', p.id, { ...p, teste: t }); },
+  'pb-agora': d => { const l = DB.leads[d.id]; if (!l) return; if (!l.telefone) return toast('O lead não tem telefone.'); planoB(l, true).then(ok => toast(ok ? 'Plano B enviado para a Central de aprovações.' : 'Este Plano B já está na Central de aprovações.')).catch(() => toast('Não consegui preparar agora.')); },
   'aq-enviado': d => { aqEnviado(d.id, 'WhatsApp aberto pelo sistema com o texto aprovado; enviado pela pessoa').then(() => toast('Marcado como enviado.')); },
   'au-apagar': d => { const r = (DB.automacoes || {})[d.id]; if (!r || !ehGestor) return; if (estado.confirmar !== 'au' + d.id) { estado.confirmar = 'au' + d.id; return render(); } estado.confirmar = null; store.apagar('automacoes', d.id); registrar('Comercial', `Automação apagada: ${r.nome}.`); toast('Regra apagada.'); },
   'gz-tab': d => { estado.gzTab = d.tab; estado.confirmar = null; render(); }, 'gz-cat': d => { estado.gzCat = d.v || ''; render(); },
@@ -13095,7 +13146,7 @@ document.addEventListener('submit', e => { e.preventDefault(); const f = e.targe
   else if (f.id === 'frm-heads') { if (!ehGestor) return; const heads = {}; DEPTOS.forEach((d, i) => { const v = ($('head-' + i).value || '').trim().slice(0, 60); if (v) heads[d] = v; });
     const slaH2 = {}; for (const s2 of ['bloqueio', 'atencao', 'pendente']) { const v = Math.round(parseFloat($('sla-' + s2).value)); slaH2[s2] = v >= 1 && v <= 720 ? v : SLA_PADRAO[s2]; }
     const w = Math.round(parseFloat($('wip').value)); salvarConfig({ heads, slaH: slaH2, wip: w >= 1 && w <= 20 ? w : 3 }); registrar('Resultados', `Heads e prazos dos tickets atualizados: urgente ${slaH2.bloqueio} h, alta ${slaH2.atencao} h, normal ${slaH2.pendente} h.`); toast('Heads e prazos salvos.'); }
-  else if (f.id === 'frm-perda') { mudarEtapa(f.dataset.id, 'perdido', { perdaMotivo: MOTIVOS_PERDA[$('perda-motivo').value] ? $('perda-motivo').value : 'outro', perdaObs: $('perda-obs').value.trim().slice(0, 300) || undefined }); fecharDlg(); toast('Lead marcado como perdido.'); }
+  else if (f.id === 'frm-perda') { const lp = DB.leads[f.dataset.id], mp = $('perda-motivo').value; if (lp && PB_MOTIVOS.includes(mp) && !pbOferecido(lp)) { const r0 = planoBOpcoes(lp); planoB(lp, true).catch(() => {}); registrar('Comercial', `Perda de ${lp.nome} por ${MOTIVOS_PERDA[mp].toLowerCase()} segurada: Plano B preparado.`); fecharDlg(); return toast(r0.ops.length ? `Não deu aqui, vai dar ali: ${r0.ops.length} imóvel(is) cabem para ${tratar(lp.nome)}. O Plano B foi para a Central de aprovações; o lead continua aberto.` : `Nenhum imóvel cabe hoje para ${tratar(lp.nome)}. A mensagem de prioridade foi para a Central de aprovações e o lead continua aberto no radar.`); } mudarEtapa(f.dataset.id, 'perdido', { perdaMotivo: MOTIVOS_PERDA[$('perda-motivo').value] ? $('perda-motivo').value : 'outro', perdaObs: $('perda-obs').value.trim().slice(0, 300) || undefined }); fecharDlg(); toast('Lead marcado como perdido.'); }
   else if (f.id === 'frm-venda') salvarVenda(f);
   else if (f.id === 'frm-aceite') salvarAceite(f.dataset.id, true);
   else if (f.id === 'frm-repasse') salvarRepasse(f);

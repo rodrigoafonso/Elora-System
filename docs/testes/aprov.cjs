@@ -60,7 +60,7 @@ const chk = (c, m) => { if (c) ok++; else falhas.push(m); console.log(c ? 'OK ' 
   chk(/Não conectada/.test(ig) && /Manual/.test(ig), 'Integrações mostra o que não está conectado'); await p.screenshot({ path: S('a6-integracoes.png'), fullPage: true });
   // 6. Persistência: recarregar
   await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForTimeout(2000);
-  chk(await p.evaluate(`lista('aprovacoes').length`) === 2 && await p.evaluate(`lista('aprovacoes').every(a => a.status === 'enviado')`), 'Aprovações reaparecem depois de recarregar');
+  chk(await p.evaluate(`lista('aprovacoes').filter(a => !String(a.id).startsWith('AP-PB-')).length`) === 2 && await p.evaluate(`lista('aprovacoes').filter(a => !String(a.id).startsWith('AP-PB-')).every(a => a.status === 'enviado')`), 'Aprovações reaparecem depois de recarregar');
   // 7. Celular
   await p.setViewportSize({ width: 390, height: 844 }); for (const v of ['meudia', 'aprovacoes', 'integracoes', 'reunioes']) { await p.evaluate(`ir('${v}')`); await p.waitForTimeout(250); const w = await p.evaluate('document.documentElement.scrollWidth'); chk(w <= 390, `Sem rolagem lateral no celular: ${v} (${w})`); }
   await p.evaluate(`ir('meudia')`); await p.screenshot({ path: S('a7-meudia-mobile.png'), fullPage: true });
