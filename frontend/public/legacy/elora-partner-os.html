@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 72). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 73). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -504,6 +504,8 @@ button.ax-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inhe
 @media (max-width:1180px){.tm-g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tm-esf{grid-column:1/-1}}
 @media (max-width:700px){.tm-g3{grid-template-columns:minmax(0,1fr)}.tm-big{font-size:24px}.tm-feed>div{grid-template-columns:36px 58px minmax(0,1fr)}.tm-feed em{display:none}}
 @media (prefers-reduced-motion:reduce){.tm-fita>div,.tm-live{animation:none}}
+.rev{display:grid;gap:6px;margin-top:8px}.rev>div{display:grid;gap:2px;border-radius:8px;padding:8px 10px;font-size:12.5px}.rev .bad{background:var(--bad-bg);color:var(--bad)}.rev .warn{background:var(--warn-bg);color:var(--warn)}.rev.ok>div,.rev.ok{color:var(--ok)}.rev span{color:var(--ink);opacity:.85}.rev code{font-size:11.5px}
+.rd-t{color:var(--bad);font-size:13px;margin:0}
 /* Mensagens do app (estilo WhatsApp) */
 .ax-tabs button{position:relative} .ax-nb{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#25D366;color:#fff;font:700 10.5px/18px var(--ui)}
 .wz{display:flex;flex-direction:column;min-height:calc(100dvh - 190px)}
@@ -3434,7 +3436,7 @@ const VIEWS = {
   // As pastas de acesso continuam as mesmas: Dinheiro = operacoes, Empresa = equipe (PASTA_ALIAS).
   equipe: [['#', 'Hoje'], ['meudia', 'Meu dia'], ['aprovacoes', 'Aprovações'], ['agenda', 'Agenda'], ['chat', 'Chat da equipe'],
     ['#', 'Clientes'], ['comercial', 'Funil'], ['radar', 'Radar'], ['casamento', 'Melhores opções'], ['compradores', 'Compradores'], ['flows', 'Sequências'], ['pessoas', 'Pessoas'],
-    ['#', 'Imóveis'], ['im-locacao', 'Para locação'], ['im-venda', 'À venda'], ['im-cuidado', 'Recebimento e manutenção'], ['prospeccao', 'Captação'],
+    ['#', 'Imóveis'], ['im-locacao', 'Para locação'], ['im-venda', 'À venda'], ['im-cuidado', 'Recebimento e manutenção'], ['prospeccao', 'Captação'], ['investimento', 'Análise de investimento'],
     ['#', 'Dinheiro'], ['locacao', 'Contratos de locação'], ['financeiro', 'Financeiro'], ['posvenda', 'Elora Casa+'],
     ['#', 'Marketing'], ['marketing', 'Marketing'], ['campanhas', 'Campanhas'], ['paginas', 'Páginas de bairro'], ['relocacao', 'Parcerias de relocação'],
     ['#', 'Empresa'], ['mapa', 'Mapa da empresa'], ['reunioes', 'Reuniões'], ['tickets', 'Tickets e Kanban'], ['rede', 'Corretores'], ['rodizio', 'Rodízio e funil'], ['ideias', 'Projeto Boa Ideia'],
@@ -3449,7 +3451,7 @@ const VIEWS = {
   inquilino: [['inquilino', 'Minha locação']],
 };
 // Telas irmãs: uma entrada no menu e abas no alto da tela.
-const GRUPOS_TELA = [['Hoje', ['meudia', 'aprovacoes', 'agenda']], ['Clientes', ['comercial', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'prospeccao']],
+const GRUPOS_TELA = [['Hoje', ['meudia', 'aprovacoes', 'agenda']], ['Clientes', ['comercial', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'prospeccao', 'investimento']],
   ['Dinheiro', ['locacao', 'financeiro', 'posvenda']], ['Marketing', ['marketing', 'campanhas', 'paginas', 'relocacao']], ['Empresa', ['mapa', 'reunioes', 'tickets', 'rede', 'rodizio', 'ideias']],
   ['Análises', ['central', 'desempenho', 'resultados', 'inteligencia', 'guerra', 'terminal']], ['Configurações', ['automacoes', 'fontes', 'integracoes', 'juridico', 'acessos', 'dados']],
   ['Hoje', ['inicio', 'agenda-c', 'flows-c', 'radar-c']], ['Clientes', ['crm-c', 'leads-c', 'compradores-c']], ['Imóveis', ['imoveis-c', 'capt-c', 'prosp-c']],
@@ -5352,7 +5354,8 @@ async function aqPedirPost(id) {
   const p = DB.posts[id]; if (!p) return; const apId = 'AP-' + auHash('post|' + id + '|' + (p.texto || p.tema || ''));
   if ((DB.aprovacoes || {})[apId] && DB.aprovacoes[apId].status === 'pendente') return toast('Esta publicação já está na Central de aprovações.');
   const nova = (DB.aprovacoes || {})[apId] ? 'AP-' + auHash(apId + Date.now()) : apId;
-  await aqPedir(nova, { tipo: 'post', titulo: p.tema || 'Publicação', conteudo: p.texto || p.tema || '', canal: p.canal || '', origem: 'Marketing', pedidoPor: quemOpera() || 'Equipe', ref: { col: 'posts', id } });
+  const rvp = revisarAnuncio(p.texto || '').filter(x => x.sev === 'bad' || x.tit === 'Superlativo sem fato' || x.tit === 'Urgência artificial');
+  await aqPedir(nova, { tipo: 'post', titulo: p.tema || 'Publicação', conteudo: (p.texto || p.tema || '') + (rvp.length ? `\n\n[Revisão automática: ${rvp.map(x => x.tit + (x.trecho ? ' ("' + x.trecho + '")' : '')).join('; ')}]` : ''), canal: p.canal || '', origem: 'Marketing', pedidoPor: quemOpera() || 'Equipe', ref: { col: 'posts', id } });
   registrar('Comercial', `Marketing: "${p.tema}" enviado para aprovação.`); toast('Enviado para a Central de aprovações. Depois de aprovado, marque como publicado.');
 }
 // ---------- Meu dia: resumo pessoal ----------
@@ -5891,7 +5894,7 @@ function viewRelocacao() {
       ${e.resumo ? `<p>${esc(e.resumo)}</p>` : ''}${e.notas ? `<p><b>Notas:</b> ${esc(e.notas)}</p>` : ''}
       <div class="acts">${e.fonte && urlOk(e.fonte) ? `<a class="btn sm ghost" href="${esc(e.fonte)}" target="_blank" rel="noopener">Ver a notícia</a>` : ''}${e.site && urlOk(e.site) ? `<a class="btn sm ghost" href="${esc(e.site)}" target="_blank" rel="noopener">Site da empresa</a>` : ''}
         ${bt('em-msg', 'Proposta de parceria', { id: e.id }, 'elora')}${e.status === 'nova' ? bt('em-st', 'Contatei', { id: e.id, s: 'contatada' }) : ''}${['nova', 'contatada'].includes(e.status) ? bt('em-st', 'Reunião marcada', { id: e.id, s: 'reuniao' }) : ''}
-        ${e.status !== 'parceira' && e.status !== 'descartada' ? bt('em-st', 'Virou parceira', { id: e.id, s: 'parceira' }) : ''}${e.status === 'parceira' && e.fonteId ? bt('fonte-colar', 'Receber leads desta parceria', { id: e.fonteId }) : ''}${bt('em-editar', 'Editar', { id: e.id })}${e.status !== 'descartada' ? bt('em-st', 'Descartar', { id: e.id, s: 'descartada' }) : ''}</div>
+        ${e.status !== 'parceira' && e.status !== 'descartada' ? bt('em-st', 'Virou parceira', { id: e.id, s: 'parceira' }) : ''}${e.status === 'parceira' && e.fonteId ? bt('fonte-colar', 'Receber leads desta parceria', { id: e.fonteId }) : ''}${bt('em-kit', 'Kit de boas-vindas', { id: e.id })}${bt('em-editar', 'Editar', { id: e.id })}${e.status !== 'descartada' ? bt('em-st', 'Descartar', { id: e.id, s: 'descartada' }) : ''}</div>
       <div class="side-r">${pill(st[0], st[1])}</div></div>`; }).join('')}</div>` : vazio('Nenhuma empresa neste filtro.')}</section>`;
 }
 function abrirEmpresaRel(id) {
@@ -5932,7 +5935,7 @@ function bairrosParaPagina() {
 function viewPaginas() {
   const bs = bairrosParaPagina(), fs = lista('fontes').filter(f => f.ativa !== false);
   return cab('Páginas de bairro', 'Uma página por bairro, pronta para receber o tráfego dos anúncios (Google, Instagram, Facebook): números do bairro, imóveis da carteira, simulador "quanto posso pagar" e formulário de qualificação que entra direto no funil pela fonte escolhida.', '') +
-  `<section class="panel"><h2>Bairros com oferta ou procura · ${bs.length}</h2>${bs.length ? `<div class="tbl"><table id="pg-tab"><thead><tr><th>Bairro</th><th class="r">Para alugar</th><th class="r">Aluguel típico</th><th class="r">À venda</th><th class="r">Venda típica</th><th class="r">Procura</th><th></th></tr></thead><tbody>${bs.slice(0, 30).map(o => `<tr><td>${esc(o.nome)}</td><td class="r num">${o.ofertaL}</td><td class="r num">${o.medAlug ? brl(cent(o.medAlug)) : '—'}</td><td class="r num">${o.ofertaV}</td><td class="r num">${o.medVenda ? brl(cent(o.medVenda)) : '—'}</td><td class="r num">${o.procura}</td><td>${bt('pg-gerar', 'Gerar página', { b: o.nome }, 'elora')}</td></tr>`).join('')}</tbody></table></div>` : vazio('Cadastre imóveis em oferta para gerar as páginas.')}
+  `<section class="panel"><h2>Bairros com oferta ou procura · ${bs.length}</h2>${bs.length ? `<div class="tbl"><table id="pg-tab"><thead><tr><th>Bairro</th><th class="r">Para alugar</th><th class="r">Aluguel típico</th><th class="r">À venda</th><th class="r">Venda típica</th><th class="r">Procura</th><th>Mercado</th><th></th></tr></thead><tbody>${bs.slice(0, 30).map(o => { const ab = absorcaoBairro(o.nome); return `<tr><td>${esc(o.nome)}</td><td class="r num">${o.ofertaL}</td><td class="r num">${o.medAlug ? brl(cent(o.medAlug)) : '—'}</td><td class="r num">${o.ofertaV}</td><td class="r num">${o.medVenda ? brl(cent(o.medVenda)) : '—'}</td><td class="r num">${o.procura}</td><td>${ab && ab.meses != null ? `${String(ab.meses).replace('.', ',')} meses de estoque · ${esc(ab.cond)}` : esc(ab ? ab.cond : '—')}</td><td>${bt('pg-gerar', 'Gerar página', { b: o.nome }, 'elora')}</td></tr>`; }).join('')}</tbody></table></div>` : vazio('Cadastre imóveis em oferta para gerar as páginas.')}
   <p class="sub">${fs.length ? '' : 'Crie uma fonte de captação (ex.: "Anúncios Google") para receber os leads destas páginas. '}O formulário da página envia para a plataforma da Elora; funciona assim que a plataforma estiver no ar com o domínio. Até lá, a página mostra o WhatsApp da Elora como alternativa.</p></section>`;
 }
 function abrirGerarPagina(b) {
@@ -6053,7 +6056,7 @@ function viewTerminal() {
   <div class="tm-g tm-g3">
     <section class="tm-p"><h3>RECEITA DO MÊS · ${esc(String(mesRef()))}</h3><div class="tm-big">${tmBRL(d.rec)}</div><small>realizado de <b class="cy">${tmBRL(d.recPrev)}</b> previsto (${d.recPrev ? Math.round(d.rec / d.recPrev * 100) : 0}%) · mês anterior ${tmBRL(d.recAnt)}</small><small>saídas ${tmBRL(d.sai)} · resultado <b class="${d.rec - d.sai >= 0 ? 'gr' : 'rd'}">${tmBRL(d.rec - d.sai)}</b></small>${tmSpark(d.serie)}<small>últimos 12 meses · carteira ${tmBRL(d.carteira)}/mês em ${d.contratos} contrato(s)</small></section>
     <section class="tm-p tm-esf"><h3>REDE ELORA · CONEXÕES</h3><canvas id="tm-esfera" width="420" height="300" aria-label="Rede de leads, imóveis, contratos e corretores"></canvas><div class="tm-leg"><span class="cy">● leads</span><span class="gr">● imóveis</span><span class="am">● contratos</span><span class="pk">● corretores</span><span style="color:#b39ddb">● proprietários e inquilinos</span><span class="mu">● achados</span></div></section>
-    <section class="tm-p"><h3>LIVRO DE OFERTA · BAIRROS</h3><table class="tm-t"><tr><th>BAIRRO</th><th>N</th><th>ALUGUEL</th><th>VENDA</th><th>DIAS</th></tr>${bairros.map(o => `<tr><td>${esc(o.b.slice(0, 18))}</td><td>${o.n}</td><td class="gr">${o.l ? tmBRL(cent(o.l)) : '—'}</td><td class="cy">${o.v ? tmBRL(cent(o.v)) : '—'}</td><td class="${o.dias > 60 ? 'rd' : o.dias > 30 ? 'am' : ''}">${o.dias != null ? o.dias : '—'}</td></tr>`).join('') || '<tr><td colspan="5">sem oferta</td></tr>'}</table></section></div>
+    <section class="tm-p"><h3>LIVRO DE OFERTA · BAIRROS</h3><table class="tm-t"><tr><th>BAIRRO</th><th>N</th><th>ESTOQUE</th><th>ALUGUEL</th><th>VENDA</th><th>DIAS</th></tr>${bairros.map(o => { const ab = absorcaoBairro(o.b); return `<tr><td>${esc(o.b.slice(0, 18))}</td><td>${o.n}</td><td class="${ab && ab.meses != null ? (ab.meses < 3 ? 'gr' : ab.meses <= 6 ? 'am' : 'rd') : 'mu'}" title="${esc(ab ? ab.cond : '')}">${ab && ab.meses != null ? String(ab.meses).replace('.', ',') + 'm' : '—'}</td><td class="gr">${o.l ? tmBRL(cent(o.l)) : '—'}</td><td class="cy">${o.v ? tmBRL(cent(o.v)) : '—'}</td><td class="${o.dias > 60 ? 'rd' : o.dias > 30 ? 'am' : ''}">${o.dias != null ? o.dias : '—'}</td></tr>`; }).join('') || '<tr><td colspan="6">sem oferta</td></tr>'}</table></section></div>
   <div class="tm-g tm-g3">
     <section class="tm-p"><h3>FUNIL AO VIVO</h3>${d.funil.map(([e, n], i) => `<div class="tm-bar"><span>${e.toUpperCase()}</span><i style="width:${Math.max(2, n / mx * 100)}%"></i><b>${n}</b><em>${i && d.funil[i - 1][1] ? Math.round(n / d.funil[i - 1][1] * 100) + '%' : ''}</em></div>`).join('')}<small>conversão 90 dias: <b class="gr">${d.conv90}%</b> · abertos ${d.abertos} · novos hoje ${d.hoje}</small></section>
     <section class="tm-p"><h3>FLUXO DE CAIXA · 12M <span class="gr">entradas</span> <span class="rd">saídas</span></h3>${caixa}</section>
@@ -6092,6 +6095,89 @@ function tmEsfera() {
 }
 setInterval(() => { try { if (estado.view === 'terminal' && !document.querySelector('dialog[open]')) render(); } catch (e) {} }, 15000);
 
+// ---------- Revisão do anúncio: regras fixas (CDC, Lei 6.530/78, Constituição art. 5º, Lei 7.716/89, LGPD) ----------
+const REV_REGRAS = [
+  ['bad', 'Discriminação', /\b(n[aã]o aceit\w* (crian[cç]as?|fam[ií]lias?|casais?|estrangeir\w+|solteir\w+)|s[oó] (para )?(casais?|solteir\w+|mulheres|homens|evang[eé]lic\w+|cat[oó]lic\w+|brasileir\w+)|apenas (casais?|solteir\w+|mulheres|homens)|proibid\w* crian[cç]as?|sem crian[cç]as?|pessoas de bem|boa apar[eê]ncia|perfil adequado|ra[cç]a|religi[aã]o|orienta[cç][aã]o sexual)\b/i, 'Restringir por família, estado civil, sexo, religião, origem ou aparência é discriminação (Constituição, art. 5º; Lei 7.716/89). Descreva o imóvel, não o perfil do cliente.'],
+  ['bad', 'Promessa que não pode cumprir', /\b(valoriza[cç][aã]o garantida|garantia de valoriza[cç][aã]o|rentabilidade garantida|retorno garantido|lucro garantido|financiamento (garantido|aprovado)|aprova[cç][aã]o garantida|sem consulta (ao )?(spc|serasa)|nome sujo)\b/i, 'Publicidade não pode prometer resultado que depende de terceiros (CDC, arts. 30, 37 e 67). Troque por fatos do imóvel.'],
+  ['warn', 'Dado pessoal no texto', /(\(?\b\d{2}\)?\s?9?\d{4}[-\s]?\d{4}\b|[\w.+-]+@[\w-]+\.[\w.]+)/, 'Telefone ou e-mail dentro do texto expõe dados e tira o contato do controle da Elora (LGPD). O portal já mostra o botão de contato.'],
+  ['warn', 'Superlativo sem fato', /\b(imperd[ií]vel|maravilhos\w+|incr[ií]vel|espetacular|o melhor (im[oó]vel|apartamento|bairro)|[uú]nico na regi[aã]o|oportunidade [uú]nica|pre[cç]o de banana|abaixo do mercado)\b/i, 'Superlativo que não se comprova pode ser publicidade enganosa (CDC, art. 37) e o comprador desconfia. Use o fato que sustenta (medida, item, distância).'],
+  ['warn', 'Abertura batida', /^\s*(bem[- ]?vind\w+|este (lindo|incr[ií]vel|maravilhoso)|excelente oportunidade|vendo|alugo)\b/i, 'Comece pelo que faz o cliente imaginar a vida ali: a luz da manhã na sala, a varanda, o quintal, o caminho até o trabalho.'],
+  ['warn', 'Urgência artificial', /\b([uú]ltimas? unidades?|s[oó] hoje|corra|n[aã]o perca|vai voar|[uú]ltima chance)\b/i, 'Urgência ou escassez que não é real é prática abusiva (CDC, art. 39). Só use se for fato.'],
+];
+function revisarAnuncio(txt, im) {
+  const t = String(txt || ''), out = [];
+  for (const [sev, tit, re, msg] of REV_REGRAS) { const m = t.match(re); if (m) out.push({ sev, tit, trecho: m[0].trim().slice(0, 60), msg }); }
+  if (t.trim().length < 120) out.push({ sev: 'warn', tit: 'Texto curto', trecho: '', msg: 'Anúncios com 3 parágrafos curtos (o imóvel, os ambientes, os arredores) recebem mais contatos nos portais.' });
+  if (im && !im.autorizacaoEm) out.push({ sev: 'bad', tit: 'Sem autorização escrita', trecho: '', msg: 'O imóvel só pode ser anunciado com autorização escrita do proprietário (Lei 6.530/78, art. 20, III).' });
+  if (!((DB.config || {}).creci)) out.push({ sev: 'warn', tit: 'CRECI da Elora não cadastrado', trecho: '', msg: 'O número do CRECI precisa aparecer em todo anúncio (exigência do CRECI para a publicidade imobiliária). Cadastre em Empresa e jurídico.' });
+  return out;
+}
+function revAnuncioHtml(xs) {
+  if (!xs.length) return `<div class="rev ok"><b>Anúncio revisado: nenhum problema encontrado.</b></div>`;
+  return `<div class="rev">${xs.map(x => `<div class="${x.sev}"><b>${x.sev === 'bad' ? '⛔' : '⚠️'} ${esc(x.tit)}</b>${x.trecho ? ` <code>${esc(x.trecho)}</code>` : ''}<span>${esc(x.msg)}</span></div>`).join('')}</div>`;
+}
+// ---------- Meses de estoque por bairro (absorção): quantos meses a oferta atual leva para acabar no ritmo dos últimos 6 meses ----------
+function absorcaoBairro(nome) {
+  const b = semAcento(String(nome || '').split(',')[0]).trim(); if (!b) return null; const ini = somaDias(REF, -180), doB = im => semAcento(String(bairro(im) || '')).includes(b);
+  const oferta = lista('imoveis').filter(im => emOferta(im) && doB(im)).length;
+  const neg = lista('contratos').filter(c => c.inicio > ini && c.inicio <= REF && DB.imoveis[c.imovelId] && doB(DB.imoveis[c.imovelId])).length + lista('imoveis').filter(im => im.venda && im.venda.em > ini && im.venda.em <= REF && doB(im)).length;
+  if (!neg) return { oferta, neg, meses: null, cond: oferta ? 'sem negócios em 6 meses' : '—' };
+  const meses = Math.round(oferta / (neg / 6) * 10) / 10; return { oferta, neg, meses, cond: meses < 3 ? 'favorável ao proprietário' : meses <= 6 ? 'equilibrado' : 'favorável ao cliente' };
+}
+// ---------- Análise de investimento: regras conservadoras (vacância, administração, manutenção e reserva sempre entram) ----------
+function invCalc(o) {
+  const preco = +o.preco || 0, alug = +o.aluguel || 0, aq = preco * ((+o.custoAq || 0) / 100), entrada = preco * ((+o.entrada || 0) / 100), fin = Math.max(0, preco - entrada), i = (+o.juros || 0) / 100 / 12, n = +o.prazo || 0;
+  const parcela = fin > 0 && n > 0 ? (i > 0 ? fin * i / (1 - Math.pow(1 + i, -n)) : fin / n) : 0, vac = Math.max(8, +o.vacancia || 0) / 100, adm = Math.max(8, +o.adm || 0) / 100;
+  const manut = preco * ((+o.idade || 0) >= 15 ? .015 : .01), reserva = preco * ((+o.reserva || 0.5) / 100), condVago = (+o.condominio || 0) * 12 * vac, iptu = +o.iptu || 0;
+  const ano = k => { const a = alug * Math.pow(1 + (+o.reajuste || 0) / 100, k) * 12, efet = a * (1 - vac), desp = efet * adm + manut + reserva + condVago + iptu, noi = efet - desp, divida = parcela * 12 * (k * 12 < n ? 1 : 0), caixa = noi - divida; return { bruto: a, efet, desp, noi, divida, caixa }; };
+  const anos = [0, 1, 2, 3, 4].map(ano), a1 = anos[0], inv = entrada + aq, cap = preco ? a1.noi / preco * 100 : 0, coc = inv ? a1.caixa / inv * 100 : 0, dscr = a1.divida ? a1.noi / a1.divida : null;
+  const alertas = []; if (dscr != null && dscr < 1.2) alertas.push('O aluguel líquido cobre menos de 1,2 vez a parcela: qualquer vacância ou reparo vira dinheiro do bolso.'); if (a1.caixa < 0) alertas.push('O fluxo de caixa do primeiro ano é negativo com este financiamento.');
+  if (o.ref && cap < +o.ref) alertas.push(`O rendimento líquido (${cap.toFixed(1).replace('.', ',')}% ao ano) fica abaixo da taxa de referência informada (${String(o.ref).replace('.', ',')}%).`);
+  return { preco, aq, entrada, fin, parcela, vac, adm, manut, reserva, condVago, iptu, anos, inv, cap, coc, dscr, alertas, brutoPct: preco ? alug * 12 / preco * 100 : 0 };
+}
+function viewInvestimento() {
+  const ims = lista('imoveis').filter(im => +im.precoVenda > 0 && im.vendaStatus !== 'vendido'), sel = estado.invIm && DB.imoveis[estado.invIm] ? DB.imoveis[estado.invIm] : ims[0];
+  if (!sel) return cab('Análise de investimento', 'Cadastre um imóvel à venda para analisar.', '') + vazio('Nenhum imóvel à venda.');
+  const est = estimativaAluguel(sel), o0 = estado.invO && estado.invO.id === sel.id ? estado.invO : { id: sel.id, preco: +sel.precoVenda, aluguel: est ? est.valor : '', condominio: +sel.condominio || 0, iptu: +sel.iptuAno || 0, idade: sel.anoConstrucao ? Math.max(0, new Date(REF).getFullYear() - +sel.anoConstrucao) : 10, vacancia: 8, adm: Math.round(receitaSistema().taxaAdm) || 10, reserva: 0.5, reajuste: 0, custoAq: '', entrada: 30, juros: '', prazo: 360, ref: '' };
+  estado.invO = o0; const r = invCalc(o0), pc = v => (Math.round(v * 10) / 10).toFixed(1).replace('.', ',') + '%', R = v => brl(cent(v));
+  const campo = (k, t, suf = '', step = 'any') => `<div class="f"><label for="inv-${k}">${t}</label><input id="inv-${k}" data-k="${k}" type="number" step="${step}" min="0" value="${esc(o0[k] === '' || o0[k] == null ? '' : o0[k])}">${suf ? `<small>${suf}</small>` : ''}</div>`;
+  return cab('Análise de investimento', 'Para o cliente investidor: rendimento líquido, fluxo de caixa com financiamento, cobertura da parcela e projeção de 5 anos. Regras conservadoras: vacância e administração de no mínimo 8%, manutenção de 1% ao ano (1,5% se o imóvel tem 15 anos ou mais), reserva para reformas e aluguel do primeiro ano sem reajuste otimista.', '') +
+  `<section class="panel"><div class="fgrid"><div class="f w"><label for="inv-im">Imóvel à venda</label><select id="inv-im">${ims.map(im => `<option value="${esc(im.id)}"${im.id === sel.id ? ' selected' : ''}>${esc(im.id)} · ${esc(im.descricao)} · ${esc(String(bairro(im)).split(',')[0])} · ${brl(cent(im.precoVenda))}</option>`).join('')}</select></div>
+    ${campo('preco', 'Preço de compra (R$)')}${campo('aluguel', 'Aluguel mensal (R$)', est ? 'Sugestão: ' + est.base : 'Informe o aluguel de mercado')}${campo('condominio', 'Condomínio mensal (R$)', 'pago pelo dono quando vago')}${campo('iptu', 'IPTU por ano (R$)', 'pago pelo dono')}
+    ${campo('idade', 'Idade do imóvel (anos)')}${campo('vacancia', 'Vacância (%)', 'mínimo 8%')}${campo('adm', 'Taxa de administração (%)', 'mínimo 8%')}${campo('reserva', 'Reserva para reformas (% do valor/ano)')}
+    ${campo('reajuste', 'Reajuste anual do aluguel (%)', 'deixe 0 para não contar com aumento')}${campo('custoAq', 'ITBI, escritura e registro (% do preço)', 'confirme na prefeitura e no cartório')}${campo('entrada', 'Entrada (%)', '100 = compra à vista')}${campo('juros', 'Juros do financiamento (% ao ano)', 'taxa do banco do cliente')}
+    ${campo('prazo', 'Prazo (meses)', '', '1')}${campo('ref', 'Taxa de referência para comparar (% ao ano)', 'ex.: a aplicação que o cliente tem hoje')}</div></section>
+  <div class="kpis six" id="inv-kpis"><div><span>Rendimento bruto</span><b>${pc(r.brutoPct)}</b><em>aluguel × 12 ÷ preço</em></div><div><span>Rendimento líquido (cap rate)</span><b>${pc(r.cap)}</b><em>resultado operacional ÷ preço</em></div>
+    <div><span>Retorno sobre o dinheiro investido</span><b>${pc(r.coc)}</b><em>caixa do ano 1 ÷ (entrada + custos)</em></div><div><span>Cobertura da parcela</span><b>${r.dscr == null ? '—' : r.dscr.toFixed(2).replace('.', ',') + 'x'}</b><em>${r.dscr == null ? 'sem financiamento' : 'ideal acima de 1,2x'}</em></div>
+    <div><span>Parcela mensal</span><b>${r.parcela ? R(r.parcela) : '—'}</b><em>${r.fin ? 'financiado ' + R(r.fin) : 'à vista'}</em></div><div><span>Dinheiro para entrar</span><b>${R(r.inv)}</b><em>entrada + custos de compra</em></div></div>
+  ${r.alertas.length ? `<section class="panel" id="inv-alertas">${r.alertas.map(a => `<p class="rd-t">⚠️ ${esc(a)}</p>`).join('')}</section>` : ''}
+  <section class="panel"><h2>Projeção de 5 anos</h2><div class="tbl"><table id="inv-tab"><thead><tr><th>Ano</th><th class="r">Aluguel bruto</th><th class="r">Com vacância</th><th class="r">Despesas</th><th class="r">Resultado operacional</th><th class="r">Parcelas</th><th class="r">Caixa</th></tr></thead><tbody>
+    ${r.anos.map((a, k) => `<tr><td>${k + 1}</td><td class="r num">${R(a.bruto)}</td><td class="r num">${R(a.efet)}</td><td class="r num">${R(a.desp)}</td><td class="r num">${R(a.noi)}</td><td class="r num">${R(a.divida)}</td><td class="r num"${a.caixa < 0 ? ' style="color:var(--bad)"' : ''}>${R(a.caixa)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="sub">Despesas do ano 1: administração ${R(r.anos[0].efet * r.adm)}, manutenção ${R(r.manut)}, reserva ${R(r.reserva)}, condomínio nos meses vagos ${R(r.condVago)}, IPTU ${R(r.iptu)}. Não entram imposto de renda sobre o aluguel nem valorização do imóvel.</p>
+    <div class="acts">${bt('inv-copiar', 'Copiar resumo para o cliente', {}, 'elora')}</div></section>`;
+}
+function invResumo() {
+  const o = estado.invO, im = DB.imoveis[o.id], r = invCalc(o), pc = v => (Math.round(v * 10) / 10).toFixed(1).replace('.', ',') + '%', R = v => brl(cent(v));
+  return `Análise de investimento · ${im ? im.descricao + ', ' + String(bairro(im)).split(',')[0] : ''}\nPreço: ${R(r.preco)} · aluguel considerado: ${R(+o.aluguel || 0)}/mês\nRendimento bruto: ${pc(r.brutoPct)} ao ano · líquido: ${pc(r.cap)} ao ano\n${r.parcela ? `Financiamento: entrada de ${R(r.entrada)}, parcela de ${R(r.parcela)}; cobertura da parcela ${r.dscr.toFixed(2).replace('.', ',')}x\n` : ''}Caixa no 1º ano: ${R(r.anos[0].caixa)} · retorno sobre o dinheiro investido: ${pc(r.coc)}\nPremissas: vacância ${Math.round(r.vac * 100)}%, administração ${Math.round(r.adm * 100)}%, manutenção e reserva para reformas incluídas, sem reajuste otimista. Valores estimados; não é garantia de rendimento.`;
+}
+// ---------- Kit de boas-vindas para quem chega pela parceria de relocação ----------
+function kitBoasVindas(id) {
+  const e = DB.empresas[id]; if (!e) return; const bs = bairrosParaPagina().slice(0, 6).map(o => ({ bairro: o.nome, para_alugar: o.ofertaL, aluguel_tipico: o.medAlug, a_venda: o.ofertaV, venda_tipica: o.medVenda, procura: o.procura, meses_de_estoque: (absorcaoBairro(o.nome) || {}).meses }));
+  iaJanela(`Kit de boas-vindas · ${esc(e.nome)}`, `Você é a Elora AI, da ${EMPRESA}, imobiliária no Vale do Paraíba (SP). Escreva um kit de boas-vindas para os colaboradores que estão chegando para trabalhar na ${e.nome}${e.cidade ? ', em ' + e.cidade : ''}. ${REGRAS_IA}
+Blocos, nesta ordem, com o título em maiúsculas:
+BEM-VINDO: duas frases calorosas e diretas.
+ONDE MORAR: para cada bairro dos dados, uma linha com o que a carteira da Elora mostra (quantidade, aluguel típico, se o mercado está apertado ou folgado pelos meses de estoque). Não diga distância nem tempo de trajeto: escreva "confira o trajeto até a empresa no mapa".
+COMO A ELORA AJUDA: atendimento antes da mudança, visita por vídeo, contrato com assinatura digital, garantia sem fiador e um contato único.
+PRIMEIRAS SEMANAS: checklist prático (documentos para alugar, ligação de luz, água e internet, transferência de endereço, Mudança Plug & Play da Elora Casa+).
+O QUE PESQUISAR: escolas, saúde e lazer devem ser pesquisados pela família; diga quais perguntas fazer, sem citar nomes de escolas, hospitais ou estabelecimentos.
+Regras: use só os dados abaixo. Não invente números, nomes de lugares, distâncias nem valorização.
+Bairros da carteira: ${JSON.stringify(bs)}
+Data de referência: ${REF}`, { nota: 'Escrito pela Elora AI só com os dados da carteira. Revise antes de enviar ao RH.' });
+}
+
+document.addEventListener('input', ev => { const t = ev.target; if (!t || !t.id || !t.id.startsWith('inv-') || estado.view !== 'investimento') return;
+  if (t.id === 'inv-im') { estado.invIm = t.value; estado.invO = null; render(); return; }
+  estado.invO = { ...estado.invO, [t.dataset.k]: t.value === '' ? '' : +t.value }; clearTimeout(estado.invT); estado.invT = setTimeout(() => { const f = document.activeElement && document.activeElement.id; render(); if (f && $(f)) { const el = $(f); el.focus(); try { const v = el.value; el.value = ''; el.value = v; } catch (e) {} } }, 500); });
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
 const chatNome = () => estado.perfil === 'corretor' && DB.corretores[eu()] ? DB.corretores[eu()].nome : (prefLer('chatNome') || '');
@@ -8583,7 +8669,7 @@ function abrirForm(col, id, extra) {
   const campo = c => { const v = o[c.k], idc = 'f-' + c.k, dis = edit && c.trava ? ' disabled' : '';
     if (c.t === 'sec') return `<div class="f w sec">${c.r}</div>`;
     if (c.t === 'galeria') return campoGaleria(o, edit ? id : null);
-    if (c.t === 'copyia') return `<div class="f w"><div class="acts" style="justify-content:flex-start">${bt('gal-ia', 'Escrever título, destaques e texto com a Elora AI', {}, 'elora')}${edit ? bt('anuncio', 'Ver a prévia do anúncio salvo', { id }) : ''}</div><small>A Elora AI usa só o que está preenchido no cadastro. Revise o texto antes de salvar.</small></div>`;
+    if (c.t === 'copyia') return `<div class="f w"><div class="acts" style="justify-content:flex-start">${bt('gal-ia', 'Escrever título, destaques e texto com a Elora AI', {}, 'elora')}${bt('an-rev', 'Revisar o anúncio', { id: id || '' })}${edit ? bt('anuncio', 'Ver a prévia do anúncio salvo', { id }) : ''}</div><small>A Elora AI usa só o que está preenchido no cadastro. Revise o texto antes de salvar.</small><div id="an-rev-out"></div></div>`;
     if (c.t === 'tags') { const atuais = tagsDe(o), baixo = atuais.map(x => x.toLowerCase()), todas = [...listaCarac(), ...atuais.filter(x => !listaCarac().some(y => y.toLowerCase() === x.toLowerCase()))];
       return `<div class="f w" id="f-tags"><label for="f-tag-outra">Características especiais</label><div class="tags">${todas.map((x, i) => `<span><input type="checkbox" id="f-tag-${i}" value="${esc(x)}"${baixo.includes(x.toLowerCase()) ? ' checked' : ''}><label for="f-tag-${i}">${esc(x)}</label></span>`).join('')}</div>
         <input id="f-tag-outra" type="text" maxlength="120" placeholder="Outras, separadas por vírgula"><small>Entram na ficha, na busca, no filtro da lista e na sugestão de imóveis. A lista de opções é editada no fim da tela Imóveis.</small></div>`; }
@@ -11233,7 +11319,7 @@ for (const p of BV_PERFIS) { const ini = AX_VIEWS[p].inicio, mais = AX_VIEWS[p].
   AX_VIEWS[p].inicio = feed => { const h = ini(feed), i = h.indexOf('</section>'); return i < 0 ? bvEntrada() + h : h.slice(0, i + 10) + bvEntrada() + h.slice(i + 10); };
   AX_VIEWS[p].mais = feed => mais(feed).replace('<div class="ax-lista">', `<div class="ax-lista"><button type="button" data-act="app-aba" data-aba="buscar">${ic('busca', 22, 'i')}<b>Buscar imóveis</b><small>Por voz ou por escrito, para comprar ou alugar</small>${ic('seta', 18, 's')}</button>`); }
 
-const RENDER = { terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': viewLeadsCorretor, 'crm-c': viewCrmCorretor, 'imoveis-c': viewImoveisCorretor, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
+const RENDER = { investimento: () => viewInvestimento(), terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': viewLeadsCorretor, 'crm-c': viewCrmCorretor, 'imoveis-c': viewImoveisCorretor, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
   agenda: () => viewAgenda(false), 'agenda-c': () => viewAgenda(true), ideias: () => viewIdeias(false), 'ideias-c': () => viewIdeias(true), inicio: viewInicio, carteira: viewCarteira, extrato: viewExtrato, ia: () => cab('Elora AI', 'Lê a sua carteira, o extrato e as pendências.') + painelIA('corretor'), proprietario: viewProprietario, inquilino: viewInquilino };
 // ---------- Elora Casa+: a venda ou a locação abre uma jornada de serviços ----------
 // O cliente escolhe profissionais parceiros no app; a Elora recebe uma comissão do parceiro quando o serviço é feito
@@ -12206,7 +12292,7 @@ async function iaCopyAnuncio() {
   if (!dados.descricao) return toast('Preencha ao menos a descrição do imóvel.');
   const bt0 = document.querySelector('[data-act=gal-ia]'); if (bt0) { bt0.disabled = true; bt0.textContent = 'A Elora AI está escrevendo…'; }
   try {
-    const r = await amostra.json(`Você escreve anúncios de imóveis para a ${EMPRESA}, no padrão dos grandes portais: título que chama atenção, destaques curtos e um texto que conta como é morar ou trabalhar no imóvel. Use só os dados abaixo; não invente medidas, itens, distâncias nem vizinhança. Não use superlativos vazios ("maravilhoso", "imperdível"), não cite preço no texto, telefone, nome de corretor nem CRECI (o sistema acrescenta o rodapé). Português do Brasil, frases curtas, sem markdown e sem emoji.
+    const r = await amostra.json(`Você escreve anúncios de imóveis para a ${EMPRESA}, no padrão dos grandes portais: título que chama atenção, destaques curtos e um texto que conta como é morar ou trabalhar no imóvel. Siga esta fórmula no texto: 1) gancho: uma frase com o momento ou o detalhe que faz o cliente se imaginar ali (nunca comece com "Bem-vindo", "Este lindo" ou "Vendo/Alugo"); 2) o caráter do imóvel; 3) os dois ou três ambientes que mais encantam, no presente; 4) os números (dormitórios, banheiros, área, vagas) encaixados com naturalidade; 5) o bairro e os arredores, só com o que os dados dizem. Use só os dados abaixo; não invente medidas, itens, distâncias nem vizinhança. Não use superlativos vazios ("maravilhoso", "imperdível"), não cite preço no texto, telefone, nome de corretor nem CRECI (o sistema acrescenta o rodapé). Português do Brasil, frases curtas, sem markdown e sem emoji.
 Responda só com JSON: {"titulo":"até 80 caracteres","destaques":["até 6 itens de 2 a 5 palavras"],"texto":"3 parágrafos curtos: o imóvel, os ambientes, o condomínio e os arredores"}
 Dados: ${JSON.stringify(dados)}`, { cache: false, modelTier: 'default' });
     if (!r || !r.texto) throw { code: 'invalid_json' };
@@ -12437,7 +12523,9 @@ Object.assign(ACOES, {
   'fonte-colar': d => { if (!estado.fonteColar || estado.fonteColar.id !== d.id) estado.fonteColar = { id: d.id, txt: '', itens: [] }; abrirColarFonte(d.id); },
   'fonte-ler': d => { const t = ($('fo-colar') || {}).value || ''; const its = lerColados(t).slice(0, 200); estado.fonteColar = { id: d.id, txt: t, itens: its }; if (!its.length) toast('Não encontrei leads no texto. Confira o formato.'); abrirColarFonte(d.id); },
   'fonte-importar': d => importarDaFonte(d.id),
-  'au-tab': d => { estado.auTab = d.tab; render(); }, 'mapa-masc': () => abrirMeuMascote(), 'ach-colar': () => abrirColarAnuncio(), 'em-nova': () => abrirEmpresaRel(null), 'em-editar': d => abrirEmpresaRel(d.id), 'em-f': d => { estado.emF = d.f; render(); }, 'em-st': d => mudarEmpresa(d.id, d.s),
+  'au-tab': d => { estado.auTab = d.tab; render(); }, 'mapa-masc': () => abrirMeuMascote(), 'ach-colar': () => abrirColarAnuncio(), 'an-rev': d => { const v = k => (($('f-' + k) || {}).value || ''); const out = $('an-rev-out'); if (out) out.innerHTML = revAnuncioHtml(revisarAnuncio([v('tituloAnuncio'), v('destaques'), v('detalhes')].join('\n'), d.id ? DB.imoveis[d.id] : null)); },
+  'inv-copiar': () => { const t = invResumo(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Resumo copiado.'), () => abrirDlg(`<h2>Resumo para o cliente</h2><div class="f"><textarea class="ax-code" rows="9">${esc(t)}</textarea></div><div class="acts">${bt('fechar', 'Fechar')}</div>`)); },
+  'em-kit': d => kitBoasVindas(d.id), 'em-nova': () => abrirEmpresaRel(null), 'em-editar': d => abrirEmpresaRel(d.id), 'em-f': d => { estado.emF = d.f; render(); }, 'em-st': d => mudarEmpresa(d.id, d.s),
   'em-msg': d => { const e = DB.empresas[d.id]; if (!e) return; abrirDlg(`<h2>Proposta de parceria · ${esc(e.nome)}</h2><p class="sub">Para o RH ou a área de pessoas da empresa (e-mail ou LinkedIn corporativo).</p><div class="f"><textarea id="ach-m" rows="12" class="ax-code">${esc(propostaRelocacao(e))}</textarea></div><div class="acts">${bt('ach-mcop', 'Copiar', {}, '')}${bt('fechar', 'Fechar')}</div>`, true); },
   'pg-gerar': d => abrirGerarPagina(d.b), 'meta-modelo': () => abrirModeloMeta(),
   'meta-fonte': async () => { if (!ehGestor) return toast('Só gestores criam fontes.'); await store.salvar('fontes', 'FO-META', { nome: 'Meta Lead Ads', tipo: 'redes', canal: 'Instagram/Facebook', negocio: 'Locação', ativa: true, criadaEm: REF }); fecharDlg(); toast('Fonte "Meta Lead Ads" criada.'); }, 'ach-f': d => { estado.achF = d.f; render(); },
