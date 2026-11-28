@@ -1,0 +1,51 @@
+const { chromium } = require('/opt/node-tools/node_modules/playwright'); const fs = require('fs');
+const S = f => '/home/claude/testes/shots/' + f; let ok = 0, falhas = [];
+const chk = (c, m) => { if (c) ok++; else falhas.push(m); console.log(c ? 'OK ' : 'FALHA ', m); };
+(async () => { const seed = fs.readFileSync('/home/claude/elora/seed2.json', 'utf8');
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 1000 } });
+  await ctx.addInitScript(s => { localStorage.clear(); localStorage.setItem('elora-partner-os-v1', s); document.addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = '[hidden]{display:none!important}'; document.head.appendChild(st); }); }, seed);
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto('file:///home/claude/elora/elora-partner-os.html', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(3000);
+  await p.evaluate(() => { souDono = true; ir('automacoes'); }); await p.waitForTimeout(600);
+  console.log('ehGestor', await p.evaluate('ehGestor'));
+  const casos = await p.evaluate(() => Object.fromEntries(RO_RECEITAS.map(r => [r.nome, roCasos(r.quando, r.n).length])));
+  console.log(casos); chk(Object.values(casos).every(n => n >= 0), 'Todos os gatilhos calculam os casos sem erro');
+  chk(await p.locator('#ro-receitas .item').count() === 9, '9 receitas de robôs da operação');
+  // usar a receita do aluguel atrasado
+  await p.click('[data-act="ro-receita"][data-i="0"]'); await p.waitForTimeout(300);
+  chk(await p.inputValue('#ro-nome') === 'Aluguel 3 dias atrasado: lembrete cordial', 'Receita abre o editor preenchido');
+  await p.click('#frm-robo button[type=submit]'); await p.waitForTimeout(400);
+  const rid = await p.evaluate(() => lista('automacoes').find(r => r.quando === 'aluguel_atraso').id);
+  chk(await p.evaluate(id => DB.automacoes[id].ativa === false, rid), 'Robô salvo pausado');
+  chk(await p.locator('#au-regras .item', { hasText: 'Aluguel 3 dias' }).count() === 0, 'Robô da operação não se mistura às regras dos leads');
+  const n0 = casos['Aluguel 3 dias atrasado: lembrete cordial'];
+  await p.click(`#ro-regras [data-act="au-ligar"][data-id="${rid}"]`); await p.waitForTimeout(2500);
+  const r1 = await p.evaluate(id => ({ ex: lista('autoexec').filter(x => x.regra === id).length, ap: lista('aprovacoes').filter(a => a.origem && a.origem.startsWith('Robô') && a.ref.col === 'pessoas').length, tar: lista('tarefas').filter(t => t.auto === id).length }), rid);
+  console.log('após ligar', r1, 'casos', n0); chk(r1.ex === Math.min(n0, 40) && r1.ap === r1.ex && r1.tar === r1.ex, 'Cada caso de atraso gerou 1 mensagem para aprovação e 1 tarefa');
+  await p.evaluate('roVarredura()'); await p.waitForTimeout(800);
+  const r2 = await p.evaluate(id => lista('autoexec').filter(x => x.regra === id).length, rid); chk(r2 === r1.ex, 'Rodar de novo não duplica');
+  const txt = await p.evaluate(() => lista('aprovacoes').find(a => a.origem && a.origem.startsWith('Robô')).conteudo); console.log('mensagem:', txt);
+  chk(/aluguel de \w+\/\d\d \(R\$/.test(txt) && !/\{/.test(txt), 'Mensagem com mês, valor e sem variável sobrando');
+  // ticket e aviso: aluguel 10 dias
+  await p.evaluate(() => { const r = RO_RECEITAS[1]; return store.salvar('automacoes', 'AU-RO-T', { ...r, ativa: true, se: {} }); }); await p.evaluate('roVarredura()'); await p.waitForTimeout(1200);
+  const tk = await p.evaluate(() => lista('tickets').filter(t => t.abertoPor === 'Robô Aluguel 10 dias atrasado: ticket urgente')); console.log('tickets', tk.length, tk[0] && tk[0].titulo, tk[0] && tk[0].depto, tk[0] && tk[0].sev);
+  chk(tk.length === Math.min(casos['Aluguel 10 dias atrasado: ticket urgente'], 40) && (!tk.length || (tk[0].depto === 'Financeiro' && tk[0].sev === 'bloqueio')), 'Tickets urgentes no Financeiro');
+  chk(await p.evaluate(() => Object.values(DB.chat || {}).filter(m => String(m.autor).startsWith('Robô') && m.canal === 'financeiro').length) === tk.length, 'Aviso no chat do Financeiro');
+  // Central de aprovações: aprovar e enviar
+  await p.evaluate(() => ir('aprovacoes')); await p.waitForTimeout(400);
+  const ap = await p.evaluate(() => lista('aprovacoes').find(a => a.origem && a.origem.startsWith('Robô') && DB.pessoas[a.ref.id] && DB.pessoas[a.ref.id].telefone));
+  chk(!!ap && (await p.locator('#aq-fila .item', { hasText: 'Para ' + (await p.evaluate(id => DB.pessoas[id].nome, ap.ref.id)) }).count()) >= 1, 'Central mostra para quem vai a mensagem');
+  await p.evaluate(id => abrirAprovacao(id), ap.id); await p.waitForTimeout(200); await p.fill('#aq-quem', 'Rodrigo'); await p.click('[data-act="aq-aprovar"]'); await p.waitForTimeout(400);
+  await p.click('[data-act="aq-tab"][data-tab="historico"]'); await p.waitForTimeout(300);
+  const item = p.locator('#aq-hist .item').filter({ has: p.locator(`[data-act="aq-enviado"][data-id="${ap.id}"]`) });
+  chk(await item.locator('a.zap').count() === 1, 'Depois de aprovar: botão Enviar no WhatsApp');
+  await item.locator('[data-act="aq-enviado"]').click(); await p.waitForTimeout(400); chk(await p.evaluate(id => DB.aprovacoes[id].status, ap.id) === 'enviado', 'Marcado como enviado');
+  // todas as receitas rodam sem erro
+  await p.evaluate(async () => { for (const [i, r] of RO_RECEITAS.entries()) if (i > 1) await store.salvar('automacoes', 'AU-RO-' + i, { ...r, ativa: true, se: {} }); }); await p.evaluate('roVarredura()'); await p.waitForTimeout(2500);
+  const porRegra = await p.evaluate(() => { const m = {}; for (const x of lista('autoexec')) if (String(x.id).startsWith('RX-')) m[x.regraNome] = (m[x.regraNome] || 0) + 1; return m; }); console.log(porRegra);
+  chk(Object.keys(porRegra).length >= 4, 'Robôs de vários departamentos executaram');
+  await p.evaluate(() => { ir('automacoes'); estado.auTab = 'atividade'; render(); }); await p.waitForTimeout(400); chk(await p.locator('#au-ativ > div').count() > 5, 'Atividade mostra o que os robôs fizeram');
+  await p.evaluate(() => { estado.auTab = 'regras'; render(); }); await p.waitForTimeout(300); await p.screenshot({ path: S('ro1.png'), fullPage: true });
+  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(400); chk(await p.evaluate('document.documentElement.scrollWidth') <= 390, 'Celular sem rolagem lateral'); await p.setViewportSize({ width: 1440, height: 1000 });
+  chk(!errs.length, 'Sem erros: ' + errs.join(' / '));
+  console.log(`\n${ok} ok, ${falhas.length} falha(s)`); await b.close(); })();

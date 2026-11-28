@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 74). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 75). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -5247,14 +5247,15 @@ async function auVarredura() {
 }
 setInterval(() => { auVarredura().catch(() => {}); }, 300000);
 function viewAutomacoes() {
-  const rs = lista('automacoes'), tab = estado.auTab || 'regras', ex = lista('autoexec').sort((a, b) => String(b.em).localeCompare(String(a.em)));
+  const rs = lista('automacoes').filter(r => !RO_QUANDO[r.quando]), tab = estado.auTab || 'regras', ex = lista('autoexec').sort((a, b) => String(b.em).localeCompare(String(a.em)));
   const resumoR = r => `<b>Quando</b> ${esc((AU_QUANDO[r.quando] || r.quando).toLowerCase())}${r.quando === 'parado' ? ` há ${+(r.se || {}).dias || 3} dia(s)` : ''}${(r.se || {}).etapa ? ` · <b>se</b> etapa ${esc((ETAPAS[r.se.etapa] || r.se.etapa).toLowerCase())}` : ''}${(r.se || {}).tipo ? ` · ${esc(r.se.tipo.toLowerCase())}` : ''}${(r.se || {}).canal ? ` · canal ${esc(r.se.canal)}` : ''}${(r.se || {}).fonteId && (DB.fontes || {})[r.se.fonteId] ? ` · fonte ${esc(DB.fontes[r.se.fonteId].nome)}` : ''} · <b>então</b> ${(r.entao || []).map(a => esc((AU_ACOES[a.t] || a.t).toLowerCase())).join(', ')}`;
   return cab('Automações', 'Regras do tipo "quando acontecer isto, se for assim, então faça aquilo". Toda regra nasce pausada até você revisar e ligar. Mensagens são só sugeridas: quem envia é o corretor.', ehGestor ? bt('au-nova', 'Nova regra', {}, '') : '') + `
   ${abas('au-tab', tab, [['regras', `Regras · ${rs.length}`], ['atividade', `Atividade · ${ex.length}`]])}
   ${tab === 'atividade' ? `<section class="panel"><h2>O que as automações fizeram</h2>${ex.length ? `<div class="tl" id="au-ativ">${ex.slice(0, 100).map(x => `<div><span>${fmtData(String(x.em).slice(0, 10))}</span><span><b>${esc(x.regraNome || x.regra)}</b> · ${DB.leads[x.leadId] ? `<button type="button" class="lnk" data-act="atendimento" data-id="${esc(x.leadId)}">${esc(x.leadNome || '')}</button>` : esc(x.leadNome || '')}: ${esc((x.acoes || []).join(', ') || 'nada a fazer')}</span></div>`).join('')}</div>` : vazio('Nenhuma execução ainda.')}</section>`
-  : `<section class="panel"><h2>Regras</h2>${rs.length ? `<div class="list" id="au-regras">${rs.map(r => `<div class="item"><h3>${esc(r.nome)}</h3><p>${resumoR(r)}</p><p>${+r.execucoes || 0} execução(ões)${r.ultimaEm ? ' · última em ' + fmtData(r.ultimaEm) : ''}</p>
+  : `<section class="panel"><h2>Regras dos leads</h2>${rs.length ? `<div class="list" id="au-regras">${rs.map(r => `<div class="item"><h3>${esc(r.nome)}</h3><p>${resumoR(r)}</p><p>${+r.execucoes || 0} execução(ões)${r.ultimaEm ? ' · última em ' + fmtData(r.ultimaEm) : ''}</p>
       ${ehGestor ? `<div class="acts">${bt('au-ligar', r.ativa ? 'Pausar' : 'Ligar', { id: r.id }, r.ativa ? '' : 'elora')}${bt('au-editar', 'Editar', { id: r.id })}${bt('au-apagar', estado.confirmar === 'au' + r.id ? 'Confirmar: apagar' : 'Apagar', { id: r.id }, 'danger')}</div>` : ''}
       <div class="side-r">${r.ativa ? pill('ok', 'Ligada') : pill('', 'Pausada')}</div></div>`).join('')}</div>` : vazio('Nenhuma regra ainda. Comece por uma das receitas abaixo.')}</section>
+  ${roPainel()}
   ${ehGestor ? `<section class="panel"><h2>Receitas prontas</h2><div class="list">${AU_RECEITAS.map((r, i) => `<div class="item"><h3>${esc(r.nome)}</h3><p>${resumoR(r)}</p><div class="acts">${bt('au-receita', 'Usar esta receita', { i })}</div></div>`).join('')}</div>
     <p class="sub">Cada execução fica registrada em Atividade. Rodar de novo a mesma regra para o mesmo evento não duplica a tarefa nem o aviso.</p></section>` : ''}`}`;
 }
@@ -5288,6 +5289,111 @@ function salvarAutomacao(f) {
   registrar('Comercial', `Automação ${antes.nome ? 'alterada' : 'criada'} (pausada): ${nome}.`); fecharDlg(); toast('Regra salva e pausada. Revise e ligue quando quiser.');
 }
 
+// ---------- Robôs da operação: regras para todos os departamentos ----------
+// Modelo de gatilho → condição → ações, inspirado nos workflows do Twenty CRM (só a ideia; nenhum código copiado).
+// Cada caso dispara uma vez só (chave fixa); mensagem ao cliente sempre passa pela Central de aprovações.
+const RO_QUANDO = {
+  aluguel_atraso: ['Financeiro', 'Aluguel em atraso', 'dias de atraso', 3, 0],
+  repasse_atrasado: ['Financeiro', 'Repasse ao proprietário passou do prazo', 'dias depois do prazo', 0, 0],
+  contrato_vence: ['Locação', 'Contrato perto do fim', 'dias antes do fim', 60, 2],
+  seguro_vence: ['Locação', 'Seguro-fiança perto de vencer', 'dias antes do vencimento', 30, 3],
+  chamado_aberto: ['Pós-venda', 'Solicitação aberta sem solução', 'dias aberta', 2, 4],
+  imovel_parado: ['Imóveis', 'Imóvel muito tempo em oferta', 'dias em oferta', 45, 6],
+  achado_quente: ['Imóveis', 'Achado dos portais com nota alta', 'nota mínima', 75, 6],
+  empresa_nova: ['Comercial', 'Empresa nova nas parcerias de relocação', '', 0, 7] };
+const RO_ACOES = { tarefa: 'Criar tarefa na agenda', mensagem: 'Preparar mensagem ao cliente (vai para aprovação)', aviso: 'Avisar no chat do departamento', ticket: 'Abrir ticket para o departamento' };
+const RO_PARA = { locatario: 'Inquilino', proprietario: 'Proprietário' };
+const roCanal = depto => semAcento(depto).replace(/[^a-z]/g, '');
+// Os casos de hoje de um gatilho: cada um com chave fixa, destinatários possíveis e as variáveis do texto.
+function roCasos(q, n) {
+  const out = [], im = id => DB.imoveis[id] || {}, desc = x => [x.descricao, String(bairro(x) || '').split(',')[0]].filter(Boolean).join(', ') || x.id || 'imóvel';
+  const ctr = l => (l.id && DB.contratos[l.id]) || lista('contratos').find(x => x.imovelId === l.cod && vigente(x, l.comp)) || {};
+  const base = (c, x) => ({ imovel: desc(im(c.imovelId)), codigo: c.imovelId || '', locatario: c.locatarioId, proprietario: im(c.imovelId).proprietarioId, ...x });
+  if (q === 'aluguel_atraso') for (const l of linhas()) { if (l.status !== 'atraso') continue; const d = dias(l.venc, REF); if (d < n) continue; const c = ctr(l);
+    out.push({ chave: `atraso:${c.id || l.cod}:${l.comp}`, rotulo: `Aluguel de ${fmtMes(l.comp)} · ${nomeP(l.locatario)}`, ...base(c, { valor: brl(cent(aluguelEm(c, l.comp))), vencimento: fmtData(l.venc), dias: d, mes: fmtMes(l.comp) }) }); }
+  if (q === 'repasse_atrasado') for (const l of linhas()) { if (!l.recebidoEm || l.repasseEm || !l.repasseAte || l.repasseAte >= REF) continue; const d = dias(l.repasseAte, REF); if (d < n) continue; const c = ctr(l);
+    out.push({ chave: `repasse:${c.id || l.cod}:${l.comp}`, rotulo: `Repasse de ${fmtMes(l.comp)} · ${nomeP(l.locador)}`, ...base(c, { vencimento: fmtData(l.repasseAte), dias: d, mes: fmtMes(l.comp) }) }); }
+  for (const c of lista('contratos')) { if (c.status !== 'ativo') continue;
+    if (q === 'contrato_vence' && c.fim && c.fim > REF && dias(REF, c.fim) <= n) out.push({ chave: `vence:${c.id}:${c.fim}`, rotulo: `Contrato ${c.id} · ${nomeP(c.locatarioId)}`, ...base(c, { data: fmtData(c.fim), dias: dias(REF, c.fim) }) });
+    if (q === 'seguro_vence' && c.garantia === 'seguro_fianca' && c.apoliceFim && c.apoliceFim >= REF && dias(REF, c.apoliceFim) <= n) out.push({ chave: `seguro:${c.id}:${c.apoliceFim}`, rotulo: `Seguro-fiança ${c.id} · ${nomeP(c.locatarioId)}`, ...base(c, { data: fmtData(c.apoliceFim), dias: dias(REF, c.apoliceFim) }) }); }
+  if (q === 'chamado_aberto') for (const m of lista('chamados')) { if (['encerrado', 'cancelado'].includes(m.status) || !m.aberto) continue; const d = dias(m.aberto, REF); if (d < n) continue; const c = DB.contratos[m.contratoId] || {}, imId = m.imovelId || c.imovelId;
+    out.push({ chave: `cham:${m.id}`, rotulo: `Solicitação "${m.titulo}"`, imovel: desc(im(imId)), codigo: imId || '', locatario: c.locatarioId, proprietario: im(imId).proprietarioId, titulo: m.titulo, dias: d, data: fmtData(m.aberto) }); }
+  if (q === 'imovel_parado') for (const x of lista('imoveis')) { if (!emOferta(x) || !x.publicadoEm) continue; const d = dias(x.publicadoEm, REF); if (d < n) continue;
+    out.push({ chave: `parado:${x.id}:${x.publicadoEm}:${n}`, rotulo: `${x.id} · ${desc(x)}`, imovel: desc(x), codigo: x.id, proprietario: x.proprietarioId, dias: d, valor: x.precoVenda && aVenda(x) && !paraLocacao(x) ? brl(cent(x.precoVenda)) : x.pedido ? brl(cent(x.pedido)) : '' }); }
+  if (q === 'achado_quente') for (const p of lista('prospects')) { if (!p.achado || p.etapa !== 'mapeado') continue; const s = achadoScore(p).s; if (s < n) continue;
+    out.push({ chave: `achado:${p.id}`, rotulo: `Achado ${p.descricao || p.id} · nota ${s}`, imovel: [p.descricao, String(p.bairro || '').split(',')[0]].filter(Boolean).join(', '), codigo: p.id, nota: s, valor: p.preco ? brl(cent(p.preco)) : '' }); }
+  if (q === 'empresa_nova') for (const e of lista('empresas')) { if ((e.status || 'nova') !== 'nova') continue; out.push({ chave: `emp:${e.id}`, rotulo: `${e.nome}${e.cidade ? ' · ' + e.cidade : ''}`, empresa: e.nome, cidade: e.cidade || '', titulo: String(e.resumo || '').slice(0, 160) }); }
+  return out;
+}
+const roTexto = (s, ev, para) => String(s || '').replace(/\{(\w+)\}/g, (m, k) => k === 'nome' ? tratar(nomeP(ev[para || 'locatario'] || ev.locatario || ev.proprietario)) : k === 'quem' ? `equipe ${EMPRESA}` : ev[k] != null ? String(ev[k]) : '').slice(0, 900);
+const RO_ASSUNTO = q => ASSUNTOS[RO_QUANDO[q] ? RO_QUANDO[q][4] : ASSUNTOS.length - 1] || ASSUNTOS[ASSUNTOS.length - 1];
+let RO_RODANDO = false;
+async function roExecutar(r, ev) {
+  const xid = 'RX-' + auHash(r.id + '|' + ev.chave); if ((DB.autoexec || {})[xid]) return false;
+  const depto = (RO_QUANDO[r.quando] || [])[0] || 'Gestão', feitos = [], para = r.para || 'locatario', dest = ev[para]; RO_RODANDO = true;
+  try { for (const [i, a] of (r.entao || []).entries()) { const aid = xid + '-' + i, txt = roTexto(a.texto || a.titulo, ev, para);
+      if (a.t === 'tarefa') { if (!DB.tarefas[aid]) await store.salvar('tarefas', aid, { titulo: txt.slice(0, 240) || r.nome, tipo: 'outro', data: somaDias(REF, Math.max(0, +a.prazo || 0)), status: 'pendente', auto: r.id, depto, ...(ev.codigo && DB.imoveis[ev.codigo] ? { imovelId: ev.codigo } : {}) }); feitos.push('tarefa'); }
+      else if (a.t === 'mensagem') { if (!dest || !DB.pessoas[dest]) { feitos.push('mensagem sem destinatário'); continue; } await aqPedir('AP-' + aid, { tipo: 'mensagem', titulo: `${r.nome} · ${nomeP(dest)}`, conteudo: txt, canal: 'whatsapp', origem: 'Robô ' + r.nome, pedidoPor: 'Robô ' + r.nome, ref: { col: 'pessoas', id: dest, k: aid } }); feitos.push('mensagem para aprovação'); }
+      else if (a.t === 'aviso') { const q = new Date(AGORA()).toISOString(), m = { canal: roCanal(depto), q, autor: 'Robô ' + r.nome, txt: txt || ev.rotulo };
+        if (!(DB.chat || {})[aid]) { DB.chat = { ...(DB.chat || {}), [aid]: { ...m, id: aid } }; if (store.modo === 'nuvem') { try { await store.db.doc('chat/' + aid).set(m); } catch (e) { erroDb(e); } } else store.gravarLocal(); } feitos.push('aviso no chat'); }
+      else if (a.t === 'ticket') { const tid = 'TK-' + aid.slice(3), as = RO_ASSUNTO(r.quando), sev = GRAV_T[a.sev] ? a.sev : 'atencao', ag = AGORA(), q = isoMs(ag);
+        if (!(DB.tickets || {})[tid]) await store.salvar('tickets', tid, { titulo: (txt || ev.rotulo).slice(0, 120), detalhe: `${ev.rotulo}. Aberto pelo robô "${r.nome}".`, setor: as[1], depto: as[1], assunto: as[0], sev, origem: 'manual', abertoPor: 'Robô ' + r.nome, abertoEm: q, prazoEm: isoMs(ag + slaH(sev) * 3600000), status: 'a_fazer', reaberto: 0, sessoes: [], hist: [{ q, txt: `Aberto pelo robô ${r.nome}.` }] }); feitos.push('ticket'); } }
+    await store.salvar('autoexec', xid, { regra: r.id, regraNome: r.nome, leadNome: ev.rotulo, chave: ev.chave, em: new Date(AGORA()).toISOString(), acoes: feitos, depto });
+    await store.salvar('automacoes', r.id, { ...DB.automacoes[r.id], execucoes: (+(DB.automacoes[r.id] || {}).execucoes || 0) + 1, ultimaEm: REF });
+  } finally { RO_RODANDO = false; }
+  return true;
+}
+const roAtivas = () => lista('automacoes').filter(r => r.ativa && RO_QUANDO[r.quando]);
+async function roVarredura() {
+  if (RO_RODANDO || AU_RODANDO || !podeGravar || estado.perfil !== 'equipe' || !ehGestor) return; const rs = roAtivas(); if (!rs.length) return;
+  for (const r of rs) for (const ev of roCasos(r.quando, +r.n || 0).slice(0, 40)) await roExecutar(r, ev);
+}
+setInterval(() => { roVarredura().catch(() => {}); }, 300000);
+setTimeout(() => { roVarredura().catch(() => {}); }, 9000);
+const RO_RECEITAS = [
+  { nome: 'Aluguel 3 dias atrasado: lembrete cordial', quando: 'aluguel_atraso', n: 3, para: 'locatario', entao: [{ t: 'mensagem', texto: 'Olá, {nome}! Tudo bem? Não identificamos ainda o pagamento do aluguel de {mes} ({valor}, vencido em {vencimento}) do imóvel {imovel}. Se já pagou, pode desconsiderar e nos mandar o comprovante. Qualquer dúvida, estamos à disposição. {quem}' }, { t: 'tarefa', titulo: 'Confirmar o pagamento do aluguel de {mes} · {imovel}', prazo: 2 }] },
+  { nome: 'Aluguel 10 dias atrasado: ticket urgente', quando: 'aluguel_atraso', n: 10, entao: [{ t: 'ticket', titulo: 'Aluguel de {mes} com {dias} dias de atraso · {imovel}', sev: 'bloqueio' }, { t: 'aviso', texto: 'Aluguel de {mes} do {imovel} está com {dias} dias de atraso. Acionar a garantia se não houver acordo.' }] },
+  { nome: 'Repasse atrasado: ticket urgente', quando: 'repasse_atrasado', n: 0, entao: [{ t: 'ticket', titulo: 'Repasse de {mes} atrasado · {imovel}', sev: 'bloqueio' }, { t: 'aviso', texto: 'Repasse de {mes} do {imovel} passou do prazo ({vencimento}).' }] },
+  { nome: 'Contrato vence em 60 dias: renovação', quando: 'contrato_vence', n: 60, para: 'proprietario', entao: [{ t: 'tarefa', titulo: 'Renovação: contrato do {imovel} termina em {data}', prazo: 0 }, { t: 'mensagem', texto: 'Olá, {nome}! O contrato de locação do seu imóvel {imovel} termina em {data}. Quer renovar com o mesmo inquilino? Podemos conversar sobre reajuste e condições. {quem}' }] },
+  { nome: 'Seguro-fiança vence em 30 dias', quando: 'seguro_vence', n: 30, para: 'locatario', entao: [{ t: 'tarefa', titulo: 'Renovar o seguro-fiança do {imovel} (vence em {data})', prazo: 0 }, { t: 'mensagem', texto: 'Olá, {nome}! A apólice do seguro-fiança do imóvel {imovel} vence em {data}. Vamos cuidar da renovação; em breve enviamos as condições. {quem}' }] },
+  { nome: 'Solicitação parada 2 dias: ticket e retorno ao inquilino', quando: 'chamado_aberto', n: 2, para: 'locatario', entao: [{ t: 'ticket', titulo: 'Solicitação "{titulo}" aberta há {dias} dias · {imovel}' }, { t: 'mensagem', texto: 'Olá, {nome}! Sobre a sua solicitação "{titulo}": já estamos cuidando e voltamos com uma previsão até amanhã. {quem}' }] },
+  { nome: 'Imóvel 45 dias em oferta: conversar com o proprietário', quando: 'imovel_parado', n: 45, para: 'proprietario', entao: [{ t: 'tarefa', titulo: 'Revisar anúncio e preço do {codigo} ({dias} dias em oferta)', prazo: 1 }, { t: 'mensagem', texto: 'Olá, {nome}! Seu imóvel {imovel} está há {dias} dias em oferta. Preparamos uma análise com o que o mercado está pedindo no bairro e sugestões para acelerar. Podemos conversar esta semana? {quem}' }] },
+  { nome: 'Achado com nota 75 ou mais: ligar hoje', quando: 'achado_quente', n: 75, entao: [{ t: 'tarefa', titulo: 'Captar hoje: {imovel} (nota {nota}, {valor})', prazo: 0 }, { t: 'aviso', texto: 'Achado quente nos portais: {imovel}, nota {nota}. Ligar para o anunciante hoje.' }] },
+  { nome: 'Empresa nova na relocação: falar com o RH', quando: 'empresa_nova', n: 0, entao: [{ t: 'tarefa', titulo: 'Contato com o RH da {empresa} ({cidade})', prazo: 2 }, { t: 'aviso', texto: 'Empresa nova para parceria de relocação: {empresa}, {cidade}. {titulo}' }] }];
+const roResumo = r => { const Q = RO_QUANDO[r.quando] || ['', r.quando, '']; return `<b>Quando</b> ${esc(Q[1].toLowerCase())}${Q[2] ? ` (${+r.n || 0} ${esc(Q[2])})` : ''} · <b>então</b> ${(r.entao || []).map(a => esc((RO_ACOES[a.t] || a.t).toLowerCase().replace(' (vai para aprovação)', '') + (a.t === 'mensagem' ? ' ao ' + (RO_PARA[r.para || 'locatario'] || '').toLowerCase() : ''))).join(', ')} · ${esc(Q[0])}`; };
+function roPainel() {
+  const rs = lista('automacoes').filter(r => RO_QUANDO[r.quando]);
+  return `<section class="panel"><h2>Robôs da operação · ${rs.length}</h2><p class="sub">Para todos os departamentos: aluguel, repasse, contrato, seguro, solicitação, imóvel parado, achados e relocação. Cada caso dispara uma vez só; mensagem ao cliente vai para a Central de aprovações.</p>
+    ${rs.length ? `<div class="list" id="ro-regras">${rs.map(r => { const casos = roCasos(r.quando, +r.n || 0); return `<div class="item"><h3>${esc(r.nome)}</h3><p>${roResumo(r)}</p><p>Hoje: <b>${casos.length}</b> caso(s)${casos.length ? ' · ' + casos.slice(0, 3).map(c => esc(c.rotulo)).join(' · ') : ''} · ${+r.execucoes || 0} execução(ões)</p>
+      ${ehGestor ? `<div class="acts">${bt('au-ligar', r.ativa ? 'Pausar' : 'Ligar', { id: r.id }, r.ativa ? '' : 'elora')}${bt('ro-editar', 'Editar', { id: r.id })}${bt('au-apagar', estado.confirmar === 'au' + r.id ? 'Confirmar: apagar' : 'Apagar', { id: r.id }, 'danger')}</div>` : ''}
+      <div class="side-r">${r.ativa ? pill('ok', 'Ligado') : pill('', 'Pausado')}${pill('', RO_QUANDO[r.quando][0])}</div></div>`; }).join('')}</div>` : vazio('Nenhum robô da operação ainda. Use uma receita abaixo.')}
+    ${ehGestor ? `<div class="acts">${bt('ro-nova', 'Novo robô da operação', {}, 'elora')}</div><h3 style="margin-top:14px">Receitas prontas</h3><div class="list" id="ro-receitas">${RO_RECEITAS.map((r, i) => `<div class="item"><h3>${esc(r.nome)}</h3><p>${roResumo(r)}</p><p class="sub">Hoje seriam ${roCasos(r.quando, r.n).length} caso(s).</p><div class="acts">${bt('ro-receita', 'Usar esta receita', { i })}</div></div>`).join('')}</div>` : ''}</section>`;
+}
+function abrirRobo(id, base) {
+  if (!ehGestor) return; const r = id ? DB.automacoes[id] : (base || { nome: '', quando: 'aluguel_atraso', n: 3, para: 'locatario', entao: [{ t: 'tarefa', titulo: '', prazo: 0 }] });
+  const op = (obj, v, vz) => (vz ? `<option value="">${vz}</option>` : '') + Object.entries(obj).map(([k, t]) => `<option value="${esc(k)}"${k === v ? ' selected' : ''}>${esc(Array.isArray(t) ? t[0] + ' · ' + t[1] : t)}</option>`).join('');
+  const ac = [...(r.entao || []), {}, {}].slice(0, Math.max(3, (r.entao || []).length + 1));
+  abrirDlg(`<h2>${id ? 'Editar robô' : 'Novo robô da operação'}</h2><form id="frm-robo" data-id="${esc(id || '')}"><div class="fgrid">
+    <div class="f w"><label for="ro-nome">Nome *</label><input id="ro-nome" type="text" maxlength="80" required value="${esc(r.nome)}"></div>
+    <div class="f w"><label for="ro-quando">Quando</label><select id="ro-quando">${op(RO_QUANDO, r.quando)}</select></div>
+    <div class="f"><label for="ro-n">Número do gatilho</label><input id="ro-n" type="number" min="0" max="365" value="${+r.n || 0}"><small>Dias de atraso, dias antes do fim, dias em oferta ou nota mínima, conforme o gatilho.</small></div>
+    <div class="f"><label for="ro-para">Mensagem para</label><select id="ro-para">${op(RO_PARA, r.para || 'locatario')}</select></div>
+    <div class="f sec">Então</div>
+    ${ac.map((a, i) => `<div class="f"><label for="ro-a${i}">Ação ${i + 1}</label><select id="ro-a${i}">${op(RO_ACOES, a.t, 'Nenhuma')}</select></div>
+      <div class="f"><label for="ro-v${i}">Texto</label><textarea id="ro-v${i}" rows="2" maxlength="900">${esc(a.texto || a.titulo || '')}</textarea><small>Prazo da tarefa (dias): <input id="ro-p${i}" type="number" min="0" max="30" value="${+a.prazo || 0}" style="width:60px"> · Ticket: <select id="ro-s${i}">${op(Object.fromEntries(Object.entries(GRAV_T).map(([k, v]) => [k, v[1]])), a.sev || 'atencao')}</select></small></div>`).join('')}</div>
+    <p class="sub">No texto: {nome} (de quem recebe), {imovel}, {codigo}, {valor}, {mes}, {vencimento}, {data}, {dias}, {titulo}, {nota}, {empresa}, {cidade} e {quem}. O robô salvo fica pausado até você ligar.</p>
+    <div class="acts" style="margin-top:14px">${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Salvar</button></div></form>`, true);
+}
+function salvarRobo(f) {
+  const id = f.dataset.id || ('AU-RO-' + Date.now().toString(36)), antes = (DB.automacoes || {})[id] || {}, nome = $('ro-nome').value.trim().slice(0, 80), quando = RO_QUANDO[$('ro-quando').value] ? $('ro-quando').value : 'aluguel_atraso';
+  if (!nome) return toast('Dê um nome ao robô.'); const entao = [];
+  for (let i = 0; $('ro-a' + i); i++) { const t = $('ro-a' + i).value, v = $('ro-v' + i).value.trim().slice(0, 900); if (!RO_ACOES[t]) continue;
+    if (t === 'tarefa') entao.push({ t, titulo: v || nome, prazo: Math.max(0, Math.min(30, +$('ro-p' + i).value || 0)) }); else if (t === 'ticket') entao.push({ t, titulo: v || nome, sev: $('ro-s' + i).value }); else entao.push({ t, texto: v || nome }); }
+  if (!entao.length) return toast('Escolha ao menos uma ação.');
+  store.salvar('automacoes', id, { ...antes, nome, quando, n: Math.max(0, Math.min(365, +$('ro-n').value || 0)), para: RO_PARA[$('ro-para').value] ? $('ro-para').value : 'locatario', se: {}, entao, ativa: false, criadaEm: antes.criadaEm || REF, criadaPor: quemSou() });
+  registrar('Gestão', `Robô da operação ${antes.nome ? 'alterado' : 'criado'} (pausado): ${nome}.`); fecharDlg(); toast('Robô salvo e pausado. Revise e ligue quando quiser.');
+}
+
 // ---------- Central de aprovações ----------
 // Tudo o que sai da empresa (mensagem a cliente, publicação) passa por aqui antes. Cada decisão guarda quem decidiu,
 // quando e o texto exato aprovado. O envio continua sendo feito por uma pessoa (o WhatsApp abre com o texto pronto).
@@ -5305,13 +5411,13 @@ async function aqPedir(id, dados) {
 }
 function aqHist(a, t, por, extra = {}) { return { ...a, ...extra, hist: [...(a.hist || []), { em: aqAgora(), t, por }].slice(-30) }; }
 function aqItem(a) {
-  const st = AQ_ST[a.status] || ['', a.status], l = a.ref && a.ref.col === 'leads' ? DB.leads[a.ref.id] : null, p = a.ref && a.ref.col === 'posts' ? DB.posts[a.ref.id] : null;
-  const alvo = l ? `Para ${esc(l.nome)}${l.telefone ? '' : ' (sem telefone)'}` : p ? `${esc(p.canal || 'Rede social')} · ${fmtData(p.data)}` : '';
+  const st = AQ_ST[a.status] || ['', a.status], l = a.ref && a.ref.col === 'leads' ? DB.leads[a.ref.id] : null, p = a.ref && a.ref.col === 'posts' ? DB.posts[a.ref.id] : null, pe = a.ref && a.ref.col === 'pessoas' ? DB.pessoas[a.ref.id] : null;
+  const alvo = l ? `Para ${esc(l.nome)}${l.telefone ? '' : ' (sem telefone)'}` : pe ? `Para ${esc(pe.nome)}${pe.telefone ? '' : ' (sem telefone)'}` : p ? `${esc(p.canal || 'Rede social')} · ${fmtData(p.data)}` : '';
   const dec = a.decisao ? `<p>${a.status === 'recusado' ? 'Recusado' : 'Aprovado'} por <b>${esc(a.decisao.nome)}</b> em ${fmtDataHora(a.decisao.em)}${a.decisao.motivo ? ' · motivo: ' + esc(a.decisao.motivo) : ''}</p>` : '';
   const env = a.envio ? `<p>${a.status === 'descartado' ? 'Descartado' : 'Enviado'} por ${esc(a.envio.por || '—')} em ${fmtDataHora(a.envio.em)} · ${esc(a.envio.modo || '')}</p>` : '';
   return `<div class="item"><h3>${esc(AQ_TIPO[a.tipo] || a.tipo)} · ${esc(a.titulo || '')}</h3><p>${alvo}${a.origem ? ' · origem: ' + esc(a.origem) : ''} · pedido em ${fmtDataHora(a.criadoEm)}</p>
     <div class="memo pre">${esc(a.decisao && a.decisao.texto ? a.decisao.texto : a.conteudo || '')}</div>${dec}${env}
-    <div class="acts">${a.status === 'pendente' && ehGestor ? bt('aq-abrir', 'Revisar e decidir', { id: a.id }, 'elora') : ''}${l ? bt('atendimento', 'Atendimento', { id: l.id }) : ''}${p ? bt('mk-editar', 'Abrir a publicação', { id: p.id }) : ''}</div>
+    <div class="acts">${a.status === 'pendente' && ehGestor ? bt('aq-abrir', 'Revisar e decidir', { id: a.id }, 'elora') : ''}${l ? bt('atendimento', 'Atendimento', { id: l.id }) : ''}${p ? bt('mk-editar', 'Abrir a publicação', { id: p.id }) : ''}${pe && a.status === 'aprovado' ? zapBt(pe.telefone, (a.decisao || {}).texto || a.conteudo, 'Enviar no WhatsApp') + bt('aq-enviado', 'Marcar como enviado', { id: a.id }) : ''}</div>
     <div class="side-r">${pill(st[0], st[1])}</div></div>`;
 }
 function viewAprovacoes() {
@@ -5326,7 +5432,7 @@ function viewAprovacoes() {
 }
 function abrirAprovacao(id) {
   const a = DB.aprovacoes[id]; if (!a || !ehGestor) return; if (a.status !== 'pendente') return toast('Este pedido já foi decidido.');
-  const l = a.ref && a.ref.col === 'leads' ? DB.leads[a.ref.id] : null;
+  const l = a.ref && a.ref.col === 'leads' ? DB.leads[a.ref.id] : a.ref && a.ref.col === 'pessoas' && DB.pessoas[a.ref.id] ? { nome: DB.pessoas[a.ref.id].nome, telefone: DB.pessoas[a.ref.id].telefone } : null;
   abrirDlg(`<h2>${esc(AQ_TIPO[a.tipo] || a.tipo)} · ${esc(a.titulo || '')}</h2>
     <p class="sub">${l ? `Para ${esc(l.nome)}${l.telefone ? '' : ' · este lead não tem telefone: a mensagem não poderá ser enviada pelo WhatsApp'}` : ''}${a.origem ? ' · origem: ' + esc(a.origem) : ''}</p>
     <div class="fgrid"><div class="f w"><label for="aq-txt">Texto que será enviado (pode ajustar antes de aprovar)</label><textarea id="aq-txt" rows="8" maxlength="2000">${esc(a.conteudo || '')}</textarea></div>
@@ -12750,7 +12856,9 @@ Object.assign(ACOES, {
   'ach-msg': d => { const p = DB.prospects[d.id]; if (!p) return; const nc = achadoScore(p).clientes; abrirDlg(`<h2>Mensagem pronta</h2><p class="sub">Para enviar pelo chat do portal ou pelo WhatsApp do anúncio.</p><div class="f"><textarea id="ach-m" rows="8" class="ax-code">${esc(prMsg(p, quemSou()) + (nc ? `\n\nHoje tenho ${nc === 1 ? 'um cliente procurando' : nc + ' clientes procurando'} um imóvel com esse perfil${p.bairro ? ' no ' + String(p.bairro).split(',')[0] : ''}.` : ''))}</textarea></div><div class="acts">${bt('ach-mcop', 'Copiar', {}, '')}${bt('fechar', 'Fechar')}</div>`); },
   'ach-mcop': () => { const t = $('ach-m'); if (!t) return; (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => toast('Mensagem copiada.'), () => { t.select(); toast('Selecionado: use Ctrl+C para copiar.'); }); },
   'ach-fora': d => { const p = DB.prospects[d.id]; if (!p) return; store.salvar('prospects', p.id, { ...p, etapa: 'perdido', perdaEm: REF, obs: ((p.obs || '') + ' Descartado na triagem dos achados.').trim().slice(0, 400) }); toast('Descartado.'); }, 'mapa-f': d => { estado.mapaF = d.f; render(); }, 'mapa-membro': d => abrirMembro(d.id), 'aq-tab': d => { estado.aqTab = d.tab; render(); }, 'aq-abrir': d => abrirAprovacao(d.id), 'aq-aprovar': d => aqDecidir(d.id, true), 'aq-recusar': d => aqDecidir(d.id, false), 'au-nova': () => abrirAutomacao(null), 'au-editar': d => abrirAutomacao(d.id), 'au-receita': d => abrirAutomacao(null, JSON.parse(JSON.stringify(AU_RECEITAS[+d.i] || AU_RECEITAS[0]))),
-  'au-ligar': d => { const r = (DB.automacoes || {})[d.id]; if (!r || !ehGestor) return; store.salvar('automacoes', d.id, { ...r, ativa: !r.ativa }); registrar('Comercial', `Automação ${r.ativa ? 'pausada' : 'ligada'}: ${r.nome}.`); toast(r.ativa ? 'Regra pausada.' : 'Regra ligada.'); if (!r.ativa) setTimeout(() => { auVarredura().catch(() => {}); }, 300); },
+  'au-ligar': d => { const r = (DB.automacoes || {})[d.id]; if (!r || !ehGestor) return; store.salvar('automacoes', d.id, { ...r, ativa: !r.ativa }); registrar('Comercial', `Automação ${r.ativa ? 'pausada' : 'ligada'}: ${r.nome}.`); toast(r.ativa ? 'Regra pausada.' : 'Regra ligada.'); if (!r.ativa) setTimeout(() => { auVarredura().catch(() => {}); roVarredura().catch(() => {}); }, 300); },
+  'ro-nova': () => abrirRobo(), 'ro-editar': d => abrirRobo(d.id), 'ro-receita': d => { const b = RO_RECEITAS[+d.i]; if (b) abrirRobo(null, JSON.parse(JSON.stringify(b))); },
+  'aq-enviado': d => { aqEnviado(d.id, 'WhatsApp aberto pelo sistema com o texto aprovado; enviado pela pessoa').then(() => toast('Marcado como enviado.')); },
   'au-apagar': d => { const r = (DB.automacoes || {})[d.id]; if (!r || !ehGestor) return; if (estado.confirmar !== 'au' + d.id) { estado.confirmar = 'au' + d.id; return render(); } estado.confirmar = null; store.apagar('automacoes', d.id); registrar('Comercial', `Automação apagada: ${r.nome}.`); toast('Regra apagada.'); },
   'gz-tab': d => { estado.gzTab = d.tab; estado.confirmar = null; render(); }, 'gz-cat': d => { estado.gzCat = d.v || ''; render(); },
   'gz-ir': d => girarGz(+d.n || 1), 'gz-pausa': () => { estado.gzPausa = !estado.gzPausa; render(); }, 'gz-sug-ia': () => sugestoesGuerraIA(),
@@ -12782,9 +12890,10 @@ Object.assign(ACOES, {
   'gz-cmd': d => comandoGuerra(d), 'gz-nota': () => { if (ehGestor) abrirNotaElora(); },
 });
 document.addEventListener('submit', e => { const f = e.target; if (f.id !== 'frm-qualif' && f.id !== 'frm-colar') return; e.preventDefault(); e.stopImmediatePropagation(); if (f.id === 'frm-qualif') salvarQualif(f); else lerConversa(f); });
-document.addEventListener('submit', e => { const f = e.target; if (!['frm-fonte', 'frm-auto', 'frm-radar', 'frm-gatilhos'].includes(f.id || '')) return; e.preventDefault(); e.stopImmediatePropagation();
+document.addEventListener('submit', e => { const f = e.target; if (!['frm-fonte', 'frm-auto', 'frm-robo', 'frm-radar', 'frm-gatilhos'].includes(f.id || '')) return; e.preventDefault(); e.stopImmediatePropagation();
   if (f.id === 'frm-fonte') salvarFonte(f);
   else if (f.id === 'frm-auto') salvarAutomacao(f);
+  else if (f.id === 'frm-robo') salvarRobo(f);
   else if (f.id === 'frm-radar') { if (!ehGestor) return; const n = (k, a, b) => Math.max(a, Math.min(b, +$('rd-' + k).value || RADAR_PADRAO[k])); salvarConfig({ radarSla: { novoH: n('novoH', 1, 72), qualificado: n('qualificado', 1, 30), visita: n('visita', 1, 30), proposta: n('proposta', 1, 30) } }); toast('Prazos do radar salvos.'); }
   else if (f.id === 'frm-gatilhos') { if (!ehGestor) return; const gs = gatilhosCfg().map((g, i) => ({ etapa: ['qualificado', 'visita', 'proposta'].includes($('ga-' + i + '-e').value) ? $('ga-' + i + '-e').value : g.etapa, d: Math.max(0, Math.min(60, +$('ga-' + i + '-d').value || 0)), t: $('ga-' + i + '-t').value.trim().slice(0, 60) || g.t, x: $('ga-' + i + '-x').value.trim().slice(0, 600) || g.x })); salvarConfig({ gatilhos: gs }); estado.gaEdit = false; toast('Gatilhos salvos.'); }
 });
