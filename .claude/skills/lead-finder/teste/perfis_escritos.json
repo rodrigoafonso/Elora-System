@@ -1,0 +1,290 @@
+[
+ {
+  "perfil": "carla.mendes.sjc",
+  "rede": "instagram",
+  "link": "https://www.instagram.com/carla.mendes.sjc/",
+  "nome": "Carla Mendes",
+  "bio": "Dentista em São José dos Campos | contato: carla@odonto-carla.test",
+  "link_bio": "",
+  "verificado": false,
+  "seguidores": 820,
+  "posts": [
+   {
+    "url": "https://www.instagram.com/p/C1/",
+    "texto": "Herdei um apartamento e não faço ideia de quanto cobrar de aluguel. Alguém indica imobiliária séria?"
+   }
+  ],
+  "comentarios": [
+   {
+    "url": "https://www.instagram.com/p/T1/",
+    "texto": "Tenho um apê no Aquarius parado há 4 meses e não sei mais o que fazer"
+   }
+  ],
+  "email_publico": null,
+  "descartado": false,
+  "motivo": "",
+  "negocio": "Dentista em São José dos Campos",
+  "dor": {
+   "citacao": "Tenho um apê no Aquarius parado há 4 meses e não sei mais o que fazer",
+   "url": "https://www.instagram.com/p/T1/"
+  },
+  "sonho": {
+   "citacao": "",
+   "url": ""
+  },
+  "objecao": {
+   "citacao": "Alguém indica imobiliária séria?",
+   "url": "https://www.instagram.com/p/C1/"
+  }
+ },
+ {
+  "perfil": "bia.oliveira.arq",
+  "rede": "instagram",
+  "link": "https://www.instagram.com/bia.oliveira.arq/",
+  "nome": "Beatriz Oliveira",
+  "bio": "Arquiteta • projetos residenciais",
+  "link_bio": "http://127.0.0.1:8765/bia",
+  "verificado": false,
+  "seguidores": 2300,
+  "posts": [
+   {
+    "url": "https://www.instagram.com/p/C2/",
+    "texto": "Reformei a casa da minha mãe pra alugar, mas não sei se vale mais a pena alugar ou vender"
+   }
+  ],
+  "comentarios": [
+   {
+    "url": "https://www.instagram.com/p/T2/",
+    "texto": "Queria muito ter uma renda extra com meu imóvel sem ter dor de cabeça com inquilino"
+   }
+  ],
+  "email_publico": null,
+  "descartado": false,
+  "motivo": "",
+  "negocio": "Arquiteta de projetos residenciais",
+  "dor": {
+   "citacao": "não sei se vale mais a pena alugar ou vender",
+   "url": "https://www.instagram.com/p/C2/"
+  },
+  "sonho": {
+   "citacao": "Queria muito ter uma renda extra com meu imóvel sem ter dor de cabeça com inquilino",
+   "url": "https://www.instagram.com/p/T2/"
+  },
+  "objecao": {
+   "citacao": "",
+   "url": ""
+  }
+ },
+ {
+  "perfil": "rafa.tavares",
+  "rede": "instagram",
+  "link": "https://www.instagram.com/rafa.tavares/",
+  "nome": "Rafael Tavares",
+  "bio": "Engenheiro | pai do Theo",
+  "link_bio": "http://127.0.0.1:8765/rafa-links",
+  "verificado": false,
+  "seguidores": 410,
+  "posts": [],
+  "comentarios": [
+   {
+    "url": "https://www.instagram.com/p/T1/",
+    "texto": "já tive inquilino que sumiu sem pagar 3 meses, tenho medo de alugar de novo"
+   }
+  ],
+  "email_publico": null,
+  "descartado": false,
+  "motivo": "",
+  "negocio": "Engenheiro",
+  "dor": {
+   "citacao": "já tive inquilino que sumiu sem pagar 3 meses, tenho medo de alugar de novo",
+   "url": "https://www.instagram.com/p/T1/"
+  },
+  "sonho": {
+   "citacao": "Quero alugar com segurança e receber em dia",
+   "url": "https://www.instagram.com/p/T1/"
+  },
+  "objecao": {
+   "citacao": "",
+   "url": ""
+  }
+ },
+ {
+  "perfil": "imobvaleprime",
+  "rede": "instagram",
+  "link": "https://www.instagram.com/imobvaleprime/",
+  "nome": "Vale Prime Imóveis",
+  "bio": "Imobiliária em SJC. CRECI 00000-J",
+  "link_bio": "http://127.0.0.1:8765/imob",
+  "verificado": false,
+  "seguidores": 15000,
+  "posts": [
+   {
+    "url": "https://www.instagram.com/p/T1/",
+    "texto": "Apartamentos para alugar em SJC, fale com a gente!"
+   }
+  ],
+  "comentarios": [],
+  "email_publico": null,
+  "descartado": true,
+  "motivo": "concorrente: imobiliária na mesma região"
+ },
+ {
+  "perfil": "construtora_gigante",
+  "rede": "instagram",
+  "link": "https://www.instagram.com/construtora_gigante/",
+  "nome": "Construtora Gigante",
+  "bio": "Há 40 anos construindo sonhos",
+  "link_bio": "",
+  "verificado": true,
+  "seguidores": 980000,
+  "posts": [
+   {
+    "url": "https://www.instagram.com/p/T2/",
+    "texto": "Lançamento! Últimas unidades."
+   }
+  ],
+  "comentarios": [],
+  "email_publico": null,
+  "descartado": true,
+  "motivo": "marca grande verificada (construtora)"
+ },
+ {
+  "perfil": "lucas.estudante15",
+  "rede": "instagram",
+  "link": "https://www.instagram.com/lucas.estudante15/",
+  "nome": "Lucas",
+  "bio": "15 anos | 1º ano EM",
+  "link_bio": "",
+  "verificado": false,
+  "seguidores": 120,
+  "posts": [],
+  "comentarios": [
+   {
+    "url": "https://www.instagram.com/p/T2/",
+    "texto": "tenho 15 anos e queria morar sozinho kkk"
+   }
+  ],
+  "email_publico": null,
+  "descartado": true,
+  "motivo": "se declara menor de 18 anos"
+ },
+ {
+  "perfil": "ze_do_sorteio",
+  "rede": "instagram",
+  "link": "https://www.instagram.com/ze_do_sorteio/",
+  "nome": "Sorteios",
+  "bio": "Sorteios todo dia! Sigam!",
+  "link_bio": "",
+  "verificado": false,
+  "seguidores": 50,
+  "posts": [],
+  "comentarios": [
+   {
+    "url": "https://www.instagram.com/p/T1/",
+    "texto": "Sigam @sorteiosbr e ganhem um iPhone!!!"
+   }
+  ],
+  "email_publico": null,
+  "descartado": true,
+  "motivo": "robô/spam de sorteio"
+ },
+ {
+  "perfil": "juliana.f.taubate",
+  "rede": "tiktok",
+  "link": "https://www.tiktok.com/@juliana.f.taubate",
+  "nome": "Juliana",
+  "bio": "Professora em Taubaté",
+  "link_bio": "http://127.0.0.1:8765/ju",
+  "verificado": false,
+  "seguidores": 300,
+  "posts": [],
+  "comentarios": [
+   {
+    "url": "https://www.tiktok.com/@marcosinvestimoveis/video/1",
+    "texto": "Eu queria colocar meu imóvel pra alugar mas morro de medo de pegar inquilino ruim"
+   }
+  ],
+  "email_publico": null,
+  "descartado": false,
+  "motivo": "",
+  "negocio": "Professora em Taubaté",
+  "dor": {
+   "citacao": "morro de medo de pegar inquilino ruim",
+   "url": "https://www.tiktok.com/@marcosinvestimoveis/video/1"
+  },
+  "sonho": {
+   "citacao": "Eu queria colocar meu imóvel pra alugar",
+   "url": "https://www.tiktok.com/@marcosinvestimoveis/video/1"
+  },
+  "objecao": {
+   "citacao": "",
+   "url": ""
+  }
+ },
+ {
+  "perfil": "helena.rocha.adv",
+  "rede": "tiktok",
+  "link": "https://www.tiktok.com/@helena.rocha.adv",
+  "nome": "Helena Rocha",
+  "bio": "Advogada | Direito de família",
+  "link_bio": "http://127.0.0.1:8765/helena",
+  "verificado": false,
+  "seguidores": 1900,
+  "posts": [],
+  "comentarios": [
+   {
+    "url": "https://www.tiktok.com/@marcosinvestimoveis/video/1",
+    "texto": "aluguel de imóvel dá muito trabalho, prefiro deixar o dinheiro aplicado"
+   }
+  ],
+  "email_publico": null,
+  "descartado": false,
+  "motivo": "",
+  "negocio": "Advogada de direito de família",
+  "dor": {
+   "citacao": "aluguel de imóvel dá muito trabalho",
+   "url": "https://www.tiktok.com/@marcosinvestimoveis/video/1"
+  },
+  "sonho": {
+   "citacao": "",
+   "url": ""
+  },
+  "objecao": {
+   "citacao": "prefiro deixar o dinheiro aplicado",
+   "url": "https://www.tiktok.com/@marcosinvestimoveis/video/1"
+  }
+ },
+ {
+  "perfil": "marcosinvestimoveis",
+  "rede": "tiktok",
+  "link": "https://www.tiktok.com/@marcosinvestimoveis",
+  "nome": "Marcos",
+  "bio": "Invisto em imóveis no Vale do Paraíba",
+  "link_bio": "http://127.0.0.1:8765/marcos",
+  "verificado": false,
+  "seguidores": 5400,
+  "posts": [
+   {
+    "url": "https://www.tiktok.com/@marcosinvestimoveis/video/1",
+    "texto": "Comprei meu terceiro apê pra alugar e a administração tá me consumindo, cobrar aluguel atrasado é o pior"
+   }
+  ],
+  "comentarios": [],
+  "email_publico": null,
+  "descartado": false,
+  "motivo": "",
+  "negocio": "Investidor em imóveis no Vale do Paraíba",
+  "dor": {
+   "citacao": "a administração tá me consumindo, cobrar aluguel atrasado é o pior",
+   "url": "https://www.tiktok.com/@marcosinvestimoveis/video/1"
+  },
+  "sonho": {
+   "citacao": "",
+   "url": ""
+  },
+  "objecao": {
+   "citacao": "",
+   "url": ""
+  }
+ }
+]

@@ -17,3 +17,6 @@ backend/.gradle/
 !.vscode/extensions.json
 *.iml
 .DS_Store
+
+# Dados de leads (lead-finder): nunca vão para o GitHub
+leads/
