@@ -11,7 +11,7 @@ const chk = (c, m) => { if (c) ok++; else falhas.push(m); console.log(c ? 'OK ' 
   console.log('menu', menu.join(' | ')); chk(menu.length <= 9, `Menu enxuto (${menu.length} entradas)`);
   chk((await p.locator('.subnav button').allInnerTexts()).join(',') === 'Meu dia,Aprovações,Agenda', 'Hoje com abas Meu dia, Aprovações, Agenda');
   await p.screenshot({ path: S('n1-menu.png') });
-  for (const [v, abas] of [['financeiro', 3], ['mapa', 6], ['central', 5], ['automacoes', 6]]) { await p.evaluate(`ir('${v}')`); await p.waitForTimeout(250); chk(await p.locator('.subnav button').count() === abas, `${v}: ${abas} abas`); }
+  for (const [v, abas] of [['financeiro', 3], ['mapa', 6], ['central', 6], ['automacoes', 6]]) { await p.evaluate(`ir('${v}')`); await p.waitForTimeout(250); chk(await p.locator('.subnav button').count() === abas, `${v}: ${abas} abas`); }
   // Corretor no sistema: 5 entradas
   await p.evaluate(`estado.perfil='corretor'; estado.quem.corretor='caio'; ir('inicio')`); await p.waitForTimeout(300);
   const mc = await p.evaluate(() => [...document.querySelectorAll('#nav > button, #nav .nav-area > button')].map(b => b.textContent.trim())); console.log('corretor', mc.join(' | ')); chk(mc.length <= 6, `Corretor com ${mc.length} entradas`);

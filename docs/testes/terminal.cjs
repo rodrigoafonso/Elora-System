@@ -1,0 +1,27 @@
+const { chromium } = require('/opt/node-tools/node_modules/playwright'); const fs = require('fs');
+const S = f => '/home/claude/testes/shots/' + f; let ok = 0, falhas = [];
+const chk = (c, m) => { if (c) ok++; else falhas.push(m); console.log(c ? 'OK ' : 'FALHA ', m); };
+(async () => { const seed = fs.readFileSync('/home/claude/elora/seed.json', 'utf8');
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 1000 } });
+  await ctx.addInitScript(s => { if (!localStorage.getItem('elora-partner-os-v1')) localStorage.setItem('elora-partner-os-v1', s); document.addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = '[hidden]{display:none!important}'; document.head.appendChild(st); }); }, seed);
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto('file:///home/claude/elora/elora-partner-os.html', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(3000);
+  await p.evaluate(`souDono = true; ir('terminal')`); await p.waitForTimeout(1500);
+  chk(await p.evaluate('estado.view') === 'terminal', 'Dono abre o Terminal Elora');
+  chk(await p.locator('.subnav button', { hasText: 'Terminal Elora' }).count() === 1, 'Aba Terminal Elora em Análises, ao lado da Sala de guerra');
+  chk(await p.locator('.tm-p').count() >= 10, 'Painéis do terminal (' + await p.locator('.tm-p').count() + ')');
+  const big = await p.locator('.tm-big').innerText(); console.log('receita', big); chk(/R\$/.test(big), 'Receita do mês calculada');
+  const px = await p.evaluate(() => { const c = document.getElementById('tm-esfera'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; }); chk(px > 1000, 'Esfera de conexões desenhada');
+  const a1 = await p.evaluate('TM_ANG'); await p.waitForTimeout(600); const a2 = await p.evaluate('TM_ANG'); chk(a2 > a1, 'Esfera girando');
+  chk(await p.locator('.tm-feed > div').count() > 3, 'Feed de operações ao vivo');
+  console.log('fita:', (await p.locator('.tm-fita').innerText()).slice(0, 260).replace(/\n/g, ' '));
+  await p.screenshot({ path: S('tm1.png'), fullPage: true });
+  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(500); chk(await p.evaluate('document.documentElement.scrollWidth') <= 390, 'Celular sem rolagem lateral'); await p.screenshot({ path: S('tm2-mobile.png') });
+  await p.setViewportSize({ width: 1440, height: 1000 });
+  // Pedro (gestor) não vê
+  await p.evaluate(`souDono = false; localStorage.setItem('elora-pref-gestor', 'pedro'); prefGravar && prefGravar('gestor', 'pedro'); ir('central')`); await p.waitForTimeout(400);
+  console.log('gestor', await p.evaluate('(gestorAtual()||{}).nome'));
+  await p.evaluate(`ir('terminal')`); await p.waitForTimeout(400); chk(await p.evaluate('estado.view') !== 'terminal' || (await p.locator('.tm').count()) === 0, 'Gestor não abre o terminal');
+  chk(await p.locator('.subnav button', { hasText: 'Terminal' }).count() === 0, 'Gestor não vê a aba');
+  chk(!errs.length, 'Sem erros: ' + errs.join(' / '));
+  console.log(`\n${ok} ok, ${falhas.length} falha(s)`); await b.close(); })();

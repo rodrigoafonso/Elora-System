@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 71). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 72). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -481,6 +481,29 @@ button.ax-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inhe
 .mt-ops b{grid-row:span 2;font:700 17px/1 var(--ui);color:var(--ok);text-align:center} .mt-ops span{font-size:12.5px;font-weight:600} .mt-ops small{font-size:11.5px;color:var(--muted)}
 .ach-nota{font-size:11px;color:var(--muted)} .ach-nota b{font:700 22px/1 var(--ui);color:var(--ink)} .ach-nota.a b{color:var(--bad)} .ach-nota.b b{color:var(--gold)}
 .ach-tel{flex-wrap:wrap}.ach-tel .inp{flex:1 1 170px;min-width:150px}
+
+/* Terminal Elora: sempre escuro, como uma mesa de operações */
+.tm{--tb:#05080a;--tp:#0b1114;--tl:#17232b;--tg:#3ddc84;--tr:#ff5c5c;--ta:#f5b942;--tc:#4fc3f7;--tk:#ff6fb1;--tt:#c9d4dc;--tm:#6b7c88;background:var(--tb);color:var(--tt);font:500 12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border-radius:12px;padding:12px;display:grid;gap:10px;margin-inline:calc(-1 * clamp(0px,1vw,12px))}
+.tm-top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--tl);padding:2px 4px 8px}.tm-top b{font:400 20px/1 var(--display);letter-spacing:.25em;color:#CBB79C}.tm-top span{color:var(--tm);letter-spacing:.14em;font-size:11px}.tm-top em{margin-left:auto;font-style:normal;color:var(--tg)}
+.tm-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tg);box-shadow:0 0 8px var(--tg);animation:tm-pis 1.2s infinite}@keyframes tm-pis{50%{opacity:.25}}
+.tm-fita{overflow:hidden;border:1px solid var(--tl);border-radius:6px;background:#070c0f;white-space:nowrap}.tm-fita>div{display:inline-flex;gap:28px;padding:6px 0;animation:tm-fita 55s linear infinite}.tm-fita span{color:var(--tt)}.tm-fita b{color:var(--tm);font-weight:600;margin-right:4px}@keyframes tm-fita{to{transform:translateX(-50%)}}
+.tm i.up{color:var(--tg);font-style:normal}.tm i.dn{color:var(--tr);font-style:normal}.tm .gr{color:var(--tg)}.tm .rd{color:var(--tr)}.tm .am{color:var(--ta)}.tm .cy{color:var(--tc)}.tm .pk{color:var(--tk)}.tm .mu{color:var(--tm)}
+.tm-g{display:grid;gap:10px}.tm-g3{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}
+.tm-p{background:var(--tp);border:1px solid var(--tl);border-radius:8px;padding:10px 12px;min-width:0;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.tm-p h3{margin:0;font:600 10.5px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--tm)}.tm-p small{color:var(--tm);font-size:11px}
+.tm-big{font:700 30px/1.1 ui-monospace,Menlo,monospace;color:var(--tg);letter-spacing:-.02em}.tm-big i{font-size:14px}
+.tm-sp{width:100%;height:64px;display:block}.tm-cx{width:100%;height:auto;display:block}.tm-cx .g{stroke:var(--tl)}.tm-cx text{fill:var(--tm);font:10px ui-monospace,Menlo,monospace}
+.tm-esf canvas{width:100%;height:auto;max-height:300px;display:block}.tm-leg{display:flex;gap:12px;flex-wrap:wrap;font-size:11px}
+.tm-t{width:100%;border-collapse:collapse;min-width:0;font-size:11.5px}.tm-t th{color:var(--tm);font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-align:left;padding:0 6px 4px 0;text-transform:none}.tm-t td{color:var(--tt);padding:3px 6px 3px 0;border-top:1px solid var(--tl);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}.tm-t td:first-child{min-width:0}
+.tm-bar{display:grid;grid-template-columns:96px minmax(0,1fr) 34px 38px;gap:8px;align-items:center}.tm-bar span{color:var(--tm);font-size:10.5px}.tm-bar i{height:10px;background:linear-gradient(90deg,var(--tc),var(--tg));border-radius:2px;display:block}.tm-bar b{text-align:right}.tm-bar em{font-style:normal;color:var(--ta);font-size:10.5px}
+.tm-risk{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,auto);gap:8px;padding:5px 0;border-top:1px solid var(--tl);color:var(--tm)}.tm-risk b{text-align:right;color:var(--tg)}.tm-risk em{font-style:normal;font-size:11px}.tm-risk.on{color:var(--tt)}.tm-risk.on b{color:var(--tr)}
+.tm-feed{display:grid;max-height:330px;overflow:hidden}.tm-feed>div{display:grid;grid-template-columns:40px 66px minmax(0,1fr) auto;gap:8px;padding:3px 0;border-top:1px solid var(--tl);white-space:nowrap}.tm-feed time{color:var(--tm)}.tm-feed b{font-weight:700;font-size:10.5px}.tm-feed span{overflow:hidden;text-overflow:ellipsis}.tm-feed em{font-style:normal;color:var(--tm)}
+.tm-feed>div:first-child{animation:tm-novo 2s ease-out}@keyframes tm-novo{from{background:#3ddc8433}}
+.tm-hist{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;height:90px;align-items:end}.tm-hist>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}.tm-hist i{display:block;width:70%;background:var(--tc);border-radius:2px 2px 0 0;min-height:2px}.tm-hist span{color:var(--tm);font-size:10px}
+.tm-bots{display:flex;flex-wrap:wrap;gap:8px}.tm-bots button{display:grid;grid-template-columns:30px auto;grid-template-rows:auto auto;column-gap:6px;align-items:center;text-align:left;background:#0e171c;border:1px solid var(--tl);border-radius:8px;padding:5px 9px;color:var(--tt);font:inherit;cursor:pointer}.tm-bots button.off{opacity:.45}.tm-bots .masc{grid-row:span 2;width:30px;height:31px}.tm-bots b{font-size:11px}.tm-bots small{color:var(--tm);font-size:10px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:1180px){.tm-g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tm-esf{grid-column:1/-1}}
+@media (max-width:700px){.tm-g3{grid-template-columns:minmax(0,1fr)}.tm-big{font-size:24px}.tm-feed>div{grid-template-columns:36px 58px minmax(0,1fr)}.tm-feed em{display:none}}
+@media (prefers-reduced-motion:reduce){.tm-fita>div,.tm-live{animation:none}}
 /* Mensagens do app (estilo WhatsApp) */
 .ax-tabs button{position:relative} .ax-nb{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#25D366;color:#fff;font:700 10.5px/18px var(--ui)}
 .wz{display:flex;flex-direction:column;min-height:calc(100dvh - 190px)}
@@ -3415,7 +3438,7 @@ const VIEWS = {
     ['#', 'Dinheiro'], ['locacao', 'Contratos de locação'], ['financeiro', 'Financeiro'], ['posvenda', 'Elora Casa+'],
     ['#', 'Marketing'], ['marketing', 'Marketing'], ['campanhas', 'Campanhas'], ['paginas', 'Páginas de bairro'], ['relocacao', 'Parcerias de relocação'],
     ['#', 'Empresa'], ['mapa', 'Mapa da empresa'], ['reunioes', 'Reuniões'], ['tickets', 'Tickets e Kanban'], ['rede', 'Corretores'], ['rodizio', 'Rodízio e funil'], ['ideias', 'Projeto Boa Ideia'],
-    ['#', 'Análises'], ['central', 'Dashboard'], ['desempenho', 'Comercial'], ['resultados', 'Resultados e OKRs'], ['inteligencia', 'Inteligência'], ['guerra', 'Sala de guerra'],
+    ['#', 'Análises'], ['central', 'Dashboard'], ['desempenho', 'Comercial'], ['resultados', 'Resultados e OKRs'], ['inteligencia', 'Inteligência'], ['guerra', 'Sala de guerra'], ['terminal', 'Terminal Elora'],
     ['#', 'Configurações'], ['automacoes', 'Robôs'], ['fontes', 'Fontes de captação'], ['integracoes', 'Integrações'], ['juridico', 'Empresa e jurídico'], ['acessos', 'Acessos'], ['dados', 'Dados']],
   corretor: [['#', 'Hoje'], ['inicio', 'Início'], ['agenda-c', 'Agenda'], ['flows-c', 'Mensagens do dia'], ['radar-c', 'Radar'], ['chat-c', 'Chat da equipe'],
     ['#', 'Clientes'], ['crm-c', 'Funil'], ['leads-c', 'Meus leads'], ['compradores-c', 'Compradores'],
@@ -3428,7 +3451,7 @@ const VIEWS = {
 // Telas irmãs: uma entrada no menu e abas no alto da tela.
 const GRUPOS_TELA = [['Hoje', ['meudia', 'aprovacoes', 'agenda']], ['Clientes', ['comercial', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'prospeccao']],
   ['Dinheiro', ['locacao', 'financeiro', 'posvenda']], ['Marketing', ['marketing', 'campanhas', 'paginas', 'relocacao']], ['Empresa', ['mapa', 'reunioes', 'tickets', 'rede', 'rodizio', 'ideias']],
-  ['Análises', ['central', 'desempenho', 'resultados', 'inteligencia', 'guerra']], ['Configurações', ['automacoes', 'fontes', 'integracoes', 'juridico', 'acessos', 'dados']],
+  ['Análises', ['central', 'desempenho', 'resultados', 'inteligencia', 'guerra', 'terminal']], ['Configurações', ['automacoes', 'fontes', 'integracoes', 'juridico', 'acessos', 'dados']],
   ['Hoje', ['inicio', 'agenda-c', 'flows-c', 'radar-c']], ['Clientes', ['crm-c', 'leads-c', 'compradores-c']], ['Imóveis', ['imoveis-c', 'capt-c', 'prosp-c']],
   ['Meus ganhos', ['carteira', 'extrato', 'poschaves-c']], ['Elora', ['treino-c', 'ideias-c', 'ia']]];
 const grupoDe = v => GRUPOS_TELA.find(g => g[1].includes(v)) || null;
@@ -5972,6 +5995,103 @@ document.addEventListener('submit', e => { const f = e.target; if (!f || !f.id) 
   if (f.id === 'frm-em') { e.preventDefault(); salvarEmpresaRel(f); }
   if (f.id === 'frm-pg') { e.preventDefault(); const cod = ($('pg-cod').value || '').trim(), fid = $('pg-fonte').value, b = f.dataset.b, foco = $('pg-neg').value;
     entregar(`elora-${semAcento(b).replace(/[^a-z0-9]+/g, '-')}.html`, paginaBairro(b, foco, cod)); registrar('Comercial', `Página do bairro ${b} gerada${fid && DB.fontes[fid] ? ' para a fonte ' + DB.fontes[fid].nome : ''}.`); fecharDlg(); } });
+// ---------- Terminal Elora (Sala de guerra, só o dono): a operação inteira numa tela de mesa de operações ----------
+let TM_ANG = 0, TM_RAF = null;
+const tmBRL = c => brl(c).replace(/,\d{2}$/, ''), tmPct = (a, b) => b ? Math.round((a - b) / Math.abs(b) * 100) : null;
+const tmDelta = (a, b) => { const p = tmPct(a, b); return p == null ? '' : `<i class="${p >= 0 ? 'up' : 'dn'}">${p >= 0 ? '▲' : '▼'} ${Math.abs(p)}%</i>`; };
+function tmDados() {
+  const fl = fluxo(11, 0), mes = fl[fl.length - 1] || {}, ant = fl[fl.length - 2] || {}, rec = x => (x.real || x.prev || {}).entC || 0, sai = x => (x.real || x.prev || {}).saiC || 0;
+  const cs = lista('contratos'), at = cs.filter(c => c.status === 'ativo' && c.inicio <= REF), carteira = at.reduce((s, c) => s + cent(+aluguelEm(c, mesRef()) || 0), 0);
+  const ls = linhas(), atraso = ls.filter(l => l.status === 'atraso'), atrasoC = atraso.reduce((s, l) => { const c = lista('contratos').find(x => x.imovelId === l.cod && vigente(x, l.comp)); return s + cent(+(c ? aluguelEm(c, l.comp) : 0) || 0); }, 0);
+  const ims = lista('imoveis'), locIm = ims.filter(im => paraLocacao(im)), vagos = locIm.filter(im => emOferta(im) && !at.some(c => c.imovelId === im.id));
+  const leads = lista('leads'), abertos = leads.filter(l => PROB[l.etapa]), hoje = leads.filter(l => l.criadoEm === REF).length, d90 = somaDias(REF, -90), l90 = leads.filter(l => (l.criadoEm || '') >= d90);
+  const resp = leads.filter(l => l.criadoQ && l.respostaEm).map(l => (tMs2(l.respostaEm) - tMs2(l.criadoQ)) / 36e5).filter(h => h >= 0).sort((a, b) => a - b);
+  const etapas = ['novo', 'qualificado', 'visita', 'proposta', 'contrato'], funil = etapas.map(e => [e, leads.filter(l => l.etapa === e).length]);
+  const vencem = at.filter(c => c.fim && c.fim > REF && c.fim <= somaDias(REF, 60)).length, tkEst = lista('tickets').filter(t => t.status !== 'feito' && t.prazoEm && tMs2(t.prazoEm) < Date.now()).length;
+  const apPar = aqPendentes().filter(a => Date.now() - tMs2(a.criadoEm) > 864e5).length, repVenc = ls.filter(l => l.recebidoEm && !l.repasseEm && l.repasseAte && l.repasseAte < REF).length;
+  return { fl, rec: rec(mes), recPrev: (mes.prev || {}).entC || 0, recAnt: rec(ant), sai: sai(mes), serie: fl.map((x, i) => i === fl.length - 1 ? Math.max(rec(x), (x.prev || {}).entC || 0) : rec(x)), saida: fl.map(sai), carteira, contratos: at.length, atraso: atraso.length, atrasoC, vagos: vagos.length, locIm: locIm.length,
+    abertos: abertos.length, hoje, conv90: l90.length ? Math.round(l90.filter(l => l.etapa === 'contrato').length / l90.length * 100) : 0, resp, funil, vencem, tkEst, apPar, repVenc,
+    oferta: ims.filter(im => emOferta(im)), pend: aqPendentes().length, achados: lista('prospects').filter(p => p.achado && p.etapa === 'mapeado').length, parceiras: lista('empresas').filter(e => e.status === 'parceira').length };
+}
+function tmSpark(vs, w = 280, h = 64, cor = '#3ddc84') {
+  if (!vs.length) return ''; const mx = Math.max(1, ...vs), mn = Math.min(0, ...vs), x = i => (i / Math.max(1, vs.length - 1)) * w, y = v => h - 4 - ((v - mn) / (mx - mn || 1)) * (h - 8);
+  const pts = vs.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" class="tm-sp" preserveAspectRatio="none"><polyline points="0,${h} ${pts} ${w},${h}" fill="${cor}22" stroke="none"/><polyline points="${pts}" fill="none" stroke="${cor}" stroke-width="1.6"/><circle cx="${x(vs.length - 1)}" cy="${y(vs[vs.length - 1])}" r="3" fill="${cor}"/></svg>`;
+}
+function tmFeed() {
+  const ev = [];
+  for (const l of lista('leads')) if (l.criadoQ) ev.push({ q: l.criadoQ, tag: 'LEAD IN', cls: 'cy', txt: `${l.nome.split(' ')[0]} · ${l.tipo || ''} · ${l.canal || ''}`, v: l.valorMax ? tmBRL(cent(l.valorMax)) : '' });
+  for (const a of lista('aprovacoes')) ev.push({ q: (a.decisao || {}).em || a.criadoEm, tag: a.status === 'recusado' ? 'REJECT' : a.status === 'pendente' ? 'PENDING' : 'APPROVE', cls: a.status === 'recusado' ? 'rd' : a.status === 'pendente' ? 'am' : 'gr', txt: a.titulo, v: (a.decisao || {}).nome || '' });
+  for (const x of lista('autoexec')) ev.push({ q: x.em, tag: 'BOT', cls: 'am', txt: `${x.leadNome || ''} · ${(x.acoes || []).join(', ')}`.slice(0, 60), v: '' });
+  for (const c of lista('contratos')) if (c.inicio) ev.push({ q: c.inicio + 'T09:00:00', tag: 'FILL', cls: 'gr', txt: `Contrato ${c.imovelId}`, v: tmBRL(cent(+c.aluguel || 0)) + '/m' });
+  for (const im of lista('imoveis')) if (im.venda && im.venda.em) ev.push({ q: im.venda.em + 'T10:00:00', tag: 'SOLD', cls: 'gr', txt: `Venda ${im.id}`, v: tmBRL(cent(+im.venda.valor || 0)) });
+  for (const p of lista('prospects')) if (p.achado && p.achadoEm) ev.push({ q: p.achadoEm, tag: 'SCAN', cls: 'cy', txt: `${p.portal || 'Portal'} · ${(p.bairro || '').split(',')[0]}`, v: p.preco ? tmBRL(cent(p.preco)) : '' });
+  for (const x of (DB.log || []).slice(0, 40)) ev.push({ q: x.q, tag: 'LOG', cls: 'mu', txt: x.txt.slice(0, 70), v: x.quem || '' });
+  return ev.filter(e => tMs2(e.q)).sort((a, b) => tMs2(b.q) - tMs2(a.q)).slice(0, 22);
+}
+function viewTerminal() {
+  if (!souDono) return cab('Terminal Elora', 'Área exclusiva do dono.', '') + vazio('Sem acesso.');
+  const d = tmDados(), agora = new Date().toLocaleTimeString('pt-BR'), mx = Math.max(1, ...d.funil.map(x => x[1])), feed = tmFeed();
+  const med = d.resp.length ? d.resp[Math.floor(d.resp.length / 2)] : null, p90 = d.resp.length ? d.resp[Math.floor(d.resp.length * .9)] : null;
+  const fita = [['CARTEIRA/MÊS', tmBRL(d.carteira), ''], ['RECEITA MÊS', `${tmBRL(d.rec)} / ${tmBRL(d.recPrev)}`, ''], ['MÊS ANTERIOR', tmBRL(d.recAnt), ''], ['CONTRATOS', d.contratos, ''], ['LEADS ABERTOS', d.abertos, ''], ['NOVOS HOJE', d.hoje, ''], ['CONV 90D', d.conv90 + '%', ''],
+    ['INADIMPL', `${d.atraso} · ${tmBRL(d.atrasoC)}`, d.atraso ? '<i class="dn">●</i>' : '<i class="up">●</i>'], ['VACÂNCIA', d.locIm ? Math.round(d.vagos / d.locIm * 100) + '%' : '—', ''], ['1º CONTATO', med != null ? fmtHoras(med) : '—', ''], ['APROVAÇÕES', d.pend, ''], ['ACHADOS', d.achados, ''], ['PARCEIRAS', d.parceiras, '']];
+  const fitaH = fita.map(([k, v, x]) => `<span><b>${k}</b> ${v} ${x}</span>`).join('');
+  const bairros = (() => { const m = {}; for (const im of d.oferta) { const b = String(bairro(im) || '').split(',')[0] || '—'; const o = m[b] = m[b] || { n: 0, l: [], v: [], dias: [] }; o.n++; if (+im.pedido > 0 && paraLocacao(im)) o.l.push(+im.pedido); if (+im.precoVenda > 0) o.v.push(+im.precoVenda); if (im.publicadoEm) o.dias.push(dias(im.publicadoEm, REF)); }
+    const md = a => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
+    return Object.entries(m).map(([b, o]) => ({ b, n: o.n, l: md(o.l), v: md(o.v), dias: md(o.dias) })).sort((a, c) => c.n - a.n).slice(0, 9); })();
+  const opp = (() => { try { return mapaOportunidades('loc').slice(0, 6); } catch (e) { return []; } })();
+  const ach = lista('prospects').filter(p => p.achado && p.etapa === 'mapeado').map(p => ({ p, s: achadoScore(p).s })).sort((a, b) => b.s - a.s).slice(0, 6);
+  const mesa = lista('corretores').map(k => { const ls = lista('leads').filter(l => l.corretorId === k.id); return { k, ab: ls.filter(l => PROB[l.etapa]).length, ct: lista('contratos').filter(c => (DB.imoveis[c.imovelId] || {}).corretorId === k.id && c.inicio >= somaDias(REF, -365)).length, atr: radarLista(k.id).length }; }).sort((a, b) => b.ct - a.ct || b.ab - a.ab);
+  const hist = (() => { const bk = [[1, '<1h'], [4, '1-4h'], [24, '4-24h'], [72, '1-3d'], [1e9, '>3d']], c = bk.map(() => 0); d.resp.forEach(h => { c[bk.findIndex(b => h < b[0])]++; }); const m = Math.max(1, ...c); return bk.map((b, i) => `<div><i style="height:${Math.round(c[i] / m * 100)}%"></i><b>${c[i]}</b><span>${b[1]}</span></div>`).join(''); })();
+  const meses = d.fl.map(x => String(x.comp).slice(5)), cxW = 520, cxH = 150, cxMx = Math.max(1, ...d.serie, ...d.saida), cy = v => cxH - 14 - v / cxMx * (cxH - 28), cxX = i => 30 + i * ((cxW - 40) / Math.max(1, d.serie.length - 1));
+  const linha = (vs, cor) => `<polyline points="${vs.map((v, i) => `${cxX(i).toFixed(1)},${cy(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${cor}" stroke-width="1.8"/>`;
+  const caixa = `<svg viewBox="0 0 ${cxW} ${cxH}" class="tm-cx">${[0, .5, 1].map(f => `<line x1="30" x2="${cxW - 10}" y1="${cy(cxMx * f)}" y2="${cy(cxMx * f)}" class="g"/><text x="0" y="${cy(cxMx * f) + 3}">${f ? Math.round(cxMx * f / 100000) + 'k' : '0'}</text>`).join('')}${linha(d.saida, '#ff5c5c')}${linha(d.serie, '#3ddc84')}${meses.map((m, i) => i % 2 ? '' : `<text x="${cxX(i) - 6}" y="${cxH - 2}">${m}</text>`).join('')}</svg>`;
+  const robos = mapaMembros().filter(m => m.tipo === 'robo');
+  setTimeout(() => { try { tmEsfera(); } catch (e) {} }, 0);
+  return `<div class="tm" id="tm"><div class="tm-top"><b>ELORA</b><span>TERMINAL · SALA DE GUERRA</span><em><i class="tm-live"></i> AO VIVO · ${agora}</em></div>
+  <div class="tm-fita"><div>${fitaH}${fitaH}</div></div>
+  <div class="tm-g tm-g3">
+    <section class="tm-p"><h3>RECEITA DO MÊS · ${esc(String(mesRef()))}</h3><div class="tm-big">${tmBRL(d.rec)}</div><small>realizado de <b class="cy">${tmBRL(d.recPrev)}</b> previsto (${d.recPrev ? Math.round(d.rec / d.recPrev * 100) : 0}%) · mês anterior ${tmBRL(d.recAnt)}</small><small>saídas ${tmBRL(d.sai)} · resultado <b class="${d.rec - d.sai >= 0 ? 'gr' : 'rd'}">${tmBRL(d.rec - d.sai)}</b></small>${tmSpark(d.serie)}<small>últimos 12 meses · carteira ${tmBRL(d.carteira)}/mês em ${d.contratos} contrato(s)</small></section>
+    <section class="tm-p tm-esf"><h3>REDE ELORA · CONEXÕES</h3><canvas id="tm-esfera" width="420" height="300" aria-label="Rede de leads, imóveis, contratos e corretores"></canvas><div class="tm-leg"><span class="cy">● leads</span><span class="gr">● imóveis</span><span class="am">● contratos</span><span class="pk">● corretores</span><span style="color:#b39ddb">● proprietários e inquilinos</span><span class="mu">● achados</span></div></section>
+    <section class="tm-p"><h3>LIVRO DE OFERTA · BAIRROS</h3><table class="tm-t"><tr><th>BAIRRO</th><th>N</th><th>ALUGUEL</th><th>VENDA</th><th>DIAS</th></tr>${bairros.map(o => `<tr><td>${esc(o.b.slice(0, 18))}</td><td>${o.n}</td><td class="gr">${o.l ? tmBRL(cent(o.l)) : '—'}</td><td class="cy">${o.v ? tmBRL(cent(o.v)) : '—'}</td><td class="${o.dias > 60 ? 'rd' : o.dias > 30 ? 'am' : ''}">${o.dias != null ? o.dias : '—'}</td></tr>`).join('') || '<tr><td colspan="5">sem oferta</td></tr>'}</table></section></div>
+  <div class="tm-g tm-g3">
+    <section class="tm-p"><h3>FUNIL AO VIVO</h3>${d.funil.map(([e, n], i) => `<div class="tm-bar"><span>${e.toUpperCase()}</span><i style="width:${Math.max(2, n / mx * 100)}%"></i><b>${n}</b><em>${i && d.funil[i - 1][1] ? Math.round(n / d.funil[i - 1][1] * 100) + '%' : ''}</em></div>`).join('')}<small>conversão 90 dias: <b class="gr">${d.conv90}%</b> · abertos ${d.abertos} · novos hoje ${d.hoje}</small></section>
+    <section class="tm-p"><h3>FLUXO DE CAIXA · 12M <span class="gr">entradas</span> <span class="rd">saídas</span></h3>${caixa}</section>
+    <section class="tm-p"><h3>RISCO</h3>${[['Aluguéis em atraso', d.atraso, tmBRL(d.atrasoC)], ['Repasses vencidos', d.repVenc, ''], ['Contratos vencendo em 60 dias', d.vencem, ''], ['Imóveis vagos para locação', d.vagos, d.locIm ? Math.round(d.vagos / d.locIm * 100) + '% da carteira' : ''], ['Tickets com prazo estourado', d.tkEst, ''], ['Aprovações paradas há +24h', d.apPar, '']].map(([t, n, x]) => `<div class="tm-risk ${n ? 'on' : ''}"><span>${t}</span><b>${n}</b><em>${x}</em></div>`).join('')}</section></div>
+  <div class="tm-g tm-g3">
+    <section class="tm-p"><h3>OPERAÇÕES AO VIVO</h3><div class="tm-feed">${feed.map(e => `<div><time>${fmtDataHora(e.q).slice(-5)}</time><b class="${e.cls}">${e.tag}</b><span>${esc(e.txt)}</span><em>${esc(e.v)}</em></div>`).join('') || '<div><span>sem eventos</span></div>'}</div></section>
+    <section class="tm-p"><h3>EDGE · ONDE CAPTAR</h3><table class="tm-t"><tr><th>BAIRRO / TIPO</th><th>PLACAR</th><th>AÇÃO</th></tr>${opp.map(o => `<tr><td>${esc(String(o.bairro || o.nome || o.kb || '').slice(0, 16))} · ${esc(String(o.tipologia || ''))}</td><td class="${(o.placar || o.score || 0) >= 70 ? 'gr' : (o.placar || o.score || 0) >= 50 ? 'am' : ''}">${Math.round(o.placar || o.score || 0)}</td><td>${esc(String(o.acao || ''))}</td></tr>`).join('') || '<tr><td colspan="3">base pequena</td></tr>'}</table>
+      <h3 style="margin-top:10px">ACHADOS DOS PORTAIS · TOP NOTA</h3><table class="tm-t">${ach.map(({ p, s }) => `<tr><td>${esc(String(p.bairro || '').split(',')[0].slice(0, 16))}</td><td>${esc((p.descricao || '').slice(0, 22))}</td><td class="${s >= 75 ? 'rd' : s >= 55 ? 'am' : ''}">${s}</td><td class="cy">${p.preco ? tmBRL(cent(p.preco)) : '—'}</td></tr>`).join('') || '<tr><td>nenhum</td></tr>'}</table></section>
+    <section class="tm-p"><h3>MESA · CORRETORES</h3><table class="tm-t"><tr><th>CORRETOR</th><th>ABERTOS</th><th>CONTR 12M</th><th>ATRASO</th></tr>${mesa.map(x => `<tr><td>${esc(x.k.nome.slice(0, 18))}</td><td>${x.ab}</td><td class="gr">${x.ct}</td><td class="${x.atr ? 'rd' : ''}">${x.atr}</td></tr>`).join('')}</table>
+      <h3 style="margin-top:10px">TEMPO ATÉ O 1º CONTATO · mediana ${med != null ? fmtHoras(med) : '—'} · p90 ${p90 != null ? fmtHoras(p90) : '—'}</h3><div class="tm-hist">${hist}</div></section></div>
+  <section class="tm-p"><h3>AGENTES · ${robos.filter(m => !m.parado).length}/${robos.length} ATIVOS</h3><div class="tm-bots">${robos.map(m => `<button type="button" data-act="mapa-membro" data-id="${esc(m.id)}" class="${m.parado ? 'off' : ''}">${mascote(m.id, !m.parado)}<b>${esc((OF_APELIDO[m.id] || m.nome).slice(0, 14))}</b><small>${esc(String(m.status || '').slice(0, 40))}</small></button>`).join('')}</div></section></div>`;
+}
+// Esfera 3D: cada ponto é um lead, imóvel, contrato ou corretor; as linhas ligam quem se relaciona.
+function tmEsfera() {
+  const cv = $('tm-esfera'); if (!cv) return; const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, R = Math.min(W, H) * .42;
+  const nos = [], idx = {}, add = (k, cor) => { if (idx[k] != null) return idx[k]; idx[k] = nos.length; nos.push({ cor }); return idx[k]; };
+  for (const k of lista('corretores')) add('k' + k.id, '#ff6fb1'); for (const im of lista('imoveis')) add('i' + im.id, '#3ddc84'); for (const c of lista('contratos')) add('c' + c.id, '#f5b942'); for (const l of lista('leads').slice(0, 400)) add('l' + l.id, '#4fc3f7'); for (const pe of lista('pessoas').slice(0, 300)) add('p' + pe.id, '#b39ddb'); for (const pr of lista('prospects').slice(0, 300)) add('r' + pr.id, '#9aa7b0');
+  const ar = [], liga = (a, b) => { if (idx[a] != null && idx[b] != null) ar.push([idx[a], idx[b]]); };
+  for (const l of lista('leads').slice(0, 400)) { liga('l' + l.id, 'k' + l.corretorId); if (l.imovelId) liga('l' + l.id, 'i' + l.imovelId); }
+  for (const c of lista('contratos')) { liga('c' + c.id, 'i' + c.imovelId); liga('c' + c.id, 'p' + c.locatarioId); } for (const im of lista('imoveis')) { liga('i' + im.id, 'k' + im.corretorId); liga('i' + im.id, 'p' + im.proprietarioId); } for (const pr of lista('prospects').slice(0, 300)) if (pr.resp) liga('r' + pr.id, 'k' + pr.resp);
+  const n = nos.length || 1, ga = Math.PI * (3 - Math.sqrt(5)); nos.forEach((o, i) => { const y = 1 - (i / Math.max(1, n - 1)) * 2, r = Math.sqrt(1 - y * y), t = ga * i; o.x = Math.cos(t) * r; o.y = y; o.z = Math.sin(t) * r; });
+  const reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (TM_RAF) cancelAnimationFrame(TM_RAF);
+  const quadro = () => { if (!cv.isConnected) { TM_RAF = null; return; } TM_ANG += reduz ? 0 : 0.0035; const ca = Math.cos(TM_ANG), sa = Math.sin(TM_ANG), cb = Math.cos(.35), sb = Math.sin(.35);
+    const p = nos.map(o => { const x = o.x * ca - o.z * sa, z0 = o.x * sa + o.z * ca, y = o.y * cb - z0 * sb, z = o.y * sb + z0 * cb; return { X: W / 2 + x * R, Y: H / 2 + y * R, z }; });
+    ctx.clearRect(0, 0, W, H); ctx.lineWidth = .5; ctx.strokeStyle = 'rgba(79,195,247,.10)';
+    const pr3 = (x, y, z) => { const X = x * ca - z * sa, Z0 = x * sa + z * ca, Y = y * cb - Z0 * sb; return [W / 2 + X * R, H / 2 + Y * R]; };
+    for (let la = -60; la <= 60; la += 30) { const y = Math.sin(la * Math.PI / 180), r = Math.cos(la * Math.PI / 180); ctx.beginPath(); for (let k = 0; k <= 48; k++) { const t = k / 48 * 6.283, q = pr3(Math.cos(t) * r, y, Math.sin(t) * r); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke(); }
+    for (let lo = 0; lo < 180; lo += 30) { const t0 = lo * Math.PI / 180; ctx.beginPath(); for (let k = 0; k <= 48; k++) { const f = k / 48 * 6.283, q = pr3(Math.cos(f) * Math.cos(t0), Math.sin(f), Math.cos(f) * Math.sin(t0)); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke(); }
+    ctx.lineWidth = .6;
+    for (const [a, b] of ar) { const za = (p[a].z + p[b].z) / 2; ctx.strokeStyle = `rgba(120,200,255,${(0.06 + (za + 1) * .12).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(p[a].X, p[a].Y); ctx.lineTo(p[b].X, p[b].Y); ctx.stroke(); }
+    nos.forEach((o, i) => { const q = p[i]; ctx.globalAlpha = .35 + (q.z + 1) * .32; ctx.fillStyle = o.cor; ctx.beginPath(); ctx.arc(q.X, q.Y, 1.2 + (q.z + 1) * 1.1, 0, 6.283); ctx.fill(); }); ctx.globalAlpha = 1;
+    ctx.fillStyle = '#c9d4dc'; ctx.font = '600 11px ui-monospace,Menlo,monospace'; ctx.fillText(`${nos.length} nós · ${ar.length} conexões`, 10, H - 10);
+    if (!reduz) TM_RAF = requestAnimationFrame(quadro); };
+  quadro();
+}
+setInterval(() => { try { if (estado.view === 'terminal' && !document.querySelector('dialog[open]')) render(); } catch (e) {} }, 15000);
+
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
 const chatNome = () => estado.perfil === 'corretor' && DB.corretores[eu()] ? DB.corretores[eu()].nome : (prefLer('chatNome') || '');
@@ -11113,7 +11233,7 @@ for (const p of BV_PERFIS) { const ini = AX_VIEWS[p].inicio, mais = AX_VIEWS[p].
   AX_VIEWS[p].inicio = feed => { const h = ini(feed), i = h.indexOf('</section>'); return i < 0 ? bvEntrada() + h : h.slice(0, i + 10) + bvEntrada() + h.slice(i + 10); };
   AX_VIEWS[p].mais = feed => mais(feed).replace('<div class="ax-lista">', `<div class="ax-lista"><button type="button" data-act="app-aba" data-aba="buscar">${ic('busca', 22, 'i')}<b>Buscar imóveis</b><small>Por voz ou por escrito, para comprar ou alugar</small>${ic('seta', 18, 's')}</button>`); }
 
-const RENDER = { paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': viewLeadsCorretor, 'crm-c': viewCrmCorretor, 'imoveis-c': viewImoveisCorretor, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
+const RENDER = { terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': viewLeadsCorretor, 'crm-c': viewCrmCorretor, 'imoveis-c': viewImoveisCorretor, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
   agenda: () => viewAgenda(false), 'agenda-c': () => viewAgenda(true), ideias: () => viewIdeias(false), 'ideias-c': () => viewIdeias(true), inicio: viewInicio, carteira: viewCarteira, extrato: viewExtrato, ia: () => cab('Elora AI', 'Lê a sua carteira, o extrato e as pendências.') + painelIA('corretor'), proprietario: viewProprietario, inquilino: viewInquilino };
 // ---------- Elora Casa+: a venda ou a locação abre uma jornada de serviços ----------
 // O cliente escolhe profissionais parceiros no app; a Elora recebe uma comissão do parceiro quando o serviço é feito
@@ -11669,7 +11789,7 @@ const itensMenu = p => { const xs = VIEWS[p].filter(x => (x[0] !== 'guerra' && x
 // Sem login no sistema, o acesso é por pessoa escolhida neste navegador. O dono da página vê tudo sempre. A trava definitiva depende do login no servidor.
 const PASTAS_EQ = (() => { const o = {}; let g = 'base'; for (const [v, t] of VIEWS.equipe) { if (v === '#') { g = slugPasta(t); if (g === 'hoje') g = 'base'; continue; } (o[g] = o[g] || []).push(v); } return o; })();
 // Telas só do dono (antiga pasta Diretoria), em qualquer área do menu.
-const DONO_SO = ['guerra', 'inteligencia', 'juridico', 'acessos'];
+const DONO_SO = ['guerra', 'terminal', 'inteligencia', 'juridico', 'acessos'];
 // Acessos gravados com as pastas antigas continuam valendo (cada pasta antiga vira as áreas novas onde as telas dela estão).
 const PASTAS_ANTIGAS = { comercial: ['clientes', 'marketing', 'equipe', 'analises', 'imoveis'], gestao: ['equipe', 'analises'], tecnologia: ['configuracoes'], diretoria: [] };
 const normPastas = ps => [...new Set((ps || []).flatMap(k => PASTAS_ANTIGAS[k] || [k]))];
