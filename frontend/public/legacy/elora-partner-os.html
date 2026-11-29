@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 79). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 80). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -488,6 +488,13 @@ button.ax-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inhe
 .tm-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tg);box-shadow:0 0 8px var(--tg);animation:tm-pis 1.2s infinite}@keyframes tm-pis{50%{opacity:.25}}
 .tm-fita{overflow:hidden;border:1px solid var(--tl);border-radius:6px;background:#070c0f;white-space:nowrap}.tm-fita>div{display:inline-flex;gap:28px;padding:6px 0;animation:tm-fita 55s linear infinite}.tm-fita span{color:var(--tt)}.tm-fita b{color:var(--tm);font-weight:600;margin-right:4px}@keyframes tm-fita{to{transform:translateX(-50%)}}
 .tm i.up{color:var(--tg);font-style:normal}.tm i.dn{color:var(--tr);font-style:normal}.tm .gr{color:var(--tg)}.tm .rd{color:var(--tr)}.tm .am{color:var(--ta)}.tm .cy{color:var(--tc)}.tm .pk{color:var(--tk)}.tm .mu{color:var(--tm)}
+.tm-gc{grid-template-columns:minmax(0,2.6fr) minmax(0,1fr)}.tm-g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tc-wrap{position:relative}.tm-esf .tc-wrap canvas{max-height:none}.tc-wrap canvas{width:100%;height:auto;aspect-ratio:1100/660;display:block;cursor:grab;touch-action:none;border-radius:4px}.tc-wrap canvas:active{cursor:grabbing}
+.tc-tip{position:absolute;max-width:260px;background:rgba(7,9,12,.92);border:1px solid #2a3a48;color:#cfe6ff;font:600 10.5px ui-monospace,Menlo,monospace;padding:5px 7px;pointer-events:none;white-space:normal}
+.tc-legs{display:grid;gap:6px}.tc-dep{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:2px 8px;align-items:center;background:transparent;border:1px solid #1d2731;color:inherit;font:inherit;text-align:left;padding:7px 8px;cursor:pointer;border-radius:3px}
+.tc-dep i{width:8px;height:8px;border-radius:50%;background:var(--c)}.tc-dep b{color:var(--c);font-size:11px;letter-spacing:.06em}.tc-dep span{font-weight:700}.tc-dep em{grid-column:2/-1;font-style:normal;font-size:10.5px;opacity:.7}.tc-dep.on{border-color:var(--c);background:rgba(255,255,255,.04)}
+@media (max-width:1180px){.tm-gc{grid-template-columns:minmax(0,1fr)}.tc-legs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.tm-g2{grid-template-columns:minmax(0,1fr)}}
 .tm-g{display:grid;gap:10px}.tm-g3{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}
 .tm-p{background:var(--tp);border:1px solid var(--tl);border-radius:8px;padding:10px 12px;min-width:0;display:flex;flex-direction:column;gap:6px;overflow:hidden}
 .tm-p h3{margin:0;font:600 10.5px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--tm)}.tm-p small{color:var(--tm);font-size:11px}
@@ -6172,9 +6179,10 @@ function viewTerminal() {
   setTimeout(() => { try { tmEsfera(); } catch (e) {} }, 0);
   return `<div class="tm" id="tm"><div class="tm-top"><b>ELORA</b><span>TERMINAL · SALA DE GUERRA</span><em><i class="tm-live"></i> AO VIVO · ${agora}</em></div>
   <div class="tm-fita"><div>${fitaH}${fitaH}</div></div>
-  <div class="tm-g tm-g3">
+  <div class="tm-g tm-gc"><section class="tm-p tm-esf"><h3>NÚCLEO ELORA · CASCA NEURAL <span class="mu">a empresa inteira · arraste para girar · role para aproximar</span></h3><div class="tc-wrap"><canvas id="tm-esfera" width="1100" height="660" aria-label="A empresa inteira em 3D: cada fio é um registro, agrupado por departamento"></canvas><div id="tm-tip" class="tc-tip" hidden></div></div></section>
+    <section class="tm-p"><h3>DEPARTAMENTOS · AO VIVO</h3><div class="tc-legs" id="tc-legs">${tcLegenda()}</div><small>Clique num departamento para isolar os fios dele. Espícula = mexeu nos últimos 7 dias; ponto branco correndo = mexeu hoje; fio vermelho = último evento.</small></section></div>
+  <div class="tm-g tm-g2">
     <section class="tm-p"><h3>RECEITA DO MÊS · ${esc(String(mesRef()))}</h3><div class="tm-big">${tmBRL(d.rec)}</div><small>realizado de <b class="cy">${tmBRL(d.recPrev)}</b> previsto (${d.recPrev ? Math.round(d.rec / d.recPrev * 100) : 0}%) · mês anterior ${tmBRL(d.recAnt)}</small><small>saídas ${tmBRL(d.sai)} · resultado <b class="${d.rec - d.sai >= 0 ? 'gr' : 'rd'}">${tmBRL(d.rec - d.sai)}</b></small>${tmSpark(d.serie)}<small>últimos 12 meses · carteira ${tmBRL(d.carteira)}/mês em ${d.contratos} contrato(s)</small></section>
-    <section class="tm-p tm-esf"><h3>REDE ELORA · CONEXÕES</h3><canvas id="tm-esfera" width="420" height="300" aria-label="Rede de leads, imóveis, contratos e corretores"></canvas><div class="tm-leg"><span class="cy">● leads</span><span class="gr">● imóveis</span><span class="am">● contratos</span><span class="pk">● corretores</span><span style="color:#b39ddb">● proprietários e inquilinos</span><span class="mu">● achados</span></div></section>
     <section class="tm-p"><h3>LIVRO DE OFERTA · BAIRROS</h3><table class="tm-t"><tr><th>BAIRRO</th><th>N</th><th>ESTOQUE</th><th>ALUGUEL</th><th>VENDA</th><th>DIAS</th></tr>${bairros.map(o => { const ab = absorcaoBairro(o.b); return `<tr><td>${esc(o.b.slice(0, 18))}</td><td>${o.n}</td><td class="${ab && ab.meses != null ? (ab.meses < 3 ? 'gr' : ab.meses <= 6 ? 'am' : 'rd') : 'mu'}" title="${esc(ab ? ab.cond : '')}">${ab && ab.meses != null ? String(ab.meses).replace('.', ',') + 'm' : '—'}</td><td class="gr">${o.l ? tmBRL(cent(o.l)) : '—'}</td><td class="cy">${o.v ? tmBRL(cent(o.v)) : '—'}</td><td class="${o.dias > 60 ? 'rd' : o.dias > 30 ? 'am' : ''}">${o.dias != null ? o.dias : '—'}</td></tr>`; }).join('') || '<tr><td colspan="6">sem oferta</td></tr>'}</table></section></div>
   <div class="tm-g tm-g3">
     <section class="tm-p"><h3>FUNIL AO VIVO</h3>${d.funil.map(([e, n], i) => `<div class="tm-bar"><span>${e.toUpperCase()}</span><i style="width:${Math.max(2, n / mx * 100)}%"></i><b>${n}</b><em>${i && d.funil[i - 1][1] ? Math.round(n / d.funil[i - 1][1] * 100) + '%' : ''}</em></div>`).join('')}<small>conversão 90 dias: <b class="gr">${d.conv90}%</b> · abertos ${d.abertos} · novos hoje ${d.hoje}</small></section>
@@ -6189,28 +6197,102 @@ function viewTerminal() {
   <section class="tm-p"><h3>AGENTES · ${robos.filter(m => !m.parado).length}/${robos.length} ATIVOS</h3><div class="tm-bots">${robos.map(m => `<button type="button" data-act="mapa-membro" data-id="${esc(m.id)}" class="${m.parado ? 'off' : ''}">${mascote(m.id, !m.parado)}<b>${esc((OF_APELIDO[m.id] || m.nome).slice(0, 14))}</b><small>${esc(String(m.status || '').slice(0, 40))}</small></button>`).join('')}</div></section></div>`;
 }
 // Esfera 3D: cada ponto é um lead, imóvel, contrato ou corretor; as linhas ligam quem se relaciona.
+// ---------- Núcleo Elora · casca neural: a empresa inteira em 3D ----------
+// Cada registro da empresa é um fio de um toro (casca) que passa pelo centro. Os fios ficam agrupados por departamento,
+// as conexões entre registros (lead ↔ imóvel ↔ contrato ↔ pessoa) cruzam a casca, o que mexeu nos últimos 7 dias solta
+// uma espícula para fora e o último evento acende em vermelho. Arrasta para girar, roda do mouse para aproximar.
+const TC_DEPS = [['Comercial', '#4fc3f7'], ['Imóveis', '#3ddc84'], ['Locação', '#f5b942'], ['Financeiro', '#ffd166'], ['Pós-venda', '#ff8a65'], ['Marketing', '#ff6fb1'], ['Gestão', '#b39ddb'], ['Pessoas', '#9fb3c8']];
+let TC = { rotX: -1.12, zoom: 1, drag: null, dep: null, hover: null, cache: null, cacheEm: 0 };
+function tcDados() {
+  if (TC.cache && Date.now() - TC.cacheEm < 15000) return TC.cache;
+  const rs = [], idx = {}, add = (dep, k, rot, data, link) => { if (rs.length >= 1800 || idx[k] != null) return; idx[k] = rs.length; rs.push({ dep, k, rot: String(rot || '').slice(0, 70), data: String(data || '').slice(0, 10), link }); };
+  const ab = l => PROB[l.etapa], d7 = somaDias(REF, -7);
+  lista('leads').sort((a, b) => ab(b) - ab(a)).slice(0, 500).forEach(l => add(0, 'l' + l.id, `Lead · ${l.nome} · ${(ETAPAS[l.etapa] || l.etapa || '').toLowerCase()}`, l.contatoEm || l.criadoEm));
+  lista('imoveis').forEach(im => add(1, 'i' + im.id, `Imóvel ${im.id} · ${im.descricao || ''}`, im.publicadoEm));
+  lista('prospects').slice(0, 250).forEach(p => add(1, 'r' + p.id, `${p.achado ? 'Achado' : 'Captação'} · ${p.descricao || p.id}`, String(p.achadoEm || p.criadoEm || '').slice(0, 10)));
+  lista('contratos').forEach(c => add(2, 'c' + c.id, `Contrato ${c.id} · ${nomeP(c.locatarioId)}`, c.inicio));
+  try { linhas([mesRef()]).forEach(x => add(3, 'f' + x.cod + x.comp, `Aluguel ${fmtMes(x.comp)} · ${x.cod} · ${x.status === 'atraso' ? 'em atraso' : x.recebidoEm ? 'recebido' : 'a vencer'}`, x.recebidoEm || x.venc)); } catch (e) {}
+  lista('lancamentos').slice(0, 120).forEach(x => add(3, 'n' + x.id, `Lançamento · ${x.descricao || x.titulo || x.id}`, x.data));
+  lista('chamados').forEach(m => add(4, 'h' + m.id, `Solicitação · ${m.titulo || m.id}`, m.aberto));
+  lista('servicos').forEach(s => add(4, 's' + s.id, `Casa+ · ${s.descricao || s.cat || s.id}`, String((s.hist || [])[0] && s.hist[0].em || '').slice(0, 10)));
+  lista('posts').forEach(p => add(5, 'o' + p.id, `Post · ${p.tema || p.id}`, p.data)); lista('campanhas').forEach(c => add(5, 'g' + c.id, `Campanha · ${c.titulo || c.id}`, c.inicio)); lista('empresas').forEach(e => add(5, 'e' + e.id, `Relocação · ${e.nome}`, e.em));
+  lista('tickets').filter(t => t.status !== 'feito').slice(0, 150).forEach(t => add(6, 't' + t.id, `Ticket · ${t.titulo}`, String(t.abertoEm || '').slice(0, 10))); lista('aprovacoes').slice(0, 150).forEach(a => add(6, 'a' + a.id, `Aprovação · ${a.titulo}`, String(a.criadoEm || '').slice(0, 10))); lista('tarefas').filter(t => t.status === 'pendente').slice(0, 150).forEach(t => add(6, 'k' + t.id, `Tarefa · ${t.titulo}`, t.data));
+  lista('corretores').forEach(k => add(7, 'q' + k.id, `Corretor · ${k.nome}`, '')); lista('pessoas').slice(0, 300).forEach(p => add(7, 'p' + p.id, `Pessoa · ${p.nome}`, ''));
+  const ar = [], liga = (a, b) => { if (ar.length < 1600 && idx[a] != null && idx[b] != null) ar.push([idx[a], idx[b]]); };
+  lista('leads').forEach(l => { liga('l' + l.id, 'i' + l.imovelId); liga('l' + l.id, 'q' + l.corretorId); });
+  lista('contratos').forEach(c => { liga('c' + c.id, 'i' + c.imovelId); liga('c' + c.id, 'p' + c.locatarioId); liga('f' + c.imovelId + mesRef(), 'c' + c.id); });
+  lista('imoveis').forEach(im => { liga('i' + im.id, 'p' + im.proprietarioId); liga('i' + im.id, 'q' + im.corretorId); });
+  lista('chamados').forEach(m => liga('h' + m.id, 'c' + m.contratoId)); lista('aprovacoes').forEach(a => a.ref && liga('a' + a.id, (a.ref.col === 'leads' ? 'l' : a.ref.col === 'posts' ? 'o' : 'p') + a.ref.id));
+  lista('prospects').forEach(p => p.resp && liga('r' + p.id, 'q' + p.resp));
+  // Setores do toro: cada departamento ocupa um arco proporcional ao número de registros (mínimo 4% para aparecer).
+  const cont = TC_DEPS.map((_, i) => rs.filter(r => r.dep === i).length), tot = cont.reduce((a, b) => a + b, 0) || 1, larg = cont.map(c => Math.max(.04, c / tot)), sl = larg.reduce((a, b) => a + b, 0);
+  let a0 = 0; const setor = larg.map(w => { const s = [a0, a0 + w / sl * 6.2832]; a0 = s[1]; return s; }), visto = TC_DEPS.map(() => 0);
+  let sd = 7; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+  const grau = rs.map(() => 0); for (const [a, b] of ar) { grau[a]++; grau[b]++; } rs.forEach((r, i) => { r.feixe = 1 + Math.min(4, grau[i]); });
+  for (const r of rs) { const [s0, s1] = setor[r.dep], i = visto[r.dep]++, n = cont[r.dep] || 1; r.phi = s0 + (s1 - s0) * ((i + .5) / n) * .92 + (s1 - s0) * .04; r.tw = (rnd() - .5) * .9; r.j = rnd(); r.rec = !!(r.data && r.data >= d7); r.hoje = r.data === REF; }
+  let ui = -1; rs.forEach((r, i) => { if (r.data && r.data <= REF && (ui < 0 || r.data > rs[ui].data)) ui = i; }); const ultimo = { i: ui };
+  TC.cache = { rs, ar, cont, setor, ultimo }; TC.cacheEm = Date.now(); return TC.cache;
+}
+// Ponto do fio i no parâmetro u (0..1 vai do lado de fora, entra pelo centro e volta).
+function tcPonto(r, u) {
+  const th = u * 6.2832, R = .52, rr = .5 + r.j * .07, ph = r.phi + r.tw * Math.sin(th) * .55;
+  const ca = Math.cos(th), sa = Math.sin(th), rad = R + rr * ca;
+  return [rad * Math.cos(ph), rr * sa * .9, rad * Math.sin(ph)];
+}
 function tmEsfera() {
-  const cv = $('tm-esfera'); if (!cv) return; const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, R = Math.min(W, H) * .42;
-  const nos = [], idx = {}, add = (k, cor) => { if (idx[k] != null) return idx[k]; idx[k] = nos.length; nos.push({ cor }); return idx[k]; };
-  for (const k of lista('corretores')) add('k' + k.id, '#ff6fb1'); for (const im of lista('imoveis')) add('i' + im.id, '#3ddc84'); for (const c of lista('contratos')) add('c' + c.id, '#f5b942'); for (const l of lista('leads').slice(0, 400)) add('l' + l.id, '#4fc3f7'); for (const pe of lista('pessoas').slice(0, 300)) add('p' + pe.id, '#b39ddb'); for (const pr of lista('prospects').slice(0, 300)) add('r' + pr.id, '#9aa7b0');
-  const ar = [], liga = (a, b) => { if (idx[a] != null && idx[b] != null) ar.push([idx[a], idx[b]]); };
-  for (const l of lista('leads').slice(0, 400)) { liga('l' + l.id, 'k' + l.corretorId); if (l.imovelId) liga('l' + l.id, 'i' + l.imovelId); }
-  for (const c of lista('contratos')) { liga('c' + c.id, 'i' + c.imovelId); liga('c' + c.id, 'p' + c.locatarioId); } for (const im of lista('imoveis')) { liga('i' + im.id, 'k' + im.corretorId); liga('i' + im.id, 'p' + im.proprietarioId); } for (const pr of lista('prospects').slice(0, 300)) if (pr.resp) liga('r' + pr.id, 'k' + pr.resp);
-  const n = nos.length || 1, ga = Math.PI * (3 - Math.sqrt(5)); nos.forEach((o, i) => { const y = 1 - (i / Math.max(1, n - 1)) * 2, r = Math.sqrt(1 - y * y), t = ga * i; o.x = Math.cos(t) * r; o.y = y; o.z = Math.sin(t) * r; });
-  const reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = $('tm-esfera'); if (!cv) return; const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, D = tcDados(), N = 22;
+  const geo = D.rs.map(r => Array.from({ length: N + 1 }, (_, k) => tcPonto(r, k / N)));
+  // feixe: fios irmãos levemente deslocados (mais conexões, fio mais grosso); malha: a casca vazia ao fundo
+  const irm = D.rs.map((r, i) => Array.from({ length: r.feixe - 1 }, (_, m) => { const q = { ...r, phi: r.phi + (m + 1) * .012 * (m % 2 ? -1 : 1), j: (r.j + .13 * (m + 1)) % 1, tw: r.tw * (1 - .15 * (m + 1)) }; return Array.from({ length: N + 1 }, (_, k) => tcPonto(q, k / N)); }));
+  const malha = Array.from({ length: 520 }, (_, m) => { const q = { phi: m / 520 * 6.2832, j: (m * .618) % 1, tw: Math.sin(m * 1.7) * .5 }; return Array.from({ length: N + 1 }, (_, k) => tcPonto(q, k / N)); });
+  const reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, tip = $('tm-tip');
+  if (!cv.dataset.ok) { cv.dataset.ok = 1;
+    cv.addEventListener('pointerdown', e => { TC.drag = { x: e.clientX, y: e.clientY, a: TM_ANG, b: TC.rotX }; try { cv.setPointerCapture(e.pointerId); } catch (er) {} });
+    cv.addEventListener('pointermove', e => { const rc = cv.getBoundingClientRect(), sx = W / rc.width; if (TC.drag) { TM_ANG = TC.drag.a + (e.clientX - TC.drag.x) * .008; TC.rotX = Math.max(-1.4, Math.min(1.4, TC.drag.b + (e.clientY - TC.drag.y) * .006)); } TC.mouse = [(e.clientX - rc.left) * sx, (e.clientY - rc.top) * sx]; });
+    cv.addEventListener('pointerup', () => { TC.drag = null; }); cv.addEventListener('pointerleave', () => { TC.drag = null; TC.mouse = null; });
+    cv.addEventListener('wheel', e => { e.preventDefault(); TC.zoom = Math.max(.6, Math.min(2.4, TC.zoom * (e.deltaY > 0 ? .92 : 1.08))); }, { passive: false }); }
   if (TM_RAF) cancelAnimationFrame(TM_RAF);
-  const quadro = () => { if (!cv.isConnected) { TM_RAF = null; return; } TM_ANG += reduz ? 0 : 0.0035; const ca = Math.cos(TM_ANG), sa = Math.sin(TM_ANG), cb = Math.cos(.35), sb = Math.sin(.35);
-    const p = nos.map(o => { const x = o.x * ca - o.z * sa, z0 = o.x * sa + o.z * ca, y = o.y * cb - z0 * sb, z = o.y * sb + z0 * cb; return { X: W / 2 + x * R, Y: H / 2 + y * R, z }; });
-    ctx.clearRect(0, 0, W, H); ctx.lineWidth = .5; ctx.strokeStyle = 'rgba(79,195,247,.10)';
-    const pr3 = (x, y, z) => { const X = x * ca - z * sa, Z0 = x * sa + z * ca, Y = y * cb - Z0 * sb; return [W / 2 + X * R, H / 2 + Y * R]; };
-    for (let la = -60; la <= 60; la += 30) { const y = Math.sin(la * Math.PI / 180), r = Math.cos(la * Math.PI / 180); ctx.beginPath(); for (let k = 0; k <= 48; k++) { const t = k / 48 * 6.283, q = pr3(Math.cos(t) * r, y, Math.sin(t) * r); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke(); }
-    for (let lo = 0; lo < 180; lo += 30) { const t0 = lo * Math.PI / 180; ctx.beginPath(); for (let k = 0; k <= 48; k++) { const f = k / 48 * 6.283, q = pr3(Math.cos(f) * Math.cos(t0), Math.sin(f), Math.cos(f) * Math.sin(t0)); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke(); }
-    ctx.lineWidth = .6;
-    for (const [a, b] of ar) { const za = (p[a].z + p[b].z) / 2; ctx.strokeStyle = `rgba(120,200,255,${(0.06 + (za + 1) * .12).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(p[a].X, p[a].Y); ctx.lineTo(p[b].X, p[b].Y); ctx.stroke(); }
-    nos.forEach((o, i) => { const q = p[i]; ctx.globalAlpha = .35 + (q.z + 1) * .32; ctx.fillStyle = o.cor; ctx.beginPath(); ctx.arc(q.X, q.Y, 1.2 + (q.z + 1) * 1.1, 0, 6.283); ctx.fill(); }); ctx.globalAlpha = 1;
-    ctx.fillStyle = '#c9d4dc'; ctx.font = '600 11px ui-monospace,Menlo,monospace'; ctx.fillText(`${nos.length} nós · ${ar.length} conexões`, 10, H - 10);
-    if (!reduz) TM_RAF = requestAnimationFrame(quadro); };
-  quadro();
+  let t0 = performance.now();
+  const quadro = now => {
+    if (!cv.isConnected) { TM_RAF = null; return; } const dt = Math.min(50, (now || t0) - t0); t0 = now || t0;
+    if (!reduz && !TC.drag) TM_ANG += dt * .00012;
+    const bal = TC.drag || reduz ? 0 : Math.sin((now || 0) / 5200) * .06, S = Math.min(W, H) * .46 * TC.zoom, ca = Math.cos(TM_ANG), sa = Math.sin(TM_ANG), cb = Math.cos(TC.rotX + bal), sb = Math.sin(TC.rotX + bal), cx = W * .5, cy = H * .52;
+    const pj = p => { const x = p[0] * ca - p[2] * sa, z0 = p[0] * sa + p[2] * ca, y = p[1] * cb - z0 * sb, z = p[1] * sb + z0 * cb, f = 1 / (1.9 - z * .55); return [cx + x * S * f * 1.6, cy + y * S * f * 1.6, z]; };
+    ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#07090c'; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = .55;
+    const proj = geo.map(g => g.map(pj)), sel = TC.dep, ult = D.ultimo && D.ultimo.i >= 0 ? D.ultimo.i : -1;
+    ctx.strokeStyle = '#7fb8e6'; ctx.globalAlpha = .045; ctx.beginPath(); for (const g of malha) { let q = pj(g[0]); ctx.moveTo(q[0], q[1]); for (let k = 1; k <= N; k++) { q = pj(g[k]); ctx.lineTo(q[0], q[1]); } } ctx.stroke();
+    // fios da casca: um traço por departamento e por recência (menos chamadas de desenho)
+    TC_DEPS.forEach(([, cor], dep) => { const apaga = sel != null && sel !== dep; for (const rec of [false, true]) { ctx.strokeStyle = cor; ctx.globalAlpha = apaga ? .025 : rec ? .30 : .13; ctx.beginPath();
+      D.rs.forEach((r, i) => { if (r.dep !== dep || r.rec !== rec) return; const P = proj[i]; ctx.moveTo(P[0][0], P[0][1]); for (let k = 1; k <= N; k++) ctx.lineTo(P[k][0], P[k][1]); for (const g of irm[i]) { let q = pj(g[0]); ctx.moveTo(q[0], q[1]); for (let k = 1; k <= N; k++) { q = pj(g[k]); ctx.lineTo(q[0], q[1]); } } });
+      ctx.stroke(); } });
+    const c0 = pj([0, 0, 0]);
+    D.rs.forEach((r, i) => { if (!r.rec || (sel != null && sel !== r.dep)) return; const o = proj[i][0], dx = o[0] - c0[0], dy = o[1] - c0[1], m = Math.hypot(dx, dy) || 1, L = (r.hoje ? 26 : 14) * TC.zoom, cor = TC_DEPS[r.dep][1];
+      ctx.strokeStyle = cor; ctx.globalAlpha = r.hoje ? .9 : .55; ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(o[0] + dx / m * L, o[1] + dy / m * L); ctx.stroke(); ctx.fillStyle = cor; ctx.fillRect(o[0] + dx / m * L - 1, o[1] + dy / m * L - 1, 2, 2); });
+    // conexões entre registros: curvas que atravessam a casca
+    ctx.lineWidth = .5; ctx.strokeStyle = '#9fdcff';
+    ctx.globalAlpha = .11; ctx.beginPath(); for (const [a, b] of D.ar) { if (sel != null && D.rs[a].dep !== sel && D.rs[b].dep !== sel) continue; const p = proj[a][0], q = proj[b][0]; ctx.moveTo(p[0], p[1]); ctx.quadraticCurveTo(c0[0], c0[1], q[0], q[1]); } ctx.stroke();
+    // pulsos correndo pelos fios do que mexeu hoje, e o último evento em vermelho
+    const ph = ((now || 0) / 2400) % 1; ctx.globalAlpha = 1;
+    D.rs.forEach((r, i) => { if (!r.hoje || (sel != null && sel !== r.dep)) return; const u = (ph + r.j) % 1, k = Math.floor(u * N), P = proj[i][k]; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(P[0], P[1], 1.6, 0, 6.283); ctx.fill(); });
+    if (ult >= 0) { const P = proj[ult]; ctx.strokeStyle = '#ff4d4d'; ctx.lineWidth = 1.4; ctx.globalAlpha = .95; ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]); for (let k = 1; k <= N; k++) ctx.lineTo(P[k][0], P[k][1]); ctx.stroke(); const u = Math.floor(ph * N); ctx.fillStyle = '#ff4d4d'; ctx.beginPath(); ctx.arc(P[u][0], P[u][1], 3, 0, 6.283); ctx.fill(); }
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    // rótulos dos departamentos no meio de cada setor
+    ctx.font = '600 11px ui-monospace,Menlo,monospace';
+    TC_DEPS.forEach(([nome, cor], i) => { if (!D.cont[i]) return; const [s0, s1] = D.setor[i], f = (s0 + s1) / 2, p = pj([(1.1) * Math.cos(f), 0, 1.1 * Math.sin(f)]); if (p[2] < -.35) return; ctx.fillStyle = cor; ctx.globalAlpha = sel == null || sel === i ? .95 : .3; ctx.fillText(`${nome.toUpperCase()} · ${D.cont[i]}`, p[0] - 30, p[1]); }); ctx.globalAlpha = 1;
+    // passa o mouse: o fio mais perto (pelo ponto externo) mostra o que é
+    let h = -1; if (TC.mouse && !TC.drag) { let best = 20 * 20; proj.forEach((P, i) => { if (sel != null && D.rs[i].dep !== sel) return; for (let k = 0; k <= N; k += 2) { const d = (P[k][0] - TC.mouse[0]) ** 2 + (P[k][1] - TC.mouse[1]) ** 2; if (d < best) { best = d; h = i; } } }); }
+    if (h >= 0) { const P = proj[h]; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]); for (let k = 1; k <= N; k++) ctx.lineTo(P[k][0], P[k][1]); ctx.stroke(); }
+    if (tip) { const r = h >= 0 ? D.rs[h] : ult >= 0 ? D.rs[ult] : null, P = h >= 0 ? proj[h][0] : ult >= 0 ? proj[ult][0] : null;
+      if (r && P) { const rc = cv.getBoundingClientRect(), k = rc.width / W; tip.hidden = false; tip.style.left = Math.min(rc.width - 220, Math.max(4, P[0] * k + 10)) + 'px'; tip.style.top = Math.max(4, P[1] * k - 34) + 'px'; const txt = `[${TC_DEPS[r.dep][0].toUpperCase()}${h < 0 ? ' · ÚLTIMO EVENTO' : ''}] ${r.rot}${r.data ? ' · ' + fmtData(r.data) : ''}`; if (tip.textContent !== txt) tip.textContent = txt; } else tip.hidden = true; }
+    ctx.fillStyle = '#7f8b96'; ctx.font = '600 10px ui-monospace,Menlo,monospace'; ctx.fillText(`SPIN ${((TM_ANG * 57.2958) % 360 + 360).toFixed(1).padStart(5, '0')}° · ZOOM ${TC.zoom.toFixed(2)}x · ${D.rs.length} REGISTROS · ${D.rs.reduce((a, r) => a + r.feixe, 0)} FIOS · ${D.ar.length} CONEXÕES`, 12, H - 12);
+    if (!reduz || TC.drag || TC.mouse) TM_RAF = requestAnimationFrame(quadro); else TM_RAF = null; };
+  quadro(performance.now());
+  if (reduz) cv.addEventListener('pointermove', () => { if (!TM_RAF) TM_RAF = requestAnimationFrame(quadro); });
+}
+function tcLegenda() {
+  const D = tcDados(), hoje = i => D.rs.filter(r => r.dep === i && r.hoje).length, sem = i => D.rs.filter(r => r.dep === i && r.rec).length;
+  return TC_DEPS.map(([nome, cor], i) => `<button type="button" class="tc-dep${TC.dep === i ? ' on' : ''}" data-act="tc-dep" data-i="${i}" style="--c:${cor}"><i></i><b>${nome.toUpperCase()}</b><span>${D.cont[i]}</span><em>${sem(i)} na semana · ${hoje(i)} hoje</em></button>`).join('');
 }
 setInterval(() => { try { if (estado.view === 'terminal' && !document.querySelector('dialog[open]')) render(); } catch (e) {} }, 15000);
 
@@ -13053,6 +13135,7 @@ Object.assign(ACOES, {
   'pb-agora': d => { const l = DB.leads[d.id]; if (!l) return; if (!l.telefone) return toast('O lead não tem telefone.'); planoB(l, true).then(ok => toast(ok ? 'Plano B enviado para a Central de aprovações.' : 'Este Plano B já está na Central de aprovações.')).catch(() => toast('Não consegui preparar agora.')); },
   'tt-tipo': d => { const st = ttSt(); st.txt = ($('tt-txt') || {}).value ?? st.txt; st.tipo = d.k; render(); }, 'tt-pub': d => { const st = ttSt(); st.txt = ($('tt-txt') || {}).value ?? st.txt; st.pub = d.k; render(); },
   'tt-100': () => { ttRodar(100).catch(() => { estado.ttRun = null; render(); toast('O teste parou no meio. Tente de novo.'); }); }, 'tt-20': () => { ttRodar(20).catch(() => { estado.ttRun = null; render(); }); }, 'tt-cons': () => { ttConselho().catch(() => {}); },
+  'tc-dep': d => { const i = +d.i; TC.dep = TC.dep === i ? null : i; document.querySelectorAll('.tc-dep').forEach(b => b.classList.toggle('on', +b.dataset.i === TC.dep)); },
   'aq-enviado': d => { aqEnviado(d.id, 'WhatsApp aberto pelo sistema com o texto aprovado; enviado pela pessoa').then(() => toast('Marcado como enviado.')); },
   'au-apagar': d => { const r = (DB.automacoes || {})[d.id]; if (!r || !ehGestor) return; if (estado.confirmar !== 'au' + d.id) { estado.confirmar = 'au' + d.id; return render(); } estado.confirmar = null; store.apagar('automacoes', d.id); registrar('Comercial', `Automação apagada: ${r.nome}.`); toast('Regra apagada.'); },
   'gz-tab': d => { estado.gzTab = d.tab; estado.confirmar = null; render(); }, 'gz-cat': d => { estado.gzCat = d.v || ''; render(); },

@@ -15,3 +15,16 @@ sempre escura, atualizada a cada 15 s:
   oportunidades e achados por nota), mesa dos corretores, distribuição do tempo até o 1º contato e status dos agentes.
 
 Testes: `docs/testes/terminal.cjs` (11 verificações, inclusive gestor sem acesso).
+
+## Versão 80: Núcleo Elora · casca neural (3D)
+
+A esfera antiga deu lugar a uma casca em forma de toro, no alto do Terminal e em largura cheia.
+
+- **Fios:** cada registro da empresa é um fio (leads, imóveis, achados, contratos, aluguéis do mês, lançamentos, solicitações, Casa+, posts, campanhas, relocação, tickets, aprovações, tarefas, corretores e pessoas), até 1.800 registros. O fio passa pelo centro da casca.
+- **Agrupamento:** os fios ficam por departamento (Comercial, Imóveis, Locação, Financeiro, Pós-venda, Marketing, Gestão e Pessoas), cada um num arco proporcional ao seu tamanho.
+- **Conexões:** lead, imóvel, contrato, pessoa, corretor, chamado e aprovação se ligam por curvas que cruzam o centro. Registro com mais conexões vira um feixe de até 5 fios.
+- **Ao vivo:** espícula para fora = mexeu nos últimos 7 dias; ponto branco correndo = mexeu hoje; fio vermelho = último evento, com a etiqueta.
+- **Interação:** arrastar gira em 3D, a roda do mouse aproxima e passar o mouse mostra o registro. O painel "Departamentos · ao vivo" isola um departamento ao clicar.
+- **Sem animação automática** para quem pediu movimento reduzido no aparelho.
+
+Teste: `docs/testes/casca.cjs` (10 verificações).
