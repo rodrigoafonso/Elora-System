@@ -28,3 +28,15 @@ A esfera antiga deu lugar a uma casca em forma de toro, no alto do Terminal e em
 - **Sem animação automática** para quem pediu movimento reduzido no aparelho.
 
 Teste: `docs/testes/casca.cjs` (10 verificações).
+
+## Versão 81: operação ao vivo (prompt "empresa coordenada por IA")
+
+Funciona com os dados reais da base. Quando há registros de exemplo, o Terminal mostra "DEMONSTRAÇÃO".
+
+- **Fluxo da empresa.** São 7 etapas: Novo contato → Atendimento → Qualificação → Visita → Proposta → Fechado → Acompanhamento. Cada etapa mostra quantidade, parados, última atividade e próximo passo, e as conexões têm movimento. Ao clicar numa etapa, abre a lista com histórico curto e os botões "Avançar →" e "← Devolver". Esses botões só mexem no funil interno e ficam registrados; nada é enviado ao cliente. "Acompanhamento" abre o Elora Casa+.
+- **Agentes.** Todos os robôs aparecem com estado (trabalhando, aguardando dados, precisa de aprovação, pausado ou concluído), tarefa atual e última atualização. Há filtro por estado, e o clique abre o detalhe do robô.
+- **Pausar ou retomar robôs** (`config.pausaGeral`). A pausa trava as automações dos leads, os robôs da operação, o casamenteiro e o Plano B, e fica registrada no log.
+- **Aguardando sua aprovação.** As 4 primeiras pendências aparecem com prévia, e "Editar e decidir" abre a Central (texto editável, aprovar ou recusar, com histórico de quem decidiu).
+- **Conexões.** Mostra o que está conectado e o que não está; sem conexão, nada é enviado.
+
+O percurso do prompt foi testado em `docs/testes/operacao.cjs` (16 verificações): abrir o painel, selecionar um novo contato, avançar e devolver no fluxo, abrir a resposta sugerida, editar e aprovar sem enviar, e conferir o histórico e o estado.

@@ -13,7 +13,7 @@ const chk = (c, m) => { if (c) ok++; else falhas.push(m); console.log(c ? 'OK ' 
   const fps = await p.evaluate(() => new Promise(r => { let n = 0; const t = performance.now(); const f = () => { n++; if (performance.now() - t < 2000) requestAnimationFrame(f); else r(n / 2); }; requestAnimationFrame(f); })); console.log('quadros/s', fps);
   chk(fps >= 20, 'Animação fluida (' + fps + ' quadros/s no navegador de teste)');
   const a1 = await p.evaluate('TM_ANG'); await p.waitForTimeout(500); chk(await p.evaluate('TM_ANG') > a1, 'Gira sozinha');
-  const box = await p.locator('#tm-esfera').boundingBox();
+  let box = null; for (let t = 0; t < 10 && !box; t++) { box = await p.locator('#tm-esfera').boundingBox(); if (!box) await p.waitForTimeout(300); }
   await p.mouse.move(box.x + box.width * .5, box.y + box.height * .5); await p.mouse.down(); await p.mouse.move(box.x + box.width * .7, box.y + box.height * .4, { steps: 8 }); await p.mouse.up();
   chk(await p.evaluate('Math.abs(TC.rotX + 1.12) > 0.05'), 'Arrastar gira em 3D');
   await p.mouse.move(box.x + box.width * .5, box.y + box.height * .5); await p.mouse.wheel(0, -400); await p.waitForTimeout(200); chk(await p.evaluate('TC.zoom') > 1, 'Roda do mouse aproxima');

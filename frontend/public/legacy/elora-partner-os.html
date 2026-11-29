@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 80). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 81). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -488,6 +488,22 @@ button.ax-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inhe
 .tm-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tg);box-shadow:0 0 8px var(--tg);animation:tm-pis 1.2s infinite}@keyframes tm-pis{50%{opacity:.25}}
 .tm-fita{overflow:hidden;border:1px solid var(--tl);border-radius:6px;background:#070c0f;white-space:nowrap}.tm-fita>div{display:inline-flex;gap:28px;padding:6px 0;animation:tm-fita 55s linear infinite}.tm-fita span{color:var(--tt)}.tm-fita b{color:var(--tm);font-weight:600;margin-right:4px}@keyframes tm-fita{to{transform:translateX(-50%)}}
 .tm i.up{color:var(--tg);font-style:normal}.tm i.dn{color:var(--tr);font-style:normal}.tm .gr{color:var(--tg)}.tm .rd{color:var(--tr)}.tm .am{color:var(--ta)}.tm .cy{color:var(--tc)}.tm .pk{color:var(--tk)}.tm .mu{color:var(--tm)}
+.tm-op{grid-template-columns:minmax(0,1fr)}
+.op-fluxo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
+.op-et{position:relative;display:grid;gap:3px;text-align:left;background:#0b1016;border:1px solid #1d2731;border-radius:4px;color:inherit;font:inherit;padding:9px 10px;cursor:pointer}
+.op-et:hover,.op-et:focus-visible{border-color:#4fc3f7}.op-et.alerta{border-color:#5a2a2a}.op-et small{color:#6f7d89;font-size:10px}.op-et b{font-size:10.5px;letter-spacing:.06em}
+.op-et strong{font-size:24px;line-height:1}.op-et>i{height:3px;background:linear-gradient(90deg,#4fc3f7,#3ddc84);display:block;border-radius:2px}.op-et em{font-style:normal;font-size:10.5px;color:#8a97a3}.op-prox{font-size:10.5px;color:#cfe6ff;opacity:.85}
+.op-et u{position:absolute;right:-14px;top:50%;width:14px;height:2px;background:#1d2731;overflow:hidden}
+.op-et u::after{content:'';position:absolute;left:-6px;top:0;width:6px;height:2px;background:#4fc3f7;animation:opflui 1.6s linear infinite}
+@keyframes opflui{to{left:14px}}
+.op-fil{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.op-fil button{background:transparent;border:1px solid #1d2731;color:#9fb3c8;font:600 10.5px ui-monospace,Menlo,monospace;padding:4px 7px;border-radius:3px;cursor:pointer}.op-fil button[aria-pressed=true]{border-color:#4fc3f7;color:#cfe6ff}
+.op-ags{display:grid;gap:6px;max-height:330px;overflow:auto}.op-ag{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;background:#0b1016;border:1px solid #1d2731;color:inherit;font:inherit;padding:6px 8px;border-radius:3px;cursor:pointer}
+.op-ag svg{width:28px;height:28px}.op-ag span{display:grid;gap:1px;min-width:0}.op-ag b{font-size:11.5px}.op-ag small,.op-ag em{font-size:10.5px;color:#8a97a3;font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.op-st{text-align:right}.op-st i{font-style:normal;font-size:9.5px;font-weight:700}
+.op-ap{border-bottom:1px solid #1d2731;padding:7px 0;display:grid;gap:3px}.op-ap small{color:#8a97a3;font-size:10.5px}.op-ap p{margin:0;font-size:11.5px;color:#cfd8df}
+.op-in{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #141c24;padding:5px 0;font-size:11px}.op-in i{font-style:normal;font-weight:700;font-size:10px}
+@media (max-width:1180px){.op-fluxo{grid-template-columns:repeat(4,minmax(0,1fr))}.op-et u{display:none}}
+@media (max-width:700px){.op-fluxo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.op-et u::after{animation:none}}
 .tm-gc{grid-template-columns:minmax(0,2.6fr) minmax(0,1fr)}.tm-g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .tc-wrap{position:relative}.tm-esf .tc-wrap canvas{max-height:none}.tc-wrap canvas{width:100%;height:auto;aspect-ratio:1100/660;display:block;cursor:grab;touch-action:none;border-radius:4px}.tc-wrap canvas:active{cursor:grabbing}
 .tc-tip{position:absolute;max-width:260px;background:rgba(7,9,12,.92);border:1px solid #2a3a48;color:#cfe6ff;font:600 10.5px ui-monospace,Menlo,monospace;padding:5px 7px;pointer-events:none;white-space:normal}
@@ -3618,7 +3634,7 @@ const store = {
     const antesAu = col === 'leads' ? DB.leads[id] || null : undefined;
     DB[col] = { ...DB[col], [id]: { ...body, id } }; agendar();
     if (antesAu !== undefined && !AU_RODANDO) setTimeout(() => { auEvento(antesAu, DB.leads[id]).catch(() => {}); }, 0);
-    if (col === 'leads' && !MT_RODANDO && ehGestor && podeGravar && estado.perfil === 'equipe') setTimeout(() => { casarLead(DB.leads[id]).catch(() => {}); planoB(DB.leads[id]).catch(() => {}); }, 60);
+    if (col === 'leads' && !MT_RODANDO && ehGestor && podeGravar && estado.perfil === 'equipe') setTimeout(() => { if (pausaGeral()) return; casarLead(DB.leads[id]).catch(() => {}); planoB(DB.leads[id]).catch(() => {}); }, 60);
     if (col === 'imoveis' && amostra && estado.perfil === 'equipe' && !TA_RODANDO.has(id)) setTimeout(() => { taImovel(id).catch(() => {}); }, 400);
     if (this.modo === 'nuvem') { try { await this.db.doc(col + '/' + id).set(body); } catch (e) { erroDb(e); } } else this.gravarLocal();
   },
@@ -5242,7 +5258,7 @@ async function auExecutar(r, l, chave, extra = {}) {
 const auAtivas = q => lista('automacoes').filter(r => r.ativa && r.quando === q);
 // Eventos do lead, vindos das gravações feitas nesta tela (não das que chegam de outros computadores, para não repetir).
 async function auEvento(antes, l) {
-  if (AU_RODANDO || !l || !podeGravar || !lista('automacoes').some(r => r.ativa)) return;
+  if (pausaGeral() || AU_RODANDO || !l || !podeGravar || !lista('automacoes').some(r => r.ativa)) return;
   const evs = [];
   if (!antes) evs.push(['lead_novo', 'novo', {}]);
   else { if (antes.etapa !== l.etapa) evs.push(['etapa', 'etapa:' + l.etapa + ':' + REF, { para: l.etapa }]);
@@ -5252,7 +5268,7 @@ async function auEvento(antes, l) {
 }
 // Regras de tempo ("parado"): uma varredura ao abrir e a cada 5 minutos; cada período parado dispara uma vez.
 async function auVarredura() {
-  if (AU_RODANDO || !podeGravar || estado.perfil !== 'equipe') return; const rs = auAtivas('parado'); if (!rs.length) return;
+  if (pausaGeral() || AU_RODANDO || !podeGravar || estado.perfil !== 'equipe') return; const rs = auAtivas('parado'); if (!rs.length) return;
   for (const l of lista('leads')) { if (!PROB[l.etapa]) continue; const base = l.contatoEm || l.criadoEm; if (!base) continue; const d = dias(base, REF);
     for (const r of rs) if (auSe(r, l, {}) && d >= Math.max(1, +(r.se || {}).dias || 3)) await auExecutar(r, l, 'parado:' + base, { dias: d }); }
 }
@@ -5358,7 +5374,7 @@ async function roExecutar(r, ev) {
 }
 const roAtivas = () => lista('automacoes').filter(r => r.ativa && RO_QUANDO[r.quando]);
 async function roVarredura() {
-  if (RO_RODANDO || AU_RODANDO || !podeGravar || estado.perfil !== 'equipe' || !ehGestor) return; const rs = roAtivas(); if (!rs.length) return;
+  if (pausaGeral() || RO_RODANDO || AU_RODANDO || !podeGravar || estado.perfil !== 'equipe' || !ehGestor) return; const rs = roAtivas(); if (!rs.length) return;
   for (const r of rs) for (const ev of roCasos(r.quando, +r.n || 0).slice(0, 40)) await roExecutar(r, ev);
 }
 setInterval(() => { roVarredura().catch(() => {}); }, 300000);
@@ -5986,7 +6002,7 @@ async function casarLead(l, forcar = false) {
 }
 let MT_RODANDO = false;
 async function casarVarredura() {
-  if (MT_RODANDO || !podeGravar || estado.perfil !== 'equipe' || !ehGestor || !matchAuto()) return; MT_RODANDO = true;
+  if (pausaGeral() || MT_RODANDO || !podeGravar || estado.perfil !== 'equipe' || !ehGestor || !matchAuto()) return; MT_RODANDO = true;
   try { for (const l of lista('leads')) await casarLead(l); } catch (e) {} finally { MT_RODANDO = false; }
 }
 setInterval(() => { casarVarredura().catch(() => {}); }, 300000);
@@ -6181,6 +6197,7 @@ function viewTerminal() {
   <div class="tm-fita"><div>${fitaH}${fitaH}</div></div>
   <div class="tm-g tm-gc"><section class="tm-p tm-esf"><h3>NÚCLEO ELORA · CASCA NEURAL <span class="mu">a empresa inteira · arraste para girar · role para aproximar</span></h3><div class="tc-wrap"><canvas id="tm-esfera" width="1100" height="660" aria-label="A empresa inteira em 3D: cada fio é um registro, agrupado por departamento"></canvas><div id="tm-tip" class="tc-tip" hidden></div></div></section>
     <section class="tm-p"><h3>DEPARTAMENTOS · AO VIVO</h3><div class="tc-legs" id="tc-legs">${tcLegenda()}</div><small>Clique num departamento para isolar os fios dele. Espícula = mexeu nos últimos 7 dias; ponto branco correndo = mexeu hoje; fio vermelho = último evento.</small></section></div>
+  ${opPainel()}
   <div class="tm-g tm-g2">
     <section class="tm-p"><h3>RECEITA DO MÊS · ${esc(String(mesRef()))}</h3><div class="tm-big">${tmBRL(d.rec)}</div><small>realizado de <b class="cy">${tmBRL(d.recPrev)}</b> previsto (${d.recPrev ? Math.round(d.rec / d.recPrev * 100) : 0}%) · mês anterior ${tmBRL(d.recAnt)}</small><small>saídas ${tmBRL(d.sai)} · resultado <b class="${d.rec - d.sai >= 0 ? 'gr' : 'rd'}">${tmBRL(d.rec - d.sai)}</b></small>${tmSpark(d.serie)}<small>últimos 12 meses · carteira ${tmBRL(d.carteira)}/mês em ${d.contratos} contrato(s)</small></section>
     <section class="tm-p"><h3>LIVRO DE OFERTA · BAIRROS</h3><table class="tm-t"><tr><th>BAIRRO</th><th>N</th><th>ESTOQUE</th><th>ALUGUEL</th><th>VENDA</th><th>DIAS</th></tr>${bairros.map(o => { const ab = absorcaoBairro(o.b); return `<tr><td>${esc(o.b.slice(0, 18))}</td><td>${o.n}</td><td class="${ab && ab.meses != null ? (ab.meses < 3 ? 'gr' : ab.meses <= 6 ? 'am' : 'rd') : 'mu'}" title="${esc(ab ? ab.cond : '')}">${ab && ab.meses != null ? String(ab.meses).replace('.', ',') + 'm' : '—'}</td><td class="gr">${o.l ? tmBRL(cent(o.l)) : '—'}</td><td class="cy">${o.v ? tmBRL(cent(o.v)) : '—'}</td><td class="${o.dias > 60 ? 'rd' : o.dias > 30 ? 'am' : ''}">${o.dias != null ? o.dias : '—'}</td></tr>`; }).join('') || '<tr><td colspan="6">sem oferta</td></tr>'}</table></section></div>
@@ -6664,7 +6681,7 @@ async function planoB(l, forcar = false) {
 }
 let PB_RODANDO = false;
 async function pbVarredura() {
-  if (PB_RODANDO || !podeGravar || estado.perfil !== 'equipe' || !ehGestor) return; PB_RODANDO = true;
+  if (pausaGeral() || PB_RODANDO || !podeGravar || estado.perfil !== 'equipe' || !ehGestor) return; PB_RODANDO = true;
   try { for (const l of lista('leads')) if (pbFora(l)) await planoB(l); } catch (e) {} finally { PB_RODANDO = false; }
 }
 setInterval(() => { pbVarredura().catch(() => {}); }, 300000);
@@ -6756,6 +6773,57 @@ function viewTestar() {
     <div class="f w"><label for="tt-txt">Texto</label><textarea id="tt-txt" rows="6" class="inp" placeholder="Ex.: Apartamento 2 dorm. com varanda no Jardim Satélite, R$ 1.900 + condomínio. Aceita pet, garantia com seguro-fiança, sem fiador. Visita hoje?">${esc(st.txt || (u ? u.txt : ''))}</textarea></div>
     <div class="acts tt-bts">${estado.ttRun ? `<span class="sub" id="tt-prog">Ouvindo ${estado.ttRun.feito} de ${estado.ttRun.n} clientes…</span>` : `${bt('tt-100', 'Testar com 100 clientes', {}, 'elora')}${bt('tt-20', 'Teste rápido (20)')}${estado.ttCons ? '<span class="sub">O conselho está avaliando…</span>' : bt('tt-cons', '✦ Ouvir o conselho')}`}</div>
 </section>${res}${cons}`;
+}
+// ---------- Terminal · operação ao vivo: fluxo central, agentes, aprovações e pausa geral dos robôs ----------
+// Tudo com os dados reais da base. Nada sai da empresa sem aprovação: avançar e devolver mexem só no funil interno.
+const pausaGeral = () => !!(DB.config || {}).pausaGeral;
+const OP_ETAPAS = [
+  ['novo', 'Novo contato', 'Primeiro contato em até 1 hora', l => l.etapa === 'novo' && !(l.hist || []).some(h => CONTATO_T.includes(h.t))],
+  ['atend', 'Atendimento', 'Fazer as perguntas essenciais', l => l.etapa === 'novo' && (l.hist || []).some(h => CONTATO_T.includes(h.t))],
+  ['qualificado', 'Qualificação', 'Enviar opções que cabem e marcar visita', l => l.etapa === 'qualificado'],
+  ['visita', 'Visita', 'Pedir retorno e preparar a proposta', l => l.etapa === 'visita'],
+  ['proposta', 'Proposta', 'Negociar e fechar', l => l.etapa === 'proposta'],
+  ['contrato', 'Fechado', 'Contrato, vistoria e boas-vindas', l => l.etapa === 'contrato' && (l.contatoEm || '') >= somaDias(REF, -90)],
+  ['acomp', 'Acompanhamento', 'Casa+, repasse em dia e renovação', null]];
+const OP_ORDEM = ['novo', 'qualificado', 'visita', 'proposta', 'contrato'];
+function opEtapas() {
+  const ls = lista('leads');
+  return OP_ETAPAS.map(([k, nome, prox, f]) => {
+    if (!f) { const cs = lista('contratos').filter(c => c.status === 'ativo'), sv = lista('servicos').filter(s => !['executado', 'cancelado'].includes(s.status)); const ult = [...cs.map(c => c.inicio), ...sv.map(s => String(((s.hist || [])[0] || {}).em || '').slice(0, 10))].filter(Boolean).sort().pop();
+      return { k, nome, prox, n: cs.length + sv.length, itens: [], parados: lista('chamados').filter(m => m.status !== 'encerrado' && m.aberto && dias(m.aberto, REF) >= 2).length, ult, extra: `${cs.length} contrato(s) · ${sv.length} serviço(s) Casa+` }; }
+    const it = ls.filter(f), ult = it.map(l => l.contatoEm || l.criadoEm).filter(Boolean).sort().pop(), parados = it.filter(l => k !== 'contrato' && dias(l.contatoEm || l.criadoEm || REF, REF) >= (k === 'novo' ? 1 : 3)).length;
+    return { k, nome, prox, n: it.length, itens: it, parados, ult };
+  });
+}
+const OP_EST = { trab: ['gr', 'TRABALHANDO'], dados: ['am', 'AGUARDANDO DADOS'], aprov: ['cy', 'PRECISA DE APROVAÇÃO'], pausa: ['mu', 'PAUSADO'], ok: ['gr', 'CONCLUÍDO'] };
+function opAgentes() {
+  const pend = aqPendentes();
+  return mapaMembros().filter(m => m.tipo === 'robo').map(m => { const st = String(m.status || ''), ap = pend.filter(a => String(a.origem || a.pedidoPor || '').toLowerCase().includes(String(m.nome).toLowerCase().split(' ').slice(-1)[0])).length;
+    const e = pausaGeral() || m.parado ? 'pausa' : ap ? 'aprov' : /^0 |sem dados|ainda não|nunca/i.test(st) ? 'dados' : /conclu|nada|em dia/i.test(st) ? 'ok' : 'trab';
+    return { m, e, ap, em: (m.ult || {}).em || null }; });
+}
+function opPainel() {
+  const et = opEtapas(), ag = opAgentes(), fl = estado.opF || 'todos', ags = ag.filter(x => fl === 'todos' || x.e === fl), pend = aqPendentes().slice(0, 4), demo = ['leads', 'imoveis', 'contratos'].some(c => lista(c).some(x => x.exemplo));
+  const mx = Math.max(1, ...et.map(e => e.n));
+  return `<div class="tm-g tm-op"><section class="tm-p"><h3>FLUXO DA EMPRESA · AO VIVO ${demo ? '<span class="am">· DEMONSTRAÇÃO: há dados de exemplo na base</span>' : ''}</h3>
+    <div class="op-fluxo" role="list">${et.map((e, i) => `<button type="button" role="listitem" class="op-et${e.parados ? ' alerta' : ''}" data-act="op-etapa" data-k="${e.k}" aria-label="${esc(e.nome)}: ${e.n} item(ns)"><small>${String(i + 1).padStart(2, '0')}</small><b>${esc(e.nome.toUpperCase())}</b><strong>${e.n}</strong><i style="width:${Math.round(e.n / mx * 100)}%"></i><em>${e.parados ? `<span class="rd">${e.parados} parado(s)</span>` : '<span class="gr">em dia</span>'} · ${e.ult ? fmtData(e.ult) : '—'}</em><span class="op-prox">→ ${esc(e.prox)}</span>${i < et.length - 1 ? '<u aria-hidden="true"></u>' : ''}</button>`).join('')}</div></section></div>
+  <div class="tm-g tm-g3">
+    <section class="tm-p"><h3>AGENTES · ${ag.filter(x => x.e !== 'pausa').length}/${ag.length} ATIVOS ${bt('op-pausa', pausaGeral() ? '▶ RETOMAR ROBÔS' : '⏸ PAUSAR ROBÔS', {}, pausaGeral() ? 'elora' : '')}</h3>
+      <div class="op-fil">${[['todos', 'Todos'], ['trab', 'Trabalhando'], ['aprov', 'Aprovação'], ['dados', 'Aguardando dados'], ['pausa', 'Pausados']].map(([k, t]) => `<button type="button" data-act="op-f" data-k="${k}" aria-pressed="${fl === k}">${t}</button>`).join('')}</div>
+      <div class="op-ags">${ags.map(x => `<button type="button" class="op-ag" data-act="mapa-membro" data-id="${esc(x.m.id)}">${mascote(x.m.id, x.e !== 'pausa')}<span><b>${esc(x.m.nome)}</b><small>${esc(x.m.papel || '')}</small><em>${esc(String(x.m.status || '').slice(0, 70))}</em></span><span class="op-st"><i class="${OP_EST[x.e][0]}">● ${OP_EST[x.e][1]}</i><small>${x.em ? fmtDataHora(x.em) : '—'}</small></span></button>`).join('') || '<p class="mu">Nenhum agente neste filtro.</p>'}</div></section>
+    <section class="tm-p"><h3>AGUARDANDO SUA APROVAÇÃO · ${aqPendentes().length}</h3>${pend.length ? pend.map(a => `<div class="op-ap"><b>${esc(a.titulo || '')}</b><small>${esc(a.origem || '')} · ${fmtDataHora(a.criadoEm)}</small><p>${esc(String(a.conteudo || '').slice(0, 160))}${String(a.conteudo || '').length > 160 ? '…' : ''}</p><div class="acts">${bt('aq-abrir', 'Editar e decidir', { id: a.id }, 'elora')}</div></div>`).join('') : '<p class="mu">Nada aguardando. Mensagens, publicações e Plano B dos robôs param aqui antes de sair.</p>'}
+      ${aqPendentes().length > 4 ? bt('ir', 'Ver todas na Central', { view: 'aprovacoes' }) : ''}</section>
+    <section class="tm-p"><h3>CONEXÕES</h3>${integracoes().slice(0, 9).map(([nome, st, txt]) => `<div class="op-in"><span>${esc(nome)}</span><i class="${st === 'ok' ? 'gr' : st === 'gold' ? 'am' : 'mu'}">${esc(String(txt).toUpperCase())}</i></div>`).join('')}<small>Sem conexão, nada é enviado: a mensagem aprovada abre no WhatsApp para uma pessoa enviar.</small></section></div>`;
+}
+function abrirOpEtapa(k) {
+  const e = opEtapas().find(x => x.k === k); if (!e) return;
+  if (k === 'acomp') return ir('posvenda');
+  const prox = l => OP_ORDEM[OP_ORDEM.indexOf(l.etapa) + 1], ant = l => OP_ORDEM[OP_ORDEM.indexOf(l.etapa) - 1];
+  abrirDlg(`<h2>${esc(e.nome)} · ${e.n}</h2><p class="sub">Próximo passo: ${esc(e.prox)}.${e.parados ? ` ${e.parados} item(ns) parado(s).` : ''} Avançar e devolver mudam só o funil interno e ficam no histórico do lead; nada é enviado.</p>
+    ${e.itens.length ? `<div class="list">${e.itens.sort((a, b) => String(a.contatoEm || a.criadoEm).localeCompare(String(b.contatoEm || b.criadoEm))).slice(0, 40).map(l => { const h = (l.hist || []).slice(0, 3); return `<div class="item"><h3>${esc(l.nome)} · ${esc(l.tipo || 'Locação')}</h3><p>${esc(String(l.quer || '').slice(0, 120))}</p><p class="sub">${h.map(x => `${fmtData(x.em)} ${esc(String(x.txt || x.t).slice(0, 60))}`).join(' · ') || 'Sem histórico ainda.'}</p>
+      <div class="acts">${bt('atendimento', 'Atendimento', { id: l.id }, 'elora')}${ant(l) ? bt('op-mover', '← Devolver', { id: l.id, para: ant(l) }) : ''}${prox(l) ? bt('op-mover', 'Avançar →', { id: l.id, para: prox(l) }) : ''}</div>
+      <div class="side-r">${pill(dias(l.contatoEm || l.criadoEm || REF, REF) >= 3 ? 'bad' : '', dias(l.contatoEm || l.criadoEm || REF, REF) + ' dia(s)')}</div></div>`; }).join('')}</div>` : vazio('Nenhum item nesta etapa agora.')}
+    <div class="acts">${bt('fechar', 'Fechar')}</div>`, true);
 }
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
@@ -13136,6 +13204,9 @@ Object.assign(ACOES, {
   'tt-tipo': d => { const st = ttSt(); st.txt = ($('tt-txt') || {}).value ?? st.txt; st.tipo = d.k; render(); }, 'tt-pub': d => { const st = ttSt(); st.txt = ($('tt-txt') || {}).value ?? st.txt; st.pub = d.k; render(); },
   'tt-100': () => { ttRodar(100).catch(() => { estado.ttRun = null; render(); toast('O teste parou no meio. Tente de novo.'); }); }, 'tt-20': () => { ttRodar(20).catch(() => { estado.ttRun = null; render(); }); }, 'tt-cons': () => { ttConselho().catch(() => {}); },
   'tc-dep': d => { const i = +d.i; TC.dep = TC.dep === i ? null : i; document.querySelectorAll('.tc-dep').forEach(b => b.classList.toggle('on', +b.dataset.i === TC.dep)); },
+  'op-etapa': d => abrirOpEtapa(d.k), 'op-f': d => { estado.opF = d.k; render(); },
+  'op-mover': d => { const l = DB.leads[d.id]; if (!l || !ETAPAS[d.para]) return; const de = l.etapa; mudarEtapa(d.id, d.para); registrar('Comercial', `Terminal: ${l.nome} de ${ETAPAS[de].toLowerCase()} para ${ETAPAS[d.para].toLowerCase()} (${quemOpera() || 'dono'}).`); toast(`${tratar(l.nome)}: ${ETAPAS[d.para]}. Nada foi enviado ao cliente.`); setTimeout(() => { const e = OP_ETAPAS.find(x => x[3] && DB.leads[d.id] && x[3](DB.leads[d.id])); abrirOpEtapa(e ? e[0] : 'novo'); }, 80); },
+  'op-pausa': () => { if (!souDono && !ehGestor) return; const v = !pausaGeral(); salvarConfig({ pausaGeral: v }); registrar('Gestão', `Robôs ${v ? 'pausados' : 'retomados'} pelo Terminal (${quemOpera() || 'dono'}).`); toast(v ? 'Todos os robôs pausados. Nada novo é preparado até você retomar.' : 'Robôs retomados.'); if (!v) setTimeout(() => { auVarredura().catch(() => {}); roVarredura().catch(() => {}); casarVarredura().catch(() => {}); pbVarredura().catch(() => {}); }, 300); },
   'aq-enviado': d => { aqEnviado(d.id, 'WhatsApp aberto pelo sistema com o texto aprovado; enviado pela pessoa').then(() => toast('Marcado como enviado.')); },
   'au-apagar': d => { const r = (DB.automacoes || {})[d.id]; if (!r || !ehGestor) return; if (estado.confirmar !== 'au' + d.id) { estado.confirmar = 'au' + d.id; return render(); } estado.confirmar = null; store.apagar('automacoes', d.id); registrar('Comercial', `Automação apagada: ${r.nome}.`); toast('Regra apagada.'); },
   'gz-tab': d => { estado.gzTab = d.tab; estado.confirmar = null; render(); }, 'gz-cat': d => { estado.gzCat = d.v || ''; render(); },
