@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 82). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 83). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -488,6 +488,12 @@ button.ax-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inhe
 .tm-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tg);box-shadow:0 0 8px var(--tg);animation:tm-pis 1.2s infinite}@keyframes tm-pis{50%{opacity:.25}}
 .tm-fita{overflow:hidden;border:1px solid var(--tl);border-radius:6px;background:#070c0f;white-space:nowrap}.tm-fita>div{display:inline-flex;gap:28px;padding:6px 0;animation:tm-fita 55s linear infinite}.tm-fita span{color:var(--tt)}.tm-fita b{color:var(--tm);font-weight:600;margin-right:4px}@keyframes tm-fita{to{transform:translateX(-50%)}}
 .tm i.up{color:var(--tg);font-style:normal}.tm i.dn{color:var(--tr);font-style:normal}.tm .gr{color:var(--tg)}.tm .rd{color:var(--tr)}.tm .am{color:var(--ta)}.tm .cy{color:var(--tc)}.tm .pk{color:var(--tk)}.tm .mu{color:var(--tm)}
+.pt-quadro{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:10px;overflow-x:auto;padding-bottom:6px}.pt-col{background:var(--sunken);border-radius:10px;padding:8px;display:grid;gap:6px;align-content:start;min-height:120px}
+.pt-col h3{font-size:12px;margin:2px 4px 4px;display:flex;justify-content:space-between;gap:6px}.pt-col h3 span{color:var(--muted)}
+.pt-card{display:grid;gap:3px;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:8px;font:inherit;color:inherit;cursor:pointer}.pt-card.alta{border-left-color:var(--bad)}
+.pt-card b{font-size:13px}.pt-card span,.pt-card small{font-size:11.5px;color:var(--muted)}.pt-card em{font-style:normal;font-size:12px}.pt-card small{display:flex;flex-wrap:wrap;gap:4px}
+.pt-trilha{margin:8px 0}.ax-pt h3{margin:0 0 4px}.ax-form{display:grid;gap:10px}.ax-form label{display:grid;gap:4px;font-size:13px}.ax-form input,.ax-form select{font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit}
+.ax-form fieldset{border:1px solid var(--line);border-radius:10px;display:grid;gap:8px;padding:10px}.ax-form .chk{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:start}.ax-form .chk small{grid-column:2;color:var(--muted)}.ax-lista{margin:0;padding-left:18px;display:grid;gap:6px}
 .tm-op{grid-template-columns:minmax(0,1fr)}
 .op-fluxo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
 .op-et{position:relative;display:grid;gap:3px;text-align:left;background:#0b1016;border:1px solid #1d2731;border-radius:4px;color:inherit;font:inherit;padding:9px 10px;cursor:pointer}
@@ -1059,7 +1065,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 /*ENGINE-START*/
 const pad = n => String(n).padStart(2, '0');
 const hojeISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
-const COLS = ['corretores', 'pessoas', 'imoveis', 'contratos', 'leads', 'chamados', 'ideias', 'avaliacoes', 'tarefas', 'campanhas', 'lancamentos', 'tickets', 'okrs', 'cobrancas', 'concorrentes', 'prospects', 'reunioes', 'parceiros', 'servicos', 'pacotes', 'empresas', 'envios', 'rascunhos', 'inovacoes', 'apresentacoes', 'lotes', 'posts', 'fontes', 'automacoes', 'autoexec', 'aprovacoes', 'empresas', 'sinais'];
+const COLS = ['corretores', 'pessoas', 'imoveis', 'contratos', 'leads', 'chamados', 'ideias', 'avaliacoes', 'tarefas', 'campanhas', 'lancamentos', 'tickets', 'okrs', 'cobrancas', 'concorrentes', 'prospects', 'reunioes', 'parceiros', 'servicos', 'pacotes', 'empresas', 'envios', 'rascunhos', 'inovacoes', 'apresentacoes', 'lotes', 'posts', 'fontes', 'automacoes', 'autoexec', 'aprovacoes', 'empresas', 'sinais', 'portab'];
 const CONFIG_PADRAO = { custoDiretoPct: 25, participacaoPct: 40, gestaoPct: 5, margemMinPct: 55, vendaDeducaoPct: 0, vendaCaptPct: 40, vendaTetoPct: 50, divisaoCaptPct: 60, indicacaoMaxPct: 25, creciJ: '', responsavel: '', vendaPct: 6, vendaCorretorPct: 40, locCorretorPct: 20, pctLeadElora: 40, pctLeadProprio: 45, diaPagamento: 10, repasseDias: 5, soSeguroFianca: false,
   aceiteMin: 15, rodizioAuto: false, rodizioPausado: false, whatsapp: '', site: '',
   rodizioHorario: false, rodizioDias: [1, 2, 3, 4, 5], rodizioIni: '08:00', rodizioFim: '18:00', cubValor: 0, cubMes: '', funil: [], pixTipo: '', pixChave: '', pixNome: '', pixCidade: '', cartaoLink: '' };
@@ -1099,7 +1105,7 @@ const fmtData = s => /^\d{4}-\d{2}-\d{2}/.test(s || '') ? s.slice(8, 10) + '/' +
 const brl = cent => (cent / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const pct = n => (+n).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%';
 
-const CHAVE_MIN = { sinais: 'texto', posts: 'tema', corretores: 'nome', pessoas: 'nome', leads: 'nome', imoveis: 'descricao', chamados: 'titulo', contratos: 'inicio', ideias: 'titulo', avaliacoes: 'status', tickets: 'titulo', okrs: 'objetivo', tarefas: 'titulo', campanhas: 'titulo', lancamentos: 'descricao', cobrancas: 'descricao', concorrentes: 'nome', prospects: 'etapa', reunioes: 'data', parceiros: 'nome', servicos: 'status', pacotes: 'tipo', empresas: 'nome', envios: 'imovelId', rascunhos: 'status', inovacoes: 'titulo', apresentacoes: 'leadId', lotes: 'comp', fontes: 'nome', automacoes: 'nome', autoexec: 'regra', aprovacoes: 'tipo', empresas: 'nome' };
+const CHAVE_MIN = { portab: 'nome', sinais: 'texto', posts: 'tema', corretores: 'nome', pessoas: 'nome', leads: 'nome', imoveis: 'descricao', chamados: 'titulo', contratos: 'inicio', ideias: 'titulo', avaliacoes: 'status', tickets: 'titulo', okrs: 'objetivo', tarefas: 'titulo', campanhas: 'titulo', lancamentos: 'descricao', cobrancas: 'descricao', concorrentes: 'nome', prospects: 'etapa', reunioes: 'data', parceiros: 'nome', servicos: 'status', pacotes: 'tipo', empresas: 'nome', envios: 'imovelId', rascunhos: 'status', inovacoes: 'titulo', apresentacoes: 'leadId', lotes: 'comp', fontes: 'nome', automacoes: 'nome', autoexec: 'regra', aprovacoes: 'tipo', empresas: 'nome' };
 // Cache por identidade: toda gravação troca o objeto da coleção (DB[col] = {...}), então o cache nunca fica velho.
 const LISTA_CACHE = new Map(), IDX_CACHE = new Map();
 const listaBase = col => { const src = DB[col] || {}, c = LISTA_CACHE.get(col); if (c && c.src === src) return c.arr;
@@ -3465,7 +3471,7 @@ const VIEWS = {
   // Menu enxuto: 7 entradas (cada uma reúne telas irmãs em abas, via GRUPOS_TELA) e Configurações no fim.
   // As pastas de acesso continuam as mesmas: Dinheiro = operacoes, Empresa = equipe (PASTA_ALIAS).
   equipe: [['#', 'Hoje'], ['meudia', 'Meu dia'], ['aprovacoes', 'Aprovações'], ['agenda', 'Agenda'], ['chat', 'Chat da equipe'],
-    ['#', 'Clientes'], ['comercial', 'Funil'], ['radar', 'Radar'], ['casamento', 'Melhores opções'], ['compradores', 'Compradores'], ['flows', 'Sequências'], ['pessoas', 'Pessoas'],
+    ['#', 'Clientes'], ['comercial', 'Funil'], ['portab', 'Portabilidade'], ['radar', 'Radar'], ['casamento', 'Melhores opções'], ['compradores', 'Compradores'], ['flows', 'Sequências'], ['pessoas', 'Pessoas'],
     ['#', 'Imóveis'], ['im-locacao', 'Para locação'], ['im-venda', 'À venda'], ['im-cuidado', 'Recebimento e manutenção'], ['prospeccao', 'Captação'], ['investimento', 'Análise de investimento'],
     ['#', 'Dinheiro'], ['locacao', 'Contratos de locação'], ['financeiro', 'Financeiro'], ['posvenda', 'Elora Casa+'],
     ['#', 'Marketing'], ['marketing', 'Marketing'], ['campanhas', 'Campanhas'], ['testar', 'Testar antes de gastar'], ['paginas', 'Páginas de bairro'], ['relocacao', 'Parcerias de relocação'],
@@ -3481,7 +3487,7 @@ const VIEWS = {
   inquilino: [['inquilino', 'Minha locação']],
 };
 // Telas irmãs: uma entrada no menu e abas no alto da tela.
-const GRUPOS_TELA = [['Hoje', ['meudia', 'aprovacoes', 'agenda']], ['Clientes', ['comercial', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'prospeccao', 'investimento']],
+const GRUPOS_TELA = [['Hoje', ['meudia', 'aprovacoes', 'agenda']], ['Clientes', ['comercial', 'portab', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'prospeccao', 'investimento']],
   ['Dinheiro', ['locacao', 'financeiro', 'posvenda']], ['Marketing', ['marketing', 'campanhas', 'testar', 'paginas', 'relocacao']], ['Empresa', ['mapa', 'reunioes', 'tickets', 'rede', 'rodizio', 'ideias']],
   ['Análises', ['central', 'desempenho', 'resultados', 'inteligencia', 'guerra', 'terminal', 'laboratorio']], ['Configurações', ['automacoes', 'fontes', 'integracoes', 'juridico', 'acessos', 'dados']],
   ['Hoje', ['inicio', 'agenda-c', 'flows-c', 'radar-c']], ['Clientes', ['crm-c', 'leads-c', 'compradores-c']], ['Imóveis', ['imoveis-c', 'capt-c', 'prosp-c']],
@@ -6846,6 +6852,204 @@ async function snPedirAprov(id) {
   await aqPedir(apId, { tipo: 'resposta', titulo: `Resposta pública · ${s.plataforma || 'publicação'}${s.cidade ? ' · ' + s.cidade : ''}`, conteudo: s.resposta, canal: s.plataforma || '', origem: 'Radar de insatisfeitos', pedidoPor: quemOpera() || 'Equipe', ref: { col: 'sinais', id } });
   await store.salvar('sinais', id, { ...s, status: 'aprovacao', apId }); registrar('Gestão', `Resposta pública a um sinal (${s.plataforma || 'publicação'}) enviada para aprovação.`); toast('Resposta na Central de aprovações. Depois de aprovada, abra a publicação e responda lá.');
 }
+// ---------- Portabilidade Elora: trazer a administração de imóveis já alugados, sem mexer no contrato do inquilino ----------
+// Promessa ajustada (CDC, art. 37): a Elora resolve toda a troca em 7 dias; assume a administração no fim do aviso prévio do contrato atual.
+const PT_DORES_PADRAO = [
+  ['repasse_atrasado', 'Repasse atrasado ou sem explicação', 'proprietario', 'Repasse com prazo declarado no contrato, aviso a cada pagamento e extrato em tempo real no App Elora.'],
+  ['multa_unilateral', 'Multa só para o inquilino, nunca para a imobiliária', 'proprietario', 'Contrato de administração com obrigações e prazos para a Elora também, por escrito.'],
+  ['manutencao', 'Manutenção sem solução', 'ambos', 'Programa de manutenção do imóvel, solicitações com prazo e acompanhamento pelo App.'],
+  ['sem_retorno', 'Não respondem mensagens', 'ambos', 'Um corretor responsável, tempo de resposta medido e chamados com relógio de prazo.'],
+  ['cobranca_indevida', 'Cobrança indevida', 'ambos', 'Cada lançamento com descrição, comprovante e aprovação do proprietário antes de qualquer gasto.'],
+  ['caucao_saida', 'Caução e entrega das chaves', 'inquilino', 'Vistorias de entrada e saída com laudo e fotos anexados ao contrato.'],
+  ['sem_consulta_dono', 'Imobiliária não consulta o proprietário', 'ambos', 'Orçamento e decisão aprovados pelo proprietário no App antes de executar.'],
+  ['anuncio_errado', 'Anúncio diferente do imóvel', 'inquilino', 'Recebimento rigoroso do imóvel antes de anunciar, com fotos e descrição conferidas.'],
+  ['taxa_alta', 'Taxa de administração alta', 'proprietario', 'Taxa clara, sem custos escondidos, e o 1º mês de administração sem taxa na troca.']];
+const ptDores = () => { const c = (DB.config || {}).ptDores; return Array.isArray(c) && c.length ? c : PT_DORES_PADRAO.map(([k, rotulo, publico, resposta]) => ({ k, rotulo, publico, resposta, ativo: true })); };
+const ptDor = k => ptDores().find(d => d.k === k) || { k, rotulo: k, resposta: '' };
+const PT_ETAPAS = [['recebido', 'Lead recebido'], ['contato', 'Primeiro contato'], ['raiox', 'Raio-X entregue'], ['visita', 'Visita de recebimento agendada'], ['proposta', 'Proposta enviada'], ['assinado', 'Contrato de administração assinado'], ['notificada', 'Imobiliária atual notificada'], ['inquilino', 'Inquilino avisado'], ['aceite', 'Imóvel recebido (aceite Elora)'], ['concluida', 'Primeiro repasse feito']];
+const PT_IDX = k => PT_ETAPAS.findIndex(e => e[0] === k);
+const PT_PERDA = { ficou: 'Ficou na imobiliária atual', multa: 'Multa de saída alta', contrato_longo: 'Contrato longo', preco: 'Preço', sem_resposta: 'Sem resposta', outro: 'Outro' };
+const PT_QUANDO = { agora: 'Agora', d30: 'Em 30 dias', d60: 'Em 60 dias', pesquisando: 'Só pesquisando' };
+const PT_CANAL = { google: 'Google Ads', meta: 'Meta', site: 'Site', app: 'App Elora', artigo: 'Artigo', grupo: 'Grupo de bairro', corretor: 'Indicação de corretor', locatario: 'Indicação de locatário', outro: 'Outro' };
+const ptCfg = () => ({ metaDias: 7, avisoPadrao: 30, mesGratis: true, abaterMulta: false, tetoMulta: 500, garantiaRepasse: false, prazoRepasse: 5, ...((DB.config || {}).portab || {}) });
+const ptPronto = o => !!(o && String(o.nome || '').trim() && String(o.whatsapp || '').replace(/\D/g, '').length >= 10 && String(o.bairro || '').trim() && +o.valorAluguel > 0 && (o.dores || []).length && o.quandoQuerTrocar);
+const ptPrio = o => o.quandoQuerTrocar === 'agora' || (o.dores || []).includes('repasse_atrasado') ? 'alta' : 'normal';
+const ptAberta = o => o.etapa !== 'perdida' && o.etapa !== 'concluida';
+const ptLista = () => lista('portab').filter(o => o.nome);
+function ptRelogio(o) {
+  if (!o.assinadoEm || PT_IDX(o.etapa) >= PT_IDX('aceite') || o.etapa === 'perdida') return null;
+  const d = dias(o.assinadoEm, REF), meta = +ptCfg().metaDias || 7; return { d, meta, atrasado: d > meta, resta: meta - d };
+}
+// Distribui ao corretor apto com menos portabilidades abertas (mesma ideia do rodízio).
+function ptDistribuir(o) {
+  const ks = lista('corretores').filter(k => apto(k) && !k.folga), n = k => ptLista().filter(x => x.corretorId === k.id && ptAberta(x)).length;
+  const k = ks.sort((a, b) => n(a) - n(b) || String(a.nome).localeCompare(String(b.nome)))[0]; return k ? k.id : null;
+}
+async function ptSalvar(id, dados, quem) {
+  const antes = (DB.portab || {})[id] || {}, o = { origem: 'troca_imobiliaria', etapa: 'recebido', avisoPrevioDias: ptCfg().avisoPadrao, criadoEm: REF, criadoQ: new Date(AGORA()).toISOString(), hist: [], ...antes, ...dados };
+  o.prioridade = ptPrio(o); const pronto = ptPronto(o), hist = [...(o.hist || [])];
+  if (!antes.nome) hist.unshift({ em: REF, t: 'Lead recebido', por: quem || 'Sistema', txt: `Canal: ${PT_CANAL[o.canal] || 'não informado'}` });
+  if (pronto && !o.prontoEm) { o.prontoEm = new Date(AGORA()).toISOString(); hist.unshift({ em: REF, t: 'Pronto para o corretor', por: 'Sistema', txt: 'Nome, WhatsApp, bairro, aluguel, dor e prazo informados' }); }
+  if (pronto && !o.corretorId) { const k = ptDistribuir(o); if (k) { o.corretorId = k; hist.unshift({ em: REF, t: 'Distribuído', por: 'Rodízio da portabilidade', txt: DB.corretores[k].nome }); } }
+  o.hist = hist.slice(0, 60); await store.salvar('portab', id, o);
+  if (!antes.nome) { registrar('Comercial', `Portabilidade: ${o.nome} (${o.bairro || 'bairro não informado'}), ${PT_CANAL[o.canal] || 'canal não informado'}${o.prioridade === 'alta' ? ', prioridade alta' : ''}.`);
+    const m = { canal: 'comercial', q: new Date(AGORA()).toISOString(), autor: 'Portabilidade', txt: `Nova portabilidade: ${o.nome}, ${o.bairro || ''}${o.valorAluguel ? ', aluguel ' + reais(o.valorAluguel) : ''}${o.corretorId ? ' → ' + DB.corretores[o.corretorId].nome : ''}.` }, cid = 'CH-PT-' + id;
+    DB.chat = { ...(DB.chat || {}), [cid]: { ...m, id: cid } }; if (store.modo === 'nuvem') { try { await store.db.doc('chat/' + cid).set(m); } catch (e) {} } else store.gravarLocal(); }
+  return o;
+}
+async function ptMover(id, para, por) {
+  const o = DB.portab[id]; if (!o || PT_IDX(para) < 0) return; const ex = {};
+  if (para === 'assinado' && !o.assinadoEm) ex.assinadoEm = REF; if (para === 'aceite' && !o.aceiteEm) ex.aceiteEm = REF; if (para === 'concluida' && !o.concluidoEm) ex.concluidoEm = REF; if (para === 'contato' && !o.contatoEm) ex.contatoEm = new Date(AGORA()).toISOString();
+  await store.salvar('portab', id, { ...o, ...ex, etapa: para, hist: [{ em: REF, t: PT_ETAPAS[PT_IDX(para)][1], por: por || quemOpera() || 'Equipe' }, ...(o.hist || [])].slice(0, 60) });
+  registrar('Comercial', `Portabilidade de ${o.nome}: ${PT_ETAPAS[PT_IDX(para)][1].toLowerCase()}.`);
+}
+// Relógio da troca: passou da meta, abre ticket do Comercial (uma vez por portabilidade).
+async function ptVarredura() {
+  if (!podeGravar || estado.perfil !== 'equipe' || !ehGestor) return;
+  for (const o of ptLista()) { const r = ptRelogio(o), tid = 'TK-PT-' + o.id; if (!r || !r.atrasado || (DB.tickets || {})[tid]) continue; const ag = AGORA(), q = isoMs(ag), as = ASSUNTOS[7];
+    await store.salvar('tickets', tid, { titulo: `Portabilidade de ${o.nome} passou de ${r.meta} dias`, detalhe: `Contrato assinado em ${fmtData(o.assinadoEm)}; etapa atual: ${PT_ETAPAS[PT_IDX(o.etapa)][1]}.`, setor: as[1], depto: as[1], assunto: as[0], sev: 'atencao', origem: 'manual', abertoPor: 'Relógio da portabilidade', abertoEm: q, prazoEm: isoMs(ag + slaH('atencao') * 3600000), status: 'a_fazer', reaberto: 0, sessoes: [], hist: [{ q, txt: 'Aberto pelo relógio da portabilidade.' }] }); }
+}
+setInterval(() => { ptVarredura().catch(() => {}); }, 300000); setTimeout(() => { ptVarredura().catch(() => {}); }, 9500);
+// Mensagens: primeiro contato e sequência (dias 0, 1, 3, 7 e 14).
+function ptMsgs(o) {
+  const k = DB.corretores[o.corretorId], quem = k ? tratar(k.nome).split(' ')[0] : 'a equipe', nome = tratar(o.nome).split(' ')[0] || 'tudo bem', dor = o.dores && o.dores[0] ? ptDor(o.dores[0]).rotulo.toLowerCase() : 'insatisfeito com a administração', b = o.bairro || 'seu bairro';
+  return [[0, 'Primeiro contato', `Oi, ${nome}, aqui é ${quem} da Elora. Vi que o seu imóvel no ${b} está com ${dor}. Isso tem solução rápida. Posso te fazer 3 perguntas? 1) Qual o valor do aluguel? 2) Em que dia o inquilino paga e em que dia o dinheiro chega pra você? 3) Até quando vai o contrato com a imobiliária atual?`],
+    [1, 'Raio-X grátis', `${nome}, se puder me mandar uma foto do último extrato da sua imobiliária, eu faço um Raio-X grátis: taxa que você paga de verdade, prazo do repasse e quanto ficaria com a Elora. Sem compromisso.`],
+    [3, 'Visita de recebimento', `${nome}, posso agendar uma visita rápida ao imóvel (sem incomodar o inquilino, combinamos com ele) para o recebimento Elora? Assim a troca fica pronta em até ${ptCfg().metaDias} dias.`],
+    [7, 'Aviso prévio', `${nome}, lembrando: o contrato com a imobiliária atual costuma pedir aviso prévio de ${o.avisoPrevioDias || ptCfg().avisoPadrao} dias. Se avisarmos esta semana, a Elora já assume no próximo ciclo. Quer que eu prepare a notificação?`],
+    [14, 'Último contato', `${nome}, não quero insistir. Se a troca ficar para depois, é só me chamar aqui. Seu inquilino não precisa assinar nada novo: muda só quem administra e onde ele paga.`]];
+}
+function ptFicha(id) {
+  const o = DB.portab[id]; if (!o) return; const r = ptRelogio(o), k = DB.corretores[o.corretorId], i = PT_IDX(o.etapa), ms = ptMsgs(o), cf = ptCfg();
+  const trilha = PT_ETAPAS.map(([e, t], j) => `<li class="${o.etapa === 'perdida' ? '' : j < i ? 'ok' : j === i ? 'meio' : ''}"><b>${t}</b></li>`).join('');
+  abrirDlg(`<h2>Portabilidade · ${esc(o.nome)}</h2><p class="sub">${esc(PT_CANAL[o.canal] || 'Canal não informado')} · ${o.prioridade === 'alta' ? '<b class="rd-t">Prioridade alta</b>' : 'Prioridade normal'} · ${k ? 'Corretor: ' + esc(k.nome) : 'Sem corretor'}${o.etapa === 'perdida' ? ' · <b>Perdida: ' + esc(PT_PERDA[o.perdaMotivo] || '') + '</b>' : ''}</p>
+    ${r ? `<p class="${r.atrasado ? 'rd-t' : ''}"><b>Relógio da troca:</b> ${r.d} de ${r.meta} dias desde a assinatura${r.atrasado ? ' · atrasado, ticket aberto no Comercial' : ` · faltam ${r.resta}`}</p>` : ''}
+    <ol class="ax-steps pt-trilha">${trilha}</ol>
+    <div class="fgrid"><div class="f"><label>Imóvel</label><p>${esc([o.tipoImovel, o.bairro, o.cidade].filter(Boolean).join(', ') || '—')}</p></div><div class="f"><label>Aluguel</label><p>${o.valorAluguel ? reais(o.valorAluguel) : '—'}</p></div>
+      <div class="f"><label>Inquilino paga / repasse chega</label><p>dia ${o.diaPagamentoInquilino || '—'} / dia ${o.diaRepasseRecebido || '—'}</p></div><div class="f"><label>Imobiliária atual</label><p>${esc(o.imobiliariaAtual || '—')}</p></div>
+      <div class="f"><label>Aviso prévio · multa de saída</label><p>${o.avisoPrevioDias || cf.avisoPadrao} dias · ${o.multaSaida ? reais(o.multaSaida) : '—'}</p></div><div class="f"><label>Quer trocar</label><p>${esc(PT_QUANDO[o.quandoQuerTrocar] || '—')}</p></div>
+      <div class="f w"><label>Dores</label><p>${(o.dores || []).map(d => `<b>${esc(ptDor(d).rotulo)}</b> → ${esc(ptDor(d).resposta)}`).join('<br>') || '—'}</p></div></div>
+    <h3>Mensagens</h3><div class="list">${ms.map(([d, t, x]) => `<div class="item"><h3>Dia ${d} · ${t}</h3><p>${esc(x)}</p><div class="acts">${zapBt(o.whatsapp, x, 'Enviar no WhatsApp')}${bt('pt-reg', 'Registrar envio', { id, t })}</div></div>`).join('')}</div>
+    <h3>Documentos</h3><div class="acts">${bt('pt-doc', 'Contrato de administração', { id, t: 'pt-contrato' })}${bt('pt-doc', 'Notificação à imobiliária atual', { id, t: 'pt-revogacao' })}${bt('pt-doc', 'Comunicado ao inquilino', { id, t: 'pt-inquilino' })}</div>
+    <h3>Histórico</h3><div class="tl">${(o.hist || []).slice(0, 12).map(h => `<div><span>${fmtData(h.em)}</span><span><b>${esc(h.t)}</b>${h.txt ? ' · ' + esc(h.txt) : ''}${h.por ? ' · ' + esc(h.por) : ''}</span></div>`).join('')}</div>
+    <div class="acts" style="margin-top:12px">${o.etapa !== 'perdida' && i > 0 ? bt('pt-mover', '← Devolver', { id, para: PT_ETAPAS[i - 1][0] }) : ''}${o.etapa !== 'perdida' && i < PT_ETAPAS.length - 1 ? bt('pt-mover', `Avançar: ${PT_ETAPAS[i + 1][1]} →`, { id, para: PT_ETAPAS[i + 1][0] }, 'elora') : ''}${bt('pt-editar', 'Editar', { id })}${o.etapa !== 'perdida' ? bt('pt-perder', 'Marcar como perdida', { id }, 'danger') : ''}${bt('fechar', 'Fechar')}</div>`, true);
+}
+function ptForm(id, base = {}) {
+  const o = id ? DB.portab[id] : { canal: base.canal || 'outro', avisoPrevioDias: ptCfg().avisoPadrao, ...base }, op = (obj, v) => Object.entries(obj).map(([k, t]) => `<option value="${k}"${k === v ? ' selected' : ''}>${esc(t)}</option>`).join('');
+  const ca = (k, t, tipo = 'text', extra = '') => `<div class="f"><label for="pt-${k}">${t}</label><input id="pt-${k}" type="${tipo}" value="${esc(o[k] == null ? '' : o[k])}" ${extra}></div>`;
+  abrirDlg(`<h2>${id ? 'Editar portabilidade' : 'Nova portabilidade'}</h2><p class="sub">Proprietário com imóvel alugado que quer trazer a administração para a Elora. Fica pronto para o corretor com nome, WhatsApp, bairro, aluguel, pelo menos uma dor e quando quer trocar.</p>
+    <form id="frm-pt" data-id="${esc(id || '')}"><div class="fgrid">${ca('nome', 'Nome do proprietário *')}${ca('whatsapp', 'WhatsApp *', 'tel')}${ca('imobiliariaAtual', 'Imobiliária atual (uso interno)')}${ca('cidade', 'Cidade')}${ca('bairro', 'Bairro *')}${ca('tipoImovel', 'Tipo de imóvel')}
+      ${ca('valorAluguel', 'Valor do aluguel (R$) *', 'number', 'min="0" step="any"')}${ca('diaPagamentoInquilino', 'Dia em que o inquilino paga', 'number', 'min="1" max="31"')}${ca('diaRepasseRecebido', 'Dia em que o repasse chega', 'number', 'min="1" max="31"')}
+      ${ca('fimContratoAdministracao', 'Fim do contrato com a imobiliária atual', 'date')}${ca('avisoPrevioDias', 'Aviso prévio (dias)', 'number', 'min="0" max="180"')}${ca('multaSaida', 'Multa de saída (R$)', 'number', 'min="0" step="any"')}
+      <div class="f"><label for="pt-quando">Quando quer trocar *</label><select id="pt-quando"><option value="">Escolha</option>${op(PT_QUANDO, o.quandoQuerTrocar)}</select></div><div class="f"><label for="pt-canal">Canal</label><select id="pt-canal">${op(PT_CANAL, o.canal)}</select></div>
+      <div class="f"><label for="pt-ind">Corretor que indicou</label><select id="pt-ind"><option value="">Ninguém</option>${lista('corretores').map(k => `<option value="${esc(k.id)}"${k.id === o.corretorIndicador ? ' selected' : ''}>${esc(k.nome)}</option>`).join('')}</select><small>Indicação segue o Programa Associados: até 25% da participação do corretor.</small></div>
+      <fieldset class="f w"><legend>Dores *</legend>${ptDores().filter(d => d.ativo !== false).map(d => `<label class="chk"><input type="checkbox" name="pt-dor" value="${esc(d.k)}"${(o.dores || []).includes(d.k) ? ' checked' : ''}> ${esc(d.rotulo)}</label>`).join('')}</fieldset></div>
+    <div class="acts" style="margin-top:14px">${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Salvar</button></div></form>`, true);
+}
+function ptLerForm(f) {
+  const v = k => (($('pt-' + k) || {}).value || '').trim(), n = k => v(k) === '' ? null : +v(k);
+  return { nome: v('nome').slice(0, 80), whatsapp: v('whatsapp').slice(0, 20), imobiliariaAtual: v('imobiliariaAtual').slice(0, 80), cidade: v('cidade').slice(0, 60), bairro: v('bairro').slice(0, 60), tipoImovel: v('tipoImovel').slice(0, 40), valorAluguel: n('valorAluguel'),
+    diaPagamentoInquilino: n('diaPagamentoInquilino'), diaRepasseRecebido: n('diaRepasseRecebido'), fimContratoAdministracao: v('fimContratoAdministracao') || null, avisoPrevioDias: n('avisoPrevioDias') ?? ptCfg().avisoPadrao, multaSaida: n('multaSaida'),
+    quandoQuerTrocar: PT_QUANDO[v('quando')] ? v('quando') : '', canal: PT_CANAL[v('canal')] ? v('canal') : 'outro', corretorIndicador: v('ind') || null, dores: [...f.querySelectorAll('input[name="pt-dor"]:checked')].map(x => x.value) };
+}
+function viewPortab() {
+  const xs = ptLista(), ab = xs.filter(ptAberta), atras = ab.filter(o => (ptRelogio(o) || {}).atrasado), semCor = ab.filter(o => ptPronto(o) && !o.corretorId), mes = REF.slice(0, 7), cf = ptCfg();
+  const taxa = receitaSistema().taxaAdm || 8, pot = ab.reduce((s, o) => s + (+o.valorAluguel || 0) * taxa / 100, 0), conc = xs.filter(o => String(o.concluidoEm || '').startsWith(mes)).length;
+  const col = ([e, t]) => { const cs = ab.filter(o => o.etapa === e).sort((a, b) => (b.prioridade === 'alta') - (a.prioridade === 'alta') || String(a.criadoEm).localeCompare(String(b.criadoEm)));
+    return `<div class="pt-col"><h3>${esc(t)} <span>${cs.length}</span></h3>${cs.map(o => { const r = ptRelogio(o), k = DB.corretores[o.corretorId]; return `<button type="button" class="pt-card${o.prioridade === 'alta' ? ' alta' : ''}" data-act="pt-ficha" data-id="${esc(o.id)}"><b>${esc(o.nome)}</b><span>${esc(o.bairro || '—')}${o.valorAluguel ? ' · ' + reais(o.valorAluguel) : ''}</span><em>${esc(o.dores && o.dores[0] ? ptDor(o.dores[0]).rotulo : 'dor não informada')}</em><small>${pill('gold', 'Portabilidade')}${o.prioridade === 'alta' ? pill('bad', 'Alta') : ''}${r ? pill(r.atrasado ? 'bad' : '', `${r.d}/${r.meta} dias`) : ''}${!ptPronto(o) ? pill('', 'falta dado') : ''}</small><small>${k ? esc(k.nome) : 'sem corretor'}</small></button>`; }).join('') || '<p class="empty">—</p>'}</div>`; };
+  return cab('Portabilidade Elora', `Proprietários insatisfeitos com a imobiliária atual. A Elora resolve toda a troca em ${cf.metaDias} dias e assume a administração no fim do aviso prévio do contrato atual, sem mexer no contrato do inquilino.`, bt('pt-novo', 'Nova portabilidade', {}, '') + (ehGestor ? bt('pt-cfg', 'Configurar') : '')) +
+  `<div class="kpis six"><div><span>Abertas</span><b>${ab.length}</b><em>${ab.filter(o => o.prioridade === 'alta').length} com prioridade alta</em></div><div><span>Prontas sem corretor</span><b class="${semCor.length ? 'neg' : ''}">${semCor.length}</b><em>sem corretor apto livre</em></div>
+    <div><span>Relógio atrasado</span><b class="${atras.length ? 'neg' : ''}">${atras.length}</b><em>meta de ${cf.metaDias} dias após assinar</em></div><div><span>Receita em jogo</span><b>${brl(cent(pot))}</b><em>taxa por mês se todas fecharem</em></div>
+    <div><span>Concluídas no mês</span><b>${conc}</b><em>meta: 15 em 90 dias</em></div><div><span>Perdidas</span><b>${xs.filter(o => o.etapa === 'perdida').length}</b><em>com motivo registrado</em></div></div>
+  <section class="panel"><h2>Funil da portabilidade</h2><div class="pt-quadro">${PT_ETAPAS.map(col).join('')}</div></section>
+  <section class="panel"><h2>Dores e a resposta da Elora</h2><p class="sub">Usadas no formulário, no App, nos anúncios e pela Elora AI. Nas peças, fale da dor e da solução; nunca cite concorrente.</p><div class="list">${ptDores().map(d => `<div class="item"><h3>${esc(d.rotulo)}</h3><p>${esc(d.resposta)}</p><div class="side-r">${pill('', d.publico === 'ambos' ? 'Proprietário e inquilino' : d.publico === 'inquilino' ? 'Inquilino' : 'Proprietário')}${d.ativo === false ? pill('', 'Desligada') : ''}</div></div>`).join('')}</div>
+    <div class="acts">${ehGestor ? bt('pt-dores', 'Editar dores e respostas') : ''}${bt('pt-testar', 'Testar a oferta com 100 proprietários', {}, 'elora')}</div></section>`;
+}
+function ptConfig() {
+  if (!ehGestor) return; const c = ptCfg();
+  abrirDlg(`<h2>Configurar Portabilidade</h2><form id="frm-pt-cfg"><div class="fgrid">
+    <div class="f"><label for="pc-meta">Meta da troca (dias após assinar)</label><input id="pc-meta" type="number" min="1" max="60" value="${c.metaDias}"></div><div class="f"><label for="pc-aviso">Aviso prévio padrão (dias)</label><input id="pc-aviso" type="number" min="0" max="180" value="${c.avisoPadrao}"></div>
+    <div class="f"><label class="chk"><input type="checkbox" id="pc-gratis"${c.mesGratis ? ' checked' : ''}> 1º mês de administração sem taxa</label></div>
+    <div class="f"><label class="chk"><input type="checkbox" id="pc-abate"${c.abaterMulta ? ' checked' : ''}> Abater a multa de saída da imobiliária anterior</label><input id="pc-teto" type="number" min="0" value="${c.tetoMulta}" aria-label="Teto do abatimento em reais"><small>Teto em R$. Rode a conta no Laboratório antes de ligar.</small></div>
+    <div class="f w"><label class="chk"><input type="checkbox" id="pc-gar"${c.garantiaRepasse ? ' checked' : ''}> Garantia de repasse com multa a favor do proprietário</label><input id="pc-prazo" type="number" min="1" max="30" value="${c.prazoRepasse}" aria-label="Prazo em dias úteis"><small>Ligue só com a conta bancária da Elora e a conciliação funcionando. Prazo em dias úteis após a compensação.</small></div></div>
+    <div class="acts" style="margin-top:14px">${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Salvar</button></div></form>`, true);
+}
+function ptDoc(tipo, id) {
+  const o = DB.portab[id]; if (!o) return null; const cf = ptCfg(), P = (...r) => ({ t: 'p', r: r.flat() }), H = t => ({ t: 'h', r: [t] }), creci = DB.config.creciJ || F('inscrição da Elora no CRECI');
+  const prop = [B(o.nome || F('nome do proprietário')), ', ', F('nacionalidade, estado civil, profissão, CPF e endereço')], imovel = [o.tipoImovel || F('tipo do imóvel'), ' situado em ', F('endereço completo'), ', bairro ', o.bairro || F('bairro'), ', ', o.cidade || F('cidade'), ', matrícula ', F('número da matrícula e cartório')];
+  const saida = o.fimContratoAdministracao ? fmtData(o.fimContratoAdministracao) : F(`data de saída: ${o.avisoPrevioDias || cf.avisoPadrao} dias após o recebimento desta notificação`);
+  if (tipo === 'pt-contrato') return { titulo: 'Contrato de administração de imóvel', arquivo: `contrato-administracao-${id}`, blocos: [H('CONTRATO DE ADMINISTRAÇÃO DE IMÓVEL'),
+    P(B('PROPRIETÁRIO: '), ...prop, '.'), P(B('ADMINISTRADORA: '), EMPRESA, ', CRECI ', creci, ', CNPJ ', F('CNPJ da Elora'), '.'), P(B('IMÓVEL: '), ...imovel, ', hoje locado por ', B(reais(+o.valorAluguel || 0)), ' mensais.'),
+    P('1. O PROPRIETÁRIO contrata a ADMINISTRADORA para administrar a locação vigente do imóvel, sem alteração do contrato de locação com o inquilino, a partir de ', saida, '.'),
+    P('2. Taxa de administração de ', F('percentual'), '% sobre o aluguel efetivamente recebido', cf.mesGratis ? ', isenta no primeiro mês de administração' : '', '.'),
+    P('3. A ADMINISTRADORA repassará ao PROPRIETÁRIO o valor recebido, descontada a taxa, em até ', B(String(cf.prazoRepasse)), ' dias úteis após a compensação do pagamento do inquilino, com demonstrativo no App Elora.',
+      cf.garantiaRepasse ? [' Em caso de atraso por culpa da ADMINISTRADORA, ela pagará ao PROPRIETÁRIO multa de ', F('Y'), '% sobre o valor em atraso, mais juros de ', F('Z'), '% ao dia.'] : ''),
+    P('4. Nenhuma despesa será feita sem orçamento aprovado pelo PROPRIETÁRIO, salvo reparo urgente previsto em lei, comunicado no mesmo dia.'),
+    cf.abaterMulta ? P('5. A ADMINISTRADORA abaterá das primeiras taxas a multa de saída cobrada pela administradora anterior, até o limite de ', B(reais(cf.tetoMulta)), ', mediante comprovante.') : P('5. ', F('outras condições acordadas')),
+    P('6. Este contrato vale por prazo indeterminado e pode ser rescindido por qualquer das partes com aviso prévio de ', F('dias'), ' dias.'), P(F('cidade'), ', ', fmtData(REF), '.'), P('PROPRIETÁRIO ______________________   ADMINISTRADORA ______________________')] };
+  if (tipo === 'pt-revogacao') return { titulo: 'Notificação de revogação da administração', arquivo: `notificacao-revogacao-${id}`, blocos: [H('NOTIFICAÇÃO DE REVOGAÇÃO DE MANDATO DE ADMINISTRAÇÃO'),
+    P(B('À '), o.imobiliariaAtual || F('nome da imobiliária atual'), ', ', F('CNPJ e endereço'), '.'), P(B('NOTIFICANTE: '), ...prop, ', proprietário do imóvel ', ...imovel, '.'),
+    P('Pela presente, o NOTIFICANTE revoga o mandato de administração do imóvel acima (Código Civil, arts. 682, I, e 686), observado o aviso prévio de ', B(String(o.avisoPrevioDias || cf.avisoPadrao)), ' dias previsto no contrato, encerrando-se a administração em ', saida, '.'),
+    P('Solicita, até essa data: a prestação de contas final (Código Civil, art. 668), o repasse dos valores recebidos, a entrega do contrato de locação, das vistorias, das garantias e dos documentos do imóvel, e a comunicação ao inquilino em conjunto com a nova administradora, ', EMPRESA, '.'),
+    P(F('cidade'), ', ', fmtData(REF), '.'), P('NOTIFICANTE ______________________')] };
+  if (tipo === 'pt-inquilino') return { titulo: 'Comunicado ao inquilino', arquivo: `comunicado-inquilino-${id}`, blocos: [H('COMUNICADO AO INQUILINO'),
+    P('Prezado(a) ', F('nome do inquilino'), ','), P('Informamos que, a partir do vencimento de ', F('mês e ano'), ', a administração do imóvel ', ...imovel, ' passa a ser feita pela ', B(EMPRESA), '.'),
+    P(B('Nada muda no seu contrato de locação: '), 'o valor, os prazos, a garantia e as regras continuam iguais. Muda apenas quem administra e onde você paga.'),
+    P('O pagamento passa a ser feito pelo App Elora (PIX com QR Code ou cartão). Você recebe o acesso pelo WhatsApp antes do próximo vencimento. Solicitações de manutenção também são abertas pelo App, com prazo e acompanhamento.'),
+    P('Qualquer dúvida, fale com a Elora: ', F('WhatsApp da Elora'), '.'), P(F('cidade'), ', ', fmtData(REF), '.'), P(o.nome || F('proprietário'), ' · ', EMPRESA)] };
+  return null;
+}
+// ----- App Elora: oferta da portabilidade (proprietário, também sem cadastro) e indicação pelo locatário -----
+function axPortab() {
+  const cf = ptCfg(), ok = estado.ptEnviado;
+  if (ok) { const o = DB.portab[ok]; return `<div class="ax-tit"><h1>Recebemos o seu pedido</h1><p>Um corretor da Elora fala com você em breve pelo WhatsApp.</p></div><section class="ax-sec"><div class="ax-card">${axPassos(PT_ETAPAS.slice(0, 6).map(([e, t], j) => ({ t, d: j === 0 ? 'feito' : '', ok: j === 0, meio: j === 1 })))}</div>${o ? '' : ''}${axBtn('app-aba', 'Voltar ao início', { aba: 'inicio' }, 'g ghost')}</section>`; }
+  return `<div class="ax-tit"><h1>Portabilidade Elora</h1><p>Sua imobiliária atual te dá dor de cabeça? A Elora resolve toda a troca em até ${cf.metaDias} dias e assume a administração no fim do aviso prévio do seu contrato atual. Seu inquilino continua com o mesmo contrato.</p></div>
+  <section class="ax-sec"><div class="ax-card"><ul class="ax-lista">${['Troca resolvida em até ' + cf.metaDias + ' dias, sem incomodar o inquilino', 'Repasse com prazo no contrato e extrato em tempo real no App', 'Recebimento do imóvel com programa de manutenção', cf.mesGratis ? '1º mês de administração sem taxa' : 'Taxa clara, sem custos escondidos'].map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></section>
+  <section class="ax-sec"><h2>Conte o que está acontecendo</h2><form id="frm-ax-pt" class="ax-card ax-form">
+    <label>Seu nome<input id="axpt-nome" required maxlength="80"></label><label>WhatsApp<input id="axpt-zap" type="tel" required maxlength="20"></label>
+    <label>Cidade<input id="axpt-cid" maxlength="60" value="São José dos Campos"></label><label>Bairro do imóvel<input id="axpt-bai" required maxlength="60"></label>
+    <label>Valor do aluguel (R$)<input id="axpt-val" type="number" min="0" step="any" required></label>
+    <label>Quando quer trocar<select id="axpt-qd" required>${Object.entries(PT_QUANDO).map(([k, t]) => `<option value="${k}">${esc(t)}</option>`).join('')}</select></label>
+    <fieldset><legend>O que te incomoda hoje</legend>${ptDores().filter(d => d.ativo !== false && d.publico !== 'inquilino').map(d => `<label class="chk"><input type="checkbox" name="axpt-dor" value="${esc(d.k)}"> ${esc(d.rotulo)}<small>${esc(d.resposta)}</small></label>`).join('')}</fieldset>
+    <label class="chk"><input type="checkbox" id="axpt-ok" required> Aceito que a Elora fale comigo pelo WhatsApp sobre a troca. Meus dados ficam só para isso.</label>
+    <button class="btn g" type="submit">Quero trazer meu imóvel para a Elora</button></form></section>`;
+}
+function axPortabInd() {
+  return `<div class="ax-tit"><h1>Indique a Elora ao seu proprietário</h1><p>Seu proprietário sofre com a imobiliária atual? A troca não muda o seu contrato: muda só quem administra e onde você paga.</p></div>
+  <section class="ax-sec"><form id="frm-ax-ptind" class="ax-card ax-form"><label>Nome do proprietário<input id="axpi-nome" required maxlength="80"></label><label>WhatsApp do proprietário<input id="axpi-zap" type="tel" required maxlength="20"></label><label>Bairro do imóvel<input id="axpi-bai" maxlength="60"></label>
+    <label class="chk"><input type="checkbox" id="axpi-ok" required> O proprietário aceitou ser contatado pela Elora.</label><button class="btn g" type="submit">Enviar indicação</button></form></section>`;
+}
+async function axPtEnviar(f, ind) {
+  const v = id => (($(id) || {}).value || '').trim();
+  if (ind) { if (!$('axpi-ok').checked) return toast('Confirme que o proprietário aceitou ser contatado.');
+    const d = { nome: v('axpi-nome'), whatsapp: v('axpi-zap'), bairro: v('axpi-bai'), canal: 'locatario', dores: [], consentimento: { por: 'locatario', em: REF } };
+    if (!podeGravar) { const u = zap((DB.config || {}).whatsapp || '', `Indicação de portabilidade: ${d.nome}, ${d.whatsapp}, ${d.bairro}. O proprietário aceitou ser contatado.`); if (u) window.open(u, '_blank'); else toast('Fale com a Elora pelo WhatsApp para indicar.'); return; }
+    const id = 'PT-' + Date.now().toString(36); await ptSalvar(id, d, 'App Elora (locatário)'); estado.ptEnviado = null; toast('Indicação enviada. Obrigado!'); estado.appAba = 'inicio'; render(); return; }
+  if (!$('axpt-ok').checked) return toast('Marque o aceite para a Elora falar com você.');
+  const d = { nome: v('axpt-nome'), whatsapp: v('axpt-zap'), cidade: v('axpt-cid'), bairro: v('axpt-bai'), valorAluguel: +v('axpt-val') || null, quandoQuerTrocar: v('axpt-qd'), canal: 'app', dores: [...f.querySelectorAll('input[name="axpt-dor"]:checked')].map(x => x.value), consentimento: { por: 'proprietario', em: REF } };
+  if (!d.dores.length) return toast('Marque pelo menos uma dor.');
+  if (!podeGravar) { const u = zap((DB.config || {}).whatsapp || '', `Quero trazer meu imóvel para a Elora. ${d.nome}, ${d.bairro}, aluguel ${reais(d.valorAluguel || 0)}. Dores: ${d.dores.map(k => ptDor(k).rotulo).join(', ')}.`); if (u) window.open(u, '_blank'); else toast('Fale com a Elora pelo WhatsApp.'); return; }
+  const id = 'PT-' + Date.now().toString(36); await ptSalvar(id, d, 'App Elora'); estado.ptEnviado = id; render();
+}
+const axCardPortab = inq => `<section class="ax-sec"><div class="ax-card ax-pt"><h3>${inq ? 'Seu proprietário sofre com a imobiliária atual?' : 'Sua imobiliária atual te dá dor de cabeça?'}</h3><p>${inq ? 'Indique a Elora. Seu contrato continua igual.' : `Traga seu imóvel para a Elora: resolvemos a troca em até ${ptCfg().metaDias} dias, sem incomodar o inquilino.`}</p>${axBtn('app-aba', inq ? 'Indicar a Elora' : 'Conhecer a Portabilidade', { aba: inq ? 'ptind' : 'portab' }, 'sm')}</div></section>`;
+function ptPainelCorretor() {
+  const k = DB.corretores[eu()]; if (!k) return ''; const meus = ptLista().filter(o => o.corretorId === k.id || o.corretorIndicador === k.id);
+  return `<section class="panel"><h2>Portabilidade · ${meus.length}</h2><p class="sub">Proprietários trazendo a administração para a Elora. Indicação sua segue o Programa Associados.</p>
+    <div class="acts">${bt('pt-novo', 'Indicar portabilidade', { ind: k.id }, 'elora')}</div>${meus.length ? `<div class="list">${meus.map(o => `<div class="item"><h3>${esc(o.nome)} · ${esc(o.bairro || '')}</h3><p>${esc(PT_ETAPAS[PT_IDX(o.etapa)] ? PT_ETAPAS[PT_IDX(o.etapa)][1] : o.etapa)}${o.valorAluguel ? ' · ' + reais(o.valorAluguel) : ''}</p><div class="acts">${bt('pt-ficha', 'Abrir', { id: o.id })}</div><div class="side-r">${o.corretorIndicador === k.id && o.corretorId !== k.id ? pill('gold', 'Sua indicação') : pill('', 'Atendimento seu')}</div></div>`).join('')}</div>` : ''}</section>`;
+}
+const PT_I18N = [["Portabilidade Elora", "Elora Portability", "Portabilidad Elora"], ["Conte o que está acontecendo", "Tell us what is happening", "Cuéntanos qué está pasando"],
+  ["Seu nome", "Your name", "Tu nombre"], ["Bairro do imóvel", "Property neighborhood", "Barrio del inmueble"], ["Valor do aluguel (R$)", "Rent amount (R$)", "Valor del alquiler (R$)"], ["Quando quer trocar", "When do you want to switch", "Cuándo quieres cambiar"],
+  ["O que te incomoda hoje", "What bothers you today", "Qué te molesta hoy"], ["Quero trazer meu imóvel para a Elora", "I want to bring my property to Elora", "Quiero traer mi inmueble a Elora"],
+  ["Recebemos o seu pedido", "We received your request", "Recibimos tu solicitud"], ["Um corretor da Elora fala com você em breve pelo WhatsApp.", "An Elora agent will contact you soon on WhatsApp.", "Un corredor de Elora te contactará pronto por WhatsApp."],
+  ["Sua imobiliária atual te dá dor de cabeça?", "Is your current agency giving you headaches?", "¿Tu inmobiliaria actual te da dolores de cabeza?"], ["Conhecer a Portabilidade", "See Portability", "Conocer la Portabilidad"],
+  ["Seu proprietário sofre com a imobiliária atual?", "Is your landlord unhappy with the current agency?", "¿Tu propietario sufre con la inmobiliaria actual?"], ["Indique a Elora. Seu contrato continua igual.", "Recommend Elora. Your lease stays the same.", "Recomienda Elora. Tu contrato sigue igual."],
+  ["Indicar a Elora", "Recommend Elora", "Recomendar Elora"], ["Indique a Elora ao seu proprietário", "Recommend Elora to your landlord", "Recomienda Elora a tu propietario"], ["Nome do proprietário", "Landlord's name", "Nombre del propietario"],
+  ["WhatsApp do proprietário", "Landlord's WhatsApp", "WhatsApp del propietario"], ["O proprietário aceitou ser contatado pela Elora.", "The landlord agreed to be contacted by Elora.", "El propietario aceptó ser contactado por Elora."], ["Enviar indicação", "Send recommendation", "Enviar recomendación"],
+  ["Agora", "Now", "Ahora"], ["Em 30 dias", "In 30 days", "En 30 días"], ["Sua imobiliária atual te dá dor de cabeça? A Elora resolve toda a troca em até 7 dias e assume a administração no fim do aviso prévio do seu contrato atual. Seu inquilino continua com o mesmo contrato.", "Is your current agency giving you headaches? Elora handles the whole switch within 7 days and takes over management when your current contract's notice period ends. Your tenant keeps the same lease.", "¿Tu inmobiliaria actual te da dolores de cabeza? Elora resuelve todo el cambio en hasta 7 días y asume la administración al final del preaviso de tu contrato actual. Tu inquilino sigue con el mismo contrato."],
+  ["Troca resolvida em até 7 dias, sem incomodar o inquilino", "Switch handled within 7 days, without bothering the tenant", "Cambio resuelto en hasta 7 días, sin molestar al inquilino"], ["Repasse com prazo no contrato e extrato em tempo real no App", "Payouts with a deadline in the contract and a real-time statement in the App", "Transferencia con plazo en el contrato y extracto en tiempo real en la App"],
+  ["Recebimento do imóvel com programa de manutenção", "Property intake with a maintenance program", "Recepción del inmueble con programa de mantenimiento"], ["1º mês de administração sem taxa", "1st month of management with no fee", "1.er mes de administración sin tarifa"],
+  ["Aceito que a Elora fale comigo pelo WhatsApp sobre a troca. Meus dados ficam só para isso.", "I agree that Elora may contact me on WhatsApp about the switch. My data is used only for this.", "Acepto que Elora me contacte por WhatsApp sobre el cambio. Mis datos se usan solo para esto."],
+  ["Traga seu imóvel para a Elora: resolvemos a troca em até 7 dias, sem incomodar o inquilino.", "Bring your property to Elora: we handle the switch within 7 days, without bothering the tenant.", "Trae tu inmueble a Elora: resolvemos el cambio en hasta 7 días, sin molestar al inquilino."], ["Em 60 dias", "In 60 days", "En 60 días"], ["Só pesquisando", "Just looking", "Solo investigando"]];
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
 const chatNome = () => estado.perfil === 'corretor' && DB.corretores[eu()] ? DB.corretores[eu()].nome : (prefLer('chatNome') || '');
@@ -10091,6 +10295,7 @@ const partesDoc = c => { const im = imovelDe(c), lr = DB.pessoas[im.proprietario
   const ds = donos(im); return { im, lr, lt, locador: ds.length > 1 ? ds.flatMap((d, i) => [...(i ? [' '] : []), ...q(DB.pessoas[d.id] || {}, `LOCADOR ${i + 1} (${pct(d.pct)})`)]) : q(lr, 'LOCADOR'), locatario: q(lt, 'LOCATÁRIO') }; };
 const assinaturas = (...nomes) => nomes.map(n => ({ t: 'ass', r: ['________________________________________\n', n].flat() }));
 function montarDoc(tipo, id, comp) {
+  if (String(tipo).startsWith('pt-')) return ptDoc(tipo, id);
   const cfg = DB.config, creci = cfg.creciJ || F('inscrição da Elora no CRECI'), adm = [B('ADMINISTRADORA: '), EMPRESA, ', inscrita no CRECI sob o nº ', creci, ', CNPJ ', F('CNPJ da Elora'), '.'];
   const P = (...r) => ({ t: 'p', r: r.flat() }), H = t => ({ t: 'h', r: [t] }), I = (a, b) => ({ t: 'item', r: [a + ': ', B(b)] });
   if (tipo === 'contrato') {
@@ -11190,20 +11395,20 @@ function abrirApp(perfil) {
 function axGuardar() { prefGravar('appPerfil', estado.perfil); prefGravar('appQuem', JSON.stringify(Object.fromEntries(Object.keys(AX_PERFIS).map(k => [k, estado.quem[k] || ''])))); }
 
 function viewApp() {
-  const p = estado.perfil, nome = axNome(), abas = AX_ABAS[p], aba = abas.some(a => a[0] === estado.appAba) || (['buscar', 'servicos'].includes(estado.appAba) && AX_VIEWS[p][estado.appAba]) ? estado.appAba : 'inicio';
+  const p = estado.perfil, nome = axNome(), abas = AX_ABAS[p], aba = abas.some(a => a[0] === estado.appAba) || (['buscar', 'servicos', 'portab', 'ptind'].includes(estado.appAba) && AX_VIEWS[p][estado.appAba]) ? estado.appAba : 'inicio';
   const feed = nome ? feedApp(p, axQuem()) : { pend: [], ev: [] }, visto = axVisto(), n = feed.pend.length + feed.ev.filter(e => e.q > visto).length;
   return `<div class="ax"><header class="ax-top">${AX_LOGO}<div class="ax-top-r">${axIdiomas()}
       <button type="button" class="ax-ib" data-act="app-avisos" aria-label="Avisos: ${n}">${ic('sino', 20)}${n ? `<b>${n > 99 ? '99+' : n}</b>` : ''}</button>
       <button type="button" class="ax-quem" data-act="app-perfil" aria-label="Trocar de perfil. Agora: ${esc(AX_PERFIS[p])}"><i>${esc(axIniciais(nome))}</i><span>${AX_PERFIS[p]}</span></button></div></header>
     ${podeGravar ? '' : `<p class="ax-leitura">Modo de consulta: você vê tudo${p === 'corretor' ? '' : ' e gera o PIX'}. Para registrar pedidos, o app abre o WhatsApp da Elora.</p>`}
-    <div class="ax-body">${nome ? AX_VIEWS[p][aba](feed) : axSemCadastro(p)}</div>
+    <div class="ax-body">${nome || ['portab', 'ptind'].includes(aba) ? AX_VIEWS[p][aba](feed) : axSemCadastro(p)}</div>
     <p class="ax-rodape">App Elora · Powered by <strong>Elora Core</strong></p>
     <nav class="ax-tabs" aria-label="Seções do app">${abas.map(([k, t, i]) => { const nl = k === 'msgs' && nome ? msgNaoLidas() : 0; return `<button type="button" data-act="app-aba" data-aba="${k}"${k === aba ? ' aria-current="page"' : ''}>${ic(i)}<span>${t}</span>${nl ? `<b class="ax-nb">${nl > 99 ? '99+' : nl}</b>` : ''}</button>`; }).join('')}</nav></div>`;
 }
 function axSemCadastro(p) {
   const falta = { proprietario: 'proprietário com imóvel cadastrado', inquilino: 'contrato de locação ativo', comprador: 'venda registrada com o nome do comprador', corretor: 'corretor cadastrado' }[p];
   return `<div class="ax-tit"><h1>Nada para mostrar ainda</h1><p>Não há ${falta} no sistema. ${ehGestor ? 'Cadastre no sistema da equipe e volte ao app.' : 'Fale com a Elora.'}</p></div>
-    <section class="ax-sec">${axBtn('app-perfil', 'Trocar de perfil', {}, 'g')}${ehGestor ? axBtn('app-sair', 'Abrir o sistema da equipe', {}, 'g ghost') : ''}</section>`;
+    ${p === 'proprietario' ? axCardPortab(false) : ''}<section class="ax-sec">${axBtn('app-perfil', 'Trocar de perfil', {}, 'g')}${ehGestor ? axBtn('app-sair', 'Abrir o sistema da equipe', {}, 'g ghost') : ''}</section>`;
 }
 
 // ----- Blocos comuns -----
@@ -11278,6 +11483,7 @@ function axPropInicio(feed) {
       <div class="ax-leg"><div class="p"><span>Na sua conta</span><b>${brl(pagoC)}</b></div><div class="r"><span>A repassar</span><b>${brl(aRepC)}</b></div><div><span>Previsto</span><b>${brl(prevC)}</b></div></div>` : ''}</section>
     ${axPendencias(feed)}
     ${axAtalhos([['app-aba', 'Extrato', 'extrato', { aba: 'extrato' }], ['app-sol', 'Solicitar', 'chat'], ['app-docs', 'Documentos', 'doc'], ['elora', 'Elora AI', 'ia']])}
+    ${axCardPortab(false)}
     ${rs.length + atras.length ? `<section class="ax-sec"><h2>Onde está o seu aluguel</h2>${[...atras.map(l => ({ l, r: rastreio(l, pid) })), ...rs].map(cartao).join('')}</section>` : ''}
     <section class="ax-sec" style="padding-inline:0"><h2 style="padding-inline:16px"><span>Seus imóveis · ${d.ims.length}</span><button type="button" data-act="app-aba" data-aba="imoveis">Ver todos</button></h2>
       <div class="ax-scroll${d.ims.length === 1 ? ' um' : ''}">${d.ims.map(i => { const s = axSitIm(i), c = contratoAtivoDo(i.id); return `<button type="button" class="ax-card" data-act="app-imovel" data-id="${esc(i.id)}"><div class="top"><div><h3>${axOnde(i)}</h3><small>${esc(i.id)}${c ? ' · ' + reais(c.aluguel) + ' por mês' : paraLocacao(i) && i.pedido ? ' · pedido de ' + reais(i.pedido) : aVenda(i) && i.precoVenda ? ' · ' + reais(i.precoVenda) : ''}</small></div>${pill(s[0], s[1])}</div>${axSaude(i)}</button>`; }).join('') || `<div style="flex-basis:100%">${vazio('Nenhum imóvel em seu nome.')}</div>`}</div></section>
@@ -11345,6 +11551,7 @@ function axInqInicio(feed) {
       ${l ? `<div class="ax-row2">${l.recebidoEm ? `<button type="button" class="ax-cta" data-act="doc" data-tipo="recibo" data-id="${esc(c.id)}" data-comp="${l.comp}">${ic('doc', 18)}Ver o recibo</button>` : `<button type="button" class="ax-cta${inf ? ' sec' : ''}" data-act="pg-abrir" data-tipo="aluguel" data-id="${esc(c.id)}" data-comp="${l.comp}">${ic('qr', 18)}${inf ? 'Ver o pagamento' : 'Pagar com PIX ou cartão'}</button>`}</div>` : ''}</section>
     ${axPendencias({ pend: feed.pend.filter(x => !(l && x.act === 'pg-abrir' && x.d.comp === l.comp)) })}
     ${axAtalhos([['app-aba', 'Pagamentos', 'qr', { aba: 'pagar' }], ['app-sol', 'Solicitar', 'chat'], ['app-aba', 'Contrato', 'doc', { aba: 'contrato' }], ['elora', 'Elora AI', 'ia']])}
+    ${axCardPortab(true)}
     ${atras.length ? `<section class="ax-sec"><h2>Em atraso · ${atras.length}</h2>${atras.map(x => axItemBoleto(c, x)).join('')}</section>` : ''}
     <section class="ax-sec"><h2>Seu contrato</h2><div class="ax-card"><div class="top"><div><h3>${feitos} de ${n} meses</h3><small>${fmtData(c.inicio)} a ${fmtData(c.fim)}</small></div>${pill('', 'Contrato ' + esc(c.id))}</div>
       <div class="meter s" role="img" aria-label="${feitos} de ${n} meses do contrato"><i style="width:${Math.round(feitos / n * 100)}%"></i></div>
@@ -11389,6 +11596,7 @@ const AX_VIEWS = {
   inquilino: { inicio: axInqInicio, pagar: axInqPagar, solicitacoes: axSolicitacoes, contrato: axInqContrato, mais: axMais },
   comprador: { inicio: axCompInicio, pagar: axCompPagar, solicitacoes: axSolicitacoes, mais: axMais },
 };
+AX_VIEWS.proprietario.portab = () => axPortab(); AX_VIEWS.inquilino.ptind = () => axPortabInd();
 
 // ----- Pagamento: PIX com QR Code e cartão pela página da operadora -----
 const FORMA_APP = { pix: 'PIX', cartao: 'cartão de crédito' };
@@ -11987,7 +12195,7 @@ for (const p of BV_PERFIS) { const ini = AX_VIEWS[p].inicio, mais = AX_VIEWS[p].
   AX_VIEWS[p].inicio = feed => { const h = ini(feed), i = h.indexOf('</section>'); return i < 0 ? bvEntrada() + h : h.slice(0, i + 10) + bvEntrada() + h.slice(i + 10); };
   AX_VIEWS[p].mais = feed => mais(feed).replace('<div class="ax-lista">', `<div class="ax-lista"><button type="button" data-act="app-aba" data-aba="buscar">${ic('busca', 22, 'i')}<b>Buscar imóveis</b><small>Por voz ou por escrito, para comprar ou alugar</small>${ic('seta', 18, 's')}</button>`); }
 
-const RENDER = { testar: () => viewTestar(), laboratorio: () => viewLaboratorio(), investimento: () => viewInvestimento(), terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': viewLeadsCorretor, 'crm-c': viewCrmCorretor, 'imoveis-c': viewImoveisCorretor, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
+const RENDER = { portab: () => viewPortab(), testar: () => viewTestar(), laboratorio: () => viewLaboratorio(), investimento: () => viewInvestimento(), terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': () => viewLeadsCorretor() + ptPainelCorretor(), 'crm-c': viewCrmCorretor, 'imoveis-c': viewImoveisCorretor, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
   agenda: () => viewAgenda(false), 'agenda-c': () => viewAgenda(true), ideias: () => viewIdeias(false), 'ideias-c': () => viewIdeias(true), inicio: viewInicio, carteira: viewCarteira, extrato: viewExtrato, ia: () => cab('Elora AI', 'Lê a sua carteira, o extrato e as pendências.') + painelIA('corretor'), proprietario: viewProprietario, inquilino: viewInquilino };
 // ---------- Elora Casa+: a venda ou a locação abre uma jornada de serviços ----------
 // O cliente escolhe profissionais parceiros no app; a Elora recebe uma comissão do parceiro quando o serviço é feito
@@ -12480,6 +12688,7 @@ const I18N_APP = [["No WhatsApp do cliente","On the client's WhatsApp","En el Wh
 const IDIOMAS = { pt: 'Português', en: 'English', es: 'Español' };
 const appLang = () => IDIOMAS[estado.lang] ? estado.lang : (estado.lang = IDIOMAS[prefLer('appLang')] ? prefLer('appLang') : 'pt');
 const I18N_MAP = { en: new Map(), es: new Map() }, I18N_FRAG = { en: [], es: [] };
+I18N_APP.push(...PT_I18N);
 for (const [pt, en, es, fr] of I18N_APP) { I18N_MAP.en.set(pt.trim(), en.trim()); I18N_MAP.es.set(pt.trim(), es.trim());
   if (fr) { I18N_FRAG.en.push([pt, en]); I18N_FRAG.es.push([pt, es]); } }
 for (const l of ['en', 'es']) I18N_FRAG[l].sort((a, b) => b[0].length - a[0].length);
@@ -13232,6 +13441,13 @@ Object.assign(ACOES, {
   'sn-ok': d => { const x = DB.sinais[d.id]; if (!x) return; store.salvar('sinais', d.id, { ...x, status: 'respondido', respondidoEm: REF }); toast('Marcado como respondido.'); },
   'sn-fora': d => { const x = DB.sinais[d.id]; if (!x) return; store.salvar('sinais', d.id, { ...x, status: 'descartado' }); toast('Descartado.'); },
   'sn-resp': d => { const x = DB.sinais[d.id]; if (x) store.salvar('sinais', d.id, { ...x, status: 'respondido', respondidoEm: REF }); aqEnviado(d.ap, 'resposta publicada pela pessoa no próprio post', 'enviado').then(() => toast('Registrado: resposta publicada.')); },
+  'pt-novo': d => ptForm(null, d.ind ? { corretorIndicador: d.ind, canal: 'corretor' } : {}), 'pt-ficha': d => ptFicha(d.id), 'pt-editar': d => ptForm(d.id), 'pt-cfg': () => ptConfig(),
+  'pt-mover': d => { ptMover(d.id, d.para).then(() => ptFicha(d.id)); },
+  'pt-doc': d => abrirDoc(d.t, d.id),
+  'pt-reg': d => { const o = DB.portab[d.id]; if (!o) return; const ag = new Date(AGORA()).toISOString(); store.salvar('portab', d.id, { ...o, contatoEm: o.contatoEm || ag, etapa: o.etapa === 'recebido' ? 'contato' : o.etapa, hist: [{ em: REF, t: 'Mensagem enviada', txt: d.t, por: quemOpera() || (DB.corretores[eu()] || {}).nome || 'Equipe' }, ...(o.hist || [])].slice(0, 60) }).then(() => { toast('Envio registrado.'); ptFicha(d.id); }); },
+  'pt-perder': d => { const o = DB.portab[d.id]; if (!o) return; abrirDlg(`<h2>Portabilidade perdida · ${esc(o.nome)}</h2><form id="frm-pt-perda" data-id="${esc(d.id)}"><div class="f"><label for="ptp-m">Motivo</label><select id="ptp-m">${Object.entries(PT_PERDA).map(([k, t]) => `<option value="${k}">${esc(t)}</option>`).join('')}</select></div><div class="acts" style="margin-top:12px">${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Confirmar</button></div></form>`); },
+  'pt-dores': () => { if (!ehGestor) return; abrirDlg(`<h2>Dores e respostas da Elora</h2><p class="sub">Uma por linha: chave | rótulo | público (proprietario, inquilino ou ambos) | resposta da Elora. Apague a linha para desligar.</p><form id="frm-pt-dores"><textarea id="ptd-txt" class="inp" rows="12">${esc(ptDores().map(x => [x.k, x.rotulo, x.publico, x.resposta].join(' | ')).join('\n'))}</textarea><div class="acts" style="margin-top:12px">${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Salvar</button></div></form>`, true); },
+  'pt-testar': () => { const cf = ptCfg(); estado.tt = { tipo: 'oferta', pub: 'proprietarios', txt: `Portabilidade Elora: sua imobiliária atual atrasa o repasse ou não responde? A Elora resolve toda a troca em até ${cf.metaDias} dias e assume a administração no fim do aviso prévio do seu contrato atual, sem mexer no contrato do inquilino. Repasse com prazo no contrato, extrato em tempo real no App${cf.mesGratis ? ' e 1º mês de administração sem taxa' : ''}.` }; ir('testar'); },
   'aq-enviado': d => { aqEnviado(d.id, 'WhatsApp aberto pelo sistema com o texto aprovado; enviado pela pessoa').then(() => toast('Marcado como enviado.')); },
   'au-apagar': d => { const r = (DB.automacoes || {})[d.id]; if (!r || !ehGestor) return; if (estado.confirmar !== 'au' + d.id) { estado.confirmar = 'au' + d.id; return render(); } estado.confirmar = null; store.apagar('automacoes', d.id); registrar('Comercial', `Automação apagada: ${r.nome}.`); toast('Regra apagada.'); },
   'gz-tab': d => { estado.gzTab = d.tab; estado.confirmar = null; render(); }, 'gz-cat': d => { estado.gzCat = d.v || ''; render(); },
@@ -13398,6 +13614,14 @@ document.addEventListener('submit', e => { const f = e.target; if (f.id !== 'frm
   bvEnviarInteresse(f); });
 
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && ACOES[b.dataset.act]) ACOES[b.dataset.act](b.dataset); });
+document.addEventListener('submit', e => { const f = e.target, id = f && f.id; if (!['frm-pt', 'frm-pt-cfg', 'frm-pt-perda', 'frm-pt-dores', 'frm-ax-pt', 'frm-ax-ptind'].includes(id)) return; e.preventDefault(); e.stopImmediatePropagation();
+  if (id === 'frm-pt') { const d = ptLerForm(f); if (!d.nome) return toast('Informe o nome do proprietário.'); const pid = f.dataset.id || 'PT-' + Date.now().toString(36); ptSalvar(pid, d, quemOpera() || (DB.corretores[eu()] || {}).nome || 'Equipe').then(o => { fecharDlg(); toast(ptPronto(o) ? `Pronta${o.corretorId ? ' e entregue a ' + DB.corretores[o.corretorId].nome : ''}.` : 'Salva. Faltam dados para ficar pronta.'); }); }
+  else if (id === 'frm-pt-cfg') { const n = (i, d) => { const v = +$(i).value; return v > 0 ? v : d; }; salvarConfig({ portab: { ...ptCfg(), metaDias: n('pc-meta', 7), avisoPadrao: n('pc-aviso', 30), mesGratis: $('pc-gratis').checked, abaterMulta: $('pc-abate').checked, tetoMulta: n('pc-teto', 0), garantiaRepasse: $('pc-gar').checked, prazoRepasse: n('pc-prazo', 5) } }); registrar('Gestão', 'Configuração da Portabilidade alterada.'); fecharDlg(); toast('Configuração salva.'); }
+  else if (id === 'frm-pt-perda') { const o = DB.portab[f.dataset.id]; if (!o) return; const m = PT_PERDA[$('ptp-m').value] ? $('ptp-m').value : 'outro'; store.salvar('portab', o.id, { ...o, etapa: 'perdida', perdaMotivo: m, hist: [{ em: REF, t: 'Perdida', txt: PT_PERDA[m], por: quemOpera() || 'Equipe' }, ...(o.hist || [])].slice(0, 60) }); registrar('Comercial', `Portabilidade de ${o.nome} perdida: ${PT_PERDA[m].toLowerCase()}.`); fecharDlg(); toast('Registrada como perdida.'); }
+  else if (id === 'frm-pt-dores') { const xs = $('ptd-txt').value.split('\n').map(l => l.split('|').map(x => x.trim())).filter(x => x[0] && x[1]).map(([k, rotulo, publico, resposta]) => ({ k: semAcento(k).replace(/[^a-z0-9_]/g, '_').slice(0, 40), rotulo: rotulo.slice(0, 80), publico: ['proprietario', 'inquilino', 'ambos'].includes(publico) ? publico : 'ambos', resposta: String(resposta || '').slice(0, 300), ativo: true })); if (!xs.length) return toast('Deixe pelo menos uma dor.'); salvarConfig({ ptDores: xs }); registrar('Gestão', 'Catálogo de dores da Portabilidade alterado.'); fecharDlg(); toast('Dores salvas.'); }
+  else if (id === 'frm-ax-pt') axPtEnviar(f, false).catch(() => toast('Não consegui enviar agora.'));
+  else if (id === 'frm-ax-ptind') axPtEnviar(f, true).catch(() => toast('Não consegui enviar agora.'));
+}, true);
 document.addEventListener('submit', e => { e.preventDefault(); const f = e.target;
   if (f.id === 'frm') salvarForm(f);
   else if (f.id === 'frm-tk-fim') concluirTk(f);
