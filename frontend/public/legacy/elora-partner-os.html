@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 83). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 84). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -64,7 +64,7 @@ h1,h2,h3,p{margin:0}
 .app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100dvh}
 .side{background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;gap:16px;padding:20px 16px;
   position:sticky;top:env(safe-area-inset-top,0px);height:100dvh;align-self:start;overflow-y:auto}
-.brand{display:flex;flex-direction:column;align-items:center;gap:6px;padding-bottom:16px;border-bottom:1px solid var(--side-line);text-align:center}
+.brand{cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding-bottom:16px;border-bottom:1px solid var(--side-line);text-align:center}
 .brand svg{width:60px;height:45px}
 .brand b{font:400 24px/1 var(--display);letter-spacing:.2em;margin-right:-.2em}
 .brand span{font:500 8.5px/1.2 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--side-muted)}
@@ -488,6 +488,8 @@ button.ax-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inhe
 .tm-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tg);box-shadow:0 0 8px var(--tg);animation:tm-pis 1.2s infinite}@keyframes tm-pis{50%{opacity:.25}}
 .tm-fita{overflow:hidden;border:1px solid var(--tl);border-radius:6px;background:#070c0f;white-space:nowrap}.tm-fita>div{display:inline-flex;gap:28px;padding:6px 0;animation:tm-fita 55s linear infinite}.tm-fita span{color:var(--tt)}.tm-fita b{color:var(--tm);font-weight:600;margin-right:4px}@keyframes tm-fita{to{transform:translateX(-50%)}}
 .tm i.up{color:var(--tg);font-style:normal}.tm i.dn{color:var(--tr);font-style:normal}.tm .gr{color:var(--tg)}.tm .rd{color:var(--tr)}.tm .am{color:var(--ta)}.tm .cy{color:var(--tc)}.tm .pk{color:var(--tk)}.tm .mu{color:var(--tm)}
+.sm-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:10px 0}.sm-img{background:var(--sunken);border-radius:10px;display:grid;place-items:center;min-height:240px;overflow:hidden}.sm-img img{width:100%;height:auto;display:block}.sm-img.story{max-width:360px;justify-self:center}.sm-leg{display:grid;gap:6px}
+@media (max-width:760px){.sm-wrap{grid-template-columns:minmax(0,1fr)}}
 .pt-quadro{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:10px;overflow-x:auto;padding-bottom:6px}.pt-col{background:var(--sunken);border-radius:10px;padding:8px;display:grid;gap:6px;align-content:start;min-height:120px}
 .pt-col h3{font-size:12px;margin:2px 4px 4px;display:flex;justify-content:space-between;gap:6px}.pt-col h3 span{color:var(--muted)}
 .pt-card{display:grid;gap:3px;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:8px;font:inherit;color:inherit;cursor:pointer}.pt-card.alta{border-left-color:var(--bad)}
@@ -1029,7 +1031,7 @@ body.modo-app .fgrid{grid-template-columns:minmax(0,1fr)}
 
 <div class="app" id="shell">
   <aside class="side">
-    <div class="brand">
+    <div class="brand" data-act="ir-inicio" role="link" tabindex="0" aria-label="Elora: voltar à página principal" title="Página principal">
       <svg viewBox="0 0 64 48" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <g stroke="#B9C9B4"><path d="M32 2 33 14h-2z"/><path d="M28 44V14h8v30M22 44V22h6M8 44a15 15 0 0 1 14-14M6 44h30"/></g>
         <g stroke="#CBB79C"><path d="M36 26a19 19 0 0 1 20 18M43 28v16M36 35h14M36 44h22"/></g>
@@ -3472,7 +3474,7 @@ const VIEWS = {
   // As pastas de acesso continuam as mesmas: Dinheiro = operacoes, Empresa = equipe (PASTA_ALIAS).
   equipe: [['#', 'Hoje'], ['meudia', 'Meu dia'], ['aprovacoes', 'Aprovações'], ['agenda', 'Agenda'], ['chat', 'Chat da equipe'],
     ['#', 'Clientes'], ['comercial', 'Funil'], ['portab', 'Portabilidade'], ['radar', 'Radar'], ['casamento', 'Melhores opções'], ['compradores', 'Compradores'], ['flows', 'Sequências'], ['pessoas', 'Pessoas'],
-    ['#', 'Imóveis'], ['im-locacao', 'Para locação'], ['im-venda', 'À venda'], ['im-cuidado', 'Recebimento e manutenção'], ['prospeccao', 'Captação'], ['investimento', 'Análise de investimento'],
+    ['#', 'Imóveis'], ['im-locacao', 'Para locação'], ['im-venda', 'Compra e venda'], ['im-cuidado', 'Recebimento e manutenção'], ['prospeccao', 'Captação'], ['investimento', 'Análise de investimento'],
     ['#', 'Dinheiro'], ['locacao', 'Contratos de locação'], ['financeiro', 'Financeiro'], ['posvenda', 'Elora Casa+'],
     ['#', 'Marketing'], ['marketing', 'Marketing'], ['campanhas', 'Campanhas'], ['testar', 'Testar antes de gastar'], ['paginas', 'Páginas de bairro'], ['relocacao', 'Parcerias de relocação'],
     ['#', 'Empresa'], ['mapa', 'Mapa da empresa'], ['reunioes', 'Reuniões'], ['tickets', 'Tickets e Kanban'], ['rede', 'Corretores'], ['rodizio', 'Rodízio e funil'], ['ideias', 'Projeto Boa Ideia'],
@@ -3480,7 +3482,7 @@ const VIEWS = {
     ['#', 'Configurações'], ['automacoes', 'Robôs'], ['fontes', 'Fontes de captação'], ['integracoes', 'Integrações'], ['juridico', 'Empresa e jurídico'], ['acessos', 'Acessos'], ['dados', 'Dados']],
   corretor: [['#', 'Hoje'], ['inicio', 'Início'], ['agenda-c', 'Agenda'], ['flows-c', 'Mensagens do dia'], ['radar-c', 'Radar'], ['chat-c', 'Chat da equipe'],
     ['#', 'Clientes'], ['crm-c', 'Funil'], ['leads-c', 'Meus leads'], ['compradores-c', 'Compradores'],
-    ['#', 'Imóveis'], ['imoveis-c', 'Imóveis em oferta'], ['capt-c', 'Minhas captações'], ['prosp-c', 'Prospecção'],
+    ['#', 'Imóveis'], ['imoveis-c', 'Para locação'], ['imoveis-cv', 'Compra e venda'], ['capt-c', 'Minhas captações'], ['prosp-c', 'Prospecção'],
     ['#', 'Meus ganhos'], ['carteira', 'Carteira'], ['extrato', 'Extrato'], ['poschaves-c', 'Elora Casa+'],
     ['#', 'Elora'], ['treino-c', 'Treinamento'], ['ideias-c', 'Projeto Boa Ideia'], ['ia', 'Elora AI']],
   proprietario: [['proprietario', 'Meus imóveis']],
@@ -3490,7 +3492,7 @@ const VIEWS = {
 const GRUPOS_TELA = [['Hoje', ['meudia', 'aprovacoes', 'agenda']], ['Clientes', ['comercial', 'portab', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'prospeccao', 'investimento']],
   ['Dinheiro', ['locacao', 'financeiro', 'posvenda']], ['Marketing', ['marketing', 'campanhas', 'testar', 'paginas', 'relocacao']], ['Empresa', ['mapa', 'reunioes', 'tickets', 'rede', 'rodizio', 'ideias']],
   ['Análises', ['central', 'desempenho', 'resultados', 'inteligencia', 'guerra', 'terminal', 'laboratorio']], ['Configurações', ['automacoes', 'fontes', 'integracoes', 'juridico', 'acessos', 'dados']],
-  ['Hoje', ['inicio', 'agenda-c', 'flows-c', 'radar-c']], ['Clientes', ['crm-c', 'leads-c', 'compradores-c']], ['Imóveis', ['imoveis-c', 'capt-c', 'prosp-c']],
+  ['Hoje', ['inicio', 'agenda-c', 'flows-c', 'radar-c']], ['Clientes', ['crm-c', 'leads-c', 'compradores-c']], ['Imóveis', ['imoveis-c', 'imoveis-cv', 'capt-c', 'prosp-c']],
   ['Meus ganhos', ['carteira', 'extrato', 'poschaves-c']], ['Elora', ['treino-c', 'ideias-c', 'ia']]];
 const grupoDe = v => GRUPOS_TELA.find(g => g[1].includes(v)) || null;
 const OCULTAS_MENU = ['chat', 'chat-c'];   // o chat fica no alto de cada tela, ao lado do sino
@@ -4015,7 +4017,7 @@ function viewImoveis() {
   const chipsIm = ''; // a troca entre locação, venda e recebimento fica nas abas do alto da tela (menu Imóveis)
   if (cuid) return cab('Imóveis', 'Recebimento, programa de manutenção e diário de bordo de cada imóvel.', bt('novo', 'Novo imóvel', { col: 'imoveis', fin: 'locacao' }, '')) + chipsIm + painelCuidado();
   const confirmar = todos.filter(im => emOferta(im) && im.autorizacaoEm && dias(baseConfirmacao(im), REF) > 30), nCub = todos.filter(i => i.precoCub > 0).length;
-  return cab('Imóveis', 'Carteira captada para locação e para venda, com origem, autorização e anúncio.', bt('cia', 'Cadastrar com IA', {}, 'elora') + bt('novo', venda ? 'Novo imóvel à venda' : 'Novo imóvel', { col: 'imoveis', fin: aba }, '') + bt('oferta', 'Montar oferta') + bt('tv', 'Apresentação para TV')) + `
+  return cab('Imóveis', 'Carteira captada para locação e para venda, com origem, autorização e anúncio.', bt('cia', 'Cadastrar com IA', {}, 'elora') + bt('novo', venda ? 'Novo imóvel à venda' : 'Novo imóvel', { col: 'imoveis', fin: aba }, '') + bt('oferta', 'Montar oferta') + bt('tv', 'Apresentação para mídias sociais')) + `
   ${chipsIm}
   ${ciaRascunhosVisiveis().length ? painelRascunhos() : ''}
   ${painelCaptacoes()}
@@ -9887,7 +9889,7 @@ const MAN_G = {
     rotina: [['Todo dia', ['Aceites e primeiros contatos.', 'Fila da prospecção.', 'Captações para validar.']], ['Toda semana', ['Relatórios por corretor.', 'Sequências e campanhas.']], ['Todo mês', ['Treinamento da rede.', 'Fila de avisos de compradores.']]] }),
   imoveis: () => ({ titulo: 'Imóveis', quem: 'Operações (Pedro), corretores (Fabiana) e o dono', obj: 'Cuidar da carteira de imóveis à venda e para locação, do recebimento à oferta, e da manutenção.',
     telas: [['im-venda', 'A carteira à venda, com filtros, ordenação, resumo, ficha com QR Code, vendas e vistorias.', ['Novo imóvel: preencha os blocos do cadastro, inclusive Fotos e anúncio.', 'Clique no nome para o resumo; use Montar oferta para juntar vários imóveis em um texto.', 'Valide as captações da lista "Captações para validar".', 'Registre a venda fechada com a divisão entre corretores.', 'A cada 30 dias, registre a resposta do proprietário (Mensagem pela IA ajuda).'], ['Sem autorização escrita, sem anúncio.', 'Sem recebimento, o imóvel não entra em oferta.']],
-      ['im-locacao', 'A carteira para locação, com contratos, vistorias e o relatório ao proprietário.', ['Use os mesmos passos de cadastro e oferta.', 'Registre a vistoria de entrada antes da entrega das chaves.', 'Apresentação para TV mostra os imóveis na loja.'], ['A vistoria de entrada marca o laudo no contrato.']],
+      ['im-locacao', 'A carteira para locação, com contratos, vistorias e o relatório ao proprietário.', ['Use os mesmos passos de cadastro e oferta.', 'Registre a vistoria de entrada antes da entrega das chaves.', 'Apresentação para mídias sociais monta, imóvel por imóvel, a peça do feed ou do story com a legenda pronta; baixe a imagem ou mande o post para aprovação.'], ['A vistoria de entrada marca o laudo no contrato.']],
       ['im-cuidado', 'Recebimento (inspeção obrigatória antes de anunciar), programa de manutenção, diário de bordo e Selo Elora.', ['Faça a inspeção de recebimento com os itens da lista.', 'Programe as manutenções com intervalo.', 'Tudo o que acontece com o imóvel vai ao diário de bordo.'], []]],
     rotina: [['Todo dia', ['Captações para validar.', 'Recebimentos pendentes.']], ['Todo mês', ['Confirmação de 30 dias com os proprietários.', 'Manutenções programadas.']]] }),
   operacoes: () => ({ titulo: 'Operações', quem: 'Operações (Pedro) e o dono', obj: 'Executar a locação: contratos, recebimentos, repasses, o Elora Casa+ (marketplace de serviços e solicitações) e o cadastro de pessoas.',
@@ -11286,6 +11288,26 @@ function quadroTV() {
       ${lk ? `<div class="qr">${qrSVG(lk.url)}<span>Aponte a câmera do celular</span></div>` : ''}</div>
     <div class="tvf"><span>${esc(rodapeFicha(im))} · Cód. ${im.id}</span><div class="acts">${bt('tv-ir', 'Anterior', { n: -1 })}${bt('tv-ir', 'Próximo', { n: 1 })}${bt('fechar', 'Sair')}</div></div>`;
 }
+// Apresentação para mídias sociais: cada imóvel em oferta vira peça de feed (1080×1080) ou story (1080×1920) com legenda pronta.
+const smLista = () => lista('imoveis').filter(i => emOferta(i) && i.autorizacaoEm && recebido(i));
+function smLegenda(im) {
+  const pr = precoFicha(im), b = String(bairro(im) || '').split(',')[0], cid = String(im.local || '').split(',').slice(-1)[0].trim(), tag = s => '#' + semAcento(String(s || '')).replace(/[^a-z0-9]/g, '');
+  const tit = im.tituloAnuncio || im.descricao, dest = String(im.destaques || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 4);
+  return `${tit}${b ? ' · ' + b : ''}\n\n${dest.length ? dest.map(x => '• ' + x).join('\n') + '\n\n' : ''}${pr ? pr[0] + ': ' + pr[1] + '\n' : ''}Código ${im.id}. Chame no WhatsApp ou aponte a câmera para o QR Code da imagem.\n\n${rodapeFicha(im)}\n\n${[pr && pr[0] === 'Venda' ? '#imovelavenda' : '#aluguel', tag(b), tag(cid), '#elora', '#imoveis'].filter(x => x.length > 1).join(' ')}`;
+}
+async function quadroSM() {
+  const ims = smLista(); if (!ims.length) return `<h2>Apresentação para mídias sociais</h2><p>Nenhum imóvel autorizado e aceito no recebimento está em oferta.</p><div class="acts">${bt('fechar', 'Fechar')}</div>`;
+  const i = ((estado.tvI || 0) % ims.length + ims.length) % ims.length, im = ims[i], f = estado.smF === 'story' ? 'story' : 'feed', leg = smLegenda(im);
+  return `<h2>Apresentação para mídias sociais <small class="sub">${i + 1} de ${ims.length}</small></h2>
+    <div class="chips" role="group" aria-label="Formato">${[['feed', 'Feed (quadrado)'], ['story', 'Story (vertical)']].map(([k, t]) => `<button type="button" data-act="sm-f" data-f="${k}" aria-pressed="${f === k}">${t}</button>`).join('')}</div>
+    <div class="sm-wrap"><div class="sm-img ${f}" id="sm-img"><span class="sub">Montando a peça…</span></div><div class="sm-leg"><label for="sm-txt">Legenda</label><textarea id="sm-txt" rows="12" class="inp">${esc(leg)}</textarea><p class="sub">${esc(im.descricao)} · ${esc(String(bairro(im) || ''))} · Cód. ${esc(im.id)}</p></div></div>
+    <div class="acts">${bt('tv-ir', '← Anterior', { n: -1 })}${bt('tv-ir', 'Próximo →', { n: 1 })}${bt('peca', 'Baixar a imagem', { id: im.id, f })}${bt('sm-copiar', 'Copiar a legenda')}${bt('sm-post', 'Mandar o post para aprovação', { id: im.id }, 'elora')}${bt('fechar', 'Sair')}</div>
+    <p class="sub">Nada é publicado daqui: o post vai para o calendário do Marketing e para a Central de aprovações, e o painel de clientes testa o texto antes.</p>`;
+}
+let SM_TOK = 0;
+async function abrirSM() { const tok = ++SM_TOK; abrirDlg('<p class="sub">Montando…</p>', true); const h = await quadroSM(); if (!$('dlg').open || tok !== SM_TOK) return; $('dlg').firstElementChild.innerHTML = X_DLG + h; const ims = smLista(); if (!ims.length) return;
+  const im = ims[((estado.tvI || 0) % ims.length + ims.length) % ims.length], f = estado.smF === 'story' ? 'story' : 'feed';
+  try { const bl = await pecaPNG(im, f); if (tok !== SM_TOK) return; const u = URL.createObjectURL(bl), el = $('sm-img'); if (el) el.innerHTML = `<img src="${u}" alt="Peça de ${f} do imóvel ${esc(im.id)}">`; } catch (e) { const el = $('sm-img'); if (el) el.innerHTML = '<span class="sub">Não foi possível montar a imagem agora.</span>'; } }
 function abrirTV() { estado.tvI = 0; abrirDlg(quadroTV(), 'tv'); clearInterval(tvT); tvT = setInterval(() => { if (!$('dlg').open || $('dlg').className !== 'tv') return clearInterval(tvT); estado.tvI++; $('dlg').firstElementChild.innerHTML = quadroTV(); }, 9000); }
 // Simulação de financiamento: tabela Price e SAC, com a taxa que a pessoa informar.
 function saidaFin() {
@@ -11359,7 +11381,7 @@ const IC = {
   ferramenta: '<path d="M14 6a4 4 0 0 0 5 5l-8 8a2.1 2.1 0 0 1-3-3z"/><path d="M14 6l3-3"/>',
 };
 const ic = (n, s = 22, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
-const AX_LOGO = `<div class="ax-logo"><svg viewBox="0 0 64 48" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#B9C9B4"><path d="M32 2 33 14h-2z"/><path d="M28 44V14h8v30M22 44V22h6M8 44a15 15 0 0 1 14-14M6 44h30"/></g><g stroke="#CBB79C"><path d="M36 26a19 19 0 0 1 20 18M43 28v16M36 35h14M36 44h22"/></g></svg><div><b>ELORA</b><em>Powered by <strong>Elora Core</strong></em></div></div>`;
+const AX_LOGO = `<div class="ax-logo" data-act="app-aba" data-aba="inicio" role="link" tabindex="0" aria-label="Elora: voltar ao início" style="cursor:pointer"><svg viewBox="0 0 64 48" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#B9C9B4"><path d="M32 2 33 14h-2z"/><path d="M28 44V14h8v30M22 44V22h6M8 44a15 15 0 0 1 14-14M6 44h30"/></g><g stroke="#CBB79C"><path d="M36 26a19 19 0 0 1 20 18M43 28v16M36 35h14M36 44h22"/></g></svg><div><b>ELORA</b><em>Powered by <strong>Elora Core</strong></em></div></div>`;
 
 const axQuem = () => estado.quem[estado.perfil];
 function axNome() {
@@ -12195,7 +12217,7 @@ for (const p of BV_PERFIS) { const ini = AX_VIEWS[p].inicio, mais = AX_VIEWS[p].
   AX_VIEWS[p].inicio = feed => { const h = ini(feed), i = h.indexOf('</section>'); return i < 0 ? bvEntrada() + h : h.slice(0, i + 10) + bvEntrada() + h.slice(i + 10); };
   AX_VIEWS[p].mais = feed => mais(feed).replace('<div class="ax-lista">', `<div class="ax-lista"><button type="button" data-act="app-aba" data-aba="buscar">${ic('busca', 22, 'i')}<b>Buscar imóveis</b><small>Por voz ou por escrito, para comprar ou alugar</small>${ic('seta', 18, 's')}</button>`); }
 
-const RENDER = { portab: () => viewPortab(), testar: () => viewTestar(), laboratorio: () => viewLaboratorio(), investimento: () => viewInvestimento(), terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': () => viewLeadsCorretor() + ptPainelCorretor(), 'crm-c': viewCrmCorretor, 'imoveis-c': viewImoveisCorretor, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
+const RENDER = { portab: () => viewPortab(), testar: () => viewTestar(), laboratorio: () => viewLaboratorio(), investimento: () => viewInvestimento(), terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': () => viewLeadsCorretor() + ptPainelCorretor(), 'crm-c': viewCrmCorretor, 'imoveis-c': () => { estado.imc = { ...(estado.imc || {}), fin: 'locacao' }; return viewImoveisCorretor(); }, 'imoveis-cv': () => { estado.imc = { ...(estado.imc || {}), fin: 'venda' }; return viewImoveisCorretor(); }, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
   agenda: () => viewAgenda(false), 'agenda-c': () => viewAgenda(true), ideias: () => viewIdeias(false), 'ideias-c': () => viewIdeias(true), inicio: viewInicio, carteira: viewCarteira, extrato: viewExtrato, ia: () => cab('Elora AI', 'Lê a sua carteira, o extrato e as pendências.') + painelIA('corretor'), proprietario: viewProprietario, inquilino: viewInquilino };
 // ---------- Elora Casa+: a venda ou a locação abre uma jornada de serviços ----------
 // O cliente escolhe profissionais parceiros no app; a Elora recebe uma comissão do parceiro quando o serviço é feito
@@ -12932,7 +12954,12 @@ const ACOES = {
     estado.funilEd = null; salvarConfig({ funil: f }); aplicarFunil(); registrar('Comercial', `Etapas do funil alteradas: ${f.map(e => `${e.rot} (${e.prob}%${e.uso ? ', só ' + e.uso.toLowerCase() : ''})`).join(', ')}.`); toast('Etapas salvas.'); },
   'im-duplicar': d => { const im = DB.imoveis[d.id]; if (!im) return; const { id, venda, fotosIds, confirmadoEm, anunciado, destaque, aceite, manut, diario, publicadoEm, ...resto } = im, nid = novoId('imoveis');
     store.salvar('imoveis', nid, { ...resto, descricao: (im.descricao + ' (cópia)').slice(0, 120), vendaStatus: 'disponivel', origemEm: REF, atualizadoEm: REF }); registrar('Imóveis', `Imóvel duplicado a partir de ${id}: novo código ${nid}.`); toast(`Cópia criada com o código ${nid}. Ajuste a unidade e o valor, e faça o recebimento dela.`); abrirForm('imoveis', nid); },
-  tv: abrirTV, 'tv-ir': d => { estado.tvI = (estado.tvI || 0) + (+d.n || 1); $('dlg').firstElementChild.innerHTML = quadroTV(); },
+  tv: () => { estado.tvI = 0; abrirSM(); }, 'tv-ir': d => { estado.tvI = (estado.tvI || 0) + (+d.n || 1); abrirSM(); }, 'sm-f': d => { estado.smF = d.f; abrirSM(); },
+  'sm-copiar': () => { const t = ($('sm-txt') || {}).value || ''; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Legenda copiada.'), () => { $('sm-txt').select(); toast('Selecionada: use Ctrl+C.'); }); },
+  'sm-post': async d => { const im = DB.imoveis[d.id]; if (!im) return; const id = gzId('PO'), f = estado.smF === 'story' ? 'Stories' : 'Post', pr = precoFicha(im);
+    await store.salvar('posts', id, { id, data: REF, status: 'ideia', canal: 'Instagram', formato: MK_FORMATOS.includes(f) ? f : 'Post', publico: pr && pr[0] === 'Venda' ? 'Compradores' : 'Locatários', imovelId: im.id, campanhaId: null, tema: `${im.descricao} · ${String(bairro(im) || '').split(',')[0]}`.slice(0, 120), texto: (($('sm-txt') || {}).value || smLegenda(im)).slice(0, 3000), resultado: {}, criadoEm: REF });
+    await aqPedirPost(id); },
+  'ir-inicio': () => { fecharDlg(); estado.app = false; ir(estado.perfil === 'corretor' ? 'inicio' : 'meudia'); window.scrollTo(0, 0); },
   peca: async d => { const im = DB.imoveis[d.id]; if (!im) return; toast('Montando a imagem…'); try { entregarBlob(`${d.f === 'story' ? 'story' : 'feed'}-${im.id}.png`, await pecaPNG(im, d.f)); } catch (e) { toast('Não foi possível montar a imagem agora.'); } },
   'foto-remover': d => { if (estado.confirmar !== 'fx' + d.f) { estado.confirmar = 'fx' + d.f; return abrirFicha(d.id); } estado.confirmar = null; removerFoto(d.id, d.f); },
   'salvar-cub': async () => { const v = parseFloat($('cfg-cub').value); if (!(v > 0)) return toast('Informe o valor do CUB.'); await salvarConfig({ cubValor: v, cubMes: REF }); let n = 0;
@@ -13614,6 +13641,7 @@ document.addEventListener('submit', e => { const f = e.target; if (f.id !== 'frm
   bvEnviarInteresse(f); });
 
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && ACOES[b.dataset.act]) ACOES[b.dataset.act](b.dataset); });
+document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest && e.target.closest('[role="link"][data-act]'); if (b && ACOES[b.dataset.act]) { e.preventDefault(); ACOES[b.dataset.act](b.dataset); } });
 document.addEventListener('submit', e => { const f = e.target, id = f && f.id; if (!['frm-pt', 'frm-pt-cfg', 'frm-pt-perda', 'frm-pt-dores', 'frm-ax-pt', 'frm-ax-ptind'].includes(id)) return; e.preventDefault(); e.stopImmediatePropagation();
   if (id === 'frm-pt') { const d = ptLerForm(f); if (!d.nome) return toast('Informe o nome do proprietário.'); const pid = f.dataset.id || 'PT-' + Date.now().toString(36); ptSalvar(pid, d, quemOpera() || (DB.corretores[eu()] || {}).nome || 'Equipe').then(o => { fecharDlg(); toast(ptPronto(o) ? `Pronta${o.corretorId ? ' e entregue a ' + DB.corretores[o.corretorId].nome : ''}.` : 'Salva. Faltam dados para ficar pronta.'); }); }
   else if (id === 'frm-pt-cfg') { const n = (i, d) => { const v = +$(i).value; return v > 0 ? v : d; }; salvarConfig({ portab: { ...ptCfg(), metaDias: n('pc-meta', 7), avisoPadrao: n('pc-aviso', 30), mesGratis: $('pc-gratis').checked, abaterMulta: $('pc-abate').checked, tetoMulta: n('pc-teto', 0), garantiaRepasse: $('pc-gar').checked, prazoRepasse: n('pc-prazo', 5) } }); registrar('Gestão', 'Configuração da Portabilidade alterada.'); fecharDlg(); toast('Configuração salva.'); }
