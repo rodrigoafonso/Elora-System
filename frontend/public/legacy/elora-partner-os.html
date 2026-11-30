@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 81). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 82). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -1059,7 +1059,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 /*ENGINE-START*/
 const pad = n => String(n).padStart(2, '0');
 const hojeISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
-const COLS = ['corretores', 'pessoas', 'imoveis', 'contratos', 'leads', 'chamados', 'ideias', 'avaliacoes', 'tarefas', 'campanhas', 'lancamentos', 'tickets', 'okrs', 'cobrancas', 'concorrentes', 'prospects', 'reunioes', 'parceiros', 'servicos', 'pacotes', 'empresas', 'envios', 'rascunhos', 'inovacoes', 'apresentacoes', 'lotes', 'posts', 'fontes', 'automacoes', 'autoexec', 'aprovacoes', 'empresas'];
+const COLS = ['corretores', 'pessoas', 'imoveis', 'contratos', 'leads', 'chamados', 'ideias', 'avaliacoes', 'tarefas', 'campanhas', 'lancamentos', 'tickets', 'okrs', 'cobrancas', 'concorrentes', 'prospects', 'reunioes', 'parceiros', 'servicos', 'pacotes', 'empresas', 'envios', 'rascunhos', 'inovacoes', 'apresentacoes', 'lotes', 'posts', 'fontes', 'automacoes', 'autoexec', 'aprovacoes', 'empresas', 'sinais'];
 const CONFIG_PADRAO = { custoDiretoPct: 25, participacaoPct: 40, gestaoPct: 5, margemMinPct: 55, vendaDeducaoPct: 0, vendaCaptPct: 40, vendaTetoPct: 50, divisaoCaptPct: 60, indicacaoMaxPct: 25, creciJ: '', responsavel: '', vendaPct: 6, vendaCorretorPct: 40, locCorretorPct: 20, pctLeadElora: 40, pctLeadProprio: 45, diaPagamento: 10, repasseDias: 5, soSeguroFianca: false,
   aceiteMin: 15, rodizioAuto: false, rodizioPausado: false, whatsapp: '', site: '',
   rodizioHorario: false, rodizioDias: [1, 2, 3, 4, 5], rodizioIni: '08:00', rodizioFim: '18:00', cubValor: 0, cubMes: '', funil: [], pixTipo: '', pixChave: '', pixNome: '', pixCidade: '', cartaoLink: '' };
@@ -1099,7 +1099,7 @@ const fmtData = s => /^\d{4}-\d{2}-\d{2}/.test(s || '') ? s.slice(8, 10) + '/' +
 const brl = cent => (cent / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const pct = n => (+n).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%';
 
-const CHAVE_MIN = { posts: 'tema', corretores: 'nome', pessoas: 'nome', leads: 'nome', imoveis: 'descricao', chamados: 'titulo', contratos: 'inicio', ideias: 'titulo', avaliacoes: 'status', tickets: 'titulo', okrs: 'objetivo', tarefas: 'titulo', campanhas: 'titulo', lancamentos: 'descricao', cobrancas: 'descricao', concorrentes: 'nome', prospects: 'etapa', reunioes: 'data', parceiros: 'nome', servicos: 'status', pacotes: 'tipo', empresas: 'nome', envios: 'imovelId', rascunhos: 'status', inovacoes: 'titulo', apresentacoes: 'leadId', lotes: 'comp', fontes: 'nome', automacoes: 'nome', autoexec: 'regra', aprovacoes: 'tipo', empresas: 'nome' };
+const CHAVE_MIN = { sinais: 'texto', posts: 'tema', corretores: 'nome', pessoas: 'nome', leads: 'nome', imoveis: 'descricao', chamados: 'titulo', contratos: 'inicio', ideias: 'titulo', avaliacoes: 'status', tickets: 'titulo', okrs: 'objetivo', tarefas: 'titulo', campanhas: 'titulo', lancamentos: 'descricao', cobrancas: 'descricao', concorrentes: 'nome', prospects: 'etapa', reunioes: 'data', parceiros: 'nome', servicos: 'status', pacotes: 'tipo', empresas: 'nome', envios: 'imovelId', rascunhos: 'status', inovacoes: 'titulo', apresentacoes: 'leadId', lotes: 'comp', fontes: 'nome', automacoes: 'nome', autoexec: 'regra', aprovacoes: 'tipo', empresas: 'nome' };
 // Cache por identidade: toda gravação troca o objeto da coleção (DB[col] = {...}), então o cache nunca fica velho.
 const LISTA_CACHE = new Map(), IDX_CACHE = new Map();
 const listaBase = col => { const src = DB[col] || {}, c = LISTA_CACHE.get(col); if (c && c.src === src) return c.arr;
@@ -4541,6 +4541,7 @@ function gzGeral(r, g) {
   const ult = (g.respostas || [])[0];
   const rd = g.radarDia;
   return `${rd && rd.texto ? `<section class="panel ia-c" id="gz-dia"><div class="ia-c-h"><span class="ia-ic">${icc('ia', 22)}</span><div><h2>Monitoramento diário</h2><p>Pesquisa automática na web em ${fmtData(rd.em)}${rd.hora ? ' às ' + esc(rd.hora) : ''} · ${(rd.fontes || []).length} fonte(s)</p></div></div><div class="memo pre">${esc(rd.texto)}</div>${(rd.fontes || []).filter(urlOk).length ? `<details><summary>Fontes</summary><ul class="regras">${rd.fontes.filter(urlOk).slice(0, 30).map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\//, '').slice(0, 80))}</a></li>`).join('')}</ul></details>` : ''}</section>` : `<section class="panel"><h2>Monitoramento diário</h2>${vazio('A tarefa agendada "Radar de concorrentes" pesquisa a web todos os dias e escreve aqui o que mudou.')}</section>`}
+  ${snPainel()}
   <section class="panel"><h2>Mapa de dores dos clientes da concorrência</h2>${mapaDores(r)}
     <p class="sub">Cada avaliação é classificada por palavras-chave. Corrija a categoria na aba Dores dos clientes quando precisar.</p></section>
   <div class="grid two"><section class="panel"><h2>Onde estamos atrás</h2>${r.atras.length ? `<ul class="regras">${r.atras.map(b => `<li><b>${esc(b.nome)}</b>: ${esc(b.tem.join(', '))}</li>`).join('')}</ul><div class="acts">${bt('ir', 'Levar ao Projeto Boa Ideia', { view: 'ideias' })}</div>` : vazio('Nada marcado. Preencha o Comparativo depois de olhar o site, os anúncios e o atendimento de cada concorrente.')}</section>
@@ -5427,7 +5428,7 @@ function salvarRobo(f) {
 // ---------- Central de aprovações ----------
 // Tudo o que sai da empresa (mensagem a cliente, publicação) passa por aqui antes. Cada decisão guarda quem decidiu,
 // quando e o texto exato aprovado. O envio continua sendo feito por uma pessoa (o WhatsApp abre com o texto pronto).
-const AQ_TIPO = { mensagem: 'Mensagem ao cliente', post: 'Publicação' };
+const AQ_TIPO = { mensagem: 'Mensagem ao cliente', post: 'Publicação', resposta: 'Resposta pública' };
 const AQ_ST = { pendente: ['gold', 'Aguardando aprovação'], aprovado: ['ok', 'Aprovado, aguardando envio'], enviado: ['ok', 'Enviado'], recusado: ['bad', 'Recusado'], descartado: ['', 'Descartado'] };
 const fmtDataHora = iso => { const x = String(iso || ''); if (x.length < 16) return x ? fmtData(x.slice(0, 10)) : '—'; const d = new Date(x); if (isNaN(d)) return fmtData(x.slice(0, 10)); const z = n => String(n).padStart(2, '0'); return `${fmtData(`${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`)} ${z(d.getHours())}:${z(d.getMinutes())}`; };
 const aqAgora = () => new Date(AGORA()).toISOString();
@@ -5447,7 +5448,7 @@ function aqItem(a) {
   const env = a.envio ? `<p>${a.status === 'descartado' ? 'Descartado' : 'Enviado'} por ${esc(a.envio.por || '—')} em ${fmtDataHora(a.envio.em)} · ${esc(a.envio.modo || '')}</p>` : '';
   return `<div class="item"><h3>${esc(AQ_TIPO[a.tipo] || a.tipo)} · ${esc(a.titulo || '')}</h3><p>${alvo}${a.origem ? ' · origem: ' + esc(a.origem) : ''} · pedido em ${fmtDataHora(a.criadoEm)}</p>
     <div class="memo pre">${esc(a.decisao && a.decisao.texto ? a.decisao.texto : a.conteudo || '')}</div>${a.teste ? taHtml(a.teste, true) : a.tipo === 'post' && a.ref && TA_RODANDO.has(a.ref.id) ? '<p class="sub">Painel de clientes testando o texto…</p>' : ''}${dec}${env}
-    <div class="acts">${a.status === 'pendente' && ehGestor ? bt('aq-abrir', 'Revisar e decidir', { id: a.id }, 'elora') : ''}${l ? bt('atendimento', 'Atendimento', { id: l.id }) : ''}${p ? bt('mk-editar', 'Abrir a publicação', { id: p.id }) : ''}${pe && a.status === 'aprovado' ? zapBt(pe.telefone, (a.decisao || {}).texto || a.conteudo, 'Enviar no WhatsApp') + bt('aq-enviado', 'Marcar como enviado', { id: a.id }) : ''}</div>
+    <div class="acts">${a.status === 'pendente' && ehGestor ? bt('aq-abrir', 'Revisar e decidir', { id: a.id }, 'elora') : ''}${l ? bt('atendimento', 'Atendimento', { id: l.id }) : ''}${p ? bt('mk-editar', 'Abrir a publicação', { id: p.id }) : ''}${a.ref && a.ref.col === 'sinais' && a.status === 'aprovado' && DB.sinais[a.ref.id] && /^https:\/\//.test(DB.sinais[a.ref.id].url || '') ? `<a class="btn sm ghost" href="${esc(DB.sinais[a.ref.id].url)}" target="_blank" rel="noopener">Abrir a publicação para responder</a>` + bt('sn-resp', 'Marcar como respondido', { id: a.ref.id, ap: a.id }) : ''}${pe && a.status === 'aprovado' ? zapBt(pe.telefone, (a.decisao || {}).texto || a.conteudo, 'Enviar no WhatsApp') + bt('aq-enviado', 'Marcar como enviado', { id: a.id }) : ''}</div>
     <div class="side-r">${pill(st[0], st[1])}</div></div>`;
 }
 function viewAprovacoes() {
@@ -5981,6 +5982,7 @@ function achadoScore(p) {
   if (d >= 60) { s += 15; mot.push(`${d} dias anunciado`); } else if (d >= 30) { s += 10; mot.push(`${d} dias anunciado`); } else if (d >= 15) s += 5;
   if (p.precoCaiu) { s += 10; mot.push('preço reduzido'); }
   if (preco && ref) { const r = preco / ref; if (r <= 1) { s += 20; mot.push('preço igual ou abaixo do bairro'); } else if (r <= 1.1) s += 10; else mot.push('preço acima do bairro'); } else s += 5;
+  if (p.anunciante === 'imobiliaria' && (d >= 60 || p.precoCaiu)) { s += 10; mot.push(`parado ${d >= 60 ? d + ' dias ' : ''}com ${p.concorrente || 'outra imobiliária'}${p.precoCaiu ? ' e com preço reduzido' : ''}: proprietário pode estar insatisfeito`); }
   { const lc = lacunaDoAchado(p); if (lc) { s += 15; mot.push(`cobre falta de estoque (${lc.falta} cliente(s) sem imóvel nesta faixa)`); } }
   s = Math.min(100, Math.round(s)); const faixa = s >= 75 ? ['bad', 'Captar já'] : s >= 55 ? ['gold', 'Quente'] : s >= 35 ? ['', 'Morno'] : ['', 'Frio'];
   return { s, faixa, mot, clientes: cl.length };
@@ -6824,6 +6826,25 @@ function abrirOpEtapa(k) {
       <div class="acts">${bt('atendimento', 'Atendimento', { id: l.id }, 'elora')}${ant(l) ? bt('op-mover', '← Devolver', { id: l.id, para: ant(l) }) : ''}${prox(l) ? bt('op-mover', 'Avançar →', { id: l.id, para: prox(l) }) : ''}</div>
       <div class="side-r">${pill(dias(l.contatoEm || l.criadoEm || REF, REF) >= 3 ? 'bad' : '', dias(l.contatoEm || l.criadoEm || REF, REF) + ' dia(s)')}</div></div>`; }).join('')}</div>` : vazio('Nenhum item nesta etapa agora.')}
     <div class="acts">${bt('fechar', 'Fechar')}</div>`, true);
+}
+// ---------- Insatisfeitos com a concorrência: sinais públicos achados pelo radar diário ----------
+// Método do first-customer-finder (MIT): só o que a pessoa publicou de propósito, com a página original aberta e conferida.
+// Pedido público de indicação ou queixa aberta sobre a imobiliária atual vira resposta no próprio post, sempre aprovada antes.
+// Quem reclamou no Reclame Aqui não é procurado em privado: a queixa entra no mapa de dores e vira campanha.
+const SN_TIPO = { pedido: ['cy', 'Pede indicação'], insatisfeito: ['bad', 'Insatisfeito com a imobiliária'], encalhado: ['gold', 'Imóvel parado no concorrente'] };
+const snLista = () => lista('sinais').filter(s => s.status !== 'descartado').sort((a, b) => (+b.nota || 0) - (+a.nota || 0) || String(b.em).localeCompare(String(a.em)));
+function snPainel() {
+  const xs = snLista(), ab = xs.filter(s => s.status !== 'respondido');
+  return `<section class="panel" id="gz-sinais"><h2>Insatisfeitos com a concorrência · ${ab.length}</h2><p class="sub">Achados pelo radar diário só em publicações abertas, com a página conferida. A resposta é dada no próprio post, depois da sua aprovação. Reclamação feita ao Reclame Aqui não vira contato: vira dor no mapa e campanha.</p>
+    ${xs.length ? `<div class="list">${xs.slice(0, 30).map(s => { const t = SN_TIPO[s.tipo] || ['', s.tipo]; return `<div class="item"><h3>${esc(s.plataforma || 'Publicação')}${s.cidade ? ' · ' + esc(s.cidade) : ''}${s.concorrente ? ' · sobre ' + esc(s.concorrente) : ''}</h3><p>${esc(String(s.texto || '').slice(0, 280))}</p>
+      ${s.resposta ? `<div class="memo pre">${esc(s.resposta)}</div>` : ''}<p class="sub">${s.data ? 'Publicado em ' + fmtData(s.data) + ' · ' : ''}achado em ${fmtData(String(s.em || '').slice(0, 10))}${s.porque ? ' · ' + esc(s.porque) : ''}</p>
+      <div class="acts">${/^https:\/\//.test(s.url || '') ? `<a class="btn sm ghost" href="${esc(s.url)}" target="_blank" rel="noopener">Abrir a publicação</a>` : ''}${s.resposta && s.status === 'novo' ? bt('sn-aprov', 'Pedir aprovação da resposta', { id: s.id }, 'elora') : ''}${s.status !== 'respondido' ? bt('sn-ok', 'Já respondi', { id: s.id }) + bt('sn-fora', 'Descartar', { id: s.id }, 'danger') : ''}</div>
+      <div class="side-r">${s.nota != null ? pill(s.nota >= 80 ? 'bad' : s.nota >= 65 ? 'gold' : '', 'Nota ' + s.nota) : ''}${pill(t[0], t[1])}${s.status === 'respondido' ? pill('ok', 'Respondido') : s.status === 'aprovacao' ? pill('gold', 'Em aprovação') : ''}</div></div>`; }).join('')}</div>` : vazio('Nenhum sinal ainda. O radar diário traz pedidos públicos de indicação e queixas abertas sobre imobiliárias da região.')}</section>`;
+}
+async function snPedirAprov(id) {
+  const s = DB.sinais[id]; if (!s || !s.resposta) return; const apId = 'AP-SN-' + auHash(id + '|' + s.resposta);
+  await aqPedir(apId, { tipo: 'resposta', titulo: `Resposta pública · ${s.plataforma || 'publicação'}${s.cidade ? ' · ' + s.cidade : ''}`, conteudo: s.resposta, canal: s.plataforma || '', origem: 'Radar de insatisfeitos', pedidoPor: quemOpera() || 'Equipe', ref: { col: 'sinais', id } });
+  await store.salvar('sinais', id, { ...s, status: 'aprovacao', apId }); registrar('Gestão', `Resposta pública a um sinal (${s.plataforma || 'publicação'}) enviada para aprovação.`); toast('Resposta na Central de aprovações. Depois de aprovada, abra a publicação e responda lá.');
 }
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
@@ -13207,6 +13228,10 @@ Object.assign(ACOES, {
   'op-etapa': d => abrirOpEtapa(d.k), 'op-f': d => { estado.opF = d.k; render(); },
   'op-mover': d => { const l = DB.leads[d.id]; if (!l || !ETAPAS[d.para]) return; const de = l.etapa; mudarEtapa(d.id, d.para); registrar('Comercial', `Terminal: ${l.nome} de ${ETAPAS[de].toLowerCase()} para ${ETAPAS[d.para].toLowerCase()} (${quemOpera() || 'dono'}).`); toast(`${tratar(l.nome)}: ${ETAPAS[d.para]}. Nada foi enviado ao cliente.`); setTimeout(() => { const e = OP_ETAPAS.find(x => x[3] && DB.leads[d.id] && x[3](DB.leads[d.id])); abrirOpEtapa(e ? e[0] : 'novo'); }, 80); },
   'op-pausa': () => { if (!souDono && !ehGestor) return; const v = !pausaGeral(); salvarConfig({ pausaGeral: v }); registrar('Gestão', `Robôs ${v ? 'pausados' : 'retomados'} pelo Terminal (${quemOpera() || 'dono'}).`); toast(v ? 'Todos os robôs pausados. Nada novo é preparado até você retomar.' : 'Robôs retomados.'); if (!v) setTimeout(() => { auVarredura().catch(() => {}); roVarredura().catch(() => {}); casarVarredura().catch(() => {}); pbVarredura().catch(() => {}); }, 300); },
+  'sn-aprov': d => { snPedirAprov(d.id).catch(() => toast('Não consegui pedir a aprovação.')); },
+  'sn-ok': d => { const x = DB.sinais[d.id]; if (!x) return; store.salvar('sinais', d.id, { ...x, status: 'respondido', respondidoEm: REF }); toast('Marcado como respondido.'); },
+  'sn-fora': d => { const x = DB.sinais[d.id]; if (!x) return; store.salvar('sinais', d.id, { ...x, status: 'descartado' }); toast('Descartado.'); },
+  'sn-resp': d => { const x = DB.sinais[d.id]; if (x) store.salvar('sinais', d.id, { ...x, status: 'respondido', respondidoEm: REF }); aqEnviado(d.ap, 'resposta publicada pela pessoa no próprio post', 'enviado').then(() => toast('Registrado: resposta publicada.')); },
   'aq-enviado': d => { aqEnviado(d.id, 'WhatsApp aberto pelo sistema com o texto aprovado; enviado pela pessoa').then(() => toast('Marcado como enviado.')); },
   'au-apagar': d => { const r = (DB.automacoes || {})[d.id]; if (!r || !ehGestor) return; if (estado.confirmar !== 'au' + d.id) { estado.confirmar = 'au' + d.id; return render(); } estado.confirmar = null; store.apagar('automacoes', d.id); registrar('Comercial', `Automação apagada: ${r.nome}.`); toast('Regra apagada.'); },
   'gz-tab': d => { estado.gzTab = d.tab; estado.confirmar = null; render(); }, 'gz-cat': d => { estado.gzCat = d.v || ''; render(); },
