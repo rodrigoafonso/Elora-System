@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Uplife Residence · Na cidade</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/Widgets/widgets.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/Cesium.js"></script>
+<style>
+  :root { --navy: rgba(8, 22, 56, 0.86); --texto: #ffffff; --muted: #d0cfd8; --faint: #b3b2bd; --accent: #f7b928; }
+  html, body { margin: 0; height: 100%; background: #0b1530; color: var(--texto); font-family: Montserrat, system-ui, sans-serif; overflow: hidden; }
+  #mapa { position: fixed; inset: 0; }
+  .cesium-viewer-bottom, .cesium-widget-credits { font-size: 9px !important; opacity: .75; }
+  .vidro { background: var(--navy); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.08); }
+  #topo { position: fixed; top: 12px; left: 12px; right: 12px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
+  #topo > * { pointer-events: auto; }
+  .marca { border-radius: 16px; padding: 9px 14px; line-height: 1.2; min-width: 0; }
+  .marca b { display: block; font-size: 15px; font-weight: 600; }
+  .marca span { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .botao { height: 40px; border-radius: 999px; padding: 0 16px; display: inline-flex; align-items: center; gap: 7px; font: 600 13px Montserrat, sans-serif; color: var(--texto); cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .botao.branco { background: #fff; color: #0b1530; border: 0; }
+  .espaco { flex: 1; }
+  #legenda { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%); border-radius: 18px; padding: 10px 18px; text-align: center; max-width: calc(100% - 32px); transition: opacity .4s; }
+  #legenda b { display: block; font-size: 15px; }
+  #legenda span { font-size: 12px; color: var(--muted); }
+  #barra { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 6px; border-radius: 999px; padding: 6px; }
+  #barra button { white-space: nowrap; height: 40px; border: 0; border-radius: 999px; padding: 0 14px; background: transparent; color: var(--muted); font: 600 13px Montserrat, sans-serif; cursor: pointer; }
+  #barra button.on { background: #fff; color: #0b1530; }
+  #aviso { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); border-radius: 14px; padding: 8px 14px; font-size: 12px; color: var(--muted); max-width: calc(100% - 32px); text-align: center; }
+  #aviso b { color: var(--accent); }
+  .curto { display: none; }
+  @media (max-width: 560px) {
+    .curto { display: inline; }
+    .marca span, .longo { display: none; }
+    #aviso { top: 66px; font-size: 11.5px; }
+    #barra button { padding: 0 11px; font-size: 12px; }
+    .botao { padding: 0 13px; }
+  }
+</style>
+</head>
+<body>
+<div id="mapa"></div>
+
+<div id="topo">
+  <div class="marca vidro"><b>Uplife Residence</b><span>Rua República do Líbano, 356 · São José dos Campos/SP</span></div>
+  <div class="espaco"></div>
+  <a class="botao branco" href="../">&larr; Voltar ao 3D</a>
+</div>
+
+<div id="aviso" class="vidro" hidden></div>
+<div id="legenda" class="vidro"><b>Carregando a cidade…</b><span>Só um instante</span></div>
+<div id="barra" class="vidro">
+  <button id="bVisita" class="on"><span class="longo">Visita guiada</span><span class="curto">Visita</span></button>
+  <button id="bLivre"><span class="longo">Navegar livre</span><span class="curto">Livre</span></button>
+  <button id="bPredio"><span class="longo">Ver o prédio</span><span class="curto">Prédio</span></button>
+</div>
+
+<script>
+/*
+ * UPLIFE RESIDENCE NA CIDADE (CesiumJS)
+ * Com a chave do Google: cidade real em 3D (Google Photorealistic 3D Tiles).
+ * Sem a chave: mapa de rua plano (OpenStreetMap) com o prédio em cima, para testar.
+ *
+ * AJUSTES:
+ *   CHAVE_GOOGLE  cole aqui a chave da "Map Tiles API" do Google (ou abra a página com ?chave=SUA_CHAVE para testar)
+ *   LAT / LNG     centro do terreno
+ *   RUMO          para onde a frente do prédio aponta, em graus (0 = norte, 90 = leste)
+ */
+const CHAVE_GOOGLE = '';
+const LAT = -23.2001, LNG = -45.8814, RUMO = 0;
+
+const chave = new URLSearchParams(location.search).get('chave') || CHAVE_GOOGLE;
+const C = Cesium;
+const $ = (id) => document.getElementById(id);
+const legenda = (t, s) => { $('legenda').innerHTML = `<b>${t}</b><span>${s}</span>`; };
+
+const viewer = new C.Viewer('mapa', {
+  globe: chave ? false : undefined,
+  baseLayer: chave ? false : new C.ImageryLayer(new C.OpenStreetMapImageryProvider({ url: 'https://tile.openstreetmap.org/' })),
+  baseLayerPicker: false, geocoder: false, homeButton: false, sceneModePicker: false, navigationHelpButton: false,
+  animation: false, timeline: false, fullscreenButton: false, infoBox: false, selectionIndicator: false,
+  requestRenderMode: false,
+});
+viewer.useBrowserRecommendedResolution = false;
+viewer.resolutionScale = Math.min(2, window.devicePixelRatio || 1);
+viewer.scene.skyAtmosphere.show = true;
+viewer.scene.fog.enabled = true;
+// sol de fim de tarde em São José dos Campos
+viewer.clock.currentTime = C.JulianDate.fromIso8601('2026-12-15T19:30:00Z');
+viewer.clock.shouldAnimate = false;
+viewer.shadows = false;
+
+let alturaChao = 0;
+const centro = () => C.Cartesian3.fromDegrees(LNG, LAT, alturaChao + 26);
+
+async function montar() {
+  if (chave) {
+    try {
+      C.GoogleMaps.defaultApiKey = chave;
+      const cidade = await C.createGooglePhotorealistic3DTileset();
+      viewer.scene.primitives.add(cidade);
+      // mede a altura do chão no terreno para assentar o prédio
+      viewer.camera.setView({ destination: C.Cartesian3.fromDegrees(LNG, LAT - 0.006, 1400), orientation: { pitch: C.Math.toRadians(-50) } });
+      await new Promise((r) => { const f = () => (cidade.tilesLoaded ? r() : setTimeout(f, 300)); setTimeout(f, 800); setTimeout(r, 12000); });
+      const [p] = await viewer.scene.sampleHeightMostDetailed([C.Cartographic.fromDegrees(LNG, LAT)], [], 1);
+      if (p && Number.isFinite(p.height)) alturaChao = p.height;
+      else alturaChao = 595;
+    } catch (e) {
+      console.error(e);
+      aviso('A chave do Google não funcionou. Mostrando o <b>mapa simples</b>.');
+    }
+  } else {
+    aviso('Prévia sem chave: mapa plano. A <b>cidade real em 3D</b> aparece quando a chave do Google for colocada.');
+  }
+
+  const pos = C.Cartesian3.fromDegrees(LNG, LAT, alturaChao);
+  const hpr = new C.HeadingPitchRoll(C.Math.toRadians(RUMO), 0, 0);
+  const modelo = await C.Model.fromGltfAsync({
+    url: 'predio.glb',
+    modelMatrix: C.Transforms.headingPitchRollToFixedFrame(pos, hpr),
+  });
+  modelo.lightColor = new C.Cartesian3(2.6, 2.5, 2.35);
+  viewer.scene.primitives.add(modelo);
+  viewer.entities.add({
+    position: C.Cartesian3.fromDegrees(LNG, LAT, alturaChao + 60),
+    label: { text: 'Uplife Residence', font: '600 14px Montserrat, sans-serif', fillColor: C.Color.WHITE, showBackground: true,
+      backgroundColor: C.Color.fromCssColorString('rgba(8,22,56,0.86)'), backgroundPadding: new C.Cartesian2(10, 6),
+      pixelOffset: new C.Cartesian2(0, -8), disableDepthTestDistance: Number.POSITIVE_INFINITY },
+  });
+  visita();
+}
+
+function aviso(html) { $('aviso').innerHTML = html; $('aviso').hidden = false; }
+
+/* VISITA GUIADA: 4 paradas, da vista do bairro até a altura dos olhos, girando devagar em volta do prédio */
+const PARADAS = [
+  { altura: 700, inclina: -55, rumo: 200, t: 'O bairro visto do alto', s: 'Jardim Oswaldo Cruz · São José dos Campos' },
+  { altura: 350, inclina: -40, rumo: 245, t: 'Ao lado do CenterVale Shopping', s: 'Compras, cinema e serviços a pé' },
+  { altura: 180, inclina: -28, rumo: 300, t: 'Rua República do Líbano, 356', s: '15 andares · 150 apartamentos' },
+  { altura: 100, inclina: -14, rumo: 20, t: 'Uplife Residence', s: 'Entrega em dezembro de 2026' },
+];
+let modo = 'visita', parada = 0, timer = 0, girando = false, angulo = 0, inclinaAtual = -30, distAtual = 400;
+
+function irPara(i) {
+  const p = PARADAS[i];
+  const dist = p.altura / Math.sin(C.Math.toRadians(-p.inclina));
+  angulo = p.rumo; inclinaAtual = p.inclina; distAtual = dist;
+  girando = false;
+  legenda(p.t, p.s);
+  viewer.camera.flyToBoundingSphere(new C.BoundingSphere(centro(), 30), {
+    offset: new C.HeadingPitchRange(C.Math.toRadians(p.rumo), C.Math.toRadians(p.inclina), dist),
+    duration: 3.2,
+    complete: () => { if (modo === 'visita') girando = true; },
+  });
+}
+function visita() {
+  modo = 'visita'; marcar('bVisita'); parada = 0; irPara(0);
+  clearInterval(timer);
+  timer = setInterval(() => { if (modo !== 'visita') return; parada = (parada + 1) % PARADAS.length; irPara(parada); }, 9000);
+}
+function livre() {
+  modo = 'livre'; marcar('bLivre'); girando = false; clearInterval(timer);
+  viewer.camera.lookAtTransform(C.Matrix4.IDENTITY);
+  legenda('Navegação livre', matchMedia('(pointer: coarse)').matches ? 'Arraste para mover · dois dedos para girar e aproximar' : 'Arraste para mover · botão direito ou Ctrl para girar · roda para aproximar');
+}
+function verPredio() {
+  modo = 'predio'; marcar('bPredio'); clearInterval(timer);
+  angulo = 20; inclinaAtual = -12; distAtual = 170; girando = false;
+  legenda('Uplife Residence', 'Girando em volta do prédio');
+  viewer.camera.flyToBoundingSphere(new C.BoundingSphere(centro(), 30), {
+    offset: new C.HeadingPitchRange(C.Math.toRadians(angulo), C.Math.toRadians(inclinaAtual), distAtual), duration: 2.4,
+    complete: () => { if (modo === 'predio') girando = true; },
+  });
+}
+function marcar(id) { for (const b of ['bVisita', 'bLivre', 'bPredio']) $(b).classList.toggle('on', b === id); }
+
+// giro lento em volta do prédio
+viewer.clock.onTick.addEventListener(() => {
+  if (!girando) return;
+  angulo = (angulo + 0.06) % 360;
+  viewer.camera.lookAt(centro(), new C.HeadingPitchRange(C.Math.toRadians(angulo), C.Math.toRadians(inclinaAtual), distAtual));
+});
+viewer.clock.shouldAnimate = true;
+viewer.clock.multiplier = 0;
+// tocou no mapa: vira navegação livre
+for (const ev of ['pointerdown', 'wheel']) viewer.canvas.addEventListener(ev, () => { if (modo !== 'livre') livre(); }, { passive: true });
+
+$('bVisita').onclick = visita;
+$('bLivre').onclick = livre;
+$('bPredio').onclick = verPredio;
+montar();
+</script>
+</body>
+</html>
