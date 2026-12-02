@@ -1,6 +1,67 @@
 import { buscarProximos } from '../api.js';
 import { bolaAlerta, caixaAviso, definirTitulo, estadoCarregando, estadoErro, h, icone, legendaAlertas, linhaFonte } from '../ui.js';
 import { estadoLocal, pedirLocalizacao } from '../localizacao.js';
+import { buscarPostos } from '../api.js';
+import { aoMudar, ativarModo, desativarModo, modoAtivo, mostrarChegada } from '../abastecer.js';
+
+let ultimosItens = [];
+
+/** Cartão do Modo abastecer: liga/desliga e permite ver uma simulação do aviso. */
+function cartaoModoAbastecer(ctx, msgGeral) {
+  const botao = h('button', { type: 'button', class: 'botao botao--primario' });
+  const situacao = h('p', { class: 'ajuda', role: 'status' });
+  const atualizar = () => {
+    botao.replaceChildren(icone('bomba'), modoAtivo() ? 'Desligar Modo abastecer' : 'Ligar Modo abastecer');
+    botao.classList.toggle('botao--secundario', modoAtivo());
+    botao.classList.toggle('botao--primario', !modoAtivo());
+  };
+  atualizar();
+  const parar = aoMudar(() => (botao.isConnected ? atualizar() : parar()));
+  botao.addEventListener('click', async () => {
+    if (modoAtivo()) return desativarModo();
+    botao.disabled = true;
+    situacao.textContent = 'Pedindo acesso à localização precisa…';
+    try {
+      await ativarModo();
+      situacao.textContent = 'Ligado. Deixe o app aberto na tela; avisamos quando você parar num posto.';
+    } catch (e) {
+      situacao.textContent = `${e.message} Você ainda pode usar “Ver como funciona”.`;
+    } finally {
+      botao.disabled = false;
+    }
+  });
+
+  const simular = h('button', { type: 'button', class: 'botao botao--secundario' }, 'Ver como funciona');
+  simular.addEventListener('click', async () => {
+    simular.disabled = true;
+    try {
+      let lista = ultimosItens;
+      if (!lista.length) lista = (await buscarPostos({ uf: 'SP', porPagina: 60 })).itens;
+      const posto = lista.find((p) => p.alerta?.nivel === 'alerta') ?? lista.find((p) => p.alerta?.nivel === 'atencao') ?? lista[0];
+      if (!posto) throw new Error('Nenhum posto disponível para a simulação.');
+      mostrarChegada({ posto, distanciaM: posto.distanciaKm != null ? Math.round(posto.distanciaKm * 1000) : 25, alternativas: [] }, { simulado: true });
+    } catch (e) {
+      msgGeral.textContent = e.message;
+    } finally {
+      simular.disabled = false;
+    }
+  });
+
+  return h('section', { class: 'modo-abastecer', 'aria-labelledby': 'modo-titulo' },
+    h('div', { class: 'modo-abastecer__icone', 'aria-hidden': 'true' }, icone('bomba')),
+    h('div', { class: 'modo-abastecer__texto' },
+      h('h2', { id: 'modo-titulo' }, 'Modo abastecer'),
+      h('p', {}, 'Parou num posto? O app mostra na hora o raio-x dele, com o alerta e um checklist rápido antes de abastecer.'),
+      h('ul', { class: 'lista-check' },
+        h('li', {}, 'Usa a localização precisa só neste aparelho: ela não é enviada nem guardada.'),
+        h('li', {}, 'Funciona com o app aberto na tela (ex.: celular no suporte do carro). Em segundo plano, quando o navegador permite, chega uma notificação.'),
+        h('li', {}, 'Só avisa quando você para por alguns segundos, não quando passa em frente.'),
+      ),
+      h('div', { class: 'acoes' }, botao, simular),
+      situacao,
+    ),
+  );
+}
 import { cartaoPosto, legendaMapa, montarMapa } from './resultados.js';
 
 let raioAtual = 5;
@@ -30,6 +91,7 @@ export async function paginaPerto(raiz, ctx) {
 
   const resultado = h('div', { class: 'pagina', 'aria-live': 'polite' });
   const msg = h('p', { class: 'ajuda', role: 'status' });
+  raiz.append(cartaoModoAbastecer(ctx, msg));
 
   // Raio
   const raio = h('select', { id: 'raio' }, (status.raiosKm ?? [1, 2, 5, 10, 20]).map((r) => h('option', { value: r, selected: r === raioAtual }, `${r} km`)));
@@ -110,6 +172,7 @@ export async function paginaPerto(raiz, ctx) {
       return;
     }
     if (r.porCep) estadoLocal.posicao = { lat: r.origem.lat, lon: r.origem.lon };
+    ultimosItens = r.itens;
     if (!ctx.atual()) return;
     mostrar(r);
   }

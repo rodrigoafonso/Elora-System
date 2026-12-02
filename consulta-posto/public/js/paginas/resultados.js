@@ -26,7 +26,7 @@ export function cartaoPosto(p) {
   );
 }
 
-const COR_MAPA = { alerta: '#c62828', atencao: '#d97706', sem_alerta: '#7b8796', sem_registro: '#ffffff' };
+const COR_MAPA = { alerta: '#c62828', atencao: '#d97706', sem_alerta: '#1f9d55', sem_registro: '#ffffff' };
 
 let leafletPromessa = null;
 function carregarLeaflet() {

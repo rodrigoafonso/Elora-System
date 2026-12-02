@@ -2,6 +2,7 @@
 import { obterStatus } from './api.js';
 import { estadoCarregando, estadoErro, h } from './ui.js';
 import { paginaBusca } from './paginas/busca.js';
+import { iniciarAbastecer } from './abastecer.js';
 import { paginaResultados } from './paginas/resultados.js';
 import { paginaPerto } from './paginas/perto.js';
 import { paginaPosto } from './paginas/posto.js';
@@ -124,4 +125,5 @@ document.addEventListener('click', (ev) => {
   navegar(a.getAttribute('href'));
 });
 if (!ESTATICO) window.addEventListener('popstate', renderizar);
+iniciarAbastecer({ navegar });
 renderizar();

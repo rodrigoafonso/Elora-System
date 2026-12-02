@@ -128,7 +128,8 @@ export function instalarApiLocal({ base: baseEmbutida, status, dados }) {
         origem = { lat: Number(p.get('lat')), lon: Number(p.get('lon')) };
         if (!coordenadaValida(origem.lat, origem.lon)) return erro(400, 'Localização inválida.');
       }
-      return [200, { ...buscarProximos(base, { origem, raioKm, limite: 60 }), origem, porCep, fonte: resumoFonte }];
+      const limite = Math.min(200, Math.max(1, Number.parseInt(p.get('limite') ?? '60', 10) || 60));
+      return [200, { ...buscarProximos(base, { origem, raioKm, limite }), origem, porCep, fonte: resumoFonte }];
     }
     if (metodo === 'GET' && url.pathname === '/api/postos') {
       const c = criterios(url.searchParams);

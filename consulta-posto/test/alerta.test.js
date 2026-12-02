@@ -34,7 +34,7 @@ test('grave entre 12 e 24 meses ou auto de infração comum geram Atenção', ()
   assert.match(a.motivo, /Painel de Preços/);
 });
 
-test('fiscalização sem registros graves → Sem alertas; nada em 24 meses → Sem fiscalização recente', () => {
+test('fiscalização sem registros graves → Aprovado; nada em 24 meses → Sem fiscalização recente', () => {
   assert.equal(calcularAlerta([f('2026-01-10', 'Boletim de Fiscalização', 'Sem Registro de Ocorrência'), f('2026-02-10', 'Notificação', 'Notificação - Prazo 30 dias')], REF).nivel, 'sem_alerta');
   assert.equal(calcularAlerta([f('2023-01-10', 'Auto de Interdição', 'Interdição total')], REF).nivel, 'sem_registro');
   assert.equal(calcularAlerta([], REF).nivel, 'sem_registro');

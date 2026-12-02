@@ -114,7 +114,8 @@ export function criarApp({ fonte, relatos, config }) {
         if (!coordenadaValida(lat, lon)) throw new ErroHttp(400, 'Localização inválida.');
         origem = { lat, lon };
       }
-      const resultado = await fonte.proximos({ origem, raioKm, limite: 60 });
+      const limite = Math.min(200, Math.max(1, Number.parseInt(p.get('limite') ?? '60', 10) || 60));
+      const resultado = await fonte.proximos({ origem, raioKm, limite });
       return { ...resultado, origem, porCep, fonte: fonteResumo(fonte) };
     }],
 

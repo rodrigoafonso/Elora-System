@@ -13,8 +13,8 @@ export const NIVEIS = {
     regra: 'Nos últimos 24 meses há auto de infração, ou um dos registros do nível “Alerta” ocorreu entre 12 e 24 meses atrás.',
   },
   sem_alerta: {
-    rotulo: 'Sem alertas',
-    regra: 'Houve fiscalização nos últimos 24 meses e nenhuma das situações acima foi registrada. Não significa que o posto seja seguro.',
+    rotulo: 'Aprovado',
+    regra: 'Fiscalizado pela ANP nos últimos 24 meses sem interdição, amostra reprovada, bomba irregular ou auto de infração.',
   },
   sem_registro: {
     rotulo: 'Sem fiscalização recente',

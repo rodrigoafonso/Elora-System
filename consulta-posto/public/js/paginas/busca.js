@@ -99,7 +99,7 @@ export async function paginaBusca(raiz, ctx) {
     hero.append(
       h('a', { href: '/perto', 'data-link': true, class: 'hero__perto' },
         h('span', { class: 'hero__perto-icone', 'aria-hidden': 'true' }, icone('alvo')),
-        h('span', {}, h('strong', {}, 'Postos perto de mim'), h('span', {}, 'Pela localização ou pelo CEP')),
+        h('span', {}, h('strong', {}, 'Postos perto de mim'), h('span', {}, 'Pela localização, pelo CEP ou no Modo abastecer')),
         icone('seta'),
       ),
     );
@@ -126,7 +126,7 @@ export async function paginaBusca(raiz, ctx) {
       h('section', { class: 'secao', 'aria-labelledby': 'cores-titulo' },
         h('div', { class: 'secao__cabecalho' },
           h('h2', { id: 'cores-titulo' }, 'O que cada cor quer dizer'),
-          h('p', { class: 'secundario' }, 'Calculado só com os registros oficiais de fiscalização da ANP. Não é a nota da ANP nem um selo de “posto seguro”.'),
+          h('p', { class: 'secundario' }, 'Calculado com os registros oficiais de fiscalização da ANP dos últimos 24 meses.'),
         ),
         h('ul', { class: 'grade-niveis' },
           Object.entries(niveis).map(([nivel, n]) =>
