@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 87). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 88). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -499,6 +499,10 @@ button.ax-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inhe
 .pr-tip{position:absolute;left:0;top:0;pointer-events:none;background:rgba(4,10,16,.92);border:1px solid #2a6f7a;color:#e6f6ff;font-size:12px;padding:4px 8px;border-radius:4px;white-space:nowrap}
 .pr-ctl{position:absolute;right:10px;top:10px;display:flex;gap:6px}.pr-ctl button{width:34px;height:34px;border-radius:8px;border:1px solid #2a6f7a;background:rgba(4,10,16,.8);color:#cfeffd;font-size:16px;cursor:pointer}.pr-ctl button:hover{border-color:#7fd8ff}
 .pr-leg{position:absolute;left:10px;bottom:8px;margin:0;display:flex;gap:12px;font-size:11px;color:#a9c7d6}.pr-leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}.pr-leg .hm{background:#fff}.pr-leg .rb{background:#3fe0c5}.pr-leg .pk{background:#ffe9a8}
+.pr-fios{margin-bottom:12px;border:1px solid #16303a;border-radius:10px;padding:10px;background:#061019}.pr-fios h3{margin:0 0 8px}.pr-vz{margin:0;font-size:12px;color:#a9c7d6}
+.pr-fl{display:grid;gap:6px}.pr-f{all:unset;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start;padding:6px 8px;border-radius:8px;border:1px solid transparent;font:12.5px system-ui,sans-serif;color:#d6e6ee}.pr-f:hover{border-color:#1d3a46}.pr-f.sel{border-color:#ffe9b0;background:#0c1a24}.pr-f:focus-visible{outline:2px solid #7fd8ff}
+.pr-f i{width:28px;height:4px;margin-top:7px;border-radius:2px;background:linear-gradient(90deg,var(--c),var(--d))}.pr-f.vivo i{box-shadow:0 0 8px var(--c);animation:prf 1.4s linear infinite}.pr-f b{color:#fff}.pr-f small{display:block;color:#8fb0be;font-size:11.5px;margin-top:1px}
+@keyframes prf{0%{opacity:.5}50%{opacity:1}100%{opacity:.5}}@media (prefers-reduced-motion:reduce){.pr-f.vivo i{animation:none}}
 .pr-mapa h3{margin:0 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7fd8ff}
 .pr-and{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid #12303a}.pr-and:first-of-type{border-top:0}
 .pr-an b{display:block;font-size:18px;color:#f1f6f8}.pr-an small{font-size:10.5px;color:#7f9aa6}.pr-and.sel .pr-an b{color:#ffd27a}
@@ -5876,10 +5880,10 @@ function ofPosicionar() {
 // Pacote voando: atividade nova desde a última olhada (registro de alterações, automações e aprovações).
 function ofPacotes() {
   const of = $('of'), lay = $('of-av'), p3 = $('pr-cv'); if (!p3 && (!of || !lay)) return;
-  const evs = [...(DB.log || []).slice(0, 10).map(x => ({ em: x.q, de: x.quem ? 'h:' : null, quem: x.quem, sala: OF_SETOR[x.setor] || 'gestao' })),
-    ...lista('autoexec').map(x => ({ em: x.em, de: 'r:a:' + x.regra, sala: 'comercial' })), ...lista('aprovacoes').map(a => ({ em: (a.decisao || {}).em || a.criadoEm, de: 'r:b:aprov', sala: 'gestao' }))].filter(e => tMs2(e.em)).sort((a, b) => tMs2(a.em) - tMs2(b.em));
+  const evs = [...(DB.log || []).slice(0, 10).map(x => ({ em: x.q, de: x.quem ? 'h:' : null, quem: x.quem, txt: x.txt, sala: OF_SETOR[x.setor] || 'gestao' })),
+    ...lista('autoexec').map(x => ({ em: x.em, de: 'r:a:' + x.regra, txt: x.txt || x.acao, sala: 'comercial' })), ...lista('aprovacoes').map(a => ({ em: (a.decisao || {}).em || a.criadoEm, de: 'r:b:aprov', txt: a.titulo, sala: 'gestao' }))].filter(e => tMs2(e.em)).sort((a, b) => tMs2(a.em) - tMs2(b.em));
   if (!evs.length) return; const ult = tMs2(evs[evs.length - 1].em); if (OF_ULT_EV == null) { OF_ULT_EV = ult; return; }
-  const novos = evs.filter(e => tMs2(e.em) > OF_ULT_EV).slice(-6); OF_ULT_EV = Math.max(OF_ULT_EV, ult); if (p3) { novos.forEach(e => prPacote(e.sala)); return; } const ofR = of.getBoundingClientRect();
+  const novos = evs.filter(e => tMs2(e.em) > OF_ULT_EV).slice(-6); OF_ULT_EV = Math.max(OF_ULT_EV, ult); if (p3) { const ms = mapaMembros(); novos.forEach(e => { prPacote(e.sala); const r = e.de && e.de.startsWith('r:') ? ms.find(m => m.id === e.de.slice(2)) : null, h = !r && e.quem ? prMembroPorNome(e.quem) : null, m = r || h; if (m) prFioNovo({ quem: m.nome, tipo: m.tipo, de: m.deptos[0], para: e.sala, txt: String(e.txt || 'ação registrada'), em: e.em, ph: Math.random() }); }); const fl = document.querySelector('.pr-fios'); if (fl) { PR.fios = prFiosAgora().map((x, i) => ({ ...x, ph: i * .37 })); fl.outerHTML = prFiosHtml(PR.fios); } return; } const ofR = of.getBoundingClientRect();
   novos.forEach((e, i) => { const dest = of.querySelector(`[data-sala="${e.sala}"]`); if (!dest) return; const dr = dest.getBoundingClientRect();
     let orig = null; if (e.de && e.de.startsWith('r:')) orig = lay.querySelector(`[data-av="${CSS.escape(e.de)}"]`);
     if (!orig && e.quem) orig = [...lay.querySelectorAll('.of-a.mp-hum')].find(a => semAcento(a.title).startsWith(semAcento(e.quem)));
@@ -5922,7 +5926,7 @@ function pr3dHtml(f) {
         <div class="pr-tip" id="pr-tip" hidden></div>
         <div class="pr-ctl"><button type="button" data-act="pr-giro" aria-label="Girar para a esquerda" data-d="-1">⟲</button><button type="button" data-act="pr-giro" aria-label="Girar para a direita" data-d="1">⟳</button><button type="button" data-act="pr-zoom" aria-label="Aproximar" data-d="1">+</button><button type="button" data-act="pr-zoom" aria-label="Afastar" data-d="-1">−</button><button type="button" data-act="pr-reset" aria-label="Voltar à vista inicial">⌂</button></div>
         <p class="pr-leg"><span><i class="hm"></i>pessoa</span><span><i class="rb"></i>robô</span><span><i class="pk"></i>atividade chegando</span></p></div>
-      <div class="pr-mapa" id="pr-mapa"><h3>Mapa de unidades</h3>${andares.map(a => `<div class="pr-and${a.us.some(u => u.id === PR.sel) ? ' sel' : ''}" data-and="${a.n}"><div class="pr-an"><b>${a.n ? String(a.n).padStart(2, '0') : 'T'}</b><small>${PR_NOMEAND[a.n] || a.n + 'º andar'}</small></div><div class="pr-us" style="grid-template-columns:repeat(${a.us.length},minmax(0,1fr))">${a.us.map(tile).join('')}</div></div>`).join('')}</div>
+      <div class="pr-mapa" id="pr-mapa">${prFiosHtml(PR.fios = prFiosAgora().map((x, i) => ({ ...x, ph: i * .37 })))}<h3>Mapa de unidades</h3>${andares.map(a => `<div class="pr-and${a.us.some(u => u.id === PR.sel) ? ' sel' : ''}" data-and="${a.n}"><div class="pr-an"><b>${a.n ? String(a.n).padStart(2, '0') : 'T'}</b><small>${PR_NOMEAND[a.n] || a.n + 'º andar'}</small></div><div class="pr-us" style="grid-template-columns:repeat(${a.us.length},minmax(0,1fr))">${a.us.map(tile).join('')}</div></div>`).join('')}</div>
     </div></section>`;
 }
 function prProj(p, W, H) {
@@ -5931,6 +5935,49 @@ function prProj(p, W, H) {
   const f = 12 / (12 + z2), s = Math.min(W, H) * .098 * PR.zoom; return [W / 2 + x1 * s * f, H * .52 - y2 * s * f, z2, f];
 }
 function prPacote(depto) { const us = prUnidades(), u = us.find(x => x.id === depto) || us.find(x => x.id === 'gestao'); if (!u) return; PR.pk.push({ u, t: 0, a: Math.random() * 6.28 }); if (PR.pk.length > 30) PR.pk.shift(); }
+// ---------- Fios de trabalho: quem está trabalhando, de onde (a unidade dela) para onde (o setor da tela ou da ação) ----------
+// Ao vivo: cada pessoa com o sistema aberto liga a sua unidade à unidade da tela em que está, enquanto estiver lá.
+// Ações: cada ação registrada (pessoa ou robô) acende um fio forte por alguns segundos; as últimas ficam como fio fraco.
+const prNomeTela = v => ((VIEWS.equipe.concat(VIEWS.corretor).find(x => x[0] === v) || [, v === 'app' ? 'App Elora' : v || 'início'])[1]);
+const prNomeUn = id => id === 'recepcao' ? 'Recepção' : ((MAPA_DEPTOS.find(d => d[0] === id) || [, id])[1]);
+function prMembroPorNome(n) { const k = semAcento(String(n || '')).trim(); if (!k) return null; const hs = mapaMembros().filter(m => m.tipo === 'humano'); return hs.find(m => semAcento(m.nome) === k) || hs.find(m => semAcento(m.nome).split(' ')[0] === k.split(' ')[0]) || null; }
+function prFiosAgora() {
+  const out = [], ms = mapaMembros();
+  for (const p of OF_PEERS) { const pr = p.presence || {}; if (!pr.nome) continue; const m = prMembroPorNome(pr.nome);
+    out.push({ vivo: true, eu: !!p.sameTab, quem: m ? m.nome : String(pr.nome), tipo: 'humano', de: pr.perfil === 'app' ? 'recepcao' : m ? m.deptos[0] : 'recepcao', para: pr.depto || 'recepcao', txt: pr.perfil === 'app' ? 'usando o App Elora' : 'trabalhando em ' + prNomeTela(pr.view), em: pr.em }); }
+  const acoes = [];
+  for (const x of (DB.log || []).slice(0, 60)) { if (!x.quem) continue; const m = prMembroPorNome(x.quem); if (!m) continue; acoes.push({ quem: m.nome, tipo: 'humano', de: m.deptos[0], para: OF_SETOR[x.setor] || 'gestao', txt: String(x.txt || ''), em: x.q }); }
+  for (const x of lista('autoexec')) { const r = ms.find(m => m.id === 'a:' + x.regra); if (r) acoes.push({ quem: r.nome, tipo: 'robo', robo: r.id, de: r.deptos[0], para: 'comercial', txt: String(x.txt || x.acao || 'automação executada'), em: x.em }); }
+  acoes.sort((a, b) => tMs2(b.em) - tMs2(a.em));
+  return [...out, ...acoes.slice(0, 8)];
+}
+// Um fio novo (ação que acabou de acontecer) fica aceso e forte por 12 segundos.
+function prFioNovo(f) { PR.novos = (PR.novos || []).filter(x => performance.now() - x.t0 < 12000); PR.novos.push({ ...f, t0: performance.now(), novo: true }); if (PR.novos.length > 12) PR.novos.shift(); }
+function prFiosHtml(fs) {
+  if (!fs.length) return `<div class="pr-fios"><h3>Trabalhando agora</h3><p class="pr-vz">Ninguém trabalhando neste momento. Cada ação nova acende um fio de luz no prédio.</p></div>`;
+  return `<div class="pr-fios"><h3>Trabalhando agora · ${fs.filter(f => f.vivo).length} ao vivo</h3><div class="pr-fl">${fs.slice(0, 8).map((f, i) => `<button type="button" class="pr-f${f.vivo ? ' vivo' : ''}${PR.fioSel === i ? ' sel' : ''}" data-act="pr-fio" data-i="${i}" aria-pressed="${PR.fioSel === i}" style="--c:${PR_COR[f.de] || '#9fb3c8'};--d:${PR_COR[f.para] || '#9fb3c8'}"><i aria-hidden="true"></i><span><b>${esc(f.quem)}${f.eu ? ' (você)' : ''}</b> ${esc(prNomeUn(f.de))} → ${esc(prNomeUn(f.para))}<small>${esc(f.txt.slice(0, 90))}${f.vivo ? ' · agora' : f.em ? ' · ' + haQuanto(f.em) : ''}</small></span></button>`).join('')}</div></div>`;
+}
+// Desenho de um fio: feixe curvo por fora da fachada, com pulsos de luz andando da origem ao destino.
+function prFioDesenhar(ctx, W, H, us, f, forca, tt, rotulo) {
+  const a = us.find(u => u.id === f.de), b = us.find(u => u.id === f.para); if (!a || !b) return;
+  const c = u => [(u.x0 + u.x1) / 2, (u.y0 + u.y1) / 2, u.z1];
+  const p0 = c(a); let p2 = c(b); const mesmo = a.id === b.id; if (mesmo) p2 = [p0[0] + .55, p0[1] + .15, p0[2]];
+  const mx = (p0[0] + p2[0]) / 2, my = Math.max(p0[1], p2[1]), ab = Math.abs(p0[1] - p2[1]) + Math.abs(p0[0] - p2[0]);
+  const ctrl = mesmo ? [p0[0] + .3, p0[1] + .9, p0[2] + 1.3] : [mx + (mx >= 0 ? 1 : -1) * (.6 + ab * .25), my + .6 + ab * .15, p0[2] + 1.8 + ab * .25];
+  const bez = (t, o) => { const u = 1 - t; return [u * u * p0[0] + 2 * u * t * (ctrl[0] + o[0]) + t * t * p2[0], u * u * p0[1] + 2 * u * t * (ctrl[1] + o[1]) + t * t * p2[1], u * u * p0[2] + 2 * u * t * (ctrl[2] + o[2]) + t * t * p2[2]]; };
+  const cor = f.tipo === 'robo' ? (PR_COR[f.de] || '#7fd8ff') : '#ffe9b0', N = 26;
+  [[0, 0, 0], [.07, .05, .04], [-.06, -.04, .06], [.03, -.07, -.05]].forEach((o, k) => { ctx.beginPath();
+    for (let i = 0; i <= N; i++) { const r = prProj(bez(i / N, o), W, H); if (i) ctx.lineTo(r[0], r[1]); else ctx.moveTo(r[0], r[1]); }
+    ctx.strokeStyle = cor; ctx.lineWidth = k ? .8 : 1.6; ctx.globalAlpha = forca * (k ? .35 : .7); ctx.stroke(); });
+  // pulsos (cometa) da origem para o destino
+  const vel = f.vivo || f.novo ? .45 : .18, np = f.vivo || f.novo ? 3 : 1;
+  for (let j = 0; j < np; j++) { const t0 = (tt * vel + j / np + (f.ph || 0)) % 1;
+    for (let k = 0; k < 6; k++) { const t = t0 - k * .018; if (t < 0) continue; const r = prProj(bez(t, [0, 0, 0]), W, H); ctx.globalAlpha = forca * (1 - k / 6); ctx.fillStyle = k ? cor : '#ffffff'; ctx.beginPath(); ctx.arc(r[0], r[1], (k ? 2.6 : 4) * r[3] * PR.zoom, 0, 6.28); ctx.fill(); } }
+  // pontas: origem e destino acesos
+  [p0, p2].forEach((p, k) => { const r = prProj(p, W, H); ctx.globalAlpha = forca * (.5 + .5 * Math.sin(tt * 4 + k)); ctx.fillStyle = k ? (PR_COR[f.para] || cor) : cor; ctx.beginPath(); ctx.arc(r[0], r[1], 6 * r[3], 0, 6.28); ctx.fill(); });
+  if (rotulo) { const r = prProj(bez(.3 + ((f.ph || 0) * 7 % 1) * .4, [0, 0, 0]), W, H); ctx.globalAlpha = Math.min(1, forca + .2); ctx.font = '600 14px ui-monospace,Menlo,monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff4d6';
+    ctx.fillText(`${String(f.quem).split(' ')[0].toUpperCase()} → ${prNomeUn(f.para).toUpperCase()}`, r[0], r[1] - 8 - (Math.round((f.ph || 0) / .37) % 3) * 16); }
+}
 function pr3d() {
   const cv = $('pr-cv'); if (!cv) return; const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, us = prUnidades(), por = prMembros(estado.mapaF), tot = OF_ANDARES.length, tip = $('pr-tip');
   const reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5950,6 +5997,7 @@ function pr3d() {
     cv.addEventListener('pointerleave', () => { PR.drag = null; PR.mouse = null; PR.hover = null; if (tip) tip.hidden = true; });
     cv.addEventListener('wheel', e => { e.preventDefault(); PR.zoom = Math.max(.6, Math.min(2.4, PR.zoom * (e.deltaY > 0 ? .92 : 1.08))); }, { passive: false });
     cv.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') PR.yaw -= .2; else if (e.key === 'ArrowRight') PR.yaw += .2; else if (e.key === '+' || e.key === '=') PR.zoom = Math.min(2.4, PR.zoom * 1.1); else if (e.key === '-') PR.zoom = Math.max(.6, PR.zoom / 1.1); else return; e.preventDefault(); }); cv.tabIndex = 0; }
+  PR.fios = prFiosAgora().map((x, i) => ({ ...x, ph: i * .37 })); if (PR.fioSel != null && PR.fioSel >= PR.fios.length) PR.fioSel = null; { const fl = document.querySelector('.pr-fios'); if (fl) fl.outerHTML = prFiosHtml(PR.fios); }
   if (PR.raf) cancelAnimationFrame(PR.raf); PR.t0 = performance.now(); let ult = PR.t0;
   const linha = (a, b, cor, al, lw = 1) => { const p = prProj(a, W, H), q = prProj(b, W, H); ctx.strokeStyle = cor; ctx.globalAlpha = al * Math.min(1, (p[3] + q[3]) / 2); ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); };
   const caixa = (u, cor, al, lw) => { const c = [[u.x0, u.y0, u.z0], [u.x1, u.y0, u.z0], [u.x1, u.y0, u.z1], [u.x0, u.y0, u.z1], [u.x0, u.y1, u.z0], [u.x1, u.y1, u.z0], [u.x1, u.y1, u.z1], [u.x0, u.y1, u.z1]];
@@ -5986,6 +6034,9 @@ function pr3d() {
         if (PR.mouse[0] >= mnx && PR.mouse[0] <= mxx && PR.mouse[1] >= mny && PR.mouse[1] <= mxy) { const d = Math.hypot(PR.mouse[0] - cc[0], PR.mouse[1] - cc[1]) - cc[2] * 2; if (!melhor || d < melhor.d) melhor = { u, d, cc }; } }
       // rótulo do andar à esquerda
       if (u.x0 < -Wd / 2 + .2) { const r = prProj([-Wd / 2 - .25, (u.y0 + u.y1) / 2, Dd / 2], W, H); ctx.globalAlpha = .7; ctx.font = '500 15px ui-monospace,Menlo,monospace'; ctx.textAlign = 'right'; ctx.fillStyle = '#a9c7d6'; ctx.fillText(u.andar ? String(u.andar).padStart(2, '0') : 'T', r[0], r[1] + 5); } });
+    // fios de trabalho: de onde (unidade de quem faz) para onde (setor da tela ou da ação)
+    PR.fios.forEach((f, i) => { const sel = PR.fioSel === i; prFioDesenhar(ctx, W, H, us, f, sel ? 1 : PR.fioSel != null ? .1 : f.vivo ? .95 : .28, tt, sel || f.vivo); });
+    PR.novos = (PR.novos || []).filter(x => now - x.t0 < 12000); PR.novos.forEach(f => { const e = (now - f.t0) / 12000; prFioDesenhar(ctx, W, H, us, f, 1 - e * .6, tt, e < .75); });
     // pacotes de atividade subindo do anel até a unidade
     PR.pk = PR.pk.filter(k => k.t < 1); PR.pk.forEach(k => { k.t += dt * .55; const u = k.u, a = [Math.cos(k.a) * 4.4, 0, Math.sin(k.a) * 4.4], b = [(u.x0 + u.x1) / 2, (u.y0 + u.y1) / 2, u.z1], e = k.t, pos = [a[0] + (b[0] - a[0]) * e, b[1] * Math.sin(e * 1.5708), a[2] + (b[2] - a[2]) * e], r = prProj(pos, W, H);
       ctx.globalAlpha = 1 - k.t * .4; ctx.fillStyle = '#ffe9a8'; ctx.beginPath(); ctx.arc(r[0], r[1], 3.4, 0, 6.28); ctx.fill(); ctx.globalAlpha *= .3; ctx.beginPath(); ctx.arc(r[0], r[1], 9, 0, 6.28); ctx.fill(); });
@@ -13655,7 +13706,7 @@ Object.assign(ACOES, {
   'ach-chat': d => { resultadoProsp(d.id, 'sem_resposta', { canal: 'portal' }); toast('Registrado: mensagem enviada pelo chat do portal. O imóvel segue na cadência.'); },
   'ach-msg': d => { const p = DB.prospects[d.id]; if (!p) return; const nc = achadoScore(p).clientes; abrirDlg(`<h2>Mensagem pronta</h2><p class="sub">Para enviar pelo chat do portal ou pelo WhatsApp do anúncio.</p><div class="f"><textarea id="ach-m" rows="8" class="ax-code">${esc(prMsg(p, quemSou()) + (nc ? `\n\nHoje tenho ${nc === 1 ? 'um cliente procurando' : nc + ' clientes procurando'} um imóvel com esse perfil${p.bairro ? ' no ' + String(p.bairro).split(',')[0] : ''}.` : ''))}</textarea></div><div class="acts">${bt('ach-mcop', 'Copiar', {}, '')}${bt('fechar', 'Fechar')}</div>`); },
   'ach-mcop': () => { const t = $('ach-m'); if (!t) return; (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => toast('Mensagem copiada.'), () => { t.select(); toast('Selecionado: use Ctrl+C para copiar.'); }); },
-  'ach-fora': d => { const p = DB.prospects[d.id]; if (!p) return; store.salvar('prospects', p.id, { ...p, etapa: 'perdido', perdaEm: REF, obs: ((p.obs || '') + ' Descartado na triagem dos achados.').trim().slice(0, 400) }); toast('Descartado.'); }, 'mapa-f': d => { estado.mapaF = d.f; render(); }, 'pr-sel': d => prSelecionar(PR.sel === d.id ? null : d.id), 'pr-giro': d => { PR.yaw += (+d.d || 1) * .35; }, 'pr-zoom': d => { PR.zoom = Math.max(.6, Math.min(2.4, PR.zoom * ((+d.d || 1) > 0 ? 1.12 : 1 / 1.12))); }, 'pr-reset': () => { PR.yaw = -.62; PR.pitch = .26; PR.zoom = 1.15; prSelecionar(null); }, 'mapa-membro': d => abrirMembro(d.id), 'aq-tab': d => { estado.aqTab = d.tab; render(); }, 'aq-abrir': d => abrirAprovacao(d.id), 'aq-aprovar': d => aqDecidir(d.id, true), 'aq-recusar': d => aqDecidir(d.id, false), 'au-nova': () => abrirAutomacao(null), 'au-editar': d => abrirAutomacao(d.id), 'au-receita': d => abrirAutomacao(null, JSON.parse(JSON.stringify(AU_RECEITAS[+d.i] || AU_RECEITAS[0]))),
+  'ach-fora': d => { const p = DB.prospects[d.id]; if (!p) return; store.salvar('prospects', p.id, { ...p, etapa: 'perdido', perdaEm: REF, obs: ((p.obs || '') + ' Descartado na triagem dos achados.').trim().slice(0, 400) }); toast('Descartado.'); }, 'mapa-f': d => { estado.mapaF = d.f; render(); }, 'pr-sel': d => prSelecionar(PR.sel === d.id ? null : d.id), 'pr-fio': d => { const i = +d.i; PR.fioSel = PR.fioSel === i ? null : i; document.querySelectorAll('.pr-f').forEach(b => { const on = +b.dataset.i === PR.fioSel; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', String(on)); }); }, 'pr-giro': d => { PR.yaw += (+d.d || 1) * .35; }, 'pr-zoom': d => { PR.zoom = Math.max(.6, Math.min(2.4, PR.zoom * ((+d.d || 1) > 0 ? 1.12 : 1 / 1.12))); }, 'pr-reset': () => { PR.yaw = -.62; PR.pitch = .26; PR.zoom = 1.15; prSelecionar(null); }, 'mapa-membro': d => abrirMembro(d.id), 'aq-tab': d => { estado.aqTab = d.tab; render(); }, 'aq-abrir': d => abrirAprovacao(d.id), 'aq-aprovar': d => aqDecidir(d.id, true), 'aq-recusar': d => aqDecidir(d.id, false), 'au-nova': () => abrirAutomacao(null), 'au-editar': d => abrirAutomacao(d.id), 'au-receita': d => abrirAutomacao(null, JSON.parse(JSON.stringify(AU_RECEITAS[+d.i] || AU_RECEITAS[0]))),
   'au-ligar': d => { const r = (DB.automacoes || {})[d.id]; if (!r || !ehGestor) return; store.salvar('automacoes', d.id, { ...r, ativa: !r.ativa }); registrar('Comercial', `Automação ${r.ativa ? 'pausada' : 'ligada'}: ${r.nome}.`); toast(r.ativa ? 'Regra pausada.' : 'Regra ligada.'); if (!r.ativa) setTimeout(() => { auVarredura().catch(() => {}); roVarredura().catch(() => {}); }, 300); },
   'ro-nova': () => abrirRobo(), 'ro-editar': d => abrirRobo(d.id), 'ro-receita': d => { const b = RO_RECEITAS[+d.i]; if (b) abrirRobo(null, JSON.parse(JSON.stringify(b))); },
   'an-teste': async d => { const v = k => (($('f-' + k) || {}).value || ''), out = $('an-rev-out'), im = d.id ? DB.imoveis[d.id] : null, o = { tituloAnuncio: v('tituloAnuncio'), destaques: v('destaques'), detalhes: v('detalhes'), pedido: v('pedido'), precoVenda: v('precoVenda'), finalidade: v('finalidade') || (im || {}).finalidade, local: v('local') };
