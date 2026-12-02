@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 84). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 85). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -490,6 +490,9 @@ button.ax-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inhe
 .tm i.up{color:var(--tg);font-style:normal}.tm i.dn{color:var(--tr);font-style:normal}.tm .gr{color:var(--tg)}.tm .rd{color:var(--tr)}.tm .am{color:var(--ta)}.tm .cy{color:var(--tc)}.tm .pk{color:var(--tk)}.tm .mu{color:var(--tm)}
 .sm-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:10px 0}.sm-img{background:var(--sunken);border-radius:10px;display:grid;place-items:center;min-height:240px;overflow:hidden}.sm-img img{width:100%;height:auto;display:block}.sm-img.story{max-width:360px;justify-self:center}.sm-leg{display:grid;gap:6px}
 @media (max-width:760px){.sm-wrap{grid-template-columns:minmax(0,1fr)}}
+.faca{border:2px solid var(--gold,#C9A55A)}.faca-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}.faca-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}.faca-row h2{margin:0}
+.cp-pass{display:grid;gap:14px;margin-top:8px}.cp-p{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start}.cp-n{width:28px;height:28px;border-radius:50%;background:var(--ink,#1B2436);color:var(--bg,#fff);display:grid;place-items:center;font-weight:700;font-size:13px}.cp-p h3{margin:2px 0 4px}.cp-p ul,.cp-p ol{margin:4px 0 0;padding-left:18px;display:grid;gap:4px}.cp-p textarea{width:100%;box-sizing:border-box}
+.cp-filtro{border:1px solid var(--line);border-radius:10px;display:grid;gap:6px;padding:10px}.cp-filtro legend{font-weight:600;padding:0 4px}.cp-filtro .chk{display:flex;gap:8px;align-items:flex-start;font-weight:400}
 .pt-quadro{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:10px;overflow-x:auto;padding-bottom:6px}.pt-col{background:var(--sunken);border-radius:10px;padding:8px;display:grid;gap:6px;align-content:start;min-height:120px}
 .pt-col h3{font-size:12px;margin:2px 4px 4px;display:flex;justify-content:space-between;gap:6px}.pt-col h3 span{color:var(--muted)}
 .pt-card{display:grid;gap:3px;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:8px;font:inherit;color:inherit;cursor:pointer}.pt-card.alta{border-left-color:var(--bad)}
@@ -4953,7 +4956,7 @@ function itemProsp(p, fila) {
     ${p.obs ? `<p>${esc(p.obs)}</p>` : ''}
     <div class="acts">${prAberto(p) ? `${tel.length >= 10 ? `<a class="btn sm ghost" href="tel:+55${esc(tel.slice(-11))}">Ligar</a>` : ''}${zapBt(p.telefone, prMsg(p, quemSou()), 'WhatsApp')}
       ${bt('pr-res', 'Não atendeu', { id: p.id, r: 'sem_resposta' })}${bt('pr-res', 'Conversou', { id: p.id, r: 'conversou' }, '')}${bt('pr-res', 'Pediu retorno', { id: p.id, r: 'retornar' })}${bt('pr-res', 'Recusou', { id: p.id, r: 'recusou' })}${p.etapa === 'conversa' ? bt('pr-captar', 'Captado: cadastrar o imóvel', { id: p.id }, '') : ''}` : ''}${bt('pr-editar', 'Editar', { id: p.id })}</div>
-    <div class="side-r">${pill({ captado: 'ok', perdido: '', conversa: 'gold' }[p.etapa] || '', PR_ETAPA[p.etapa] || p.etapa)}${p.etapa === 'perdido' && p.perdaMotivo ? `<span class="sub">${esc(PR_PERDA[p.perdaMotivo] || '')}</span>` : ''}${fila && x && x.data < REF ? pill('bad', 'Atrasada') : ''}</div></div>`;
+    <div class="side-r">${pill({ captado: 'ok', perdido: '', conversa: 'gold' }[p.etapa] || '', PR_ETAPA[p.etapa] || p.etapa)}${p.etapa === 'perdido' && p.perdaMotivo ? `<span class="sub">${esc(PR_PERDA[p.perdaMotivo] || '')}</span>` : ''}${fila && x && x.data < REF ? pill('bad', 'Atrasada') : ''}${(t => t && prAberto(p) ? pill(t[0], t[1]) : '')(cpTemp(p.filtro))}</div></div>`;
 }
 function viewProsp(soC) {
   const k = soC ? DB.corretores[eu()] : null; if (soC && !k) return cab('Prospecção', 'Cadastre um corretor para ver este painel.');
@@ -4964,6 +4967,7 @@ function viewProsp(soC) {
     <div><span>Mapeados hoje</span><b class="num">${r.mapeadosHoje} de ${m.mapear}</b><em>imóveis e proprietários novos</em></div>
     <div><span>Na fila de hoje</span><b class="num">${r.fila.length}</b><em>tentativas vencidas ou para hoje</em></div>
     <div><span>Mapeado → captado</span><b class="num">${r.conv == null ? '—' : String(r.conv).replace('.', ',') + '%'}</b><em>${r.captadosPer} captado(s) em 30 dias</em></div></div>
+  ${cpFacaAgora()}
   ${soC ? '' : painelLacunas()}
   ${painelAchados(soC)}
   <section class="panel"><h2>Fila de hoje · ${r.fila.length}</h2>${r.fila.length ? `<div class="list" id="pr-fila">${r.fila.slice(0, 40).map(p => itemProsp(p, true)).join('')}</div>` : vazio('Nenhum contato pendente hoje. Mapeie imóveis novos: placas, anúncios diretos de proprietários, condomínios e indicações.')}</section>
@@ -4992,6 +4996,7 @@ function abrirProsp(id) {
       <div class="f"><label for="pr-ind">Indicado por</label><input id="pr-ind" type="text" maxlength="60" value="${esc(p.indicadoPor || '')}"></div>
       <div class="f"><label for="pr-resp">Responsável pelo contato</label><select id="pr-resp"><option value="">Equipe Elora</option>${ks.map(x => `<option value="${esc(x.id)}"${x.id === respPadrao ? ' selected' : ''}>${esc(x.nome)}</option>`).join('')}</select></div>
       ${id ? `<div class="f"><label for="pr-etapa">Etapa</label><select id="pr-etapa">${opt(PR_ETAPA, p.etapa)}</select></div><div class="f"><label for="pr-perda">Motivo da perda</label><select id="pr-perda"><option value="">—</option>${opt(PR_PERDA, p.perdaMotivo)}</select></div>` : ''}
+      ${cpFiltroForm(p)}
       <div class="f w"><label for="pr-obs">Observações</label><textarea id="pr-obs" rows="2" maxlength="400">${esc(p.obs || '')}</textarea></div></div>
       <div id="pr-dup"></div>
       <div class="acts" style="margin-top:12px">${id ? bt('pr-del', estado.confirmar === 'pr' + id ? 'Confirmar: apagar' : 'Apagar', { id }, 'danger') : ''}${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Salvar</button></div></form>`, true);
@@ -4999,7 +5004,7 @@ function abrirProsp(id) {
 function salvarProsp(f) {
   const id = f.dataset.id, p0 = id ? DB.prospects[id] : null, g = x => ($(x) ? $(x).value.trim() : '');
   const o = { ...(p0 || { etapa: 'mapeado', criadoEm: new Date(AGORA()).toISOString(), mapeadoPor: prQuem(), tentativas: [] }), descricao: g('pr-desc').slice(0, 100), negocio: g('pr-neg') === 'venda' ? 'venda' : 'locacao', endereco: g('pr-end').slice(0, 120), bairro: g('pr-bai').slice(0, 80),
-    fonte: PR_FONTE[g('pr-fonte')] ? g('pr-fonte') : 'outro', link: urlOk(g('pr-link')) ? g('pr-link') : '', proprietario: g('pr-prop').slice(0, 80), telefone: g('pr-tel').slice(0, 30), indicadoPor: g('pr-ind').slice(0, 60), resp: DB.corretores[g('pr-resp')] ? g('pr-resp') : '', obs: g('pr-obs').slice(0, 400) };
+    fonte: PR_FONTE[g('pr-fonte')] ? g('pr-fonte') : 'outro', link: urlOk(g('pr-link')) ? g('pr-link') : '', proprietario: g('pr-prop').slice(0, 80), telefone: g('pr-tel').slice(0, 30), indicadoPor: g('pr-ind').slice(0, 60), resp: DB.corretores[g('pr-resp')] ? g('pr-resp') : '', obs: g('pr-obs').slice(0, 400), filtro: cpLerFiltro() };
   if (!o.descricao) return toast('Descreva o imóvel.');
   if (id && $('pr-etapa')) { o.etapa = PR_ETAPA[g('pr-etapa')] ? g('pr-etapa') : o.etapa; o.perdaMotivo = PR_PERDA[g('pr-perda')] ? g('pr-perda') : ''; if (o.etapa === 'perdido' && !(p0 || {}).perdaEm) o.perdaEm = REF; }
   const dup = prDuplicado(o, id);
@@ -6741,7 +6746,7 @@ function painelLacunas() {
   return `<section class="panel" id="lac"><h2>Falta de estoque · ${tot} cliente(s) sem imóvel que caiba</h2>
     <p class="sub">Monitorado o tempo todo: cada faixa onde a procura passa a oferta vai para o agente de captação, que busca primeiro esses imóveis nos portais. ${sem && sem.d !== REF ? `Em ${fmtData(sem.d)} eram ${sem.falta}.` : ''} ${ag.em ? `Última busca do agente: ${fmtDataHora(ag.em)}.` : ''}</p>
     ${its.length ? `<div class="list" id="lac-lista">${its.map(x => { const c = cobre(x); return `<div class="item"><h3>${esc(lcTexto(x))}</h3><p>${x.clientes} cliente(s) com renda de ${esc(x.faixa)} · ${x.cabem} imóvel(is) em oferta cabem · <b>faltam ${x.falta}</b></p><p>${c ? `${c} achado(s) dos portais já cobrem esta faixa: ligue primeiro para eles.` : 'Nenhum achado cobre ainda: o agente procura na próxima busca.'}</p>
-      <div class="acts">${bt('lac-mapear', 'Mapear imóvel desta faixa', { k: x.k })}</div><div class="side-r">${pill(x.falta >= 3 ? 'bad' : 'gold', 'Faltam ' + x.falta)}${c ? pill('ok', c + ' achado(s)') : ''}</div></div>`; }).join('')}</div>` : vazio('O estoque cobre toda a procura com renda informada. O monitoramento continua.')}</section>`;
+      <div class="acts">${bt('cp-abrir', 'Como captar', { k: x.k }, 'elora')}${bt('lac-mapear', 'Mapear imóvel desta faixa', { k: x.k })}</div><div class="side-r">${pill(x.falta >= 3 ? 'bad' : 'gold', 'Faltam ' + x.falta)}${c ? pill('ok', c + ' achado(s)') : ''}</div></div>`; }).join('')}</div>` : vazio('O estoque cobre toda a procura com renda informada. O monitoramento continua.')}</section>`;
 }
 // ---------- Testar antes de gastar: um cartão só para anúncio, roteiro de WhatsApp, oferta ou ideia ----------
 // 100 (ou 20) clientes simulados respondem compra, talvez ou não; o conselho dá nota e voto. Mesmo motor do Laboratório.
@@ -7052,6 +7057,63 @@ const PT_I18N = [["Portabilidade Elora", "Elora Portability", "Portabilidad Elor
   ["Recebimento do imóvel com programa de manutenção", "Property intake with a maintenance program", "Recepción del inmueble con programa de mantenimiento"], ["1º mês de administração sem taxa", "1st month of management with no fee", "1.er mes de administración sin tarifa"],
   ["Aceito que a Elora fale comigo pelo WhatsApp sobre a troca. Meus dados ficam só para isso.", "I agree that Elora may contact me on WhatsApp about the switch. My data is used only for this.", "Acepto que Elora me contacte por WhatsApp sobre el cambio. Mis datos se usan solo para esto."],
   ["Traga seu imóvel para a Elora: resolvemos a troca em até 7 dias, sem incomodar o inquilino.", "Bring your property to Elora: we handle the switch within 7 days, without bothering the tenant.", "Trae tu inmueble a Elora: resolvemos el cambio en hasta 7 días, sin molestar al inquilino."], ["Em 60 dias", "In 60 days", "En 60 días"], ["Só pesquisando", "Just looking", "Solo investigando"]];
+// ---------- Roteiro de captação: o sistema escolhe o que captar e entrega o roteiro pronto ----------
+// Ideia vista num reel de marketing imobiliário (4 passos: tipo e região, cliente ideal, perguntas de filtro).
+// Aqui o tipo, a faixa e a região vêm sozinhos da falta de estoque; o corretor só abre o roteiro e executa.
+const CP_FILTRO = [
+  ['decisor', 'Fala com quem decide (dono ou procurador)?'],
+  ['prazo', 'Quer alugar ou vender em até 60 dias?'],
+  ['preco', 'O valor pedido está dentro do mercado?'],
+  ['doc', 'Documentos em dia (matrícula e IPTU)?'],
+  ['exclusiva', 'Aceita autorização exclusiva com a Elora?'],
+  ['visita', 'Imóvel pronto para visita (chave ou horário combinado)?']
+];
+const cpNota = f => CP_FILTRO.reduce((s, [k]) => s + (f && f[k] ? 1 : 0), 0);
+const cpTemp = f => { if (!f || !Object.keys(f).length) return null; const n = cpNota(f); return n >= 5 ? ['ok', 'Quente: capte agora'] : n >= 3 ? ['gold', 'Morno: marque a visita'] : ['', 'Frio: segue na cadência']; };
+// Roteiro padrão (sem a Elora AI): sempre existe, só com o que o sistema sabe da faixa.
+function cpPadrao(x) {
+  const loc = x.negocio === 'locacao', tipo = x.tipologia === 'Tipo não informado' ? 'imóvel' : x.tipologia.toLowerCase(), onde = x.bairros.length ? 'em ' + x.bairros.join(', ') : 'nos bairros com mais procura';
+  return {
+    perfil: loc ? `Proprietário de ${tipo} ${onde}, com o imóvel vago ou para vagar, que quer renda todo mês sem dor de cabeça com inquilino e manutenção.` : `Proprietário de ${tipo} ${onde} que quer vender em poucos meses (mudança, herança, troca por outro imóvel) e precisa de comprador com crédito aprovado.`,
+    onde: [`Placas de "${loc ? 'aluga-se' : 'vende-se'}" de proprietário direto ${onde}`, 'Anúncios parados há mais de 60 dias nos portais (lista dos achados)', 'Síndicos e portarias de condomínios da região, com permissão', 'Inquilinos e clientes da Elora que conhecem donos na região', 'Grupos públicos do bairro: responder só a quem pede ajuda'],
+    msg: `Olá, tudo bem? Sou da Elora Imóveis. Tenho ${x.falta > 1 ? x.falta + ' clientes' : 'um cliente'} procurando ${tipo} ${loc ? 'para alugar' : 'para comprar'}${x.bairros[0] ? ' no ' + x.bairros[0] : ''}${x.teto ? ', na faixa de ' + brl(cent(x.teto)) + (loc ? ' por mês' : '') : ''}, com cadastro já analisado. O seu imóvel ainda está disponível? Posso levar uma proposta.`,
+    ia: false
+  };
+}
+const cpRoteiro = x => { const r = (((DB.config || {}).cpRoteiros || {})[x.k]); return r && r.h === auHash(lcTexto(x)) ? r : cpPadrao(x); };
+async function cpGerarIA(x) {
+  if (!amostra) return toast('A Elora AI não está disponível agora. O roteiro padrão já serve.');
+  const box = $('cp-box'); if (box) box.setAttribute('aria-busy', 'true'); toast('A Elora AI está montando o roteiro…');
+  try {
+    const r = await amostra.json(`Você é a Elora AI, especialista em captação de imóveis da ${EMPRESA}, imobiliária de locação e venda no Vale do Paraíba (SP). Falta no estoque este imóvel, procurado por clientes com renda já informada: ${JSON.stringify({ imovel: x.tipologia, negocio: x.negocio === 'venda' ? 'venda' : 'locação', teto: x.teto ? brl(cent(x.teto)) : null, bairros: x.bairros, clientes_esperando: x.falta })}.
+Monte um roteiro curto para o corretor captar esse imóvel. Regras: só canais lícitos e públicos (placas, anúncios de proprietário direto, síndicos e portarias com permissão, indicações, grupos públicos respondendo só a quem pede); nunca comprar listas, nunca usar dados pessoais obtidos sem permissão; não invente números nem dados do mercado. Linguagem simples, do dia a dia.
+Responda só com JSON: {"perfil":"o proprietário ideal em 1 ou 2 frases","onde":["4 a 5 lugares concretos para encontrar esse proprietário na região"],"msg":"mensagem de WhatsApp de até 400 caracteres, humana, citando que há cliente esperando, sem prometer valores"}`, { cache: false, modelTier: 'default' });
+    if (!r || !r.perfil || !Array.isArray(r.onde) || !r.msg) throw new Error('resposta incompleta');
+    const ro = { perfil: String(r.perfil).slice(0, 300), onde: r.onde.slice(0, 5).map(s => String(s).slice(0, 160)), msg: String(r.msg).slice(0, 450), ia: true, h: auHash(lcTexto(x)), em: new Date(AGORA()).toISOString() };
+    await salvarConfig({ cpRoteiros: { ...((DB.config || {}).cpRoteiros || {}), [x.k]: ro } }); registrar('Imóveis', `Roteiro de captação gerado pela Elora AI: ${lcTexto(x)}.`); abrirRoteiroCapt(x.k);
+  } catch (e) { toast('Não deu agora. O roteiro padrão continua valendo.'); if (box) box.removeAttribute('aria-busy'); }
+}
+function abrirRoteiroCapt(k) {
+  const x = lacunasEstoque().find(y => y.k === k); if (!x) return toast('Essa falta já foi coberta.'); const r = cpRoteiro(x);
+  abrirDlg(`<h2>Captar: ${esc(lcTexto(x))}</h2><p class="sub">${x.falta} cliente(s) esperando este imóvel. Siga os 4 passos.</p>
+    <div id="cp-box" class="cp-pass">
+      <div class="cp-p"><span class="cp-n">1</span><div><h3>Quem procurar</h3><p>${esc(r.perfil)}</p></div></div>
+      <div class="cp-p"><span class="cp-n">2</span><div><h3>Onde encontrar</h3><ul>${r.onde.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div></div>
+      <div class="cp-p"><span class="cp-n">3</span><div><h3>O que mandar</h3><textarea id="cp-msg" rows="4" maxlength="600" aria-label="Mensagem para o proprietário">${esc(r.msg)}</textarea><div class="acts">${bt('cp-copiar', 'Copiar mensagem', {}, 'elora')}</div></div></div>
+      <div class="cp-p"><span class="cp-n">4</span><div><h3>Perguntas de filtro</h3><p class="sub">Faça na conversa e marque no imóvel mapeado. O sistema diz se é quente.</p><ol>${CP_FILTRO.map(([, t]) => `<li>${esc(t)}</li>`).join('')}</ol></div></div>
+    </div>
+    <div class="acts" style="margin-top:12px">${!r.ia && amostra ? bt('cp-ia', 'Deixar a Elora AI afinar o roteiro', { k: x.k }) : ''}${bt('fechar', 'Fechar')}${bt('lac-mapear', 'Achei um: mapear imóvel', { k: x.k }, '')}</div>`, true);
+}
+// "Faça agora": a falta com mais clientes esperando vira uma ação só, no topo da Prospecção (dono, gestor e corretor).
+function cpFacaAgora() {
+  const its = lacunasEstoque().sort((a, b) => b.falta - a.falta || b.clientes - a.clientes); if (!its.length) return ''; const x = its[0];
+  return `<section class="panel faca" id="cp-faca"><span class="faca-tag">Faça agora</span><div class="faca-row"><div><h2>Capte ${esc(lcTexto(x))}</h2><p class="sub">${x.falta} cliente(s) já esperando. O roteiro está pronto.</p></div>${bt('cp-abrir', 'Abrir o roteiro', { k: x.k }, 'elora')}</div></section>`;
+}
+function cpFiltroForm(p) {
+  const f = p.filtro || {}, t = cpTemp(f);
+  return `<fieldset class="f w cp-filtro"><legend>Perguntas de filtro ${t ? pill(t[0], t[1]) : ''}</legend>${CP_FILTRO.map(([k, txt]) => `<label class="chk"><input type="checkbox" name="cp-f" value="${k}"${f[k] ? ' checked' : ''}> ${esc(txt)}</label>`).join('')}</fieldset>`;
+}
+const cpLerFiltro = () => { const o = {}; document.querySelectorAll('input[name="cp-f"]').forEach(i => { if (i.checked) o[i.value] = true; }); return o; };
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
 const chatNome = () => estado.perfil === 'corretor' && DB.corretores[eu()] ? DB.corretores[eu()].nome : (prefLer('chatNome') || '');
@@ -13577,6 +13639,11 @@ document.addEventListener('submit', e => { const f = e.target; if (f.id !== 'frm
 
 // ---------- App Elora: busca de imóveis por frase, ações e formulários ----------
 let bvT = 0;
+Object.assign(ACOES, {
+  'cp-abrir': d => abrirRoteiroCapt(d.k),
+  'cp-ia': d => { const x = lacunasEstoque().find(y => y.k === d.k); if (x) cpGerarIA(x); },
+  'cp-copiar': () => { const el = $('cp-msg'); const t = el ? el.value : ''; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Mensagem copiada.'), () => { if (el) el.select(); toast('Selecionada: use Ctrl+C.'); }); }
+});
 Object.assign(ACOES, { 'pre-entregar': d => abrirDistribuicao(d.id), 'pre-abrir': () => { estado.preAberto = !estado.preAberto; render(); }, 'pre-ver': () => { estado.preVer = !estado.preVer; render(); } });
 Object.assign(ACOES, { 'manual-pdf': d => baixarManual(d.t, d.id), manuais: () => abrirManuais() });
 Object.assign(ACOES, {
