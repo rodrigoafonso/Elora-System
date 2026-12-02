@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 85). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 86). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -3476,15 +3476,15 @@ const VIEWS = {
   // Menu enxuto: 7 entradas (cada uma reúne telas irmãs em abas, via GRUPOS_TELA) e Configurações no fim.
   // As pastas de acesso continuam as mesmas: Dinheiro = operacoes, Empresa = equipe (PASTA_ALIAS).
   equipe: [['#', 'Hoje'], ['meudia', 'Meu dia'], ['aprovacoes', 'Aprovações'], ['agenda', 'Agenda'], ['chat', 'Chat da equipe'],
-    ['#', 'Clientes'], ['comercial', 'Funil'], ['portab', 'Portabilidade'], ['radar', 'Radar'], ['casamento', 'Melhores opções'], ['compradores', 'Compradores'], ['flows', 'Sequências'], ['pessoas', 'Pessoas'],
+    ['#', 'CRM'], ['comercial', 'Funil'], ['portab', 'Portabilidade'], ['radar', 'Radar'], ['casamento', 'Melhores opções'], ['compradores', 'Compradores'], ['flows', 'Sequências'], ['pessoas', 'Pessoas'],
     ['#', 'Imóveis'], ['im-locacao', 'Para locação'], ['im-venda', 'Compra e venda'], ['im-cuidado', 'Recebimento e manutenção'], ['prospeccao', 'Captação'], ['investimento', 'Análise de investimento'],
-    ['#', 'Dinheiro'], ['locacao', 'Contratos de locação'], ['financeiro', 'Financeiro'], ['posvenda', 'Elora Casa+'],
+    ['#', 'Imóveis para locação'], ['locacao', 'Contratos de locação'], ['financeiro', 'Financeiro'], ['posvenda', 'Elora Casa+'],
     ['#', 'Marketing'], ['marketing', 'Marketing'], ['campanhas', 'Campanhas'], ['testar', 'Testar antes de gastar'], ['paginas', 'Páginas de bairro'], ['relocacao', 'Parcerias de relocação'],
     ['#', 'Empresa'], ['mapa', 'Mapa da empresa'], ['reunioes', 'Reuniões'], ['tickets', 'Tickets e Kanban'], ['rede', 'Corretores'], ['rodizio', 'Rodízio e funil'], ['ideias', 'Projeto Boa Ideia'],
     ['#', 'Análises'], ['central', 'Dashboard'], ['desempenho', 'Comercial'], ['resultados', 'Resultados e OKRs'], ['inteligencia', 'Inteligência'], ['guerra', 'Sala de guerra'], ['terminal', 'Terminal Elora'], ['laboratorio', 'Laboratório de negócios'],
     ['#', 'Configurações'], ['automacoes', 'Robôs'], ['fontes', 'Fontes de captação'], ['integracoes', 'Integrações'], ['juridico', 'Empresa e jurídico'], ['acessos', 'Acessos'], ['dados', 'Dados']],
   corretor: [['#', 'Hoje'], ['inicio', 'Início'], ['agenda-c', 'Agenda'], ['flows-c', 'Mensagens do dia'], ['radar-c', 'Radar'], ['chat-c', 'Chat da equipe'],
-    ['#', 'Clientes'], ['crm-c', 'Funil'], ['leads-c', 'Meus leads'], ['compradores-c', 'Compradores'],
+    ['#', 'CRM'], ['crm-c', 'Funil'], ['leads-c', 'Meus leads'], ['compradores-c', 'Compradores'],
     ['#', 'Imóveis'], ['imoveis-c', 'Para locação'], ['imoveis-cv', 'Compra e venda'], ['capt-c', 'Minhas captações'], ['prosp-c', 'Prospecção'],
     ['#', 'Meus ganhos'], ['carteira', 'Carteira'], ['extrato', 'Extrato'], ['poschaves-c', 'Elora Casa+'],
     ['#', 'Elora'], ['treino-c', 'Treinamento'], ['ideias-c', 'Projeto Boa Ideia'], ['ia', 'Elora AI']],
@@ -3492,10 +3492,10 @@ const VIEWS = {
   inquilino: [['inquilino', 'Minha locação']],
 };
 // Telas irmãs: uma entrada no menu e abas no alto da tela.
-const GRUPOS_TELA = [['Hoje', ['meudia', 'aprovacoes', 'agenda']], ['Clientes', ['comercial', 'portab', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'prospeccao', 'investimento']],
-  ['Dinheiro', ['locacao', 'financeiro', 'posvenda']], ['Marketing', ['marketing', 'campanhas', 'testar', 'paginas', 'relocacao']], ['Empresa', ['mapa', 'reunioes', 'tickets', 'rede', 'rodizio', 'ideias']],
+const GRUPOS_TELA = [['Hoje', ['meudia', 'aprovacoes', 'agenda']], ['CRM', ['comercial', 'portab', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'prospeccao', 'investimento']],
+  ['Imóveis para locação', ['locacao', 'financeiro', 'posvenda']], ['Marketing', ['marketing', 'campanhas', 'testar', 'paginas', 'relocacao']], ['Empresa', ['mapa', 'reunioes', 'tickets', 'rede', 'rodizio', 'ideias']],
   ['Análises', ['central', 'desempenho', 'resultados', 'inteligencia', 'guerra', 'terminal', 'laboratorio']], ['Configurações', ['automacoes', 'fontes', 'integracoes', 'juridico', 'acessos', 'dados']],
-  ['Hoje', ['inicio', 'agenda-c', 'flows-c', 'radar-c']], ['Clientes', ['crm-c', 'leads-c', 'compradores-c']], ['Imóveis', ['imoveis-c', 'imoveis-cv', 'capt-c', 'prosp-c']],
+  ['Hoje', ['inicio', 'agenda-c', 'flows-c', 'radar-c']], ['CRM', ['crm-c', 'leads-c', 'compradores-c']], ['Imóveis', ['imoveis-c', 'imoveis-cv', 'capt-c', 'prosp-c']],
   ['Meus ganhos', ['carteira', 'extrato', 'poschaves-c']], ['Elora', ['treino-c', 'ideias-c', 'ia']]];
 const grupoDe = v => GRUPOS_TELA.find(g => g[1].includes(v)) || null;
 const OCULTAS_MENU = ['chat', 'chat-c'];   // o chat fica no alto de cada tela, ao lado do sino
@@ -12840,7 +12840,7 @@ const DONO_SO = ['guerra', 'terminal', 'laboratorio', 'inteligencia', 'juridico'
 // Acessos gravados com as pastas antigas continuam valendo (cada pasta antiga vira as áreas novas onde as telas dela estão).
 const PASTAS_ANTIGAS = { comercial: ['clientes', 'marketing', 'equipe', 'analises', 'imoveis'], gestao: ['equipe', 'analises'], tecnologia: ['configuracoes'], diretoria: [] };
 const normPastas = ps => [...new Set((ps || []).flatMap(k => PASTAS_ANTIGAS[k] || [k]))];
-const PASTAS_NOME = { clientes: 'Clientes', marketing: 'Marketing', imoveis: 'Imóveis', operacoes: 'Dinheiro', equipe: 'Empresa', analises: 'Análises', configuracoes: 'Configurações' };
+const PASTAS_NOME = { clientes: 'CRM', marketing: 'Marketing', imoveis: 'Imóveis', operacoes: 'Imóveis para locação', equipe: 'Empresa', analises: 'Análises', configuracoes: 'Configurações' };
 const ACESSOS_PADRAO = [
   { id: 'rodrigo', nome: 'Rodrigo', papel: 'Dono', pastas: '*' },
   { id: 'pedro', nome: 'Pedro', papel: 'Operações', pastas: ['imoveis', 'operacoes', 'equipe', 'analises'] },
