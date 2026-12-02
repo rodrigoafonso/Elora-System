@@ -1,0 +1,34 @@
+const { chromium } = require('/opt/node-tools/node_modules/playwright'); const fs = require('fs');
+const S = f => '/home/claude/testes/shots/' + f; let ok = 0, falhas = [];
+const chk = (c, m) => { if (c) ok++; else falhas.push(m); console.log(c ? 'OK ' : 'FALHA ', m); };
+(async () => { const seed = fs.readFileSync('/home/claude/elora/seed2.json', 'utf8');
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+  await ctx.addInitScript(s => { localStorage.clear(); localStorage.setItem('elora-partner-os-v1', s); }, seed);
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto('file:///home/claude/elora/elora-partner-os.html', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(2500);
+  await p.evaluate(() => { souDono = true; ir('mapa'); }); await p.waitForTimeout(1200);
+  chk(await p.locator('#pr-cv').count() === 1, 'Prédio 3D na tela');
+  const ordem = await p.locator('#pr-mapa .pr-an b').allInnerTexts(); chk(ordem.join(',') === '05,04,03,02,01,T', 'Mapa de unidades na ordem do prédio, da cobertura ao térreo (' + ordem + ')');
+  chk(await p.locator('#mp-deptos').count() === 0 && await p.locator('.eq-robos').count() === 0, 'Sem a lista repetida de cartões soltos');
+  const fps = await p.evaluate(() => new Promise(r => { let n = 0; const t = performance.now(); const f = () => { n++; if (performance.now() - t < 2000) requestAnimationFrame(f); else r(n / 2); }; requestAnimationFrame(f); })); chk(fps >= 20, 'Animação fluida (' + fps + ' q/s)');
+  const y1 = await p.evaluate('PR.yaw'); await p.waitForTimeout(500); chk(await p.evaluate('PR.yaw') > y1, 'Gira sozinho');
+  const box = await p.locator('#pr-cv').boundingBox();
+  await p.mouse.move(box.x + box.width * .5, box.y + box.height * .5); await p.mouse.down(); await p.mouse.move(box.x + box.width * .75, box.y + box.height * .4, { steps: 8 }); await p.mouse.up();
+  chk(await p.evaluate('Math.abs(PR.pitch - .26) > .02'), 'Arrastar gira em 3D');
+  await p.click('[data-act="pr-reset"]'); await p.evaluate(() => { PR.yaw = -.62; }); 
+  await p.click('[data-act="pr-zoom"][data-d="1"]'); chk(await p.evaluate('PR.zoom') > 1.15, 'Botão + aproxima'); await p.click('[data-act="pr-reset"]');
+  // hover: varre a tela até achar uma unidade
+  await p.evaluate(() => { PR.yaw = -.62; }); let achou = '';
+  for (let yy = .3; yy <= .85 && !achou; yy += .05) for (let xx = .3; xx <= .7 && !achou; xx += .1) { await p.evaluate(() => { PR.yaw = -.62; }); await p.mouse.move(box.x + box.width * xx, box.y + box.height * yy); await p.waitForTimeout(60); achou = await p.evaluate(() => { const t = document.getElementById('pr-tip'); return !t.hidden ? t.textContent : ''; }); }
+  console.log('tooltip:', achou); chk(/^\[(0\d|T)\] .+ · \d+ pessoa/.test(achou), 'Passar o mouse mostra andar, unidade e quem está nela');
+  const hov = await p.evaluate('PR.hover'); await p.mouse.down(); await p.mouse.up(); await p.waitForTimeout(200);
+  chk(await p.evaluate('PR.sel') === hov && await p.locator(`#pr-mapa .pr-u.sel[data-u="${hov}"]`).count() === 1, 'Clique na unidade do prédio destaca a mesma unidade no mapa');
+  await p.click('#pr-mapa [data-act="pr-sel"][data-id="comercial"]'); await p.waitForTimeout(150);
+  chk(await p.evaluate('PR.sel') === 'comercial' && await p.locator('#pr-mapa .pr-and.sel .pr-an b').innerText() === '03', 'Clique no mapa acende a unidade no prédio e o andar');
+  await p.evaluate(() => prPacote('marketing')); chk(await p.evaluate('PR.pk.length') >= 1, 'Atividade nova sobe como pacote até a unidade');
+  await p.mouse.move(5, 5); await p.waitForTimeout(400); await p.locator('.pr-wrap').screenshot({ path: S('pr3d.png') });
+  await p.click('#pr-mapa .pr-m.hm >> nth=0'); await p.waitForTimeout(200); chk(await p.locator('#dlg[open]').count() === 1, 'Clique na pessoa abre o rastro dela'); await p.keyboard.press('Escape');
+  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(500); chk(await p.evaluate('document.documentElement.scrollWidth') <= 390, 'Celular sem rolagem lateral');
+  await p.locator('.pr-wrap').screenshot({ path: S('pr3d-cel.png') });
+  chk(!errs.length, 'Sem erros: ' + errs.join(' / '));
+  console.log(`\n${ok} ok, ${falhas.length} falha(s)`); await b.close(); })();

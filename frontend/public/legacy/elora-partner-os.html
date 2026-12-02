@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 86). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 87). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -490,6 +490,26 @@ button.ax-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inhe
 .tm i.up{color:var(--tg);font-style:normal}.tm i.dn{color:var(--tr);font-style:normal}.tm .gr{color:var(--tg)}.tm .rd{color:var(--tr)}.tm .am{color:var(--ta)}.tm .cy{color:var(--tc)}.tm .pk{color:var(--tk)}.tm .mu{color:var(--tm)}
 .sm-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:10px 0}.sm-img{background:var(--sunken);border-radius:10px;display:grid;place-items:center;min-height:240px;overflow:hidden}.sm-img img{width:100%;height:auto;display:block}.sm-img.story{max-width:360px;justify-self:center}.sm-leg{display:grid;gap:6px}
 @media (max-width:760px){.sm-wrap{grid-template-columns:minmax(0,1fr)}}
+.pr-wrap{background:#04070c;color:#d6e6ee;border:1px solid #16303a;border-radius:14px;padding:18px;margin:14px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.pr-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end;margin-bottom:12px}.pr-k{font-size:11px;letter-spacing:.18em;color:#7fd8ff}.pr-top h2{margin:2px 0 0;color:#f1f6f8;font-size:20px;letter-spacing:.02em;text-transform:none}
+.pr-st{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;color:#a9c7d6}.pr-dot{width:8px;height:8px;border-radius:50%;background:#4b5b63;display:inline-block}.pr-dot.ok{background:#4ef08a;box-shadow:0 0 8px #4ef08a}
+.pr-st .btn{background:transparent;color:#ffe3a3;border-color:#5a4a22}
+.pr-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+.pr-cena{position:relative;border:1px solid #12303a;border-radius:10px;overflow:hidden;background:#04070c}.pr-cena canvas{display:block;width:100%;height:auto;aspect-ratio:1000/1080;touch-action:none;outline:none}.pr-cena canvas:focus-visible{box-shadow:inset 0 0 0 2px #7fd8ff}
+.pr-tip{position:absolute;left:0;top:0;pointer-events:none;background:rgba(4,10,16,.92);border:1px solid #2a6f7a;color:#e6f6ff;font-size:12px;padding:4px 8px;border-radius:4px;white-space:nowrap}
+.pr-ctl{position:absolute;right:10px;top:10px;display:flex;gap:6px}.pr-ctl button{width:34px;height:34px;border-radius:8px;border:1px solid #2a6f7a;background:rgba(4,10,16,.8);color:#cfeffd;font-size:16px;cursor:pointer}.pr-ctl button:hover{border-color:#7fd8ff}
+.pr-leg{position:absolute;left:10px;bottom:8px;margin:0;display:flex;gap:12px;font-size:11px;color:#a9c7d6}.pr-leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}.pr-leg .hm{background:#fff}.pr-leg .rb{background:#3fe0c5}.pr-leg .pk{background:#ffe9a8}
+.pr-mapa h3{margin:0 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7fd8ff}
+.pr-and{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid #12303a}.pr-and:first-of-type{border-top:0}
+.pr-an b{display:block;font-size:18px;color:#f1f6f8}.pr-an small{font-size:10.5px;color:#7f9aa6}.pr-and.sel .pr-an b{color:#ffd27a}
+.pr-us{display:grid;gap:8px}.pr-u{border:1px solid #16303a;border-left:3px solid var(--c);border-radius:8px;background:#071018;padding:8px;min-width:0}.pr-u.sel{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 18px -6px var(--c)}
+.pr-uh{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;width:100%;box-sizing:border-box}.pr-uh:focus-visible{outline:2px solid #7fd8ff;outline-offset:2px;border-radius:4px}
+.pr-uh i{grid-row:1/3;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);margin-top:5px}.pr-uh b{font-size:13.5px;color:#f1f6f8;font-family:system-ui,sans-serif}.pr-uh em{display:none}.pr-uh span{font-size:11.5px;color:#a9c7d6;grid-column:2}.pr-uh strong{color:#4ef08a;font-weight:600}
+.pr-ms{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}.pr-m{display:inline-flex;align-items:center;gap:4px;font:500 11.5px system-ui,sans-serif;color:#d6e6ee;background:#0c1a24;border:1px solid #1d3a46;border-radius:999px;padding:2px 8px 2px 3px;cursor:pointer;min-height:26px}.pr-m:hover{border-color:var(--c)}.pr-m.off{opacity:.5}.pr-m.on{border-color:#4ef08a}.pr-m.vis{padding:2px 8px;cursor:default}
+.pr-mi{width:20px;height:20px;display:inline-grid;place-items:center;overflow:hidden;border-radius:50%;background:#12242e}.pr-mi svg{width:20px;height:20px}
+@media (max-width:900px){.pr-grid{grid-template-columns:minmax(0,1fr)}.pr-wrap{padding:12px}}
+@media (max-width:560px){.pr-us{grid-template-columns:minmax(0,1fr)!important}.pr-and{grid-template-columns:52px minmax(0,1fr)}.pr-an small{font-size:9.5px}}
+
 .faca{border:2px solid var(--gold,#C9A55A)}.faca-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}.faca-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}.faca-row h2{margin:0}
 .cp-pass{display:grid;gap:14px;margin-top:8px}.cp-p{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start}.cp-n{width:28px;height:28px;border-radius:50%;background:var(--ink,#1B2436);color:var(--bg,#fff);display:grid;place-items:center;font-weight:700;font-size:13px}.cp-p h3{margin:2px 0 4px}.cp-p ul,.cp-p ol{margin:4px 0 0;padding-left:18px;display:grid;gap:4px}.cp-p textarea{width:100%;box-sizing:border-box}
 .cp-filtro{border:1px solid var(--line);border-radius:10px;display:grid;gap:6px;padding:10px}.cp-filtro legend{font-weight:600;padding:0 4px}.cp-filtro .chk{display:flex;gap:8px;align-items:flex-start;font-weight:400}
@@ -599,11 +619,20 @@ button.ax-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inhe
 .mm-cores label{width:30px;height:30px;padding:0;border-radius:50%} .mm-cores input:checked+label{outline:3px solid var(--ink);outline-offset:2px;background-color:inherit}
 /* Escritório ao vivo */
 .of-wrap h2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.of-wrap h2 .pill{white-space:normal;letter-spacing:0;text-transform:none}
-.of{position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.of-sala{position:relative;border:1px solid var(--line);border-radius:12px;background:repeating-linear-gradient(0deg,transparent 0 27px,color-mix(in srgb,var(--line) 45%,transparent) 27px 28px),repeating-linear-gradient(90deg,transparent 0 27px,color-mix(in srgb,var(--line) 45%,transparent) 27px 28px),var(--bg);padding:8px 10px;min-height:110px;transition:min-height .4s ease,box-shadow .3s}
-.of-sala.rec{grid-column:1/-1;min-height:96px;border-style:dashed}
-.of-sala b{display:block;font:600 12.5px/1.2 var(--ui)} .of-sala small{font-size:10.5px;color:var(--muted)}
-.of-sala.pisca{box-shadow:0 0 0 3px var(--gold)}
+.of-predio{--of-bg:#0B1220;--of-ln:#22304A;--of-tx:#E6ECF5;--of-mu:#8FA0BA;--of-ac:#C9A55A;max-width:1080px;margin:6px auto 0;color:var(--of-tx)}
+.of-topo{display:flex;flex-direction:column;align-items:center;gap:0}.of-antena{width:2px;height:22px;background:linear-gradient(var(--of-ac),var(--of-ln))}.of-letreiro{background:var(--of-bg);border:1px solid var(--of-ln);border-bottom:0;border-radius:8px 8px 0 0;padding:6px 26px;font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.42em;color:var(--of-ac)}
+.of{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:0;background:var(--of-bg);border:1px solid var(--of-ln);border-radius:10px 10px 0 0;padding:10px 10px 0;background-image:radial-gradient(color-mix(in srgb,var(--of-ln) 90%,transparent) 1px,transparent 1.4px);background-size:18px 18px}
+.of-andar{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:stretch;border-bottom:3px solid var(--of-ln);padding:8px 0}
+.of-andar.terreo{border-bottom:0}
+.of-n{font:600 11px/1 ui-monospace,Menlo,monospace;color:var(--of-mu);display:flex;align-items:center;justify-content:center;border-right:1px solid var(--of-ln)}
+.of-salas{display:grid;gap:8px}
+.of-sala{position:relative;border:1px solid var(--of-ln);border-radius:8px;background:color-mix(in srgb,#101B2E 92%,transparent);padding:8px 10px;min-height:110px;transition:min-height .4s ease,box-shadow .3s}
+.of-sala.rec{min-height:84px;border-style:dashed}
+.of-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.of-sala b{display:block;font:600 11.5px/1.2 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--of-tx)} .of-sala em{font:500 10.5px/1.2 ui-monospace,Menlo,monospace;font-style:normal;color:var(--of-ac);white-space:nowrap} .of-sala small{font-size:10.5px;color:var(--of-mu)}
+.of-sala.pisca{box-shadow:0 0 0 2px var(--of-ac),0 0 18px color-mix(in srgb,var(--of-ac) 40%,transparent)}
+.of-chao{display:grid;grid-template-columns:1fr 90px 1fr;height:14px;background:var(--of-ln);border-radius:0 0 6px 6px}.of-chao .porta{background:var(--of-ac);opacity:.55;margin:0 8px;border-radius:0 0 4px 4px}
+.of-predio .of-a small{background:color-mix(in srgb,var(--of-bg) 80%,transparent);color:var(--of-tx)}
 .of-av{position:absolute;inset:0;pointer-events:none}
 .of-a{position:absolute;left:0;top:0;width:52px;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:0;color:inherit;pointer-events:auto;cursor:pointer;transition:transform 1.4s cubic-bezier(.4,.1,.2,1),opacity .4s}
 .of-a .mp-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 5px rgba(0,0,0,.15)}
@@ -617,8 +646,7 @@ button.ax-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inhe
 @keyframes of-anda{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes of-bot{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 @media (prefers-reduced-motion:reduce){.of-a,.of-pk{transition:none}.of-a .mp-ic{animation:none!important}}
-@media (max-width:1180px){.of{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.of{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.of-salas{grid-template-columns:minmax(0,1fr)!important}.of-andar{grid-template-columns:22px minmax(0,1fr)}}
 
 
 
@@ -5748,7 +5776,7 @@ function viewMapa() {
   const ms = mapaMembros(), f = estado.mapaF || 'todos', vis = ms.filter(m => f === 'todos' || m.tipo === f), hum = ms.filter(m => m.tipo === 'humano').length, rob = ms.length - hum;
   const hoje = REF, leadsHoje = lista('leads').filter(l => l.criadoEm === hoje).length, decis = lista('aprovacoes').filter(a => a.decisao && String(a.decisao.em).slice(0, 10) === hoje).length;
   const tHoje = lista('tarefas').filter(t => t.status === 'pendente' && t.data === hoje).length, pend = aqPendentes(), msgs = gatilhoFila(null).length + autoMsgFila(null).length;
-  setTimeout(() => { try { ofPosicionar(); } catch (e) {} }, 0);
+  setTimeout(() => { try { pr3d(); } catch (e) {} }, 0);
   const feed = ms.flatMap(m => m.evs.filter(e => tMs2(e.em)).sort((a, b) => tMs2(b.em) - tMs2(a.em)).slice(0, 3).map(e => ({ ...e, m }))).sort((a, b) => tMs2(b.em) - tMs2(a.em)).slice(0, 14);
   const rotinas = [['Varredura das automações', 'a cada 5 min', 'b:gatilhos'], ['Monitor da operação', '8h32 às 18h32', 'b:monitor'], ['Radar de concorrentes', '8h50', 'b:concorrentes'], ['Agente de inovação', 'seg e qui 6h47', 'b:inovacao'], ['Radar de leads', 'ao abrir o sistema', 'b:radar']];
   return cab('Mapa da empresa', 'Quem é quem, onde trabalha e o que está fazendo. Cada pessoa escolhe o seu mascote (com selo verde de pessoa; sem escolha, aparece o bonequinho). Cada robô tem um mascote próprio da sua função. Atualiza sozinho.', `<span class="pill ok" id="mp-vivo">● ao vivo · ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</span>`) +
@@ -5756,10 +5784,7 @@ function viewMapa() {
       <div class="chips" role="group" aria-label="Mostrar">${[['todos', 'Todos'], ['humano', 'Pessoas'], ['robo', 'Robôs']].map(([k, t]) => `<button type="button" data-act="mapa-f" data-f="${k}" aria-pressed="${f === k}">${t}</button>`).join('')}</div>
       <p class="mp-leg"><span class="mp-hum">${ICO_HUMANO} Pessoa</span><span class="mp-bot leg-m">${mascote('b:ai')} Robô</span><span><i class="on"></i> ativo nas últimas 24 h</span><span><i class="pa"></i> pausado</span></p></section>
     <section class="mp-cerebro"><h2>Segundo cérebro · hoje</h2><div><span>leads novos <b>${leadsHoje}</b></span><span>decisões <b>${decis}</b></span><span>tarefas <b>${tHoje}</b></span><span>mensagens a enviar <b>${msgs}</b></span><span>aguardando aprovação <b>${pend.length}</b></span><span>leads pedindo ação <b>${radarLista(null).length}</b></span></div></section></div>
-  ${faixaRobos(ms)}
-  ${ofHtml()}
-  <div class="mp-deptos" id="mp-deptos">${MAPA_DEPTOS.map(([id, nome, verbo], i) => { const xs = vis.filter(m => m.deptos.includes(id)); return `<section class="mp-d"><header><span>${String(i + 1).padStart(2, '0')}</span><h3>${esc(nome)}</h3><em>${esc(verbo)}</em></header>
-      ${xs.length ? xs.map(mapaCartao).join('') : '<p class="empty">Ninguém neste filtro.</p>'}<footer>${xs.filter(m => m.tipo === 'humano').length} pessoa(s) · ${xs.filter(m => m.tipo === 'robo').length} robô(s)</footer></section>`; }).join('')}</div>
+  ${pr3dHtml(f)}
   <div class="grid two"><section class="panel"><h2>Rotinas dos robôs</h2><div class="mp-rot">${rotinas.map(([t, h, id]) => `<div><span class="mp-bot rot-m">${mascote(id)}</span><b>${esc(t)}</b><small>${esc(h)}</small></div>`).join('')}</div></section>
     <section class="panel"><h2>Para aprovar · ${pend.length}</h2>${pend.length ? `<div class="list">${pend.slice(0, 5).map(a => `<div class="item"><h3>${esc(a.titulo)}</h3><p>${esc(a.origem || '')} · ${haQuanto(a.criadoEm)}</p>${ehGestor ? `<div class="acts">${bt('aq-abrir', 'Revisar e decidir', { id: a.id }, 'elora')}</div>` : ''}</div>`).join('')}</div>` : vazio('Nada esperando decisão.')}</section></div>
   <section class="panel"><h2>Acontecendo agora</h2>${feed.length ? `<div class="mp-feed" id="mp-feed">${feed.map(e => `<div><span class="${e.m.tipo === 'robo' ? 'mp-bot' : 'mp-hum'}">${icoMembro(e.m)}</span><p><b>${esc(e.m.nome)}</b> ${esc(String(e.txt || '').slice(0, 140))}</p><time>${haQuanto(e.em)}</time></div>`).join('')}</div>` : vazio('Ainda não há atividade registrada.')}
@@ -5794,7 +5819,7 @@ let OF_ROOM = null, OF_PEERS = [], OF_ULT_EV = null, OF_EU = { view: null, nome:
 const OF_POS = {};
 const OF_APELIDO = { 'b:rodizio': 'Rodízio', 'b:radar': 'Radar leads', 'b:gatilhos': 'Gatilhos', 'b:aprov': 'Aprovações', 'b:ai': 'Elora AI', 'b:concorrentes': 'Concorrência', 'b:inovacao': 'Inovação', 'b:monitor': 'Monitor', 'b:tickets': 'Tickets', 'b:integ': 'Integrações', 'b:cobranca': 'Cobrança', 'b:casamais': 'Casa+', 'b:prosp': 'Captação', 'b:match': 'Casamenteiro', 'b:reloc': 'Relocação' };
 (async () => { try { const r = await window.claude.use('room'); if (!r) return; OF_ROOM = r;
-  r.onPeers(ch => { OF_PEERS = ch.peers.filter(p => p.kind === 'viewer'); if (estado.view === 'mapa') ofPosicionar(); }, () => { OF_ROOM = null; });
+  r.onPeers(ch => { OF_PEERS = ch.peers.filter(p => p.kind === 'viewer'); if (estado.view === 'mapa') { ofPosicionar(); if ($('pr-cv')) pr3d(); } }, () => { OF_ROOM = null; });
   ofPresenca(); } catch (e) { OF_ROOM = null; } })();
 function ofPresenca() {
   if (!OF_ROOM) return; let nome = ''; try { nome = quemLog() || (estado.perfil === 'equipe' ? 'Equipe' : estado.perfil === 'corretor' ? 'Corretor' : 'Cliente do app'); } catch (e) { nome = 'Equipe'; }
@@ -5803,15 +5828,21 @@ function ofPresenca() {
   OF_ROOM.presence({ nome: String(nome).slice(0, 60), perfil: estado.app ? 'app' : estado.perfil || 'equipe', view: String(view).slice(0, 40), depto: estado.app ? 'casamais' : ofDeptoDaTela(view), em: new Date().toISOString() }).catch(() => {});
 }
 setInterval(() => { try { ofPresenca(); } catch (e) {} }, 1500);
+// O escritório é um prédio: cada setor é uma unidade num andar, da recepção (térreo) à diretoria (cobertura).
+const OF_ANDARES = [['diretoria'], ['tecnologia', 'gestao'], ['comercial'], ['marketing', 'imoveis'], ['operacoes', 'casamais'], ['recepcao']];
+function ofContagem() { const c = {}; for (const m of mapaMembros()) { const k = m.deptos[0]; const o = c[k] || (c[k] = { h: 0, r: 0 }); if (m.tipo === 'robo') o.r++; else o.h++; } return c; }
 function ofHtml() {
-  const salas = [['recepcao', 'Recepção', 'Hoje, Dashboard, Agenda'], ...MAPA_DEPTOS.map(d => [d[0], d[1], d[2]])];
+  const nome = id => id === 'recepcao' ? ['Recepção', 'Hoje, Dashboard, Agenda'] : (d => [d[1], d[2]])(MAPA_DEPTOS.find(d => d[0] === id) || [id, id, '']), c = ofContagem(), tot = OF_ANDARES.length;
+  const q = id => { const o = c[id] || { h: 0, r: 0 }; return id === 'recepcao' ? 'entrada' : `${o.h} pessoa(s) · ${o.r} robô(s)`; };
   return `<section class="panel of-wrap"><h2>Escritório ao vivo <span class="pill ${OF_ROOM ? 'ok' : ''}" id="of-st">${OF_ROOM ? '● conectado' : 'presença ao vivo indisponível nesta abertura'}</span></h2>
-    <div class="of" id="of">${salas.map(([id, n, v]) => `<div class="of-sala${id === 'recepcao' ? ' rec' : ''}" data-sala="${id}"><b>${esc(n)}</b><small>${esc(v)}</small></div>`).join('')}<div class="of-av" id="of-av" aria-live="polite"></div></div>
-    <p class="sub">Pessoas com o sistema aberto andam até a sala da tela em que estão, com o seu mascote aceso. Quem está fora do sistema fica apagado na sala de origem. Robôs ativos piscam trabalhando; cada atividade nova registrada voa como um pacote até a sala do setor.</p></section>`;
+    <div class="of-predio"><div class="of-topo" aria-hidden="true"><span class="of-antena"></span><span class="of-letreiro">ELORA</span></div>
+    <div class="of" id="of" role="group" aria-label="Prédio da Elora: andares e unidades">${OF_ANDARES.map((a, i) => { const n = tot - 1 - i; return `<div class="of-andar${a[0] === 'recepcao' ? ' terreo' : ''}"><span class="of-n" aria-hidden="true">${n ? String(n).padStart(2, '0') : 'T'}</span><div class="of-salas" style="grid-template-columns:repeat(${a.length},minmax(0,1fr))">${a.map(id => { const [t, v] = nome(id); return `<div class="of-sala${id === 'recepcao' ? ' rec' : ''}" data-sala="${id}"><div class="of-h"><b>${esc(t)}</b><em data-q="${id}">${esc(q(id))}</em></div><small>${esc(v)}</small></div>`; }).join('')}</div></div>`; }).join('')}<div class="of-av" id="of-av" aria-live="polite"></div></div>
+    <div class="of-chao" aria-hidden="true"><span></span><span class="porta"></span><span></span></div></div>
+    <p class="sub">Cada setor é uma unidade do prédio. Quem está com o sistema aberto sobe até o andar da tela em que está; quem está fora fica apagado na própria unidade. Robôs ativos piscam; cada atividade nova voa como um pacote até o andar do setor.</p></section>`;
 }
 function ofSlot(salaEl, i, n, ofR) {
   const r = salaEl.getBoundingClientRect(), cols = Math.max(1, Math.floor((r.width - 16) / 58)), lin = Math.floor(i / cols), col = i % cols;
-  return { x: r.left - ofR.left + 12 + col * 58 + 4, y: r.top - ofR.top + 48 + lin * 58 };
+  return { x: r.left - ofR.left + 12 + col * 58 + 4, y: r.top - ofR.top + 46 + lin * 58 };
 }
 function ofPosicionar() {
   const of = $('of'), lay = $('of-av'); if (!of || !lay) return;
@@ -5829,6 +5860,7 @@ function ofPosicionar() {
   const porSala = {}; for (const it of itens) (porSala[it.sala] = porSala[it.sala] || []).push(it);
   // Altura das salas cresce com quem está nelas (antes de calcular as posições).
   for (const el of of.querySelectorAll('.of-sala')) { const n = (porSala[el.dataset.sala] || []).length, cols = Math.max(1, Math.floor((el.getBoundingClientRect().width - 16) / 58)); el.style.minHeight = (60 + Math.max(1, Math.ceil(n / cols)) * 58) + 'px'; }
+  for (const fl of of.querySelectorAll('.of-salas')) { const ss = [...fl.querySelectorAll('.of-sala')], mx = Math.max(...ss.map(e => parseInt(e.style.minHeight) || 0)); ss.forEach(e => { e.style.minHeight = mx + 'px'; }); }
   const ofR2 = of.getBoundingClientRect();
   const vivos = new Set();
   for (const [sala, xs] of Object.entries(porSala)) { const el = of.querySelector(`[data-sala="${sala}"]`); if (!el) continue;
@@ -5843,11 +5875,11 @@ function ofPosicionar() {
 }
 // Pacote voando: atividade nova desde a última olhada (registro de alterações, automações e aprovações).
 function ofPacotes() {
-  const of = $('of'), lay = $('of-av'); if (!of || !lay) return;
+  const of = $('of'), lay = $('of-av'), p3 = $('pr-cv'); if (!p3 && (!of || !lay)) return;
   const evs = [...(DB.log || []).slice(0, 10).map(x => ({ em: x.q, de: x.quem ? 'h:' : null, quem: x.quem, sala: OF_SETOR[x.setor] || 'gestao' })),
     ...lista('autoexec').map(x => ({ em: x.em, de: 'r:a:' + x.regra, sala: 'comercial' })), ...lista('aprovacoes').map(a => ({ em: (a.decisao || {}).em || a.criadoEm, de: 'r:b:aprov', sala: 'gestao' }))].filter(e => tMs2(e.em)).sort((a, b) => tMs2(a.em) - tMs2(b.em));
   if (!evs.length) return; const ult = tMs2(evs[evs.length - 1].em); if (OF_ULT_EV == null) { OF_ULT_EV = ult; return; }
-  const novos = evs.filter(e => tMs2(e.em) > OF_ULT_EV).slice(-6); OF_ULT_EV = Math.max(OF_ULT_EV, ult); const ofR = of.getBoundingClientRect();
+  const novos = evs.filter(e => tMs2(e.em) > OF_ULT_EV).slice(-6); OF_ULT_EV = Math.max(OF_ULT_EV, ult); if (p3) { novos.forEach(e => prPacote(e.sala)); return; } const ofR = of.getBoundingClientRect();
   novos.forEach((e, i) => { const dest = of.querySelector(`[data-sala="${e.sala}"]`); if (!dest) return; const dr = dest.getBoundingClientRect();
     let orig = null; if (e.de && e.de.startsWith('r:')) orig = lay.querySelector(`[data-av="${CSS.escape(e.de)}"]`);
     if (!orig && e.quem) orig = [...lay.querySelectorAll('.of-a.mp-hum')].find(a => semAcento(a.title).startsWith(semAcento(e.quem)));
@@ -5857,6 +5889,119 @@ function ofPacotes() {
     setTimeout(() => { p.remove(); dest.classList.add('pisca'); setTimeout(() => dest.classList.remove('pisca'), 900); }, 1500 + i * 350); });
 }
 window.addEventListener('resize', () => { if (estado.view === 'mapa') ofPosicionar(); });
+// ---------- Prédio Elora em 3D: o escritório inteiro como uma torre de linhas de luz ----------
+// Visual do vídeo de referência (fundo escuro, fios luminosos, giro contínuo). Cada andar é um nível da empresa,
+// cada unidade é um setor; dentro dela, pontos de luz são as pessoas (brancos) e os robôs (cor do setor).
+// Ao lado, o mapa de unidades na mesma ordem do prédio: da cobertura ao térreo.
+const PR_COR = { diretoria: '#ffd27a', tecnologia: '#4ef08a', gestao: '#b48cff', comercial: '#3fe0c5', marketing: '#ff6fb1', imoveis: '#f5c04a', operacoes: '#5aa9ff', casamais: '#ff8a4c', recepcao: '#9fb3c8' };
+const PR_NOMEAND = ['Térreo', '1º andar', '2º andar', '3º andar', '4º andar', 'Cobertura'];
+const PR = { yaw: -.62, pitch: .26, zoom: 1.15, drag: null, mouse: null, sel: null, hover: null, raf: 0, t0: 0, pk: [] };
+function prUnidades() {
+  const tot = OF_ANDARES.length, us = [], W = 4.2, D = 2.6;
+  OF_ANDARES.forEach((a, i) => { const n = tot - 1 - i, w = W / a.length;
+    a.forEach((id, k) => { const d = id === 'recepcao' ? ['recepcao', 'Recepção', 'entrada'] : (MAPA_DEPTOS.find(x => x[0] === id) || [id, id, '']); us.push({ id, nome: d[1], verbo: d[2], andar: n, x0: -W / 2 + k * w + .08, x1: -W / 2 + (k + 1) * w - .08, z0: -D / 2 + .12, z1: D / 2 - .12, y0: n * 1.05 + .1, y1: n * 1.05 + .92 }); }); });
+  return us;
+}
+function prMembros(f) {
+  const ms = mapaMembros().filter(m => !f || f === 'todos' || m.tipo === f), on = new Set(OF_PEERS.map(p => semAcento(String((p.presence || {}).nome || '')))), por = {};
+  for (const m of ms) { const k = m.deptos[0]; (por[k] = por[k] || []).push({ ...m, online: m.tipo === 'humano' && on.has(semAcento(m.nome)) }); }
+  for (const p of OF_PEERS) { const pr = p.presence || {}; if (pr.perfil === 'app') (por.recepcao = por.recepcao || []).push({ id: 'p:' + p.peer, nome: pr.nome || 'Cliente do app', tipo: 'humano', online: true, visita: true }); }
+  return por;
+}
+function pr3dHtml(f) {
+  const us = prUnidades(), por = prMembros(f), tot = OF_ANDARES.length, onl = OF_PEERS.length;
+  const andares = Array.from({ length: tot }, (_, i) => tot - 1 - i).map(n => ({ n, us: us.filter(u => u.andar === n) }));
+  const tile = u => { const xs = por[u.id] || [], h = xs.filter(m => m.tipo === 'humano').length, r = xs.length - h, viv = xs.filter(m => m.online || (m.tipo === 'robo' && !m.parado)).length;
+    return `<div class="pr-u${PR.sel === u.id ? ' sel' : ''}" data-u="${u.id}" style="--c:${PR_COR[u.id] || '#9fb3c8'}"><button type="button" class="pr-uh" data-act="pr-sel" data-id="${u.id}" aria-pressed="${PR.sel === u.id}"><i aria-hidden="true"></i><b>${esc(u.nome)}</b><em>${esc(u.verbo)}</em><span>${u.id === 'recepcao' ? (xs.length ? xs.length + ' no app agora' : 'entrada') : `${h} pessoa${h === 1 ? '' : 's'} · ${r} robô${r === 1 ? '' : 's'}`}${viv ? ` · <strong>${viv} ativo${viv === 1 ? '' : 's'}</strong>` : ''}</span></button>
+      ${xs.length ? `<div class="pr-ms">${xs.slice(0, 12).map(m => m.visita ? `<span class="pr-m vis">${esc(String(m.nome).split(' ')[0])}</span>` : `<button type="button" class="pr-m ${m.tipo === 'robo' ? 'rb' : 'hm'}${m.parado ? ' off' : ''}${m.online ? ' on' : ''}" data-act="mapa-membro" data-id="${esc(m.id)}" title="${esc(m.nome)} · ${esc(m.status || m.papel || '')}"><span class="pr-mi" aria-hidden="true">${icoMembro(m)}</span>${esc(String(m.nome).split(' ')[0])}</button>`).join('')}</div>` : ''}</div>`; };
+  return `<section class="pr-wrap" aria-label="Prédio da Elora em 3D e mapa de unidades">
+    <header class="pr-top"><div><span class="pr-k">ELORA · ESCRITÓRIO AO VIVO</span><h2>Prédio da empresa</h2></div>
+      <div class="pr-st"><span class="pr-dot${OF_ROOM ? ' ok' : ''}"></span>${OF_ROOM ? `${onl} com o sistema aberto` : 'presença ao vivo indisponível nesta abertura'}${meuMembroId() ? bt('mapa-masc', 'Escolher meu mascote', {}, 'ghost') : ''}</div></header>
+    <div class="pr-grid">
+      <div class="pr-cena"><canvas id="pr-cv" width="1000" height="1080" role="img" aria-label="Prédio da Elora em 3D: ${tot} andares, ${us.length} unidades. Arraste para girar, use a roda para aproximar e clique numa unidade para ver quem está nela."></canvas>
+        <div class="pr-tip" id="pr-tip" hidden></div>
+        <div class="pr-ctl"><button type="button" data-act="pr-giro" aria-label="Girar para a esquerda" data-d="-1">⟲</button><button type="button" data-act="pr-giro" aria-label="Girar para a direita" data-d="1">⟳</button><button type="button" data-act="pr-zoom" aria-label="Aproximar" data-d="1">+</button><button type="button" data-act="pr-zoom" aria-label="Afastar" data-d="-1">−</button><button type="button" data-act="pr-reset" aria-label="Voltar à vista inicial">⌂</button></div>
+        <p class="pr-leg"><span><i class="hm"></i>pessoa</span><span><i class="rb"></i>robô</span><span><i class="pk"></i>atividade chegando</span></p></div>
+      <div class="pr-mapa" id="pr-mapa"><h3>Mapa de unidades</h3>${andares.map(a => `<div class="pr-and${a.us.some(u => u.id === PR.sel) ? ' sel' : ''}" data-and="${a.n}"><div class="pr-an"><b>${a.n ? String(a.n).padStart(2, '0') : 'T'}</b><small>${PR_NOMEAND[a.n] || a.n + 'º andar'}</small></div><div class="pr-us" style="grid-template-columns:repeat(${a.us.length},minmax(0,1fr))">${a.us.map(tile).join('')}</div></div>`).join('')}</div>
+    </div></section>`;
+}
+function prProj(p, W, H) {
+  const cy = Math.cos(PR.yaw), sy = Math.sin(PR.yaw), cp = Math.cos(PR.pitch), sp = Math.sin(PR.pitch);
+  const x = p[0], y = p[1] - 3.4, z = p[2]; const x1 = x * cy - z * sy, z1 = x * sy + z * cy; const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+  const f = 12 / (12 + z2), s = Math.min(W, H) * .098 * PR.zoom; return [W / 2 + x1 * s * f, H * .52 - y2 * s * f, z2, f];
+}
+function prPacote(depto) { const us = prUnidades(), u = us.find(x => x.id === depto) || us.find(x => x.id === 'gestao'); if (!u) return; PR.pk.push({ u, t: 0, a: Math.random() * 6.28 }); if (PR.pk.length > 30) PR.pk.shift(); }
+function pr3d() {
+  const cv = $('pr-cv'); if (!cv) return; const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, us = prUnidades(), por = prMembros(estado.mapaF), tot = OF_ANDARES.length, tip = $('pr-tip');
+  const reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // fios da fachada: montantes verticais e linhas de piso, densos como no vídeo
+  const Wd = 4.2, Dd = 2.6, Ht = tot * 1.05, fios = [];
+  const borda = [[-Wd / 2, -Dd / 2], [Wd / 2, -Dd / 2], [Wd / 2, Dd / 2], [-Wd / 2, Dd / 2]];
+  for (let e = 0; e < 4; e++) { const [ax, az] = borda[e], [bx, bz] = borda[(e + 1) % 4], L = Math.hypot(bx - ax, bz - az), n = Math.round(L / .09);
+    for (let k = 0; k <= n; k++) { const t = k / n; fios.push([[ax + (bx - ax) * t, 0, az + (bz - az) * t], [ax + (bx - ax) * t, Ht, az + (bz - az) * t], k % 6 === 0 ? .42 : .16]); }
+    for (let a = 0; a <= tot; a++) fios.push([[ax, a * 1.05, az], [bx, a * 1.05, bz], .8]); }
+  // anel de dados no chão e fios que sobem (rede da empresa)
+  const anel = Array.from({ length: 360 }, (_, k) => { const a = k / 220 * 6.2832, r = 4.4 + Math.sin(k * 2.3) * .35; return { a, r, h: .4 + (k * 37 % 23) / 23 * Ht * .9 }; });
+  const pts = {}; us.forEach(u => { pts[u.id] = (por[u.id] || []).map((m, i) => ({ m, fx: ((i * .618) % 1), fz: ((i * .382 + .21) % 1), fy: .25 + ((i * .27) % .5), ph: i * 1.3 })); });
+  if (!cv.dataset.ok) { cv.dataset.ok = 1;
+    cv.addEventListener('pointerdown', e => { PR.drag = { x: e.clientX, y: e.clientY, a: PR.yaw, b: PR.pitch, mov: 0 }; try { cv.setPointerCapture(e.pointerId); } catch (er) {} });
+    cv.addEventListener('pointermove', e => { const rc = cv.getBoundingClientRect(), sx = cv.width / rc.width; PR.mouse = [(e.clientX - rc.left) * sx, (e.clientY - rc.top) * sx]; if (PR.drag) { PR.drag.mov += Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0); PR.yaw = PR.drag.a + (e.clientX - PR.drag.x) * .008; PR.pitch = Math.max(-.1, Math.min(1.2, PR.drag.b + (e.clientY - PR.drag.y) * .005)); } });
+    cv.addEventListener('pointerup', () => { const d = PR.drag; PR.drag = null; if (d && d.mov < 6 && PR.hover) prSelecionar(PR.hover === PR.sel ? null : PR.hover); });
+    cv.addEventListener('pointerleave', () => { PR.drag = null; PR.mouse = null; PR.hover = null; if (tip) tip.hidden = true; });
+    cv.addEventListener('wheel', e => { e.preventDefault(); PR.zoom = Math.max(.6, Math.min(2.4, PR.zoom * (e.deltaY > 0 ? .92 : 1.08))); }, { passive: false });
+    cv.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') PR.yaw -= .2; else if (e.key === 'ArrowRight') PR.yaw += .2; else if (e.key === '+' || e.key === '=') PR.zoom = Math.min(2.4, PR.zoom * 1.1); else if (e.key === '-') PR.zoom = Math.max(.6, PR.zoom / 1.1); else return; e.preventDefault(); }); cv.tabIndex = 0; }
+  if (PR.raf) cancelAnimationFrame(PR.raf); PR.t0 = performance.now(); let ult = PR.t0;
+  const linha = (a, b, cor, al, lw = 1) => { const p = prProj(a, W, H), q = prProj(b, W, H); ctx.strokeStyle = cor; ctx.globalAlpha = al * Math.min(1, (p[3] + q[3]) / 2); ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); };
+  const caixa = (u, cor, al, lw) => { const c = [[u.x0, u.y0, u.z0], [u.x1, u.y0, u.z0], [u.x1, u.y0, u.z1], [u.x0, u.y0, u.z1], [u.x0, u.y1, u.z0], [u.x1, u.y1, u.z0], [u.x1, u.y1, u.z1], [u.x0, u.y1, u.z1]];
+    [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([i, j]) => linha(c[i], c[j], cor, al, lw)); return c; };
+  const quadro = now => {
+    if (!cv.isConnected || estado.view !== 'mapa') { PR.raf = 0; return; }
+    const dt = Math.min(.05, (now - ult) / 1000); ult = now; if (!PR.drag && !reduz) PR.yaw += dt * .12; const tt = (now - PR.t0) / 1000;
+    ctx.globalAlpha = 1; ctx.fillStyle = '#04070c'; ctx.fillRect(0, 0, W, H);
+    const g = ctx.createRadialGradient(W / 2, H * .62, 20, W / 2, H * .62, W * .7); g.addColorStop(0, 'rgba(40,120,140,.22)'); g.addColorStop(1, 'rgba(4,7,12,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    // chão: grade e anel
+    for (let k = -6; k <= 6; k++) { linha([k * .8, 0, -5], [k * .8, 0, 5], '#2a6f7a', .16); linha([-5, 0, k * .8], [5, 0, k * .8], '#2a6f7a', .16); }
+    anel.forEach((s, k) => { const p = [Math.cos(s.a) * s.r, 0, Math.sin(s.a) * s.r], q = [Math.cos(s.a) * 2.3 * (k % 2 ? 1 : .8), s.h, Math.sin(s.a) * 1.5]; const n = 8; ctx.strokeStyle = '#6fe3ff'; ctx.lineWidth = .7; ctx.beginPath();
+      for (let i = 0; i <= n; i++) { const t = i / n, e = t * t * (3 - 2 * t), x = p[0] + (q[0] - p[0]) * e, y = p[1] + (q[1] - p[1]) * Math.sin(t * 1.5708), z = p[2] + (q[2] - p[2]) * e, r = prProj([x, y, z], W, H); if (i) ctx.lineTo(r[0], r[1]); else ctx.moveTo(r[0], r[1]); }
+      ctx.globalAlpha = .09 + .09 * Math.max(0, Math.sin(tt * 1.4 + k)); ctx.stroke(); });
+    // fachada de fios
+    fios.forEach(([a, b, al]) => linha(a, b, '#7fd8ff', al));
+    // antena e letreiro
+    linha([0, Ht, 0], [0, Ht + 1.1, 0], '#ffd27a', .9, 1.4); const top = prProj([0, Ht + 1.25, 0], W, H); ctx.globalAlpha = .6 + .4 * Math.sin(tt * 3); ctx.fillStyle = '#ffd27a'; ctx.beginPath(); ctx.arc(top[0], top[1], 4, 0, 6.28); ctx.fill();
+    const let_ = prProj([0, Ht + .35, -Dd / 2], W, H); ctx.globalAlpha = .85; ctx.font = '600 22px ui-monospace,Menlo,monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#ffe3a3'; ctx.fillText('E L O R A', let_[0], let_[1]);
+    // unidades
+    let melhor = null;
+    us.forEach(u => { const cor = PR_COR[u.id] || '#9fb3c8', sel = PR.sel === u.id, hov = PR.hover === u.id, xs = pts[u.id] || [], ativos = xs.filter(p => p.m.online || (p.m.tipo === 'robo' && !p.m.parado)).length;
+      const al = sel ? 1 : hov ? .95 : PR.sel ? .3 : .7 + Math.min(.3, ativos * .08); const c = caixa(u, cor, al, sel ? 2.4 : 1.5);
+      { ctx.globalAlpha = sel ? .2 : hov ? .12 : PR.sel ? .02 : .05; ctx.fillStyle = cor; [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [3, 2, 6, 7]].forEach(f => { ctx.beginPath(); f.forEach((i, k) => { const r = prProj(c[i], W, H); if (k) ctx.lineTo(r[0], r[1]); else ctx.moveTo(r[0], r[1]); }); ctx.closePath(); ctx.fill(); }); }
+      { const r = prProj([(u.x0 + u.x1) / 2, u.y1 - .2, u.z1], W, H); ctx.globalAlpha = PR.sel && !sel ? .3 : .95; ctx.font = `600 ${Math.round(13 * r[3] * PR.zoom + 2)}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'center'; ctx.fillStyle = cor; ctx.fillText(u.nome.toUpperCase().slice(0, 18), r[0], r[1]); }
+      // linhas internas da unidade (vidro)
+      for (let k = 1; k < 6; k++) { const x = u.x0 + (u.x1 - u.x0) * k / 6; linha([x, u.y0, u.z0], [x, u.y1, u.z0], cor, al * .3); linha([x, u.y0, u.z1], [x, u.y1, u.z1], cor, al * .18); }
+      xs.forEach(p => { const pos = [u.x0 + (u.x1 - u.x0) * (.1 + .8 * p.fx), u.y0 + (u.y1 - u.y0) * (p.fy + .06 * Math.sin(tt * 1.3 + p.ph)), u.z0 + (u.z1 - u.z0) * (.15 + .7 * p.fz)], r = prProj(pos, W, H);
+        const vivo = p.m.online || (p.m.tipo === 'robo' && !p.m.parado) || p.m.visita, rad = (p.m.tipo === 'robo' ? 3.2 : 4.2) * r[3] * PR.zoom;
+        ctx.globalAlpha = (PR.sel && !sel ? .25 : 1) * (vivo ? .75 + .25 * Math.sin(tt * 3 + p.ph) : .35); ctx.fillStyle = p.m.tipo === 'robo' ? cor : '#ffffff'; ctx.beginPath(); ctx.arc(r[0], r[1], rad, 0, 6.28); ctx.fill();
+        if (vivo) { ctx.globalAlpha *= .25; ctx.beginPath(); ctx.arc(r[0], r[1], rad * 2.6, 0, 6.28); ctx.fill(); } });
+      if (PR.mouse) { const cc = prProj([(u.x0 + u.x1) / 2, (u.y0 + u.y1) / 2, (u.z0 + u.z1) / 2], W, H), xsP = c.map(q => prProj(q, W, H)), mnx = Math.min(...xsP.map(q => q[0])), mxx = Math.max(...xsP.map(q => q[0])), mny = Math.min(...xsP.map(q => q[1])), mxy = Math.max(...xsP.map(q => q[1]));
+        if (PR.mouse[0] >= mnx && PR.mouse[0] <= mxx && PR.mouse[1] >= mny && PR.mouse[1] <= mxy) { const d = Math.hypot(PR.mouse[0] - cc[0], PR.mouse[1] - cc[1]) - cc[2] * 2; if (!melhor || d < melhor.d) melhor = { u, d, cc }; } }
+      // rótulo do andar à esquerda
+      if (u.x0 < -Wd / 2 + .2) { const r = prProj([-Wd / 2 - .25, (u.y0 + u.y1) / 2, Dd / 2], W, H); ctx.globalAlpha = .7; ctx.font = '500 15px ui-monospace,Menlo,monospace'; ctx.textAlign = 'right'; ctx.fillStyle = '#a9c7d6'; ctx.fillText(u.andar ? String(u.andar).padStart(2, '0') : 'T', r[0], r[1] + 5); } });
+    // pacotes de atividade subindo do anel até a unidade
+    PR.pk = PR.pk.filter(k => k.t < 1); PR.pk.forEach(k => { k.t += dt * .55; const u = k.u, a = [Math.cos(k.a) * 4.4, 0, Math.sin(k.a) * 4.4], b = [(u.x0 + u.x1) / 2, (u.y0 + u.y1) / 2, u.z1], e = k.t, pos = [a[0] + (b[0] - a[0]) * e, b[1] * Math.sin(e * 1.5708), a[2] + (b[2] - a[2]) * e], r = prProj(pos, W, H);
+      ctx.globalAlpha = 1 - k.t * .4; ctx.fillStyle = '#ffe9a8'; ctx.beginPath(); ctx.arc(r[0], r[1], 3.4, 0, 6.28); ctx.fill(); ctx.globalAlpha *= .3; ctx.beginPath(); ctx.arc(r[0], r[1], 9, 0, 6.28); ctx.fill(); });
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    PR.hover = melhor ? melhor.u.id : null; cv.style.cursor = PR.drag ? 'grabbing' : PR.hover ? 'pointer' : 'grab';
+    if (tip) { if (melhor && !PR.drag) { const xs = por[melhor.u.id] || [], h = xs.filter(m => m.tipo === 'humano').length, rc = cv.getBoundingClientRect(), k = rc.width / W;
+        tip.textContent = `[${melhor.u.andar ? String(melhor.u.andar).padStart(2, '0') : 'T'}] ${melhor.u.nome.toUpperCase()} · ${h} pessoa(s) · ${xs.length - h} robô(s)`; tip.style.transform = `translate(${Math.round(melhor.cc[0] * k + 12)}px,${Math.round(melhor.cc[1] * k - 28)}px)`; tip.hidden = false; } else tip.hidden = true; }
+    PR.raf = requestAnimationFrame(quadro); };
+  PR.raf = requestAnimationFrame(quadro);
+}
+function prSelecionar(id) {
+  PR.sel = id; const mp = $('pr-mapa'); if (!mp) return;
+  mp.querySelectorAll('.pr-u').forEach(el => { const on = el.dataset.u === id; el.classList.toggle('sel', on); const b = el.querySelector('.pr-uh'); if (b) b.setAttribute('aria-pressed', String(on)); });
+  mp.querySelectorAll('.pr-and').forEach(el => el.classList.toggle('sel', !!el.querySelector('.pr-u.sel')));
+  const el = id && mp.querySelector(`.pr-u[data-u="${id}"]`); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
 
 // ---------- Mensagens do App Elora: conversa no estilo WhatsApp com tudo o que chega (lead, recado, lembrete, aprovação...) ----------
 // Tudo é montado a partir dos dados do sistema, que o app lê ao vivo: qualquer alteração feita pela equipe aparece aqui na hora.
@@ -6234,7 +6379,7 @@ function viewTerminal() {
 // as conexões entre registros (lead ↔ imóvel ↔ contrato ↔ pessoa) cruzam a casca, o que mexeu nos últimos 7 dias solta
 // uma espícula para fora e o último evento acende em vermelho. Arrasta para girar, roda do mouse para aproximar.
 const TC_DEPS = [['Comercial', '#4fc3f7'], ['Imóveis', '#3ddc84'], ['Locação', '#f5b942'], ['Financeiro', '#ffd166'], ['Pós-venda', '#ff8a65'], ['Marketing', '#ff6fb1'], ['Gestão', '#b39ddb'], ['Pessoas', '#9fb3c8']];
-let TC = { rotX: -1.12, zoom: 1, drag: null, dep: null, hover: null, cache: null, cacheEm: 0 };
+let TC = { rotX: -0.42, zoom: 1, drag: null, dep: null, hover: null, cache: null, cacheEm: 0 };
 function tcDados() {
   if (TC.cache && Date.now() - TC.cacheEm < 15000) return TC.cache;
   const rs = [], idx = {}, add = (dep, k, rot, data, link) => { if (rs.length >= 1800 || idx[k] != null) return; idx[k] = rs.length; rs.push({ dep, k, rot: String(rot || '').slice(0, 70), data: String(data || '').slice(0, 10), link }); };
@@ -6276,7 +6421,7 @@ function tmEsfera() {
   const geo = D.rs.map(r => Array.from({ length: N + 1 }, (_, k) => tcPonto(r, k / N)));
   // feixe: fios irmãos levemente deslocados (mais conexões, fio mais grosso); malha: a casca vazia ao fundo
   const irm = D.rs.map((r, i) => Array.from({ length: r.feixe - 1 }, (_, m) => { const q = { ...r, phi: r.phi + (m + 1) * .012 * (m % 2 ? -1 : 1), j: (r.j + .13 * (m + 1)) % 1, tw: r.tw * (1 - .15 * (m + 1)) }; return Array.from({ length: N + 1 }, (_, k) => tcPonto(q, k / N)); }));
-  const malha = Array.from({ length: 520 }, (_, m) => { const q = { phi: m / 520 * 6.2832, j: (m * .618) % 1, tw: Math.sin(m * 1.7) * .5 }; return Array.from({ length: N + 1 }, (_, k) => tcPonto(q, k / N)); });
+  const malha = Array.from({ length: 1500 }, (_, m) => { const q = { phi: m / 1500 * 6.2832, j: (m * .618) % 1, tw: Math.sin(m * 1.7) * .5 }; return Array.from({ length: N + 1 }, (_, k) => tcPonto(q, k / N)); });
   const reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, tip = $('tm-tip');
   if (!cv.dataset.ok) { cv.dataset.ok = 1;
     cv.addEventListener('pointerdown', e => { TC.drag = { x: e.clientX, y: e.clientY, a: TM_ANG, b: TC.rotX }; try { cv.setPointerCapture(e.pointerId); } catch (er) {} });
@@ -6293,7 +6438,7 @@ function tmEsfera() {
     ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#07090c'; ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = .55;
     const proj = geo.map(g => g.map(pj)), sel = TC.dep, ult = D.ultimo && D.ultimo.i >= 0 ? D.ultimo.i : -1;
-    ctx.strokeStyle = '#7fb8e6'; ctx.globalAlpha = .045; ctx.beginPath(); for (const g of malha) { let q = pj(g[0]); ctx.moveTo(q[0], q[1]); for (let k = 1; k <= N; k++) { q = pj(g[k]); ctx.lineTo(q[0], q[1]); } } ctx.stroke();
+    ctx.strokeStyle = '#cfe3ff'; ctx.globalAlpha = sel != null ? .035 : .075; ctx.beginPath(); for (const g of malha) { let q = pj(g[0]); ctx.moveTo(q[0], q[1]); for (let k = 1; k <= N; k++) { q = pj(g[k]); ctx.lineTo(q[0], q[1]); } } ctx.stroke();
     // fios da casca: um traço por departamento e por recência (menos chamadas de desenho)
     TC_DEPS.forEach(([, cor], dep) => { const apaga = sel != null && sel !== dep; for (const rec of [false, true]) { ctx.strokeStyle = cor; ctx.globalAlpha = apaga ? .025 : rec ? .30 : .13; ctx.beginPath();
       D.rs.forEach((r, i) => { if (r.dep !== dep || r.rec !== rec) return; const P = proj[i]; ctx.moveTo(P[0][0], P[0][1]); for (let k = 1; k <= N; k++) ctx.lineTo(P[k][0], P[k][1]); for (const g of irm[i]) { let q = pj(g[0]); ctx.moveTo(q[0], q[1]); for (let k = 1; k <= N; k++) { q = pj(g[k]); ctx.lineTo(q[0], q[1]); } } });
@@ -6303,7 +6448,9 @@ function tmEsfera() {
       ctx.strokeStyle = cor; ctx.globalAlpha = r.hoje ? .9 : .55; ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(o[0] + dx / m * L, o[1] + dy / m * L); ctx.stroke(); ctx.fillStyle = cor; ctx.fillRect(o[0] + dx / m * L - 1, o[1] + dy / m * L - 1, 2, 2); });
     // conexões entre registros: curvas que atravessam a casca
     ctx.lineWidth = .5; ctx.strokeStyle = '#9fdcff';
-    ctx.globalAlpha = .11; ctx.beginPath(); for (const [a, b] of D.ar) { if (sel != null && D.rs[a].dep !== sel && D.rs[b].dep !== sel) continue; const p = proj[a][0], q = proj[b][0]; ctx.moveTo(p[0], p[1]); ctx.quadraticCurveTo(c0[0], c0[1], q[0], q[1]); } ctx.stroke();
+    ctx.globalAlpha = .09; ctx.beginPath(); for (const [a, b] of D.ar) { if (sel != null && D.rs[a].dep !== sel && D.rs[b].dep !== sel) continue; const p = proj[a][0], q = proj[b][0], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2; ctx.moveTo(p[0], p[1]); ctx.quadraticCurveTo(c0[0] + (mx - c0[0]) * 1.25, c0[1] + (my - c0[1]) * 1.25, q[0], q[1]); } ctx.stroke();
+    // espinhos na borda da casca, com ponta acesa (como no vídeo de referência)
+    { const rim = []; let mxr = 1; for (const g of malha) { const q = pj(g[0]); const d = Math.hypot(q[0] - c0[0], q[1] - c0[1]); rim.push([q, d]); if (d > mxr) mxr = d; } ctx.strokeStyle = '#e8f1ff'; ctx.fillStyle = '#ffffff'; ctx.globalAlpha = sel != null ? .15 : .5; ctx.beginPath(); const pts = []; rim.forEach(([q, d], m) => { if (m % 7 || d < mxr * .9) return; const ux = (q[0] - c0[0]) / d, uy = (q[1] - c0[1]) / d, L = (8 + (m * 37 % 19)) * TC.zoom; ctx.moveTo(q[0], q[1]); ctx.lineTo(q[0] + ux * L, q[1] + uy * L); pts.push([q[0] + ux * L, q[1] + uy * L]); }); ctx.stroke(); for (const [x, y] of pts) ctx.fillRect(x - 1.2, y - 1.2, 2.4, 2.4); }
     // pulsos correndo pelos fios do que mexeu hoje, e o último evento em vermelho
     const ph = ((now || 0) / 2400) % 1; ctx.globalAlpha = 1;
     D.rs.forEach((r, i) => { if (!r.hoje || (sel != null && sel !== r.dep)) return; const u = (ph + r.j) % 1, k = Math.floor(u * N), P = proj[i][k]; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(P[0], P[1], 1.6, 0, 6.283); ctx.fill(); });
@@ -13508,7 +13655,7 @@ Object.assign(ACOES, {
   'ach-chat': d => { resultadoProsp(d.id, 'sem_resposta', { canal: 'portal' }); toast('Registrado: mensagem enviada pelo chat do portal. O imóvel segue na cadência.'); },
   'ach-msg': d => { const p = DB.prospects[d.id]; if (!p) return; const nc = achadoScore(p).clientes; abrirDlg(`<h2>Mensagem pronta</h2><p class="sub">Para enviar pelo chat do portal ou pelo WhatsApp do anúncio.</p><div class="f"><textarea id="ach-m" rows="8" class="ax-code">${esc(prMsg(p, quemSou()) + (nc ? `\n\nHoje tenho ${nc === 1 ? 'um cliente procurando' : nc + ' clientes procurando'} um imóvel com esse perfil${p.bairro ? ' no ' + String(p.bairro).split(',')[0] : ''}.` : ''))}</textarea></div><div class="acts">${bt('ach-mcop', 'Copiar', {}, '')}${bt('fechar', 'Fechar')}</div>`); },
   'ach-mcop': () => { const t = $('ach-m'); if (!t) return; (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => toast('Mensagem copiada.'), () => { t.select(); toast('Selecionado: use Ctrl+C para copiar.'); }); },
-  'ach-fora': d => { const p = DB.prospects[d.id]; if (!p) return; store.salvar('prospects', p.id, { ...p, etapa: 'perdido', perdaEm: REF, obs: ((p.obs || '') + ' Descartado na triagem dos achados.').trim().slice(0, 400) }); toast('Descartado.'); }, 'mapa-f': d => { estado.mapaF = d.f; render(); }, 'mapa-membro': d => abrirMembro(d.id), 'aq-tab': d => { estado.aqTab = d.tab; render(); }, 'aq-abrir': d => abrirAprovacao(d.id), 'aq-aprovar': d => aqDecidir(d.id, true), 'aq-recusar': d => aqDecidir(d.id, false), 'au-nova': () => abrirAutomacao(null), 'au-editar': d => abrirAutomacao(d.id), 'au-receita': d => abrirAutomacao(null, JSON.parse(JSON.stringify(AU_RECEITAS[+d.i] || AU_RECEITAS[0]))),
+  'ach-fora': d => { const p = DB.prospects[d.id]; if (!p) return; store.salvar('prospects', p.id, { ...p, etapa: 'perdido', perdaEm: REF, obs: ((p.obs || '') + ' Descartado na triagem dos achados.').trim().slice(0, 400) }); toast('Descartado.'); }, 'mapa-f': d => { estado.mapaF = d.f; render(); }, 'pr-sel': d => prSelecionar(PR.sel === d.id ? null : d.id), 'pr-giro': d => { PR.yaw += (+d.d || 1) * .35; }, 'pr-zoom': d => { PR.zoom = Math.max(.6, Math.min(2.4, PR.zoom * ((+d.d || 1) > 0 ? 1.12 : 1 / 1.12))); }, 'pr-reset': () => { PR.yaw = -.62; PR.pitch = .26; PR.zoom = 1.15; prSelecionar(null); }, 'mapa-membro': d => abrirMembro(d.id), 'aq-tab': d => { estado.aqTab = d.tab; render(); }, 'aq-abrir': d => abrirAprovacao(d.id), 'aq-aprovar': d => aqDecidir(d.id, true), 'aq-recusar': d => aqDecidir(d.id, false), 'au-nova': () => abrirAutomacao(null), 'au-editar': d => abrirAutomacao(d.id), 'au-receita': d => abrirAutomacao(null, JSON.parse(JSON.stringify(AU_RECEITAS[+d.i] || AU_RECEITAS[0]))),
   'au-ligar': d => { const r = (DB.automacoes || {})[d.id]; if (!r || !ehGestor) return; store.salvar('automacoes', d.id, { ...r, ativa: !r.ativa }); registrar('Comercial', `Automação ${r.ativa ? 'pausada' : 'ligada'}: ${r.nome}.`); toast(r.ativa ? 'Regra pausada.' : 'Regra ligada.'); if (!r.ativa) setTimeout(() => { auVarredura().catch(() => {}); roVarredura().catch(() => {}); }, 300); },
   'ro-nova': () => abrirRobo(), 'ro-editar': d => abrirRobo(d.id), 'ro-receita': d => { const b = RO_RECEITAS[+d.i]; if (b) abrirRobo(null, JSON.parse(JSON.stringify(b))); },
   'an-teste': async d => { const v = k => (($('f-' + k) || {}).value || ''), out = $('an-rev-out'), im = d.id ? DB.imoveis[d.id] : null, o = { tituloAnuncio: v('tituloAnuncio'), destaques: v('destaques'), detalhes: v('detalhes'), pedido: v('pedido'), precoVenda: v('precoVenda'), finalidade: v('finalidade') || (im || {}).finalidade, local: v('local') };

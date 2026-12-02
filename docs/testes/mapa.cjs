@@ -10,8 +10,8 @@ const chk = (c, m) => { if (c) ok++; else falhas.push(m); console.log(c ? 'OK ' 
   chk(await p.locator('.side .nav button', { hasText: 'Empresa' }).count() >= 1 && (await p.locator('.subnav button').allInnerTexts()).includes('Mapa da empresa'), 'Mapa da empresa em Empresa (menu da esquerda)');
   const n = await p.evaluate(`(() => { const m = mapaMembros(); return [m.filter(x => x.tipo === 'humano').length, m.filter(x => x.tipo === 'robo').length]; })()`);
   console.log('pessoas, robôs', n); chk(n[0] >= 4 && n[1] >= 8, 'Pessoas e robôs no mapa');
-  chk(await p.locator('#mp-deptos .mp-d').count() === 8, '8 departamentos');
-  chk(await p.locator('.mp-hum .mp-ic svg circle').count() > 0 && await p.locator('.mp-bot .mp-ic svg rect').count() > 0, 'Bonequinho para pessoa e mini bot para robô');
+  chk(await p.locator('#pr-mapa .pr-u').count() === 9, '8 departamentos + recepção no mapa de unidades');
+  chk(await p.locator('#pr-mapa .pr-m.hm svg circle').count() > 0 && await p.locator('#pr-mapa .pr-m.rb svg rect').count() > 0, 'Bonequinho para pessoa e mini bot para robô');
   await p.screenshot({ path: S('m1-mapa.png'), fullPage: true });
   // Registro passa a guardar quem fez
   await p.evaluate(`localStorage.setItem('elora-pref-gestor', 'pedro'); prefGravar && prefGravar('gestor', 'pedro')`).catch(() => {});
@@ -20,8 +20,8 @@ const chk = (c, m) => { if (c) ok++; else falhas.push(m); console.log(c ? 'OK ' 
   await p.evaluate(`render()`); await p.waitForTimeout(200);
   chk((await p.locator('#mp-feed').innerText()).includes('Teste do mapa'), 'Atividade nova aparece em Acontecendo agora');
   await p.locator('[data-act="mapa-f"][data-f="robo"]').click(); await p.waitForTimeout(200);
-  chk(await p.locator('#mp-deptos .mp-hum').count() === 0 && await p.locator('#mp-deptos .mp-bot').count() > 0, 'Filtro Robôs');
-  await p.locator('#mp-deptos .mp-bot').first().click(); await p.waitForTimeout(200); chk(await p.locator('#dlg .tl, #dlg .empty').count() > 0, 'Rastro do robô abre');
+  chk(await p.locator('#pr-mapa .pr-m.hm').count() === 0 && await p.locator('#pr-mapa .pr-m.rb').count() > 0, 'Filtro Robôs');
+  await p.locator('#pr-mapa .pr-m.rb').first().click(); await p.waitForTimeout(200); chk(await p.locator('#dlg .tl, #dlg .empty').count() > 0, 'Rastro do robô abre');
   await p.screenshot({ path: S('m2-membro.png') }); await p.keyboard.press('Escape');
   await p.locator('[data-act="mapa-f"][data-f="todos"]').click(); await p.waitForTimeout(200);
   await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(300); console.log('largos', await p.evaluate(() => [...document.querySelectorAll('main *')].filter(e => e.getBoundingClientRect().right > 392).slice(0, 5).map(e => e.tagName + '.' + e.className + ' ' + Math.round(e.getBoundingClientRect().right)).join(' | '))); const w = await p.evaluate('document.documentElement.scrollWidth'); chk(w <= 390, 'Celular sem rolagem lateral (' + w + ')');
