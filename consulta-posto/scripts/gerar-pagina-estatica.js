@@ -7,7 +7,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { filtrosDisponiveis, numerosDaBase, RAIOS_KM, referenciaAlerta } from '../server/dominio/busca.js';
+import { amostrasDoPosto, filtrosDisponiveis, numerosDaBase, RAIOS_KM, referenciaAlerta } from '../server/dominio/busca.js';
 import { calcularAlerta, NIVEIS } from '../server/dominio/alerta.js';
 import { LINKS_OFICIAIS } from '../server/config.js';
 import { RETENCAO } from '../server/relatos/repositorio.js';
@@ -94,6 +94,7 @@ if (oficial) {
     fiscPorPosto.get(f.postoId).push(f);
   }
   const porUf = new Map();
+  const amostrasPorUf = new Map();
   const linhas = base.postos.map((p) => {
     const fisc = (fiscPorPosto.get(p.id) ?? []).sort((a, b) => String(b.data).localeCompare(String(a.data)));
     if (fisc.length) {
@@ -102,12 +103,19 @@ if (oficial) {
       porUf.get(uf)[p.cnpj] = fisc.map((f) => [f.data, f.tipo, f.resultado, f.documento, f.ocorrencias.length ? f.ocorrencias.map((o) => o.descricao) : undefined]);
     }
     const e = p.endereco;
-    const a = calcularAlerta(fisc, ref);
+    const am = amostrasDoPosto(base, p.id);
+    if (am.length) {
+      const uf = p.endereco.uf;
+      if (!amostrasPorUf.has(uf)) amostrasPorUf.set(uf, {});
+      amostrasPorUf.get(uf)[p.cnpj] = am.map((x) => [x.data, x.produto, x.distribuidora, x.conforme ? 1 : 0, x.ensaiosNaoConformes.length ? x.ensaiosNaoConformes : undefined]);
+    }
+    const a = calcularAlerta(fisc, ref, am);
     return [p.cnpj, p.razaoSocial, e.logradouro, e.complemento, e.bairro, e.cep, e.municipio, e.uf, p.bandeira, p.bandeiraDesde, p.autorizacao?.numero, p.autorizacao?.data, fisc.length, fisc[0]?.data ?? null, a.nivel, a.data, a.motivo, p.coordenadas?.lat ?? null, p.coordenadas?.lon ?? null, p.coordenadasData ?? null];
   });
   arquivosDados.set('dados/postos.json', JSON.stringify({ meta: { ...base.meta, referenciaAlerta: ref }, campos: CAMPOS, postos: linhas }));
   for (const [uf, dados] of porUf) arquivosDados.set(`dados/fisc-${uf}.json`, JSON.stringify(dados));
-  corpoModulos.splice(idxApp, 0, `__m["estatico/apiLocal.js"].instalarApiLocal({ status: ${json(status)}, dados: { postos: 'dados/postos.json', fiscalizacoes: 'dados/fisc-{uf}.json' } });`);
+  for (const [uf, dados] of amostrasPorUf) arquivosDados.set(`dados/amostras-${uf}.json`, JSON.stringify(dados));
+  corpoModulos.splice(idxApp, 0, `__m["estatico/apiLocal.js"].instalarApiLocal({ status: ${json(status)}, dados: { postos: 'dados/postos.json', fiscalizacoes: 'dados/fisc-{uf}.json', amostras: 'dados/amostras-{uf}.json' } });`);
 } else {
   corpoModulos.splice(idxApp, 0, `__m["estatico/apiLocal.js"].instalarApiLocal({ base: ${json(base)}, status: ${json(status)} });`);
 }

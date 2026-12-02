@@ -34,6 +34,54 @@ function blocoCadastro(posto, fonte) {
   );
 }
 
+/** Qualidade do combustível: amostras do PMQC e origem do combustível (distribuidoras nas coletas). */
+function blocoQualidade(amostras, posto, fonte) {
+  const fonteAm = fonte?.fontes?.amostras;
+  if (!fonteAm) return null;
+  const reprovadas = amostras.filter((a) => !a.conforme);
+  const origem = posto.distribuidoraColeta;
+  const MOSTRAR = 12;
+  const lista = h('ul', { class: 'amostras' },
+    amostras.slice(0, MOSTRAR).map((a) =>
+      h('li', { class: `amostra ${a.conforme ? '' : 'amostra--reprovada'}` },
+        h('span', { class: 'amostra__data' }, formatarData(a.data)),
+        h('span', { class: 'amostra__produto' }, a.produto ?? 'Produto não informado',
+          a.distribuidora ? h('span', { class: 'amostra__dist' }, a.distribuidora) : null),
+        h('span', { class: `amostra__res ${a.conforme ? 'amostra__res--ok' : 'amostra__res--nc'}` }, a.conforme ? 'Conforme' : 'Reprovada'),
+        !a.conforme && a.ensaiosNaoConformes?.length ? h('span', { class: 'amostra__ensaios' }, `Fora da especificação: ${a.ensaiosNaoConformes.join(', ')}`) : null,
+      )),
+  );
+  const mais = amostras.length > MOSTRAR ? h('button', { type: 'button', class: 'link link--botao' }, `Ver todas as ${amostras.length} amostras`) : null;
+  mais?.addEventListener('click', () => {
+    lista.replaceWith(h('ul', { class: 'amostras' }, amostras.map((a) =>
+      h('li', { class: `amostra ${a.conforme ? '' : 'amostra--reprovada'}` },
+        h('span', { class: 'amostra__data' }, formatarData(a.data)),
+        h('span', { class: 'amostra__produto' }, a.produto ?? '', a.distribuidora ? h('span', { class: 'amostra__dist' }, a.distribuidora) : null),
+        h('span', { class: `amostra__res ${a.conforme ? 'amostra__res--ok' : 'amostra__res--nc'}` }, a.conforme ? 'Conforme' : 'Reprovada'),
+        !a.conforme && a.ensaiosNaoConformes?.length ? h('span', { class: 'amostra__ensaios' }, `Fora da especificação: ${a.ensaiosNaoConformes.join(', ')}`) : null,
+      ))));
+    mais.remove();
+  });
+  return h('section', { class: 'cartao', 'aria-labelledby': 'qual-titulo' },
+    h('h2', { id: 'qual-titulo' }, icone('bomba'), 'Qualidade do combustível'),
+    origem
+      ? h('div', { class: 'origem' },
+          h('span', { class: 'rotulo' }, `Origem do combustível · coleta de ${formatarData(origem.data)}`),
+          h('strong', {}, (origem.nomes ?? [origem.nome]).join(' · ')),
+          h('span', { class: 'ajuda' }, `Distribuidora registrada pela ANP na coleta das amostras. A bandeira na fachada (${posto.bandeira ?? 'não informada'}) pode ser diferente de quem forneceu o combustível.`))
+      : null,
+    amostras.length
+      ? [
+          h('p', {}, `${amostras.length} amostra(s) analisada(s) nos últimos 5 anos · `, h('strong', { class: reprovadas.length ? 'texto-alerta' : '' }, `${reprovadas.length} reprovada(s)`)),
+          lista,
+          mais,
+        ]
+      : h('p', { class: 'estado' }, 'Nenhuma amostra deste posto no programa de qualidade da ANP nos últimos 5 anos. O programa não visita todos os postos.'),
+    h('p', { class: 'ajuda' }, 'O PMQC é feito por laboratórios contratados pela ANP para monitorar a qualidade; não tem caráter fiscalizatório e não gera autuações. Uma amostra reprovada indica um problema naquela coleta, não necessariamente no combustível de hoje.'),
+    linhaFonte(fonteAm, fonte?.tipo),
+  );
+}
+
 function blocoFiscalizacoes(fiscalizacoes, fonte) {
   const corpo = [];
   const fonteFisc = fonte?.fontes?.fiscalizacoes;
@@ -122,7 +170,7 @@ function mesesAntes(iso, meses) {
 }
 
 /** Painel principal: o "raio-x" do posto — status, motivo e números do histórico oficial. */
-function painelRaioX(alerta, fiscalizacoes, ctx) {
+function painelRaioX(alerta, fiscalizacoes, ctx, amostras = []) {
   const regra = ctx.status?.alerta?.niveis?.[alerta.nivel]?.regra;
   const ref = alerta.referencia ?? ctx.status?.alerta?.referencia;
   const corte = ref ? mesesAntes(ref, 24) : null;
@@ -147,6 +195,8 @@ function painelRaioX(alerta, fiscalizacoes, ctx) {
       h('div', {}, h('dt', {}, 'Nos últimos 24 meses'), h('dd', {}, corte ? n((f) => f.data >= corte) : '—')),
       h('div', {}, h('dt', {}, 'Autos de infração'), h('dd', {}, n(tipo('auto de infração')))),
       h('div', {}, h('dt', {}, 'Interdições'), h('dd', {}, n(tipo('auto de interdição')))),
+      amostras.length ? h('div', {}, h('dt', {}, 'Amostras de combustível (PMQC)'), h('dd', {}, amostras.length.toLocaleString('pt-BR'))) : null,
+      amostras.length ? h('div', {}, h('dt', {}, 'Amostras reprovadas'), h('dd', {}, amostras.filter((a) => !a.conforme).length.toLocaleString('pt-BR'))) : null,
     ),
     h('p', { class: 'raiox__rodape' }, `Regra deste app com registros oficiais da ANP até ${formatarData(ref)}. Não é a nota da ANP e não prova adulteração agora.`),
     legendaAlertas(ctx.status?.alerta),
@@ -173,6 +223,7 @@ export async function paginaPosto(raiz, ctx) {
     return;
   }
   const { posto, fiscalizacoes, fonte, linksOficiais, alerta } = dados;
+  const amostras = dados.amostras ?? [];
   const nome = posto.nomeFantasia || posto.razaoSocial || 'Posto sem nome informado';
   definirTitulo(nome);
 
@@ -189,9 +240,10 @@ export async function paginaPosto(raiz, ctx) {
       ),
       h('p', { class: 'ajuda' }, 'A consulta oficial é da ANP e pode ter dados mais recentes. Para achar o posto lá, use o CNPJ.'),
     ),
-    alerta ? painelRaioX(alerta, fiscalizacoes, ctx) : null,
+    alerta ? painelRaioX(alerta, fiscalizacoes, ctx, amostras) : null,
     caixaAviso(),
     blocoCadastro(posto, fonte),
+    blocoQualidade(amostras, posto, fonte),
     blocoFiscalizacoes(fiscalizacoes, fonte),
     await blocoRelatos(posto, { ...ctx, links: linksOficiais }),
   );

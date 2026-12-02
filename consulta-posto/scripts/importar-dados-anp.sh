@@ -55,9 +55,10 @@ node server/importador/cli.js \
   --fonte-fisc-obtido-em "$HOJE" ${ATU_FISC:+--fonte-fisc-atualizado-em "$ATU_FISC"} \
   --fonte-fisc-observacao "Segundo a ANP, os agentes autuados têm direito ao contraditório e à ampla defesa; somente após o julgamento definitivo do processo administrativo fica comprovado se o estabelecimento cometeu ou não as infrações indicadas. Os dados são publicados com cerca de dois meses de defasagem." \
   --coordenadas "$COORD" \
+  --amostras data/importado/amostras-pmqc.json \
   --fonte-coord-nome "ANP — Programa de Monitoramento da Qualidade dos Combustíveis (PMQC), posição do posto nas coletas" \
   --fonte-coord-url "$PAG_PMQC" \
   --fonte-coord-licenca "Dados abertos da ANP; licença não especificada nos metadados do conjunto — uso com citação da fonte" \
   --fonte-coord-obtido-em "$HOJE" \
-  --fonte-coord-observacao "Latitude/longitude do posto (SIRGAS 2000) registradas na coleta mais recente do PMQC entre 2016 e hoje. Nem todo posto foi visitado pelo programa, então parte dos postos não tem localização." \
+  --fonte-coord-observacao "Dados do PMQC: localização do posto (SIRGAS 2000) na coleta mais recente desde 2016 e resultados das amostras dos últimos 5 anos. O PMQC é feito por laboratórios contratados, não tem caráter fiscalizatório e não gera autuações. Nem todo posto é visitado pelo programa." \
   --saida data/importado/base.json

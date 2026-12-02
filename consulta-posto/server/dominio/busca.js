@@ -39,10 +39,26 @@ export function referenciaAlerta(base) {
   return cacheReferencia.get(lista);
 }
 
+const cacheAmostras = new WeakMap();
+/** Amostras do PMQC agrupadas por posto (vazio se a base não tiver amostras). */
+export function amostrasDoPosto(base, id) {
+  const lista = base.amostras ?? [];
+  if (!cacheAmostras.has(lista)) {
+    const mapa = new Map();
+    for (const a of lista) {
+      if (!mapa.has(a.postoId)) mapa.set(a.postoId, []);
+      mapa.get(a.postoId).push(a);
+    }
+    for (const l of mapa.values()) l.sort((x, y) => y.data.localeCompare(x.data));
+    cacheAmostras.set(lista, mapa);
+  }
+  return cacheAmostras.get(lista).get(id) ?? [];
+}
+
 function alertaDo(base, p, fisc) {
   if (p.alerta) return p.alerta; // versão estática: pré-calculado
   const ref = referenciaAlerta(base);
-  return ref ? calcularAlerta(fisc, ref) : null;
+  return ref ? calcularAlerta(fisc, ref, amostrasDoPosto(base, p.id)) : null;
 }
 
 function textoPesquisavel(p) {
@@ -156,7 +172,7 @@ export function detalharPosto(base, id) {
   const fisc = (base.fiscalizacoes ?? [])
     .filter((f) => f.postoId === id)
     .sort((a, b) => String(b.data).localeCompare(String(a.data)));
-  return { posto: p, fiscalizacoes: fisc, alerta: alertaDo(base, p, fisc) };
+  return { posto: p, fiscalizacoes: fisc, amostras: amostrasDoPosto(base, p.id), alerta: alertaDo(base, p, fisc) };
 }
 
 // --- Postos ao redor -------------------------------------------------------------------------------

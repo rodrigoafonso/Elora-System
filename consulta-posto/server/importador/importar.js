@@ -187,3 +187,28 @@ export function aplicarCoordenadas(base, mapa, fonte) {
   return aplicadas;
 }
 
+/**
+ * Anexa as amostras do PMQC ({ id: [cnpj, data, produto, distribuidora, conforme, ensaiosNC] }) aos postos do cadastro.
+ * Também registra a distribuidora informada na coleta mais recente de cada posto ("origem do combustível").
+ */
+export function aplicarAmostras(base, mapa, fonte) {
+  const erros = validarMetaFonte(fonte, 'fonte das amostras');
+  if (erros.length) throw new Error(`Informe origem, licença e data das amostras: ${erros.join('; ')}`);
+  const porCnpj = new Map(base.postos.map((p) => [p.cnpj, p]));
+  const amostras = [];
+  for (const [id, [cnpj, data, produto, distribuidora, conforme, ensaios]] of Object.entries(mapa)) {
+    const p = porCnpj.get(cnpj);
+    if (!p) continue;
+    amostras.push({ id: `a-${id}`, postoId: p.id, data, produto, distribuidora, conforme: Boolean(conforme), ensaiosNaoConformes: ensaios ?? [] });
+    if (distribuidora) {
+      const atual = p.distribuidoraColeta;
+      if (!atual || atual.data < data) p.distribuidoraColeta = { data, nomes: [distribuidora] };
+      else if (atual.data === data && !atual.nomes.includes(distribuidora)) atual.nomes.push(distribuidora);
+    }
+  }
+  base.amostras = amostras;
+  base.meta.fontes.amostras = fonte;
+  base.meta.camposConfiaveis.amostras = amostras.length > 0;
+  return amostras.length;
+}
+

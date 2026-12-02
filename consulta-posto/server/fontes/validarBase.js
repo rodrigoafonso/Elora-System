@@ -26,6 +26,8 @@ export function validarBase(base) {
     erros.push(...validarMetaFonte(meta.fontes?.fiscalizacoes, 'meta.fontes.fiscalizacoes'));
   }
   if (meta.fontes?.coordenadas) erros.push(...validarMetaFonte(meta.fontes.coordenadas, 'meta.fontes.coordenadas'));
+  if (meta.fontes?.amostras) erros.push(...validarMetaFonte(meta.fontes.amostras, 'meta.fontes.amostras'));
+  if (base.amostras && !Array.isArray(base.amostras)) erros.push('amostras deve ser uma lista');
   if (!Array.isArray(base.postos)) erros.push('postos deve ser uma lista');
   if (!Array.isArray(base.fiscalizacoes)) erros.push('fiscalizacoes deve ser uma lista');
   const ids = new Set();

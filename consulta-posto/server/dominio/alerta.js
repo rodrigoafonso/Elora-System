@@ -10,15 +10,15 @@ export const NIVEIS = {
   },
   atencao: {
     rotulo: 'Atenção',
-    regra: 'Nos últimos 24 meses há auto de infração, ou um dos registros do nível “Alerta” ocorreu entre 12 e 24 meses atrás.',
+    regra: 'Nos últimos 24 meses há auto de infração ou amostra de combustível reprovada no programa de qualidade da ANP (PMQC), ou um registro do nível “Alerta” ocorreu entre 12 e 24 meses atrás.',
   },
   sem_alerta: {
     rotulo: 'Aprovado',
-    regra: 'Fiscalizado pela ANP nos últimos 24 meses sem interdição, amostra reprovada, bomba irregular ou auto de infração.',
+    regra: 'Fiscalizado ou com combustível analisado pela ANP nos últimos 24 meses, sem interdição, amostra reprovada, bomba irregular ou auto de infração.',
   },
   sem_registro: {
     rotulo: 'Sem fiscalização recente',
-    regra: 'Nenhuma fiscalização registrada na base nos últimos 24 meses. Não significa ausência de problemas.',
+    regra: 'Nenhuma fiscalização nem amostra de qualidade registrada pela ANP nos últimos 24 meses. Não significa ausência de problemas.',
   },
 };
 
@@ -55,9 +55,13 @@ function mesesAntes(iso, meses) {
  * @param fiscalizacoes registros do posto (qualquer ordem)
  * @param referencia data ISO usada como "hoje" — a data mais recente da base, para não depender do relógio
  */
-export function calcularAlerta(fiscalizacoes, referencia) {
+export function calcularAlerta(fiscalizacoes, referencia, amostras = []) {
   const corte12 = mesesAntes(referencia, 12);
   const corte24 = mesesAntes(referencia, 24);
+  // Amostras do PMQC (programa de qualidade da ANP, não punitivo): reprovada nos últimos 24 meses => Atenção.
+  const amostrasRecentes = amostras
+    .filter((a) => a.data && a.data >= corte24 && a.data <= referencia)
+    .sort((a, b) => b.data.localeCompare(a.data));
   const recentes = fiscalizacoes
     .filter((f) => f.data && f.data >= corte24 && f.data <= referencia)
     .sort((a, b) => b.data.localeCompare(a.data));
@@ -68,7 +72,7 @@ export function calcularAlerta(fiscalizacoes, referencia) {
     motivo: motivo ?? null,
     referencia,
   });
-  if (!recentes.length) return resultado('sem_registro');
+  if (!recentes.length && !amostrasRecentes.length) return resultado('sem_registro');
   let atencao = null;
   for (const f of recentes) {
     const g = gravidade(f);
@@ -77,7 +81,13 @@ export function calcularAlerta(fiscalizacoes, referencia) {
     atencao ??= { f, motivo: g.motivo ?? f.tipo };
   }
   if (atencao) return resultado('atencao', atencao.f, atencao.motivo);
-  return resultado('sem_alerta', recentes[0], null);
+  const reprovada = amostrasRecentes.find((a) => !a.conforme);
+  if (reprovada) {
+    const ensaios = reprovada.ensaiosNaoConformes?.length ? `: ${reprovada.ensaiosNaoConformes.join(', ')}` : '';
+    return resultado('atencao', reprovada, `Amostra de ${reprovada.produto} reprovada no programa de qualidade da ANP (PMQC)${ensaios}`);
+  }
+  const ultimo = [recentes[0], amostrasRecentes[0]].filter(Boolean).sort((a, b) => b.data.localeCompare(a.data))[0];
+  return resultado('sem_alerta', ultimo, null);
 }
 
 /** Data de referência da base: a fiscalização mais recente registrada. */

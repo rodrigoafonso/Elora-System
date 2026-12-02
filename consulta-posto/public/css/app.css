@@ -594,3 +594,19 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
 .chegada__acoes .botao--secundario { background: transparent; color: var(--tinta-texto); border-color: rgb(159 180 200 / 0.4); }
 .chegada__rodape { margin: 0.7rem 0 0; font-size: 0.75rem; color: var(--tinta-suave); }
 @media (min-width: 720px) { .abastecer-status { bottom: 1.2rem; } .chegada { top: 76px; } }
+
+/* ---------- Qualidade do combustível (PMQC) ---------- */
+.origem { display: flex; flex-direction: column; gap: 0.2rem; background: var(--superficie-suave); border-radius: 12px; padding: 0.75rem 0.9rem; margin-bottom: 0.9rem; }
+.origem strong { font-family: var(--fonte-display); font-size: 1.05rem; }
+.amostras { list-style: none; padding: 0; margin: 0.4rem 0 0.6rem; display: grid; gap: 0.4rem; }
+.amostra { display: grid; grid-template-columns: 6.2rem 1fr auto; gap: 0.15rem 0.7rem; align-items: center; padding: 0.55rem 0.7rem; border: 1px solid var(--borda); border-radius: 10px; font-size: 0.92rem; }
+.amostra--reprovada { border-color: var(--cor-alerta); background: var(--fundo-alerta); }
+.amostra__data { font-variant-numeric: tabular-nums; color: var(--texto-suave); font-weight: 600; }
+.amostra__produto { min-width: 0; display: flex; flex-direction: column; }
+.amostra__dist { font-size: 0.8rem; color: var(--texto-suave); }
+.amostra__res { font-weight: 700; font-size: 0.82rem; padding: 0.15rem 0.6rem; border-radius: 999px; white-space: nowrap; }
+.amostra__res--ok { background: var(--fundo-aprovado); color: color-mix(in srgb, var(--cor-aprovado) 70%, var(--texto)); }
+.amostra__res--nc { background: var(--cor-alerta); color: #fff; }
+.amostra__ensaios { grid-column: 2 / -1; font-size: 0.85rem; color: var(--cor-alerta); font-weight: 600; }
+.texto-alerta { color: var(--cor-alerta); }
+@media (max-width: 420px) { .amostra { grid-template-columns: 1fr auto; } .amostra__data { grid-column: 1 / -1; } .amostra__ensaios { grid-column: 1 / -1; } }

@@ -14,7 +14,7 @@ import { dirname, extname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { lerCsv } from './csv.js';
 import { lerXlsx } from './xlsx.js';
-import { aplicarCoordenadas, importar } from './importar.js';
+import { aplicarAmostras, aplicarCoordenadas, importar } from './importar.js';
 import { validarBase } from '../fontes/validarBase.js';
 
 const { values: a } = parseArgs({
@@ -38,6 +38,7 @@ const { values: a } = parseArgs({
     'fonte-fisc-atualizado-em': { type: 'string' },
     'fonte-fisc-observacao': { type: 'string' },
     coordenadas: { type: 'string' },
+    amostras: { type: 'string' },
     'fonte-coord-nome': { type: 'string' },
     'fonte-coord-url': { type: 'string' },
     'fonte-coord-licenca': { type: 'string' },
@@ -81,6 +82,10 @@ try {
     const mapa = JSON.parse(await readFile(a.coordenadas, 'utf8'));
     const n = aplicarCoordenadas(base, mapa, fonte('coord'));
     avisos.push(`Coordenadas aplicadas a ${n} de ${base.postos.length} postos (${((100 * n) / Math.max(1, base.postos.length)).toFixed(1)}%).`);
+  }
+  if (a.amostras) {
+    const n = aplicarAmostras(base, JSON.parse(await readFile(a.amostras, 'utf8')), { ...fonte('coord'), nome: 'ANP — Programa de Monitoramento da Qualidade dos Combustíveis (PMQC), resultados das amostras' });
+    avisos.push(`${n} amostras de qualidade do PMQC ligadas aos postos do cadastro.`);
   }
   const problemas = validarBase(base);
   if (problemas.length) throw new Error(`Base gerada é inválida: ${problemas.slice(0, 10).join('; ')}`);

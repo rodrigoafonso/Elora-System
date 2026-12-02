@@ -52,6 +52,27 @@ export function instalarApiLocal({ base: baseEmbutida, status, dados }) {
         throw e;
       }));
 
+  const amostrasPorUf = new Map();
+  async function amostrasDoPostoLocal(base, posto) {
+    if (baseEmbutida) return detalharPosto(base, posto.id).amostras ?? [];
+    if (!dados.amostras || !base.meta.fontes?.amostras) return [];
+    const uf = posto.endereco.uf;
+    if (!amostrasPorUf.has(uf)) {
+      // Estado sem amostras não tem arquivo: trata 404 como lista vazia.
+      amostrasPorUf.set(uf, fetch(dados.amostras.replace('{uf}', uf)).then((r) => (r.ok ? r.json() : r.status === 404 ? {} : Promise.reject(new Error(`HTTP ${r.status}`)))));
+    }
+    let porCnpj;
+    try {
+      porCnpj = await amostrasPorUf.get(uf);
+    } catch (e) {
+      amostrasPorUf.delete(uf);
+      throw e;
+    }
+    return (porCnpj[posto.cnpj] ?? []).map(([data, produto, distribuidora, conforme, ensaios], n) => ({
+      id: `${posto.id}-a${n}`, postoId: posto.id, data, produto, distribuidora, conforme: Boolean(conforme), ensaiosNaoConformes: ensaios ?? [],
+    }));
+  }
+
   const fiscPorUf = new Map();
   async function fiscalizacoesDoPosto(base, posto) {
     if (baseEmbutida) return detalharPosto(base, posto.id).fiscalizacoes;
@@ -144,13 +165,20 @@ export function instalarApiLocal({ base: baseEmbutida, status, dados }) {
       const posto = base.postos.find((p) => p.id === m[1]);
       if (!posto) return erro(404, 'Posto não encontrado nesta base.');
       let fiscalizacoes;
+      let amostras;
       try {
-        fiscalizacoes = await fiscalizacoesDoPosto(base, posto);
+        [fiscalizacoes, amostras] = await Promise.all([fiscalizacoesDoPosto(base, posto), amostrasDoPostoLocal(base, posto)]);
       } catch {
         return indisponivel();
       }
       const alerta = baseEmbutida ? detalharPosto(base, posto.id).alerta : posto.alerta;
-      return [200, { posto, fiscalizacoes, alerta, fonte: resumoFonte, linksOficiais: status.linksOficiais }];
+      // Origem do combustível: distribuidoras da coleta mais recente do PMQC
+      const comDist = amostras.filter((a) => a.distribuidora);
+      const ultima = comDist[0]?.data;
+      const postoCompleto = ultima
+        ? { ...posto, distribuidoraColeta: { data: ultima, nomes: [...new Set(comDist.filter((a) => a.data === ultima).map((a) => a.distribuidora))] } }
+        : posto;
+      return [200, { posto: postoCompleto, fiscalizacoes, amostras, alerta, fonte: resumoFonte, linksOficiais: status.linksOficiais }];
     }
     if (metodo === 'POST' && url.pathname === '/api/relatos') {
       const protocolo = `DEMO-${Math.random().toString(16).slice(2, 10).toUpperCase()}`;
