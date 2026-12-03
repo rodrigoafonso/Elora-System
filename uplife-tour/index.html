@@ -52,13 +52,25 @@ button.on{background:#fff;color:#111;border-color:#fff}
 #fig img.kb{animation:kb 9s ease-out forwards}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-1%)}}
 #fig figcaption{display:flex;justify-content:space-between;gap:8px;padding:9px 12px 2px;font-size:12.5px;color:var(--muted)}#fig b{color:var(--txt)}
 #fig a{color:var(--accent);font-weight:600;text-decoration:none}#fig p{font-size:11px;color:var(--faint);padding:2px 12px 10px;line-height:1.35}
+.grp{display:inline-flex;gap:3px;padding:2px;border-radius:12px;background:rgba(255,255,255,.05)}
+.sel{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:0 4px}
+.sel select{font:inherit;font-size:13px;color:var(--txt);background:#1d2030;border:1px solid var(--line);border-radius:10px;padding:7px 8px}
+#estiloTag{color:var(--warn)!important;font-size:11.5px!important}
+#mtxt{font-size:13px;color:var(--muted);max-width:680px;line-height:1.5}#mtxt p{margin:6px 0}#mtxt b{color:var(--txt)}
+#pad{position:fixed;right:14px;bottom:70px;display:none;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:6px}
+#pad button{font-size:18px;padding:0;background:var(--glass);touch-action:none}
+#pad [data-k=f]{grid-column:2;grid-row:1}#pad [data-k=l]{grid-column:1;grid-row:2}#pad [data-k=b]{grid-column:2;grid-row:2}#pad [data-k=r]{grid-column:3;grid-row:2}
+body.andar #pad{display:grid}body.andar #lista,body.andar #fig{display:none!important}
 #b360,#bVista{background:var(--accent);color:#111;border-color:var(--accent);font-weight:600}
 @media (max-width:760px){
  #fig{left:8px;right:8px;width:auto;top:112px}#fig .ph{aspect-ratio:auto;height:22vh}#fig p{display:none}
  #top{top:8px;left:8px;right:8px;flex-direction:column;gap:6px}
- #brand{padding:7px 11px}#brand h1{font-size:19px}#brand p{font-size:11px}
+ #brand{padding:7px 11px}#brand h1{font-size:19px}#brand p{font-size:11px}#estiloTag{display:none}
  #tog{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;width:100%;padding:5px}
  #tog button{padding:7px 10px;font-size:12px}
+ #tog{gap:5px}.sel select{font-size:12px;padding:6px}.sel span{display:none}
+ body.andar #painel{bottom:62px}
+ #pad{bottom:auto;top:46%;right:10px;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px)}
  #lista{display:none}
  #painel{left:8px;right:8px;width:auto;bottom:62px;padding:11px 12px}
  #nome{font-size:24px}
@@ -70,6 +82,8 @@ button.on{background:#fff;color:#111;border-color:#fff}
 #mais{display:none;font-size:12px;color:var(--accent);background:none;border:0;padding:4px 0;margin-top:4px}
 @media (orientation:landscape) and (max-height:500px){
  #fig{width:250px;top:60px}#fig p{display:none}#lista{display:none}
+ #brand{display:none}#tog{justify-content:flex-start;gap:4px;padding:4px;flex-wrap:nowrap;overflow-x:auto;max-width:100%}#tog button{padding:6px 8px;font-size:11.5px}.sel span{display:none}
+ #pad{bottom:46px;top:auto;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(2,40px)}
  #top{flex-direction:row}#tog{width:auto}
  #painel{width:330px;right:auto;bottom:50px;padding:9px 11px}
  #nome{font-size:21px}
@@ -81,10 +95,12 @@ button.on{background:#fff;color:#111;border-color:#fff}
 </head>
 <body>
 <div id="top">
-  <div id="brand" class="glass"><h1>Uplife Residence</h1><p>Planta 1 · 2 dormitórios · 62,02 m²</p></div>
+  <div id="brand" class="glass"><h1>Uplife Residence</h1><p>Planta 1 · 2 dormitórios · 62,02 m²</p><p id="estiloTag"></p></div>
   <div id="tog" class="glass">
-    <button id="bDia" class="on">Dia</button><button id="bNoite">Noite</button>
-    <button id="bDeco" class="on">Decoração</button><button id="bPlanta">Planta oficial</button><button id="bFonte">O que é confirmado</button><button id="b360">Tour 360° ↗</button><button id="bVista">Vista 360° ↗</button>
+    <span class="grp"><button id="mTour" class="on">Tour</button><button id="mCasa">Casa de bonecas</button><button id="mAndar">Andar</button></span>
+    <span class="grp"><button id="lManha" class="on">Manhã</button><button id="lTarde">Fim de tarde</button><button id="lNoite">Noite</button></span>
+    <label class="sel"><span>Decoração</span><select id="sEstilo"><option value="decorado">Decorado</option><option value="contemporaneo">Contemporânea</option><option value="escandinavo">Escandinava</option><option value="alto">Alto padrão</option><option value="vazio">Sem móveis</option></select></label>
+    <button id="bPlanta">Planta oficial</button><button id="bFonte">O que é confirmado</button><button id="b360">Tour 360° ↗</button><button id="bVista">Vista 360° ↗</button>
   </div>
 </div>
 <div id="painel" class="glass curto">
@@ -99,10 +115,11 @@ button.on{background:#fff;color:#111;border-color:#fff}
 </div>
 <figure id="fig" class="glass"><div class="ph"><img alt="Foto do decorado"></div><figcaption><span><b id="figNome"></b> · foto do decorado</span><a href="https://tour.panoee.net/uplife" target="_blank" rel="noopener">360° ↗</a></figcaption><p>Foto do apartamento decorado (Reflora). Referência de estilo: ainda não confirmado se o decorado é desta planta.</p></figure>
 <div id="lista" class="glass"><h3>Ambientes</h3></div>
-<div id="aviso" class="glass">Representação ilustrativa. Materiais, medidas e acabamentos devem ser confirmados no projeto e no memorial descritivo. Medidas estimadas pela área total; não é foto do imóvel real.</div>
+<div id="aviso" class="glass">Representação ilustrativa. Consulte a planta aprovada e o memorial descritivo para confirmar medidas, materiais e acabamentos. Medidas internas estimadas pela área total.</div>
+<div id="pad"><button data-k="f">▲</button><button data-k="l">◀</button><button data-k="b">▼</button><button data-k="r">▶</button></div>
 <div id="dica" class="glass">Arraste para girar · role para aproximar</div>
 <div id="fade"></div>
-<div id="modal"><img alt=""><p></p><button id="fechar">Fechar</button></div>
+<div id="modal"><img alt=""><div id="mtxt"></div><button id="fechar">Fechar</button></div>
 
 <script type="module">
 import * as THREE from './three.module.min.js'
@@ -125,7 +142,7 @@ const PARADAS = [
   { nome: 'Dormitório', cam: [0.66, 0.48], alvo: [0.46, 0.70], area: SEM, tags: ['c:Janela com persiana integrada (planta)', 'i:Camas ilustrativas'], nota: 'Janela com persiana integrada, conforme a planta. Tamanho da janela não informado.', foto: 'dormitorio' },
   { nome: 'Suíte', cam: [0.27, 0.46], alvo: [0.12, 0.25], area: 'Área da suíte: 10,74 m² (planta de divulgação)', tags: ['c:Área confirmada', 'c:Ponto de ar-condicionado (planta)', 'i:Cama e armários ilustrativos'], nota: 'Suíte com ampla área para armários e varanda própria. Porta da varanda com persiana integrada (planta).', foto: 'suite' },
   { nome: 'Varanda da suíte', cam: [0.12, 0.54], alvo: [0.06, 0.86], area: SEM, tags: ['c:Ambiente na planta', 'c:Área técnica p/ ar-condicionado (planta)'], nota: 'Acesso pela suíte. A planta indica área técnica para ar-condicionado.' },
-  { nome: 'Banho 1', cam: [0.23, 0.55], alvo: [0.22, 0.86], area: SEM, tags: ['c:Chuveiro a gás e ventilação natural (planta)', 'e:Acesso a confirmar'], nota: 'A planta não deixa claro se o Banho 1 é o da suíte ou se abre para o corredor.', foto: 'banho' },
+  { nome: 'Banho 1', cam: [0.23, 0.55], alvo: [0.22, 0.86], area: SEM, tags: ['c:Chuveiro a gás e ventilação natural (planta)', 'e:Porta pela suíte (lida no desenho)'], nota: 'Pelo desenho das paredes, o Banho 1 abre para dentro da suíte. Confirmar na planta aprovada.', foto: 'banho' },
   { nome: 'Banho 2', cam: [0.37, 0.55], alvo: [0.37, 0.86], area: SEM, tags: ['c:Chuveiro a gás e ventilação natural (planta)'], nota: 'Banheiro social, com ventilação natural conforme a planta.', foto: 'banho' },
 ]
 const FOTO_TXT = 'Foto do apartamento decorado (site da Reflora). Referência de estilo: ainda não confirmado se o decorado é desta planta.'
@@ -168,11 +185,29 @@ scene.add(paredes)
 const ALT = { cama: 0.5, armario: 1.25, sofa: 0.8, rack: 0.5, bancada: 0.9, mesa: 0.76, maquina: 0.85, escrivaninha: 0.75, centro: 0.4, geladeira: 1.8 }
 const COR = { cama: 0xe9e6df, armario: 0xc9b49a, sofa: 0x6b625a, rack: 0xa88763, bancada: 0x7d7d7d, mesa: 0xa47a52, maquina: 0xe6e6e6, escrivaninha: 0xa88763, centro: 0xa88763, geladeira: 0xcfd3d6 }
 const deco = new THREE.Group()
+const matMovel = {}
 for (const [t, x0, y0, x1, y1] of MOVEIS) {
-  const h = ALT[t] || 0.6, m = new THREE.Mesh(new THREE.BoxGeometry((x1 - x0) * W, h, (y1 - y0) * D), new THREE.MeshStandardMaterial({ color: COR[t] || 0xbbbbbb, roughness: 0.8 }))
+  matMovel[t] ??= new THREE.MeshStandardMaterial({ color: COR[t] || 0xbbbbbb, roughness: 0.8 })
+  const h = ALT[t] || 0.6, m = new THREE.Mesh(new THREE.BoxGeometry((x1 - x0) * W, h, (y1 - y0) * D), matMovel[t])
   m.position.set(X((x0 + x1) / 2), h / 2, Z((y0 + y1) / 2)); m.castShadow = m.receiveShadow = true; deco.add(m)
 }
 scene.add(deco)
+/* ESTILOS DE DECORAÇÃO: só mudam cor e acabamento dos móveis (sugestão ilustrativa). Paredes, piso, aberturas e medidas não mudam. */
+const madeira = (c, r = .7) => [c, r, 0]
+const ESTILOS = {
+  decorado: { nome: 'Decorado', cor: COR, desc: 'cores aproximadas das fotos do decorado' },
+  contemporaneo: { nome: 'Contemporânea', desc: 'grafite, preto fosco e nogueira', cor: { cama: 0xd9d6cf, armario: 0x2f3034, sofa: 0x45484f, rack: 0x5b4636, bancada: 0x1f2024, mesa: 0x5b4636, maquina: 0xdcdcdc, escrivaninha: 0x5b4636, centro: 0x2f3034, geladeira: 0x9ca3a8 } },
+  escandinavo: { nome: 'Escandinava', desc: 'branco, linho claro e carvalho claro', cor: { cama: 0xf3efe6, armario: 0xece7de, sofa: 0xd6cdbd, rack: 0xd2b48c, bancada: 0xf0efeb, mesa: 0xd2b48c, maquina: 0xf2f2f2, escrivaninha: 0xd2b48c, centro: 0xe9e4da, geladeira: 0xe8e8e8 } },
+  alto: { nome: 'Alto padrão', desc: 'nogueira escura, couro caramelo, mármore claro e metal', cor: { cama: 0xcbbfae, armario: 0x3b2a20, sofa: 0x8a5a3b, rack: 0x2b1d16, bancada: 0xe8e4dc, mesa: 0x2b1d16, maquina: 0xd8d8d8, escrivaninha: 0x3b2a20, centro: 0xb08d57, geladeira: 0x8d9399 }, metal: { geladeira: .6, centro: .7 }, brilho: { bancada: .25 } },
+}
+let estilo = 'decorado'
+function setEstilo(k) {
+  estilo = k; deco.visible = k !== 'vazio'
+  const e = ESTILOS[k]
+  if (e) for (const t in matMovel) { matMovel[t].color.set(e.cor[t] ?? COR[t]); matMovel[t].metalness = e.metal?.[t] ?? 0; matMovel[t].roughness = e.brilho?.[t] ?? .8 }
+  $('estiloTag').textContent = k === 'vazio' ? 'Sem móveis' : k === 'decorado' ? 'Móveis ilustrativos (cores do decorado)' : `Decoração ${e.nome.toLowerCase()} · sugestão ilustrativa`
+  $('sEstilo').value = k; if (PARADAS[atual]) mostrarTexto(PARADAS[atual], atual); render()
+}
 
 /* luz */
 const hemi = new THREE.HemisphereLight(0xdfe9ff, 0x8a7f70, 1.1); scene.add(hemi)
@@ -189,15 +224,20 @@ for (const p of PARADAS.slice(1)) {
 }
 scene.add(lamps)
 
-let noite = false
-function setNoite(v) {
-  noite = v
-  scene.background = new THREE.Color(v ? 0x0b1020 : 0xcfe0f2)
-  hemi.intensity = v ? 0.12 : 1.5; sol.intensity = v ? 0 : 2.2; amb.intensity = v ? 0.06 : 0.9
-  renderer.toneMappingExposure = v ? 1.25 : 1.15
-  chao.material.color.set(v ? 0x1c2230 : 0x9aa59a)
-  lamps.children.forEach(o => { if (o.isLight) { o.intensity = v ? 2.6 : 0; o.position.y = 2.2 } })
-  bDia.classList.toggle('on', !v); bNoite.classList.toggle('on', v)
+/* LUZ CONCEITUAL: a orientação solar não foi informada, então a direção do sol é só ilustrativa */
+const LUZ = {
+  manha: { bg: 0xcfe0f2, ceu: 0xdfe9ff, hemi: 1.5, sol: 2.2, solCor: 0xfff1dc, solPos: [-6, 10, 5], amb: 0.9, exp: 1.15, chao: 0x9aa59a, lamp: 0 },
+  tarde: { bg: 0xf0c49a, ceu: 0xffd2a6, hemi: 0.85, sol: 2.8, solCor: 0xffa860, solPos: [9, 3.2, -5], amb: 0.45, exp: 1.1, chao: 0x8c876f, lamp: 0.5 },
+  noite: { bg: 0x0b1020, ceu: 0x26304a, hemi: 0.12, sol: 0, solCor: 0xffffff, solPos: [-6, 10, 5], amb: 0.06, exp: 1.25, chao: 0x1c2230, lamp: 2.6 },
+}
+let luz = 'manha'
+function setLuz(k) {
+  luz = k; const L = LUZ[k]
+  scene.background = new THREE.Color(L.bg); hemi.color.set(L.ceu); hemi.intensity = L.hemi
+  sol.intensity = L.sol; sol.color.set(L.solCor); sol.position.set(...L.solPos); amb.intensity = L.amb
+  renderer.toneMappingExposure = L.exp; chao.material.color.set(L.chao)
+  lamps.children.forEach(o => { if (o.isLight) { o.intensity = L.lamp; o.position.y = 2.2 } })
+  for (const [id, kk] of [['lManha', 'manha'], ['lTarde', 'tarde'], ['lNoite', 'noite']]) $(id).classList.toggle('on', kk === k)
   render()
 }
 
@@ -209,15 +249,23 @@ function aplicaCam() {
   camera.position.set(cur.t.x + Math.sin(cur.th) * Math.sin(cur.ph) * cur.r, cur.t.y + Math.cos(cur.ph) * cur.r, cur.t.z + Math.cos(cur.th) * Math.sin(cur.ph) * cur.r)
   camera.lookAt(cur.t)
 }
-function render() { teto.visible = false; aplicaCam(); renderer.render(scene, camera) }
+const fp = { on: false, pos: new THREE.Vector3(), yaw: 0, pitch: -0.05, alvo: null, teclas: {} }
+function render() {
+  teto.visible = fp.on; paredes.scale.y = fp.on ? PE / ALTP : 1
+  if (fp.on) { camera.position.copy(fp.pos); camera.lookAt(fp.pos.x + Math.sin(fp.yaw) * Math.cos(fp.pitch), fp.pos.y + Math.sin(fp.pitch), fp.pos.z + Math.cos(fp.yaw) * Math.cos(fp.pitch)) }
+  else aplicaCam()
+  renderer.render(scene, camera)
+}
 const estreito = () => camera.aspect < 0.8
 function resize() {
   renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight
-  camera.fov = estreito() ? 62 : 45; camera.updateProjectionMatrix(); alvoCam(PARADAS[atual] || PARADAS[0], true); render()
+  camera.fov = fp.on ? (estreito() ? 80 : 68) : (estreito() ? 62 : 45); camera.updateProjectionMatrix(); if (!fp.on) alvoCam(PARADAS[atual] || PARADAS[0], true); render()
 }
 addEventListener('resize', resize)
+function posFig() { const b = document.getElementById('tog').getBoundingClientRect().bottom; document.getElementById('fig').style.top = (b + 8) + 'px' }
+addEventListener('resize', posFig)
 function alvoCam(p, ja) {
-  if (p.geral) { dst.t.set(0, 0, 0); dst.r = estreito() ? 19 : 13.5; dst.ph = 0.72; dst.th = 0.5 }
+  if (p.geral) { dst.t.set(0, 0, 0); dst.r = estreito() ? 19 : 13.5; dst.ph = casa ? 0.3 : 0.72; dst.th = casa ? 0 : 0.5 }
   else {
     const c = CENTRO[p.nome]; dst.t.set(X(c[0]), 0.4, Z(c[1]))
     /* olha na mesma direção do caminho cam -> alvo, de cima e de trás */
@@ -228,14 +276,90 @@ function alvoCam(p, ja) {
 }
 /* arrastar para girar, rolar para aproximar */
 let drag = null
-renderer.domElement.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; pausar(); cancelAnimationFrame(anim); renderer.domElement.setPointerCapture(e.pointerId) })
+renderer.domElement.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY }; pausar(); if (!fp.on) cancelAnimationFrame(anim); renderer.domElement.setPointerCapture(e.pointerId) })
 renderer.domElement.addEventListener('pointermove', e => {
   if (!drag) return
-  const dx = (e.clientX - drag.x) / innerWidth, dy = (e.clientY - drag.y) / innerHeight; drag = { x: e.clientX, y: e.clientY }
-  cur.th -= dx * 4; cur.ph = Math.min(1.3, Math.max(0.12, cur.ph - dy * 3)); render()
+  const dx = (e.clientX - drag.x) / innerWidth, dy = (e.clientY - drag.y) / innerHeight; drag.x = e.clientX; drag.y = e.clientY
+  if (fp.on) { fp.yaw += dx * 3.2; fp.pitch = Math.min(0.8, Math.max(-0.8, fp.pitch + dy * 2.2)); fp.alvo = null }
+  else { cur.th -= dx * 4; cur.ph = Math.min(1.3, Math.max(0.05, cur.ph - dy * 3)) }
+  render()
 })
-addEventListener('pointerup', () => drag = null)
-renderer.domElement.addEventListener('wheel', e => { cur.r = Math.min(25, Math.max(2.5, cur.r + e.deltaY * 0.01)); render() }, { passive: true })
+addEventListener('pointerup', e => {
+  if (drag && fp.on && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) {
+    /* toque no chão: anda até lá sem atravessar paredes */
+    const rc = new THREE.Raycaster(); rc.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera)
+    const hit = rc.intersectObject(piso)[0]; if (hit) fp.alvo = new THREE.Vector3(hit.point.x, olho, hit.point.z)
+  }
+  drag = null
+})
+renderer.domElement.addEventListener('wheel', e => { if (fp.on) return; cur.r = Math.min(25, Math.max(2.5, cur.r + e.deltaY * 0.01)); render() }, { passive: true })
+
+/* ---------- NAVEGAÇÃO LIVRE (andar pelo apartamento) ---------- */
+const olho = 1.6
+const COMODOS = [['Área de serviço', .86, .47, .99, .64], ['Varanda gourmet', .69, .47, .96, 1], ['Cozinha', .80, .10, .99, .47], ['Sala', .33, 0, .80, .36], ['Dormitório', .43, .36, .69, .79], ['Circulação', .33, .36, .43, .50], ['Suíte', .01, 0, .32, .50], ['Varanda da suíte', 0, .50, .155, .85], ['Banho 1', .155, .50, .29, .85], ['Banho 2', .29, .50, .43, .85]]
+const comodoEm = (x, z) => { const fx = (x + W / 2) / W, fz = (z + D / 2) / D; for (const [n, a, b, c, d] of COMODOS) if (fx >= a && fx <= c && fz >= b && fz <= d) return n; return '' }
+let mascara = null
+tex.addEventListener?.('load', () => {})
+function prepMascara() {
+  if (mascara || !tex.image) return
+  const c = document.createElement('canvas'); c.width = 400; c.height = Math.round(400 / 1.3105); const g = c.getContext('2d'); g.drawImage(tex.image, 0, 0, c.width, c.height)
+  mascara = { w: c.width, h: c.height, d: g.getImageData(0, 0, c.width, c.height).data }
+}
+const BLOQ = [...PAREDES.map(r => [...r, 0.2]), ...MOVEIS.filter(m => ['armario', 'bancada', 'geladeira', 'maquina', 'cama', 'sofa'].includes(m[0])).map(m => [...m.slice(1), 0.12])]
+function livre(x, z) {
+  prepMascara()
+  const fx = (x + W / 2) / W, fz = (z + D / 2) / D
+  if (fx < 0 || fx > 1 || fz < 0 || fz > 1) return false
+  if (mascara && mascara.d[(Math.floor(fz * mascara.h) * mascara.w + Math.floor(fx * mascara.w)) * 4 + 3] < 128) return false
+  for (const [x0, y0, x1, y1, pad] of BLOQ) if (x >= X(x0) - pad && x <= X(x1) + pad && z >= Z(y0) - pad && z <= Z(y1) + pad) return false
+  return true
+}
+function mover(dist) {
+  const nx = fp.pos.x + Math.sin(fp.yaw) * dist, nz = fp.pos.z + Math.cos(fp.yaw) * dist
+  if (livre(nx, nz)) { fp.pos.x = nx; fp.pos.z = nz; return true }
+  if (livre(nx, fp.pos.z)) { fp.pos.x = nx; return true }
+  if (livre(fp.pos.x, nz)) { fp.pos.z = nz; return true }
+  return false
+}
+let fpLast = 0, fpComodo = ''
+function fpLoop(t) {
+  if (!fp.on) return
+  const dt = fpLast ? Math.min(0.05, (t - fpLast) / 1000) : 0; fpLast = t
+  const k = fp.teclas
+  if (k.l) fp.yaw += 1.6 * dt
+  if (k.r) fp.yaw -= 1.6 * dt
+  if (k.f) mover(1.3 * dt)
+  if (k.b) mover(-1.0 * dt)
+  if (fp.alvo) {
+    const dx = fp.alvo.x - fp.pos.x, dz = fp.alvo.z - fp.pos.z, dd = Math.hypot(dx, dz)
+    if (dd < 0.08) fp.alvo = null
+    else { let da = Math.atan2(dx, dz) - fp.yaw; da = Math.atan2(Math.sin(da), Math.cos(da)); fp.yaw += da * Math.min(1, dt * 6); if (Math.abs(da) < 0.6 && !mover(Math.min(dd, 1.3 * dt))) fp.alvo = null }
+  }
+  const c = comodoEm(fp.pos.x, fp.pos.z)
+  if (c !== fpComodo) { fpComodo = c; $('nome').textContent = c || 'Navegação livre' }
+  render(); requestAnimationFrame(fpLoop)
+}
+function melhorYaw(x, z) {
+  let best = 0, bd = -1
+  for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2; let d = 0; while (d < 8 && livre(x + Math.sin(a) * (d + .1), z + Math.cos(a) * (d + .1))) d += .1; if (d > bd) { bd = d; best = a } }
+  return best
+}
+function setModo(m) {
+  pausar(); cancelAnimationFrame(anim)
+  const era = fp.on; fp.on = m === 'andar'; casa = m === 'casa'
+  document.body.classList.toggle('andar', fp.on)
+  for (const [id, mm] of [['mTour', 'tour'], ['mCasa', 'casa'], ['mAndar', 'andar']]) $(id).classList.toggle('on', mm === m)
+  if (fp.on) {
+    if (!era) { fp.pos.set(X(.62), olho, Z(.27)); if (!livre(fp.pos.x, fp.pos.z)) fp.pos.set(X(.70), olho, Z(.40)); fp.yaw = melhorYaw(fp.pos.x, fp.pos.z); fp.pitch = -0.1 }
+    $('passo').textContent = 'Navegação livre'; fpComodo = ''; $('area').textContent = ''
+    $('tags').innerHTML = '<span class="tag e">Paredes na altura de 2,60 m (estimada)</span>'
+    $('nota').textContent = estreito() ? 'Toque no chão para andar até lá. Arraste para olhar em volta. Use as setas para andar e virar.' : 'Clique no chão para andar até lá. Arraste para olhar em volta. Teclado: setas ou W A S D.'
+    $('fig').classList.remove('on'); [...lista.querySelectorAll('button')].forEach(b => b.classList.remove('on'))
+    resize(); fpLast = 0; requestAnimationFrame(fpLoop)
+    $('dica').textContent = estreito() ? 'Toque no chão para andar · arraste para olhar' : 'Clique no chão para andar · arraste para olhar'; $('dica').style.opacity = 1; clearTimeout(window.__dl); window.__dl = setTimeout(() => $('dica').style.opacity = 0, 2600)
+  } else { resize(); ir(m === 'casa' ? 0 : atual) }
+}
+let casa = false
 
 /* ---------- tour ---------- */
 const $ = id => document.getElementById(id)
@@ -247,13 +371,16 @@ function mostrarTexto(p, i) {
   $('passo').textContent = i === 0 ? 'Início' : `Ambiente ${i} de ${PARADAS.length - 1}`
   $('nome').textContent = p.nome
   $('area').textContent = p.area
-  $('tags').innerHTML = p.tags.map(t => { const [k, s] = [t.slice(0, 1), t.slice(2)]; return `<span class="tag ${k}">${s}</span>` }).join('')
+  const tg = estilo === 'vazio' || estilo === 'decorado' || p.geral ? p.tags : [...p.tags, `i:Decoração ${ESTILOS[estilo].nome.toLowerCase()} (sugestão)`]
+  $('tags').innerHTML = tg.map(t => { const [k, s] = [t.slice(0, 1), t.slice(2)]; return `<span class="tag ${k}">${s}</span>` }).join('')
   $('nota').textContent = p.nota
   const f = $('fig')
   if (p.foto) { const img = f.querySelector('img'); img.classList.remove('kb'); img.src = `img/foto-${p.foto}.webp`; void img.offsetWidth; img.classList.add('kb'); $('figNome').textContent = p.nome; f.classList.add('on') } else f.classList.remove('on')
   ;[...lista.querySelectorAll('button')].forEach((b, j) => b.classList.toggle('on', j === i))
 }
 function ir(i) {
+  if (fp.on) { fp.on = false; document.body.classList.remove('andar'); $('mAndar').classList.remove('on'); $('mTour').classList.add('on'); resize() }
+  if (i !== 0 && casa) { casa = false; $('mCasa').classList.remove('on'); $('mTour').classList.add('on') }
   atual = (i + PARADAS.length) % PARADAS.length
   const p = PARADAS[atual]; geral = !!p.geral
   alvoCam(p); mostrarTexto(p, atual); voar()
@@ -273,36 +400,52 @@ function voar() {
 }
 function tocar() { tocando = true; $('play').textContent = '❚❚ Pausar'; clearInterval(timer); timer = setInterval(() => ir(atual + 1), 6500); if (atual === 0) ir(1) }
 function pausar() { tocando = false; $('play').textContent = '▶ Iniciar'; clearInterval(timer) }
-$('play').onclick = () => tocando ? pausar() : tocar()
+$('play').onclick = () => { if (fp.on || casa) { setModo('tour'); casa = false } tocando ? pausar() : tocar() }
 $('next').onclick = () => { pausar(); ir(atual + 1) }
 $('prev').onclick = () => { pausar(); ir(atual - 1) }
-addEventListener('keydown', e => { if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('prev').click(); if (e.key === ' ') { e.preventDefault(); $('play').click() } })
+const TECLA = { ArrowUp: 'f', w: 'f', W: 'f', ArrowDown: 'b', s: 'b', S: 'b', ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r' }
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return
+  if (fp.on) { if (TECLA[e.key]) { fp.teclas[TECLA[e.key]] = true; fp.alvo = null; e.preventDefault() } return }
+  if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('prev').click(); if (e.key === ' ') { e.preventDefault(); $('play').click() }
+})
+addEventListener('keyup', e => { if (TECLA[e.key]) fp.teclas[TECLA[e.key]] = false })
+document.querySelectorAll('#pad button').forEach(b => {
+  b.addEventListener('pointerdown', e => { e.preventDefault(); fp.teclas[b.dataset.k] = true; fp.alvo = null })
+  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => fp.teclas[b.dataset.k] = false)
+})
 $('mais').onclick = () => { const c = $('painel').classList.toggle('curto'); $('mais').textContent = c ? 'Ver mais' : 'Ver menos' }
 
 /* botões do topo */
-const bDia = $('bDia'), bNoite = $('bNoite')
-bDia.onclick = () => setNoite(false); bNoite.onclick = () => setNoite(true)
-$('bDeco').onclick = e => { deco.visible = !deco.visible; e.target.classList.toggle('on', deco.visible); render() }
+const avisoLuz = () => { $('dica').textContent = 'Luz conceitual: a orientação solar do imóvel não foi informada'; $('dica').style.opacity = 1; clearTimeout(window.__dl); window.__dl = setTimeout(() => $('dica').style.opacity = 0, 2600) }
+$('lManha').onclick = () => { setLuz('manha'); avisoLuz() }; $('lTarde').onclick = () => { setLuz('tarde'); avisoLuz() }; $('lNoite').onclick = () => { setLuz('noite'); avisoLuz() }
+$('sEstilo').onchange = e => setEstilo(e.target.value)
+$('mTour').onclick = () => setModo('tour'); $('mCasa').onclick = () => setModo('casa'); $('mAndar').onclick = () => setModo('andar')
 const modal = $('modal')
-function abrir(src, txt) { modal.querySelector('img').src = src; modal.querySelector('p').textContent = txt; modal.style.display = 'flex' }
+function abrir(src, txt, html) { const im = modal.querySelector('img'); im.style.display = src ? '' : 'none'; if (src) im.src = src; $('mtxt')[html ? 'innerHTML' : 'textContent'] = txt; modal.style.display = 'flex' }
 $('fechar').onclick = () => modal.style.display = 'none'
 modal.onclick = e => { if (e.target === modal) modal.style.display = 'none' }
 $('bPlanta').onclick = () => abrir('img/planta-oficial.webp', 'Planta 1 de divulgação (site da Reflora). É a base deste tour. Ela não traz cotas: as medidas internas do 3D foram estimadas pela área total de 62,02 m².')
 $('fig').querySelector('.ph').onclick = () => abrir($('fig').querySelector('img').src, FOTO_TXT)
 $('b360').onclick = () => open('https://tour.panoee.net/uplife', '_blank', 'noopener')
 $('bVista').onclick = () => open('https://tour.panoee.net/vistas_uplife', '_blank', 'noopener')
-$('bFonte').onclick = () => abrir('img/planta-oficial.webp',
-  'CONFIRMADO pela planta de divulgação: 62,02 m², ambientes e sua disposição, suíte de 10,74 m², varandas, churrasqueira a carvão, persianas integradas, chuveiros a gás, banheiros com ventilação natural, guarda-corpo em vidro, pontos de ar-condicionado. ' +
-  'ESTIMADO ou ILUSTRATIVO: medidas de cada cômodo, pé-direito (2,60 m de referência), portas e janelas (mostradas só como vãos), móveis, cores e materiais, luz do sol e iluminação noturna (conceituais, sem orientação solar), posição da entrada. Falta o memorial descritivo.')
+$('bFonte').onclick = () => abrir(null, `
+<p><span class="tag c">Confirmado</span> pela planta de divulgação: 62,02 m², ambientes e sua disposição, suíte de 10,74 m², varandas, churrasqueira a carvão, persianas integradas, chuveiros a gás, banheiros com ventilação natural, guarda-corpo em vidro, pontos de ar-condicionado.</p>
+<p><span class="tag e">Estimado</span> medidas de cada cômodo (pela área total), pé-direito de 2,60 m, posição das portas lida no desenho (Banho 1 pela suíte), posição da entrada (não aparece na planta).</p>
+<p><span class="tag i">Ilustrativo</span> móveis e estilos de decoração (contemporânea, escandinava, alto padrão), cores e materiais, portas e janelas mostradas só como vãos, luz de manhã, fim de tarde e noite (orientação solar não informada), fotos do decorado (pode não ser desta planta).</p>
+<p><b>Nenhum acabamento foi confirmado em memorial descritivo</b>: o memorial ainda não foi enviado.</p>
+<p style="color:var(--warn)">Representação ilustrativa. Consulte a planta aprovada e o memorial descritivo para confirmar medidas, materiais e acabamentos.</p>`, true)
 $('cta').onclick = () => abrir('img/planta-oficial.webp', 'Contato para agendar visita ainda a definir.')
 
 /* dica de arrastar */
-setTimeout(() => { $('dica').style.opacity = 1; setTimeout(() => $('dica').style.opacity = 0, 2600) }, 900)
+setTimeout(() => { if (fp.on) return; $('dica').style.opacity = 1; setTimeout(() => $('dica').style.opacity = 0, 2600) }, 900)
 
-setNoite(false); resize(); ir(0); alvoCam(PARADAS[0], true)
+setLuz('manha'); setEstilo('decorado'); resize(); ir(0); alvoCam(PARADAS[0], true); posFig(); $('tog').scrollLeft = 0
 const qs = new URLSearchParams(location.search)
 if (qs.has('p')) setTimeout(() => ir(+qs.get('p')), 50)
-if (qs.has('noite')) setNoite(true)
+if (qs.has('luz')) setLuz(qs.get('luz'))
+if (qs.has('estilo')) setEstilo(qs.get('estilo'))
+if (qs.has('modo')) setModo(qs.get('modo'))
 if (qs.has('mais')) $('mais').click()
 window.__ok = true
 </script>
