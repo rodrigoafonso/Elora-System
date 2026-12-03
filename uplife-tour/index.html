@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Uplife Residence · Tour por dentro</title>
+<meta name="description" content="Tour 3D ilustrativo da Planta 1 (2 dormitórios, 62,02 m²) do Uplife Residence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f14;--glass:rgba(17,19,27,.84);--line:rgba(255,255,255,.14);--txt:#f4f3f8;--muted:#d0cfd8;--faint:#b3b2bd;--accent:#f7b928;--warn:#ffd27a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:Montserrat,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+canvas{display:block;touch-action:none}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s}
+.glass{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px}
+button{font:inherit;color:var(--txt);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:10px;cursor:pointer;padding:8px 12px;font-size:13px;white-space:nowrap}
+button:hover{background:rgba(255,255,255,.16)}
+button.on{background:#fff;color:#111;border-color:#fff}
+#top{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+#top>*{pointer-events:auto}
+#brand{padding:10px 14px}
+#brand h1{font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1;font-weight:600}
+#brand p{font-size:12px;color:var(--muted);margin-top:4px}
+#tog{display:flex;gap:6px;padding:6px;flex-wrap:wrap;justify-content:flex-end}
+#aviso{position:fixed;left:12px;right:12px;bottom:12px;padding:8px 12px;font-size:11.5px;color:var(--warn);text-align:center;line-height:1.35}
+#painel{position:fixed;left:12px;bottom:58px;width:360px;padding:14px}
+#nome{font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.05}
+#passo{font-size:12px;color:var(--faint)}
+#area{font-size:13px;color:var(--muted);margin-top:6px}
+#nota{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.03em;padding:3px 7px;border-radius:6px;margin-top:8px;margin-right:4px}
+.tag.c{background:#1f6f43;color:#eafff2}.tag.e{background:#6a4a00;color:#fff3d6}.tag.i{background:#3d3566;color:#ece8ff}
+#ctr{display:flex;gap:6px;margin-top:12px}
+#ctr button{flex:1;padding:10px 6px;font-size:14px}
+#play{background:var(--accent);color:#111;border-color:var(--accent);font-weight:600}
+#foto{margin-top:10px;display:flex;gap:10px;align-items:center;cursor:pointer}
+#foto img{width:96px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+#foto span{font-size:11.5px;color:var(--muted);line-height:1.35}
+#lista{position:fixed;right:12px;bottom:58px;width:230px;padding:8px;max-height:calc(100vh - 200px);overflow:auto}
+#lista button{display:block;width:100%;text-align:left;margin:3px 0;border-color:transparent;background:transparent}
+#lista button.on{background:#fff;color:#111}
+#lista h3{font-size:11px;color:var(--faint);font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px}
+#cta{display:block;width:100%;margin-top:8px;padding:10px;font-weight:600;background:rgba(255,255,255,.06);color:var(--muted)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px;gap:10px;z-index:9}
+#modal img{max-width:100%;max-height:78vh;border-radius:10px;background:#fff}
+#modal p{font-size:13px;color:var(--muted);text-align:center;max-width:640px}
+#dica{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:13px;color:var(--muted);padding:8px 12px;pointer-events:none;opacity:0;transition:opacity .6s}
+@media (max-width:760px){
+ #top{top:8px;left:8px;right:8px;flex-direction:column;gap:6px}
+ #brand{padding:7px 11px}#brand h1{font-size:19px}#brand p{font-size:11px}
+ #tog{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;width:100%;padding:5px}
+ #tog button{padding:7px 10px;font-size:12px}
+ #lista{display:none}
+ #painel{left:8px;right:8px;width:auto;bottom:62px;padding:11px 12px}
+ #nome{font-size:24px}
+ #foto img{width:72px;height:48px}
+ #aviso{left:8px;right:8px;bottom:8px;font-size:10.5px;padding:7px 9px}
+ #mais{display:inline-block}
+ #painel.curto #nota,#painel.curto #foto,#painel.curto #cta{display:none}
+}
+#mais{display:none;font-size:12px;color:var(--accent);background:none;border:0;padding:4px 0;margin-top:4px}
+@media (orientation:landscape) and (max-height:500px){
+ #top{flex-direction:row}#tog{width:auto}
+ #painel{width:330px;right:auto;bottom:50px;padding:9px 11px}
+ #nome{font-size:21px}
+ #painel #nota,#painel #foto,#painel #cta{display:none}
+ #mais{display:none!important}
+ #aviso{bottom:6px;padding:5px 8px;font-size:10px}
+}
+</style>
+</head>
+<body>
+<div id="top">
+  <div id="brand" class="glass"><h1>Uplife Residence</h1><p>Planta 1 · 2 dormitórios · 62,02 m²</p></div>
+  <div id="tog" class="glass">
+    <button id="bDia" class="on">Dia</button><button id="bNoite">Noite</button>
+    <button id="bDeco" class="on">Decoração</button><button id="bPlanta">Planta oficial</button><button id="bFonte">O que é confirmado</button>
+  </div>
+</div>
+<div id="painel" class="glass curto">
+  <div id="passo"></div>
+  <div id="nome"></div>
+  <div id="area"></div>
+  <div id="tags"></div>
+  <div id="nota"></div>
+  <button id="mais">Ver mais</button>
+  <div id="foto"><img alt=""><span></span></div>
+  <div id="ctr"><button id="prev" aria-label="Voltar">◀ Voltar</button><button id="play">▶ Iniciar</button><button id="next" aria-label="Avançar">Avançar ▶</button></div>
+  <button id="cta" title="Contato a definir">Agendar visita · contato a definir</button>
+</div>
+<div id="lista" class="glass"><h3>Ambientes</h3></div>
+<div id="aviso" class="glass">Representação ilustrativa. Materiais, medidas e acabamentos devem ser confirmados no projeto e no memorial descritivo. Medidas estimadas pela área total; não é foto do imóvel real.</div>
+<div id="dica" class="glass">Arraste para olhar em volta</div>
+<div id="fade"></div>
+<div id="modal"><img alt=""><p></p><button id="fechar">Fechar</button></div>
+
+<script type="module">
+import * as THREE from './three.module.min.js'
+import { PAREDES, MOVEIS } from './dados.js'
+
+/* ESCALA (ESTIMADA): a área do contorno da planta de divulgação foi igualada à área privativa de 62,02 m².
+   Resultado: 9,73 m de largura x 7,43 m de profundidade. Conferência: a suíte medida assim dá ~10,9 m² (planta diz 10,74 m²). */
+const W = 9.73, D = W / 1.3105, PE = 2.6 /* pé-direito NÃO informado: 2,60 m usado como referência */
+const X = f => f * W - W / 2, Z = f => f * D - D / 2
+
+const SEM = 'Área do cômodo não informada na planta de divulgação.'
+const PARADAS = [
+  { nome: 'Visão geral', area: 'Área privativa: 62,02 m² (planta de divulgação)', tags: ['c:Área total confirmada', 'e:Medidas internas estimadas'], nota: 'Vista de cima com o teto aberto. A entrada do apartamento não aparece na planta de divulgação, por isso o tour começa por aqui.', geral: true },
+  { nome: 'Sala', cam: [0.72, 0.30], alvo: [0.40, 0.08], area: SEM, tags: ['c:Ambiente na planta', 'i:Móveis ilustrativos'], nota: 'Sala integrada à cozinha, como na planta.', foto: 'sala' },
+  { nome: 'Cozinha', cam: [0.66, 0.30], alvo: [0.96, 0.24], area: SEM, tags: ['c:Churrasqueira a carvão (planta)', 'i:Bancadas e eletros ilustrativos'], nota: 'Cozinha integrada à sala e à varanda gourmet, com churrasqueira a carvão indicada na planta.', foto: 'cozinha' },
+  { nome: 'Área de serviço', cam: [0.80, 0.40], alvo: [0.93, 0.58], area: SEM, tags: ['c:Ambiente na planta'], nota: 'Junto da cozinha. Posição de tanque e máquina conforme o desenho da planta.' },
+  { nome: 'Varanda gourmet', cam: [0.76, 0.52], alvo: [0.86, 0.97], area: SEM, tags: ['c:Guarda-corpo em vidro (planta)', 'i:Mesa e plantas ilustrativas'], nota: 'Integrada à cozinha. O guarda-corpo de vidro é citado na planta; altura e modelo não informados.', foto: 'varanda' },
+  { nome: 'Dormitório', cam: [0.66, 0.48], alvo: [0.46, 0.70], area: SEM, tags: ['c:Janela com persiana integrada (planta)', 'i:Camas ilustrativas'], nota: 'Janela com persiana integrada, conforme a planta. Tamanho da janela não informado.', foto: 'dormitorio' },
+  { nome: 'Suíte', cam: [0.27, 0.46], alvo: [0.12, 0.25], area: 'Área da suíte: 10,74 m² (planta de divulgação)', tags: ['c:Área confirmada', 'c:Ponto de ar-condicionado (planta)', 'i:Cama e armários ilustrativos'], nota: 'Suíte com ampla área para armários e varanda própria. Porta da varanda com persiana integrada (planta).', foto: 'suite' },
+  { nome: 'Varanda da suíte', cam: [0.12, 0.54], alvo: [0.06, 0.86], area: SEM, tags: ['c:Ambiente na planta', 'c:Área técnica p/ ar-condicionado (planta)'], nota: 'Acesso pela suíte. A planta indica área técnica para ar-condicionado.' },
+  { nome: 'Banho 1', cam: [0.23, 0.55], alvo: [0.22, 0.86], area: SEM, tags: ['c:Chuveiro a gás e ventilação natural (planta)', 'e:Acesso a confirmar'], nota: 'A planta não deixa claro se o Banho 1 é o da suíte ou se abre para o corredor.', foto: 'banho' },
+  { nome: 'Banho 2', cam: [0.37, 0.55], alvo: [0.37, 0.86], area: SEM, tags: ['c:Chuveiro a gás e ventilação natural (planta)'], nota: 'Banheiro social, com ventilação natural conforme a planta.', foto: 'banho' },
+]
+const FOTO_TXT = 'Foto do apartamento decorado (site da Reflora). Referência de estilo: ainda não confirmado se o decorado é desta planta.'
+
+/* ---------- cena ---------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true })
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+renderer.outputColorSpace = THREE.SRGBColorSpace
+renderer.toneMapping = THREE.ACESFilmicToneMapping
+renderer.shadowMap.enabled = true
+renderer.shadowMap.type = THREE.PCFSoftShadowMap
+document.body.prepend(renderer.domElement)
+const scene = new THREE.Scene()
+const camera = new THREE.PerspectiveCamera(70, 1, 0.05, 200)
+
+const tex = new THREE.TextureLoader().load('img/piso.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8 })
+const piso = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, roughness: 0.75 }))
+piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; scene.add(piso)
+const gTeto = new THREE.PlaneGeometry(W, D); { const uv = gTeto.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i)) }
+const teto = new THREE.Mesh(gTeto, new THREE.MeshStandardMaterial({ alphaMap: tex, color: 0xf3f1ec, alphaTest: 0.5, roughness: 1 }))
+teto.rotation.x = Math.PI / 2; teto.position.y = PE; scene.add(teto)
+/* alphaMap usa o canal verde: usamos um material que lê o alfa da textura de cor */
+teto.material.alphaMap = null; teto.material.map = tex; teto.material.color.set(0xffffff)
+teto.material.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb = vec3(0.95,0.94,0.92);') }
+
+const chao = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: 0x9aa59a, roughness: 1 }))
+chao.rotation.x = -Math.PI / 2; chao.position.y = -0.02; chao.receiveShadow = true; scene.add(chao)
+
+const matParede = new THREE.MeshStandardMaterial({ color: 0xf2f0ea, roughness: 0.92 })
+const paredes = new THREE.Group()
+for (const [x0, y0, x1, y1] of PAREDES) {
+  const w = Math.max((x1 - x0) * W, 0.02), d = Math.max((y1 - y0) * D, 0.02)
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, PE, d), matParede)
+  m.position.set(X((x0 + x1) / 2), PE / 2, Z((y0 + y1) / 2)); m.castShadow = m.receiveShadow = true
+  paredes.add(m)
+}
+scene.add(paredes)
+
+/* móveis ilustrativos: caixas simples sobre o desenho da planta mobiliada */
+const ALT = { cama: 0.5, armario: 2.2, sofa: 0.8, rack: 0.5, bancada: 0.9, mesa: 0.76, maquina: 0.85, escrivaninha: 0.75, centro: 0.4, geladeira: 1.8 }
+const COR = { cama: 0xe9e6df, armario: 0xc9b49a, sofa: 0x6b625a, rack: 0xa88763, bancada: 0x7d7d7d, mesa: 0xa47a52, maquina: 0xe6e6e6, escrivaninha: 0xa88763, centro: 0xa88763, geladeira: 0xcfd3d6 }
+const deco = new THREE.Group()
+for (const [t, x0, y0, x1, y1] of MOVEIS) {
+  const h = ALT[t] || 0.6, m = new THREE.Mesh(new THREE.BoxGeometry((x1 - x0) * W, h, (y1 - y0) * D), new THREE.MeshStandardMaterial({ color: COR[t] || 0xbbbbbb, roughness: 0.8 }))
+  m.position.set(X((x0 + x1) / 2), h / 2, Z((y0 + y1) / 2)); m.castShadow = m.receiveShadow = true; deco.add(m)
+}
+scene.add(deco)
+
+/* luz */
+const hemi = new THREE.HemisphereLight(0xdfe9ff, 0x8a7f70, 1.1); scene.add(hemi)
+const sol = new THREE.DirectionalLight(0xfff1dc, 2.2) /* direção conceitual: orientação solar não informada */
+sol.position.set(-6, 10, 5); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048)
+Object.assign(sol.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7 }); sol.shadow.bias = -0.0005; scene.add(sol)
+const amb = new THREE.AmbientLight(0xffffff, 0.35); scene.add(amb)
+const lamps = new THREE.Group()
+for (const p of PARADAS.slice(1)) {
+  const [fx, fy] = p.cam.map((v, i) => (v + p.alvo[i]) / 2)
+  const l = new THREE.PointLight(0xffc98a, 0, 6, 1.6); l.position.set(X(fx), PE - 0.25, Z(fy)); lamps.add(l)
+  const disco = new THREE.Mesh(new THREE.CircleGeometry(0.12, 24), new THREE.MeshBasicMaterial({ color: 0xffe2b8 }))
+  disco.rotation.x = Math.PI / 2; disco.position.set(X(fx), PE - 0.01, Z(fy)); disco.visible = false; lamps.add(disco)
+}
+scene.add(lamps)
+
+let noite = false
+function setNoite(v) {
+  noite = v
+  scene.background = new THREE.Color(v ? 0x0b1020 : 0xcfe0f2)
+  hemi.intensity = v ? 0.12 : 1.5; sol.intensity = v ? 0 : 2.2; amb.intensity = v ? 0.06 : 0.9
+  renderer.toneMappingExposure = v ? 1.25 : 1.15
+  chao.material.color.set(v ? 0x1c2230 : 0x9aa59a)
+  lamps.children.forEach(o => o.isLight ? (o.intensity = v ? 2.6 : 0) : (o.visible = v))
+  bDia.classList.toggle('on', !v); bNoite.classList.toggle('on', v)
+  render()
+}
+
+/* ---------- câmera ---------- */
+const olho = 1.55
+let pos = new THREE.Vector3(), yaw = 0, pitch = 0, orbit = { r: 13, th: 0.55, ph: 0.9 }, geral = true
+function aplicaCam() {
+  if (geral) {
+    camera.position.set(Math.sin(orbit.th) * Math.sin(orbit.ph) * orbit.r, Math.cos(orbit.ph) * orbit.r, Math.cos(orbit.th) * Math.sin(orbit.ph) * orbit.r)
+    camera.lookAt(0, 0, 0)
+  } else {
+    camera.position.copy(pos)
+    camera.lookAt(pos.x + Math.sin(yaw) * Math.cos(pitch), pos.y + Math.sin(pitch), pos.z + Math.cos(yaw) * Math.cos(pitch))
+  }
+}
+function render() { teto.visible = !geral && camera.aspect >= 0.8; aplicaCam(); renderer.render(scene, camera) }
+function resize() {
+  renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight
+  camera.fov = camera.aspect < 0.8 ? 80 : 68; camera.updateProjectionMatrix()
+  orbit.r = camera.aspect < 0.8 ? 17 : 12.5; render()
+}
+addEventListener('resize', resize)
+
+/* arrastar para olhar em volta */
+let drag = null
+renderer.domElement.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; pausar(); renderer.domElement.setPointerCapture(e.pointerId) })
+renderer.domElement.addEventListener('pointermove', e => {
+  if (!drag) return
+  const dx = (e.clientX - drag.x) / innerWidth, dy = (e.clientY - drag.y) / innerHeight; drag = { x: e.clientX, y: e.clientY }
+  if (geral) { orbit.th -= dx * 4; orbit.ph = Math.min(1.35, Math.max(0.15, orbit.ph - dy * 3)) }
+  else { yaw += dx * 3.2; pitch = Math.min(0.9, Math.max(-0.9, pitch + dy * 2.4)) }
+  render()
+})
+addEventListener('pointerup', () => drag = null)
+renderer.domElement.addEventListener('wheel', e => { if (geral) { orbit.r = Math.min(25, Math.max(6, orbit.r + e.deltaY * 0.01)); render() } }, { passive: true })
+
+/* ---------- tour ---------- */
+const $ = id => document.getElementById(id)
+const fade = $('fade'), lista = $('lista')
+let atual = 0, tocando = false, timer = null, anim = null
+PARADAS.forEach((p, i) => { const b = document.createElement('button'); b.textContent = `${i}. ${p.nome}`.replace(/^0\. /, ''); b.onclick = () => { pausar(); ir(i) }; lista.appendChild(b) })
+
+function mostrarTexto(p, i) {
+  $('passo').textContent = i === 0 ? 'Início' : `Ambiente ${i} de ${PARADAS.length - 1}`
+  $('nome').textContent = p.nome
+  $('area').textContent = p.area
+  $('tags').innerHTML = p.tags.map(t => { const [k, s] = [t.slice(0, 1), t.slice(2)]; return `<span class="tag ${k}">${s}</span>` }).join('')
+  $('nota').textContent = p.nota
+  const f = $('foto'); if (p.foto) { f.style.display = ''; f.querySelector('img').src = `img/foto-${p.foto}.webp`; f.querySelector('span').textContent = FOTO_TXT; f.dataset.src = `img/foto-${p.foto}.webp` } else f.style.display = 'none'
+  ;[...lista.querySelectorAll('button')].forEach((b, j) => b.classList.toggle('on', j === i))
+}
+function ir(i) {
+  atual = (i + PARADAS.length) % PARADAS.length
+  const p = PARADAS[atual]
+  fade.style.opacity = 1
+  setTimeout(() => {
+    geral = !!p.geral
+    if (!geral) {
+      pos.set(X(p.cam[0]), olho, Z(p.cam[1]))
+      yaw = Math.atan2(X(p.alvo[0]) - pos.x, Z(p.alvo[1]) - pos.z); pitch = -0.18
+      /* celular em pé: tela estreita, câmera mais alta e olhando para baixo para mostrar o cômodo inteiro */
+      if (camera.aspect < 0.8) { pos.y = 2.45; pitch = -0.62; pos.x -= Math.sin(yaw) * 0.35; pos.z -= Math.cos(yaw) * 0.35 }
+    } else orbit.th = 0.55
+    mostrarTexto(p, atual); render(); fade.style.opacity = 0
+    deriva()
+  }, 360)
+}
+/* movimento lento contínuo em cada parada */
+function deriva() {
+  cancelAnimationFrame(anim); const t0 = performance.now(), y0 = yaw, th0 = orbit.th
+  const passo = t => { if (drag) return; const k = (t - t0) / 1000
+    if (geral) orbit.th = th0 + k * 0.12; else yaw = y0 + Math.sin(k * 0.35) * 0.35
+    render(); if (tocando || k < 60) anim = requestAnimationFrame(passo) }
+  anim = requestAnimationFrame(passo)
+}
+function tocar() { tocando = true; $('play').textContent = '❚❚ Pausar'; clearInterval(timer); timer = setInterval(() => ir(atual + 1), 6500); if (atual === 0) ir(1) }
+function pausar() { tocando = false; $('play').textContent = '▶ Iniciar'; clearInterval(timer) }
+$('play').onclick = () => tocando ? pausar() : tocar()
+$('next').onclick = () => { pausar(); ir(atual + 1) }
+$('prev').onclick = () => { pausar(); ir(atual - 1) }
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('prev').click(); if (e.key === ' ') { e.preventDefault(); $('play').click() } })
+$('mais').onclick = () => { const c = $('painel').classList.toggle('curto'); $('mais').textContent = c ? 'Ver mais' : 'Ver menos' }
+
+/* botões do topo */
+const bDia = $('bDia'), bNoite = $('bNoite')
+bDia.onclick = () => setNoite(false); bNoite.onclick = () => setNoite(true)
+$('bDeco').onclick = e => { deco.visible = !deco.visible; e.target.classList.toggle('on', deco.visible); render() }
+const modal = $('modal')
+function abrir(src, txt) { modal.querySelector('img').src = src; modal.querySelector('p').textContent = txt; modal.style.display = 'flex' }
+$('fechar').onclick = () => modal.style.display = 'none'
+modal.onclick = e => { if (e.target === modal) modal.style.display = 'none' }
+$('bPlanta').onclick = () => abrir('img/planta-oficial.webp', 'Planta 1 de divulgação (site da Reflora). É a base deste tour. Ela não traz cotas: as medidas internas do 3D foram estimadas pela área total de 62,02 m².')
+$('foto').onclick = () => abrir($('foto').dataset.src, FOTO_TXT)
+$('bFonte').onclick = () => abrir('img/planta-oficial.webp',
+  'CONFIRMADO pela planta de divulgação: 62,02 m², ambientes e sua disposição, suíte de 10,74 m², varandas, churrasqueira a carvão, persianas integradas, chuveiros a gás, banheiros com ventilação natural, guarda-corpo em vidro, pontos de ar-condicionado. ' +
+  'ESTIMADO ou ILUSTRATIVO: medidas de cada cômodo, pé-direito (2,60 m de referência), portas e janelas (mostradas só como vãos), móveis, cores e materiais, luz do sol e iluminação noturna (conceituais, sem orientação solar), posição da entrada. Falta o memorial descritivo.')
+$('cta').onclick = () => abrir('img/planta-oficial.webp', 'Contato para agendar visita ainda a definir.')
+
+/* dica de arrastar */
+setTimeout(() => { $('dica').style.opacity = 1; setTimeout(() => $('dica').style.opacity = 0, 2600) }, 900)
+
+setNoite(false); resize(); ir(0)
+const qs = new URLSearchParams(location.search)
+if (qs.has('p')) setTimeout(() => ir(+qs.get('p')), 50)
+if (qs.has('noite')) setNoite(true)
+if (qs.has('mais')) $('mais').click()
+window.__ok = true
+</script>
+</body>
+</html>
