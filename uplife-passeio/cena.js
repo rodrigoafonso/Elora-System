@@ -16,6 +16,8 @@ const MAT = {
   armario:  { cor: '#5e8c6a', nome: 'Armário (marcenaria)', vis: 'Armários embutidos e guarda-roupas em madeira clara', fonte: 'ilustrativo' },
   movel:    { cor: '#b5651d', nome: 'Móveis de madeira', vis: 'Rack, mesa de jantar, escrivaninha e mesa de centro em madeira', fonte: 'ilustrativo' },
   eletro:   { cor: '#3e7cb1', nome: 'Eletrodomésticos', vis: 'Geladeira inox e máquina de lavar branca', fonte: 'ilustrativo' },
+  vaso:     { cor: '#c4683f', nome: 'Vaso (terracota)', vis: 'Vasos de cerâmica terracota na varanda', fonte: 'paisagismo conceitual' },
+  planta:   { cor: '#2f9e44', nome: 'Plantas tropicais', vis: 'Costela-de-adão, palmeira ráfis e filodendro', fonte: 'paisagismo conceitual' },
   base:     { cor: '#b9c2ad', nome: 'Base neutra (sem terreno)', vis: 'Plano neutro sob o apartamento; não há terreno nem paisagismo no modelo', fonte: 'apenas referência' },
 }
 const TIPO = { cama: 'cama', armario: 'armario', sofa: 'sofa', rack: 'movel', bancada: 'bancada', mesa: 'movel', maquina: 'eletro', escrivaninha: 'movel', centro: 'movel', geladeira: 'eletro' }
@@ -41,5 +43,12 @@ const gT = new THREE.PlaneGeometry(W, D); { const uv = gT.attributes.uv; for (le
 const teto = new THREE.Mesh(gT, new THREE.MeshBasicMaterial({ color: MAT.teto.cor, alphaMap: null, map: tex, alphaTest: .5 }))
 teto.material.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb = vec3(0.98,0.97,1.0);') }
 teto.rotation.x = Math.PI / 2; teto.position.y = PE; teto.visible = false; scene.add(teto); conta.teto = 1
+  /* paisagismo escolhido: Tropical (conceitual). Vasos nos cantos da varanda gourmet, fora do caminho da câmera */
+  const PLANTAS = [[6.98, 7.12, 0.9], [8.72, 7.1, 1.2], [8.75, 6.25, 0.8], [6.98, 6.35, 0.7]]
+  for (const [x, z, h] of PLANTAS) {
+    const px = x - W / 2, pz = z - D / 2
+    const gv = new THREE.CylinderGeometry(0.22, 0.17, 0.45, 12), v = new THREE.Mesh(gv, mats.vaso); v.position.set(px, 0.225, pz); v.add(new THREE.LineSegments(new THREE.EdgesGeometry(gv, 30), linhaMat)); scene.add(v); conta.vaso++
+    const gp = new THREE.IcosahedronGeometry(0.38, 0), pl = new THREE.Mesh(gp, mats.planta); pl.scale.set(1, h / 0.76, 1); pl.position.set(px, 0.45 + h / 2, pz); pl.add(new THREE.LineSegments(new THREE.EdgesGeometry(gp), linhaMat)); scene.add(pl); conta.planta++
+  }
   return { MAT, conta, teto, moveis }
 }
