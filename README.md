@@ -9,6 +9,7 @@ marketplace **Elora Casa+**, com a Elora AI ligada a todos os setores.
 | `backend/` | Java 21 + Spring Boot 3.5 (monólito modular, Clean Architecture) + PostgreSQL/Flyway. |
 | `infra/` | `docker-compose.yml` com banco, API e front-end. |
 | `docs/` | Arquitetura, decisões (ADRs), plano de migração das telas e regras do sistema. |
+| `tools/llm-council/` | [LLM Council](https://github.com/karpathy/llm-council): conselho de LLMs consultado nas decisões importantes (ver `CLAUDE.md`). |
 
 ## Rodar localmente
 
