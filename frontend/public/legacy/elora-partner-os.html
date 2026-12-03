@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 88). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 89). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -499,6 +499,8 @@ button.ax-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inhe
 .pr-tip{position:absolute;left:0;top:0;pointer-events:none;background:rgba(4,10,16,.92);border:1px solid #2a6f7a;color:#e6f6ff;font-size:12px;padding:4px 8px;border-radius:4px;white-space:nowrap}
 .pr-ctl{position:absolute;right:10px;top:10px;display:flex;gap:6px}.pr-ctl button{width:34px;height:34px;border-radius:8px;border:1px solid #2a6f7a;background:rgba(4,10,16,.8);color:#cfeffd;font-size:16px;cursor:pointer}.pr-ctl button:hover{border-color:#7fd8ff}
 .pr-leg{position:absolute;left:10px;bottom:8px;margin:0;display:flex;gap:12px;font-size:11px;color:#a9c7d6}.pr-leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}.pr-leg .hm{background:#fff}.pr-leg .rb{background:#3fe0c5}.pr-leg .pk{background:#ffe9a8}
+.at-conv{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow:auto;padding:10px;background:var(--sunken);border-radius:10px}.at-b{max-width:85%;padding:8px 10px;border-radius:10px;font-size:13.5px;position:relative}.at-b.cli{align-self:flex-end;background:var(--card,#fff);border:1px solid var(--line)}.at-b.ia{align-self:flex-start;background:color-mix(in srgb,#25d366 14%,var(--card,#fff));border:1px solid color-mix(in srgb,#25d366 35%,var(--line))}.at-b small{display:block;color:var(--muted)}.at-cp{display:block;margin-top:6px;font-size:11.5px;background:none;border:0;color:var(--link,#1d5fa8);cursor:pointer;padding:0;min-height:24px}
+.at-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.at-in input[type=text]{flex:1 1 220px;min-width:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.vd-cenas{display:grid;gap:6px;padding-left:18px}
 .pr-fios{margin-bottom:12px;border:1px solid #16303a;border-radius:10px;padding:10px;background:#061019}.pr-fios h3{margin:0 0 8px}.pr-vz{margin:0;font-size:12px;color:#a9c7d6}
 .pr-fl{display:grid;gap:6px}.pr-f{all:unset;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start;padding:6px 8px;border-radius:8px;border:1px solid transparent;font:12.5px system-ui,sans-serif;color:#d6e6ee}.pr-f:hover{border-color:#1d3a46}.pr-f.sel{border-color:#ffe9b0;background:#0c1a24}.pr-f:focus-visible{outline:2px solid #7fd8ff}
 .pr-f i{width:28px;height:4px;margin-top:7px;border-radius:2px;background:linear-gradient(90deg,var(--c),var(--d))}.pr-f.vivo i{box-shadow:0 0 8px var(--c);animation:prf 1.4s linear infinite}.pr-f b{color:#fff}.pr-f small{display:block;color:#8fb0be;font-size:11.5px;margin-top:1px}
@@ -1102,7 +1104,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 /*ENGINE-START*/
 const pad = n => String(n).padStart(2, '0');
 const hojeISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
-const COLS = ['corretores', 'pessoas', 'imoveis', 'contratos', 'leads', 'chamados', 'ideias', 'avaliacoes', 'tarefas', 'campanhas', 'lancamentos', 'tickets', 'okrs', 'cobrancas', 'concorrentes', 'prospects', 'reunioes', 'parceiros', 'servicos', 'pacotes', 'empresas', 'envios', 'rascunhos', 'inovacoes', 'apresentacoes', 'lotes', 'posts', 'fontes', 'automacoes', 'autoexec', 'aprovacoes', 'empresas', 'sinais', 'portab'];
+const COLS = ['corretores', 'pessoas', 'imoveis', 'contratos', 'leads', 'chamados', 'ideias', 'avaliacoes', 'tarefas', 'campanhas', 'lancamentos', 'tickets', 'okrs', 'cobrancas', 'concorrentes', 'prospects', 'reunioes', 'parceiros', 'servicos', 'pacotes', 'empresas', 'envios', 'rascunhos', 'inovacoes', 'apresentacoes', 'lotes', 'posts', 'fontes', 'automacoes', 'autoexec', 'aprovacoes', 'empresas', 'sinais', 'portab', 'atend'];
 const CONFIG_PADRAO = { custoDiretoPct: 25, participacaoPct: 40, gestaoPct: 5, margemMinPct: 55, vendaDeducaoPct: 0, vendaCaptPct: 40, vendaTetoPct: 50, divisaoCaptPct: 60, indicacaoMaxPct: 25, creciJ: '', responsavel: '', vendaPct: 6, vendaCorretorPct: 40, locCorretorPct: 20, pctLeadElora: 40, pctLeadProprio: 45, diaPagamento: 10, repasseDias: 5, soSeguroFianca: false,
   aceiteMin: 15, rodizioAuto: false, rodizioPausado: false, whatsapp: '', site: '',
   rodizioHorario: false, rodizioDias: [1, 2, 3, 4, 5], rodizioIni: '08:00', rodizioFim: '18:00', cubValor: 0, cubMes: '', funil: [], pixTipo: '', pixChave: '', pixNome: '', pixCidade: '', cartaoLink: '' };
@@ -1142,7 +1144,7 @@ const fmtData = s => /^\d{4}-\d{2}-\d{2}/.test(s || '') ? s.slice(8, 10) + '/' +
 const brl = cent => (cent / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const pct = n => (+n).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%';
 
-const CHAVE_MIN = { portab: 'nome', sinais: 'texto', posts: 'tema', corretores: 'nome', pessoas: 'nome', leads: 'nome', imoveis: 'descricao', chamados: 'titulo', contratos: 'inicio', ideias: 'titulo', avaliacoes: 'status', tickets: 'titulo', okrs: 'objetivo', tarefas: 'titulo', campanhas: 'titulo', lancamentos: 'descricao', cobrancas: 'descricao', concorrentes: 'nome', prospects: 'etapa', reunioes: 'data', parceiros: 'nome', servicos: 'status', pacotes: 'tipo', empresas: 'nome', envios: 'imovelId', rascunhos: 'status', inovacoes: 'titulo', apresentacoes: 'leadId', lotes: 'comp', fontes: 'nome', automacoes: 'nome', autoexec: 'regra', aprovacoes: 'tipo', empresas: 'nome' };
+const CHAVE_MIN = { atend: 'nome', portab: 'nome', sinais: 'texto', posts: 'tema', corretores: 'nome', pessoas: 'nome', leads: 'nome', imoveis: 'descricao', chamados: 'titulo', contratos: 'inicio', ideias: 'titulo', avaliacoes: 'status', tickets: 'titulo', okrs: 'objetivo', tarefas: 'titulo', campanhas: 'titulo', lancamentos: 'descricao', cobrancas: 'descricao', concorrentes: 'nome', prospects: 'etapa', reunioes: 'data', parceiros: 'nome', servicos: 'status', pacotes: 'tipo', empresas: 'nome', envios: 'imovelId', rascunhos: 'status', inovacoes: 'titulo', apresentacoes: 'leadId', lotes: 'comp', fontes: 'nome', automacoes: 'nome', autoexec: 'regra', aprovacoes: 'tipo', empresas: 'nome' };
 // Cache por identidade: toda gravação troca o objeto da coleção (DB[col] = {...}), então o cache nunca fica velho.
 const LISTA_CACHE = new Map(), IDX_CACHE = new Map();
 const listaBase = col => { const src = DB[col] || {}, c = LISTA_CACHE.get(col); if (c && c.src === src) return c.arr;
@@ -3508,7 +3510,7 @@ const VIEWS = {
   // Menu enxuto: 7 entradas (cada uma reúne telas irmãs em abas, via GRUPOS_TELA) e Configurações no fim.
   // As pastas de acesso continuam as mesmas: Dinheiro = operacoes, Empresa = equipe (PASTA_ALIAS).
   equipe: [['#', 'Hoje'], ['meudia', 'Meu dia'], ['aprovacoes', 'Aprovações'], ['agenda', 'Agenda'], ['chat', 'Chat da equipe'],
-    ['#', 'CRM'], ['comercial', 'Funil'], ['portab', 'Portabilidade'], ['radar', 'Radar'], ['casamento', 'Melhores opções'], ['compradores', 'Compradores'], ['flows', 'Sequências'], ['pessoas', 'Pessoas'],
+    ['#', 'CRM'], ['comercial', 'Funil'], ['atendia', 'Atendimento Elora AI'], ['portab', 'Portabilidade'], ['radar', 'Radar'], ['casamento', 'Melhores opções'], ['compradores', 'Compradores'], ['flows', 'Sequências'], ['pessoas', 'Pessoas'],
     ['#', 'Imóveis'], ['im-locacao', 'Para locação'], ['im-venda', 'Compra e venda'], ['im-cuidado', 'Recebimento e manutenção'], ['prospeccao', 'Captação'], ['investimento', 'Análise de investimento'],
     ['#', 'Imóveis para locação'], ['locacao', 'Contratos de locação'], ['financeiro', 'Financeiro'], ['posvenda', 'Elora Casa+'],
     ['#', 'Marketing'], ['marketing', 'Marketing'], ['campanhas', 'Campanhas'], ['testar', 'Testar antes de gastar'], ['paginas', 'Páginas de bairro'], ['relocacao', 'Parcerias de relocação'],
@@ -3524,7 +3526,7 @@ const VIEWS = {
   inquilino: [['inquilino', 'Minha locação']],
 };
 // Telas irmãs: uma entrada no menu e abas no alto da tela.
-const GRUPOS_TELA = [['Hoje', ['meudia', 'aprovacoes', 'agenda']], ['CRM', ['comercial', 'portab', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'prospeccao', 'investimento']],
+const GRUPOS_TELA = [['Hoje', ['meudia', 'aprovacoes', 'agenda']], ['CRM', ['comercial', 'atendia', 'portab', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'prospeccao', 'investimento']],
   ['Imóveis para locação', ['locacao', 'financeiro', 'posvenda']], ['Marketing', ['marketing', 'campanhas', 'testar', 'paginas', 'relocacao']], ['Empresa', ['mapa', 'reunioes', 'tickets', 'rede', 'rodizio', 'ideias']],
   ['Análises', ['central', 'desempenho', 'resultados', 'inteligencia', 'guerra', 'terminal', 'laboratorio']], ['Configurações', ['automacoes', 'fontes', 'integracoes', 'juridico', 'acessos', 'dados']],
   ['Hoje', ['inicio', 'agenda-c', 'flows-c', 'radar-c']], ['CRM', ['crm-c', 'leads-c', 'compradores-c']], ['Imóveis', ['imoveis-c', 'imoveis-cv', 'capt-c', 'prosp-c']],
@@ -5604,14 +5606,21 @@ function integracoes() {
     ['Anúncios pagos (Meta e Google)', '', 'Não conectada', 'O sistema não altera campanhas nem gasta dinheiro. Investimento é lançado à mão em Campanhas.', 'Conta de anúncios e acesso de leitura à API de anúncios (META_ADS_TOKEN). Alteração de campanha só com aprovação.'],
     ['Formulário do site e portais', '', 'Aguardando a plataforma', 'Leads entram colando a lista em Fontes de captação.', 'Plataforma no ar com o endereço POST /api/v1/captacao/receber/{código} e o domínio da Elora.'],
     ['Portais (ZAP, Viva Real, OLX)', '', 'Não conectada', 'Anúncio feito no painel de cada portal.', 'Contrato com o portal e o arquivo XML de carga (feed) gerado pela plataforma.'],
+    ['Motor 24 horas (n8n)', '', 'Aguardando o servidor', 'Os robôs, o rodízio e o Atendimento Elora AI rodam com o sistema aberto. As regras já estão prontas para o motor 24 h.', 'Servidor com o n8n, API do Claude e, para o WhatsApp, a API oficial (exige CNPJ). Fluxos descritos abaixo.'],
     ['Banco e PIX', c.pixChave ? 'gold' : '', c.pixChave ? 'PIX manual' : 'Não conectado', 'QR Code PIX com a chave da Elora; a baixa do pagamento é feita pela equipe.', 'Conta PJ com API de cobrança (boleto e PIX com baixa automática) e as credenciais do banco parceiro.'],
   ];
 }
+const N8N_FLUXOS = [
+  ['Captura de leads', 'chega formulário do site, e-mail de portal ou anúncio do Facebook', 'confere duplicado pelo telefone (últimos 8 dígitos), cria o lead com o canal e entra no rodízio pela regra do lead pronto', ''],
+  ['Agendamento de visita', 'o cliente diz o dia e o período', 'busca os horários livres do corretor (Agenda do sistema ou Google Agenda), oferece 2, marca a visita e lembra um dia antes', 'Google Agenda: opcional'],
+  ['Acompanhamento', '2 dias sem resposta do cliente', 'manda uma mensagem só e para; para também se ele responder ou escrever SAIR', 'Precisa do WhatsApp oficial'],
+  ['Atendimento Elora AI no WhatsApp', 'mensagem nova no WhatsApp da Elora', 'segue o roteiro do Atendimento Elora AI (mesma ordem e regras), grava a conversa e a nota de 0 a 100, chama o corretor em CORRETOR', 'Precisa do CNPJ (WhatsApp oficial)']];
 function viewIntegracoes() {
   const it = integracoes();
   return cab('Integrações', 'O que está ligado, o que é feito à mão e o que falta para cada conexão. Nenhuma integração é simulada: o que não está conectado aparece como tal.', '') +
     `<section class="panel"><h2>Conexões · ${it.filter(x => x[1] === 'ok').length} ligada(s) de ${it.length}</h2><div class="list" id="ig-lista">${it.map(([n, cls, st, hoje, falta]) => `<div class="item"><h3>${esc(n)}</h3><p>${esc(hoje)}</p>${falta ? `<p><b>Para conectar:</b> ${esc(falta)}</p>` : ''}<div class="side-r">${pill(cls, st)}</div></div>`).join('')}</div>
-    <p class="sub">Chaves e senhas nunca ficam nesta página: vão em variáveis de ambiente do servidor da plataforma (arquivo .env.example no repositório).</p></section>`;
+    <p class="sub">Chaves e senhas nunca ficam nesta página: vão em variáveis de ambiente do servidor da plataforma (arquivo .env.example no repositório).</p></section>
+    <section class="panel" id="n8n"><h2>Motor 24 horas (n8n): os 4 fluxos</h2><p class="sub">Mesmas regras do sistema; o n8n só faz rodar sem ninguém com a página aberta. Ordem de montagem:</p><div class="list">${N8N_FLUXOS.map(([t, g, p, dep], i) => `<div class="item"><h3>${i + 1}. ${esc(t)}</h3><p><b>Quando:</b> ${esc(g)}</p><p><b>Faz:</b> ${esc(p)}</p><div class="side-r">${pill(dep ? 'gold' : 'cy', dep || 'Pronto para montar')}</div></div>`).join('')}</div></section>`;
 }
 
 // ---------- Mapa da empresa: pessoas e robôs por departamento, com o que cada um está fazendo ----------
@@ -5816,7 +5825,7 @@ function ofDeptoDaTela(v) {
     locacao: 'operacoes', financeiro: 'operacoes', posvenda: 'casamais', 'poschaves-c': 'casamais', rede: 'gestao', rodizio: 'gestao', tickets: 'gestao', reunioes: 'gestao', ideias: 'gestao', 'ideias-c': 'gestao', 'treino-c': 'gestao',
     desempenho: 'diretoria', resultados: 'diretoria', inteligencia: 'diretoria', guerra: 'diretoria', juridico: 'diretoria', acessos: 'tecnologia', integracoes: 'tecnologia', dados: 'tecnologia' };
   if (m[v]) return m[v];
-  if (['comercial', 'radar', 'compradores', 'flows', 'fontes', 'automacoes', 'pessoas', 'crm-c', 'leads-c', 'compradores-c', 'radar-c', 'flows-c', 'carteira', 'extrato'].includes(v)) return 'comercial';
+  if (['comercial', 'atendia', 'radar', 'compradores', 'flows', 'fontes', 'automacoes', 'pessoas', 'crm-c', 'leads-c', 'compradores-c', 'radar-c', 'flows-c', 'carteira', 'extrato'].includes(v)) return 'comercial';
   return 'recepcao';
 }
 let OF_ROOM = null, OF_PEERS = [], OF_ULT_EV = null, OF_EU = { view: null, nome: null };
@@ -7312,6 +7321,141 @@ function cpFiltroForm(p) {
   return `<fieldset class="f w cp-filtro"><legend>Perguntas de filtro ${t ? pill(t[0], t[1]) : ''}</legend>${CP_FILTRO.map(([k, txt]) => `<label class="chk"><input type="checkbox" name="cp-f" value="${k}"${f[k] ? ' checked' : ''}> ${esc(txt)}</label>`).join('')}</fieldset>`;
 }
 const cpLerFiltro = () => { const o = {}; document.querySelectorAll('input[name="cp-f"]').forEach(i => { if (i.checked) o[i.value] = true; }); return o; };
+// ---------- Atendimento Elora AI (roteiro testado com 50 clientes simulados: nota 65 no público certo) ----------
+// Ordem aprovada pelos clientes: quem fala e quem é o corretor → alugar, comprar ou investir e cidade → valor total, prazo, pet, escada
+// → só o que cabe (ou a verdade: nada cabe, eu aviso) → garantia em uma frase → o cliente diz o dia e o período, o sistema acha o horário livre do corretor.
+// Nunca pede CPF nem dinheiro antes da visita. CORRETOR a qualquer momento chama o corretor (resposta em até 15 min). Investidor vai direto ao corretor.
+// Sem a API oficial do WhatsApp, o roteiro roda aqui: a equipe testa e o corretor copia cada resposta. O motor 24 h (n8n) usa as mesmas regras.
+const AT_CIDADES = ['São José dos Campos', 'Jacareí', 'Taubaté', 'Caçapava', 'Pindamonhangaba'];
+const AT_PER = { manha: ['manhã', 9, 11], tarde: ['tarde', 13, 16], noite: ['noite', 18, 19] };
+const AT_DISP = { 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [9, 13] };   // horários de visita por dia da semana (padrão; domingo fechado)
+const atCidadeDe = t => { const s = semAcento(t); return AT_CIDADES.find(c => s.includes(semAcento(c)) || (c === 'São José dos Campos' && /\b(sjc|sao jose)\b/.test(s))) || null; };
+const atNum = t => { const m = String(t).replace(/\./g, '').match(/(\d{3,6})(?:,\d{1,2})?/); const k = /(\d+(?:,\d)?)\s*mil\b/i.exec(t); return k ? Math.round(parseFloat(k[1].replace(',', '.')) * 1000) : m ? +m[1] : 0; };
+function atCorretor(c) { const ks = lista('corretores').filter(k => apto(k) && !k.folga), n = k => lista('atend').filter(x => x.corretorId === k.id && x.status === 'aberta').length; return ks.sort((a, b) => n(a) - n(b) || String(a.nome).localeCompare(String(b.nome)))[0] || null; }
+// Horários livres do corretor nos próximos 8 dias, no período pedido.
+function atHorarios(kId, pref, n = 2) {
+  const ocup = new Set(lista('tarefas').filter(t => t.corretorId === kId && t.status === 'pendente' && t.hora).map(t => t.data + ' ' + t.hora)), out = [], s = semAcento(pref || '');
+  const dias = /sabado/.test(s) ? [6] : /domingo/.test(s) ? [] : /segunda/.test(s) ? [1] : /terca/.test(s) ? [2] : /quarta/.test(s) ? [3] : /quinta/.test(s) ? [4] : /sexta/.test(s) ? [5] : /fim de semana/.test(s) ? [6] : [1, 2, 3, 4, 5, 6];
+  const per = /manha|cedo/.test(s) ? 'manha' : /tarde/.test(s) ? 'tarde' : /noite|depois do trabalho|apos/.test(s) ? 'noite' : null;
+  for (let d = 1; d <= 8 && out.length < n; d++) { const dt = somaDias(REF, d), wd = new Date(dt + 'T12:00:00Z').getUTCDay(), disp = AT_DISP[wd]; if (!disp || !dias.includes(wd)) continue;
+    const [h0, h1] = per ? AT_PER[per].slice(1) : disp; for (let h = Math.max(h0, disp[0]); h <= Math.min(h1, disp[1] - 1) && out.length < n; h++) { const hh = String(h).padStart(2, '0') + ':' + (per === 'noite' ? '30' : '00'); if (!ocup.has(dt + ' ' + hh)) out.push({ data: dt, hora: hh }); } }
+  return out;
+}
+const atDia = d => new Date(d + 'T12:00:00Z').toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit', timeZone: 'UTC' });
+// Imóveis que cabem: mesma finalidade e cidade, valor total até 5% acima do teto, pet e sem escada quando pedidos.
+function atOpcoes(d) {
+  const compra = d.obj === 'comprar';
+  return lista('imoveis').filter(im => emOferta(im) && (compra ? aVenda(im) : paraLocacao(im)) && (!d.cidade || semAcento(im.local || '').includes(semAcento(d.cidade)))
+    && (!d.valor || (compra ? +im.precoVenda : custoMes(im) + (+im.iptuAno || 0) / 12) <= d.valor * 1.05) && (!d.pet || /animais|pet/i.test(String(im.caracteristicas || '') + ' ' + String(im.pets || '')))
+    && (!d.semEscada || /terreo|sem degrau|sem escada/i.test(semAcento(String(im.descricao || '') + ' ' + String(im.caracteristicas || '') + ' ' + String(im.andar || ''))))).slice(0, 3);
+}
+const atTotal = (im, compra) => compra ? brl(cent(+im.precoVenda || 0)) : brl(cent(custoMes(im) + (+im.iptuAno || 0) / 12)) + '/mês com condomínio e IPTU';
+function atSaudacao(k) {
+  return `Oi! Aqui é a assistente virtual da Elora Imóveis. Quem vai te acompanhar é ${k ? `o corretor ${k.nome}${k.creci ? ', ' + k.creci : ''}${k.whatsapp ? ', ' + k.whatsapp : ''}` : 'um corretor da nossa equipe'}. Pode falar com ele a qualquer momento: é só escrever CORRETOR. A gente nunca pede dinheiro nem CPF antes da visita.\nVocê quer alugar, comprar ou investir? E em qual cidade?`;
+}
+// Uma volta do roteiro: recebe a fala do cliente e devolve a resposta e o novo estado (função pura, testável).
+function atResponder(c, txt, audio = false) {
+  const d = { ...(c.dados || {}) }, s = semAcento(txt || ''), k = DB.corretores[c.corretorId], kn = k ? k.nome.split(' ')[0] : 'o corretor', fim = { ...c, dados: d };
+  const ate = new Date(AGORA() + 15 * 60000).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  if (/\bcorretor\b|pessoa de verdade|falar com alguem|humano/.test(s)) return { ...fim, passo: c.passo, status: 'corretor', resp: `Claro! Já chamei o ${kn}. Ele te responde até ${ate}${k && k.whatsapp ? `, ou ligue direto: ${k.whatsapp}` : ''}.`, acao: 'corretor' };
+  if (/\b(sair|pare|parar|nao quero mais|nao me mande)\b/.test(s)) return { ...fim, status: 'encerrada', resp: 'Tudo bem, não vou mais mandar mensagens. Se precisar, é só chamar. 🙂', acao: 'optout' };
+  let r = '', passo = c.passo || 1, acao = null;
+  if (passo === 1) {
+    d.obj = /invest/.test(s) ? 'investir' : /compr/.test(s) ? 'comprar' : /alug|locar|locacao/.test(s) ? 'alugar' : d.obj; d.cidade = atCidadeDe(txt) || d.cidade;
+    if (d.obj === 'investir') return { ...fim, dados: d, status: 'corretor', resp: `Para investimento, quem cuida é o ${kn}: ele já te passa valor, aluguel estimado e retorno de cada opção. Ele te responde até ${ate}${k && k.whatsapp ? `, ou ligue: ${k.whatsapp}` : ''}.`, acao: 'corretor' };
+    if (!d.obj || !d.cidade) r = !d.obj ? 'É para alugar ou comprar? E em qual cidade?' : `Em qual cidade? A Elora atende ${AT_CIDADES.join(', ')}.`;
+    else { passo = 2; r = d.obj === 'comprar' ? 'Até quanto pretende investir no imóvel, contando a entrada? E para quando é a compra? Se precisar de casa térrea, sem escada, me diga também.' : 'Até quanto vocês querem pagar por mês, no total, com condomínio e IPTU? Para quando é a mudança? Tem pet ou precisa de imóvel sem escada?'; }
+  } else if (passo === 2) {
+    const v = atNum(txt); if (v) d.valor = v; d.muda = /hoje|urgente|semana|ja|30 dias|esse mes|este mes|mes que vem/.test(s) ? 'ja' : /3 meses|tres meses|2 meses|dois meses|60|90/.test(s) ? 'tres' : /pesquisando|sem pressa|ano que vem|mais de/.test(s) ? 'mais' : d.muda;
+    if (/cachorro|gato|pet|animal/.test(s) && !/sem pet|nao tenho pet|nenhum/.test(s)) d.pet = true; if (/sem escada|terreo|degrau|cadeira de rodas|idos/.test(s)) d.semEscada = true;
+    if (!d.valor) r = 'Me diz um valor máximo, mesmo que aproximado? Assim eu só mando o que cabe.';
+    else if (d.muda === 'mais') { passo = 9; acao = 'alerta'; r = `Sem pressa, combinado. Vou te avisar por aqui uma vez por mês quando entrar imóvel em ${d.cidade} até ${brl(cent(d.valor))}${d.obj === 'comprar' ? '' : ' por mês'}. Para parar, é só escrever SAIR.`; }
+    else { const ops = atOpcoes(d); d.ops = ops.map(x => x.id); passo = 3;
+      r = ops.length ? `Separei ${ops.length === 1 ? 'esta opção' : `estas ${ops.length} opções`} que cabem:\n${ops.map((im, i) => `${i + 1}) ${im.descricao}, ${String(im.local || '').split(',')[0]} · ${atTotal(im, d.obj === 'comprar')}${(im.video || {}).link ? ' · tem vídeo' : ''}`).join('\n')}\nAlguma te interessa? Pode responder com o número ou por áudio.`
+        : (acao = 'alerta', passo = 9, `Vou ser sincera: hoje não tenho nada em ${d.cidade} até ${brl(cent(d.valor))}${d.obj === 'comprar' ? '' : ' por mês'}. Assim que entrar um imóvel que caiba, eu te aviso por aqui. Se quiser, o ${kn} procura com você outra região ou outro tipo de imóvel: é só escrever CORRETOR.`); }
+  } else if (passo === 3) {
+    const i = (+(/\b([1-3])\b/.exec(s) || [])[1] || 0) - 1, ids = d.ops || []; d.im = ids[i] || (/sim|essa|gostei|quero/.test(s) ? ids[0] : null);
+    if (!d.im) r = 'Qual delas? Me diz o número (1, 2 ou 3).';
+    else { passo = 4; r = (d.obj === 'comprar' ? 'Ótimo! Para financiar dá para usar FGTS, e autônomo também financia: extrato bancário serve como comprovante. Isso fica para depois da visita.' : 'Ótimo! Dá para alugar sem fiador, inclusive sendo autônomo (extrato bancário serve). Se tiver restrição no nome, o corretor te mostra as opções na visita. Nada disso precisa agora.') + '\nQual dia e período ficam melhores para você visitar? Ex.: sábado de manhã, terça à noite.'; }
+  } else if (passo === 4) {
+    const hs = atHorarios(c.corretorId, txt); d.hs = hs;
+    if (!hs.length) r = `Nesse período o ${kn} não tem horário livre nos próximos dias. Pode ser outro dia ou período?`;
+    else { passo = 5; r = `O ${kn} tem livre:\n${hs.map((h, i) => `${i + 1}) ${atDia(h.data)} às ${h.hora}`).join('\n')}\nQual fica melhor?`; }
+  } else if (passo === 5) {
+    const i = (+(/\b([12])\b/.exec(s) || [])[1] || (/primeir|esse|pode|sim/.test(s) ? 1 : 0)) - 1, h = (d.hs || [])[i];
+    if (!h) r = 'Qual dos horários? Me diz 1 ou 2.';
+    else { d.visita = h; passo = 6; acao = 'agendar'; const im = DB.imoveis[d.im]; r = `Visita marcada: ${atDia(h.data)} às ${h.hora}${im ? `, ${im.descricao} (${String(im.local || '').split(',')[0]})` : ''}, com o ${kn}. Um dia antes eu te lembro por aqui. Você não paga nada antes de assinar o contrato.`; }
+  } else r = `O ${kn} já está com o seu atendimento. Se precisar de algo, é só escrever CORRETOR.`;
+  if (audio) r = '🎙 Responder em áudio (até 20 s), com este texto:\n' + r;
+  return { ...fim, dados: d, passo, status: acao === 'agendar' ? 'agendada' : acao === 'alerta' ? 'alerta' : c.status || 'aberta', resp: r, acao };
+}
+// Nota do cliente de 0 a 100 (mesma régua da qualificação): passa a valer também para a conversa.
+function atNota(d) { let p = 0; if (d.obj) p += 15; if (d.cidade) p += 10; if (d.valor) p += 15; p += { ja: 25, tres: 12 }[d.muda] || 0; if (d.im) p += 15; if (d.visita) p += 20; return Math.min(100, p); }
+const atTemp = n => n >= 70 ? 'quente' : n >= 45 ? 'morno' : 'frio';
+async function atGravar(c, cliTxt, audio) {
+  const ag = new Date(AGORA()).toISOString(), r = atResponder(c, cliTxt, audio), msgs = [...(c.msgs || []), { de: 'cli', t: cliTxt.slice(0, 600), em: ag, ...(audio ? { audio: true } : {}) }, { de: 'ia', t: r.resp, em: ag }];
+  const o = { ...c, dados: r.dados, passo: r.passo, status: r.status, msgs: msgs.slice(-60), ultimaCli: ag, acomp: null, nota: atNota(r.dados) };
+  if (r.acao === 'corretor') { const tid = 'AT-' + c.id; await store.salvar('tarefas', tid, { titulo: `Responder ${c.nome || 'cliente'} no WhatsApp (pediu o corretor)`, tipo: 'mensagem', data: REF, hora: new Date(AGORA() + 15 * 60000).toTimeString().slice(0, 5), corretorId: c.corretorId, status: 'pendente', auto: 'atendimento' }); }
+  if (r.acao === 'agendar' || r.acao === 'alerta' || r.acao === 'corretor') o.leadId = await atLead(o);
+  if (r.acao === 'agendar' && r.dados.visita) { const v = r.dados.visita, im = DB.imoveis[r.dados.im]; await store.salvar('tarefas', 'ATV-' + c.id, { titulo: `Visita com ${c.nome || 'cliente'}${im ? ' · ' + im.descricao : ''}`, tipo: 'visita', data: v.data, hora: v.hora, corretorId: c.corretorId, ...(im ? { imovelId: im.id } : {}), ...(o.leadId ? { leadId: o.leadId } : {}), status: 'pendente', auto: 'atendimento' }); }
+  await store.salvar('atend', c.id, o); return o;
+}
+// O atendimento vira lead com a qualificação preenchida (o rodízio e o funil seguem as regras de sempre).
+async function atLead(c) {
+  const d = c.dados || {}, id = c.leadId || 'L-AT-' + c.id, l0 = (DB.leads || {})[id] || {}, compra = d.obj === 'comprar' || d.obj === 'investir';
+  const o = { ...l0, nome: c.nome || 'Cliente do WhatsApp', telefone: c.tel || l0.telefone, tipo: compra ? 'Compra' : 'Locação', canal: 'WhatsApp (Elora AI)', origem: 'imobiliaria', etapa: d.visita ? 'visita' : l0.etapa || 'qualificado', regiao: d.cidade || l0.regiao || '', valorMax: d.valor || l0.valorMax, quer: l0.quer || `${compra ? 'Comprar' : 'Alugar'} em ${d.cidade || 'a definir'}${d.pet ? ', com pet' : ''}${d.semEscada ? ', sem escada' : ''}`, ...(d.im ? { imovelId: d.im } : {}), corretorId: c.corretorId || l0.corretorId,
+    qualif: { ...(l0.qualif || {}), ...(d.muda ? { muda: d.muda } : {}), ...(d.visita ? { visita: `${atDia(d.visita.data)} às ${d.visita.hora}` } : {}), ...(d.pet ? { moradores: 'com pet' } : {}) }, notaAt: c.nota, criadoEm: l0.criadoEm || REF, criadoQ: l0.criadoQ || new Date(AGORA()).toISOString(), contatoEm: REF,
+    hist: [{ em: REF, t: 'nota', txt: `Atendimento Elora AI: nota ${c.nota} (${atTemp(c.nota)})${d.visita ? ', visita marcada' : c.status === 'alerta' ? ', aviso de imóvel novo ligado' : ''}` }, ...(l0.hist || [])].slice(0, 60) };
+  await store.salvar('leads', id, o); return id;
+}
+// Uma mensagem de acompanhamento só, 2 dias depois da última fala do cliente, e para se ele responder ou pedir para sair.
+const atAcompanhar = () => lista('atend').filter(c => ['aberta'].includes(c.status) && !c.acomp && c.ultimaCli && AGORA() - tMs2(c.ultimaCli) > 2 * 864e5);
+const atAcompMsg = c => { const d = c.dados || {}; return `Oi${c.nome ? ', ' + String(c.nome).split(' ')[0] : ''}! Ainda quer ver opções${d.cidade ? ' em ' + d.cidade : ''}${d.valor ? ' até ' + brl(cent(d.valor)) : ''}? Se não for o momento, sem problema: é só escrever SAIR.`; };
+function viewAtendIA() {
+  const cs = lista('atend').sort((a, b) => String(b.ultimaCli || '').localeCompare(String(a.ultimaCli || ''))), sel = estado.atSel && DB.atend && DB.atend[estado.atSel], ac = atAcompanhar(), quentes = cs.filter(c => (c.nota || 0) >= 70 && c.status !== 'encerrada');
+  const bolha = m => `<div class="at-b ${m.de === 'cli' ? 'cli' : 'ia'}">${m.audio ? '<small>🎙 áudio</small>' : ''}<span class="pre">${esc(m.t)}</span>${m.de === 'ia' ? `<button type="button" class="at-cp" data-act="at-copiar" data-t="${esc(m.t)}" aria-label="Copiar a resposta">Copiar</button>` : ''}</div>`;
+  return cab('Atendimento Elora AI', 'O roteiro do WhatsApp que passou no teste com clientes. Sem a API oficial, ele roda aqui: teste e copie as respostas.', bt('at-novo', 'Simular um cliente', {}, 'elora')) + `
+  ${quentes.length || ac.length ? `<section class="panel faca"><span class="faca-tag">Faça agora</span>${quentes.slice(0, 3).map(c => `<div class="faca-row"><div><h2>${esc(c.nome || 'Cliente')} · nota ${c.nota}</h2><p class="sub">${esc(c.status === 'agendada' ? 'Visita marcada: confirme um dia antes.' : 'Cliente quente: o corretor fala hoje.')}</p></div>${bt('at-abrir', 'Abrir', { id: c.id }, 'elora')}</div>`).join('')}${ac.slice(0, 3).map(c => `<div class="faca-row"><div><h2>Acompanhar ${esc(c.nome || 'cliente')}</h2><p class="sub">2 dias sem resposta. Uma mensagem só.</p></div>${zapBt(c.tel, atAcompMsg(c), 'Mandar a mensagem', { id: c.leadId || '' })}${bt('at-acomp', 'Já mandei', { id: c.id })}</div>`).join('')}</section>` : ''}
+  <div class="grid two"><section class="panel"><h2>Conversas · ${cs.length}</h2>${cs.length ? `<div class="list">${cs.slice(0, 40).map(c => `<div class="item"><h3>${esc(c.nome || 'Cliente')}</h3><p>${esc((c.dados || {}).obj || 'início')}${(c.dados || {}).cidade ? ' · ' + esc(c.dados.cidade) : ''}${(c.dados || {}).valor ? ' · até ' + brl(cent(c.dados.valor)) : ''}</p><div class="acts">${bt('at-abrir', 'Abrir', { id: c.id })}</div><div class="side-r">${pill({ quente: 'bad', morno: 'gold', frio: '' }[atTemp(c.nota || 0)], 'Nota ' + (c.nota || 0))}${pill({ agendada: 'ok', corretor: 'gold', alerta: '', encerrada: '' }[c.status] || 'cy', { aberta: 'Em conversa', agendada: 'Visita marcada', corretor: 'Com o corretor', alerta: 'Aviso de imóvel novo', encerrada: 'Encerrada' }[c.status] || c.status)}</div></div>`).join('')}</div>` : vazio('Nenhuma conversa ainda. Clique em "Simular um cliente" para testar o roteiro.')}</section>
+  <section class="panel" id="at-chat">${sel ? `<h2>${esc(sel.nome || 'Cliente')} · ${esc((DB.corretores[sel.corretorId] || {}).nome || 'sem corretor')}</h2><div class="at-conv" id="at-conv">${(sel.msgs || []).map(bolha).join('')}</div>
+    ${['encerrada'].includes(sel.status) ? '' : `<form id="frm-at" class="at-in" data-id="${esc(sel.id)}"><label class="sr" for="at-txt">Mensagem do cliente</label><input id="at-txt" type="text" maxlength="400" placeholder="Escreva como o cliente escreveria" autocomplete="off"><label class="chk"><input type="checkbox" id="at-aud"> veio por áudio</label><button class="btn" type="submit">Enviar</button></form>`}` : `<h2>Conversa</h2>${vazio('Abra ou simule uma conversa.')}`}</section></div>
+  <section class="panel"><h2>Regras do roteiro</h2><p class="sub">Nunca pede CPF nem dinheiro antes da visita · CORRETOR chama o corretor (resposta em até 15 min) · investidor vai direto ao corretor · só manda o que cabe; se nada cabe, diz e liga o aviso · áudio recebe resposta em áudio · uma mensagem de acompanhamento depois de 2 dias, e para · SAIR encerra.</p></section>`;
+}
+async function atNova(nome, tel) {
+  const k = atCorretor(), id = 'AT' + Date.now().toString(36), ag = new Date(AGORA()).toISOString();
+  const c = { id, nome: (nome || 'Cliente de teste').slice(0, 80), tel: (tel || '').slice(0, 30), corretorId: k ? k.id : '', passo: 1, status: 'aberta', dados: {}, nota: 0, criadoEm: ag, ultimaCli: ag, msgs: [{ de: 'cli', t: 'Oi, ainda tem esse imóvel?', em: ag }, { de: 'ia', t: atSaudacao(k), em: ag }] };
+  await store.salvar('atend', id, c); estado.atSel = id; return c;
+}
+// ---------- Vídeo do imóvel (nota 69 no público certo) ----------
+// O sistema monta o roteiro de 40 s e decide o que pode aparecer. Regras pedidas por proprietários e clientes:
+// sem música e sem filtro, data e corretor na tela, preço total na primeira tela, metragem em cada cômodo, distâncias reais;
+// imóvel vago: sem o número da casa; ocupado: sem interior (grava quando vagar); alto padrão: versão pública sem número, planta e quadro de luz.
+function vdRoteiro(im) {
+  const compra = aVenda(im) && !paraLocacao(im), tot = compra ? +im.precoVenda || 0 : custoMes(im) + (+im.iptuAno || 0) / 12, cidade = String(im.local || '').split(',').slice(-1)[0].trim(), bairro = String(im.local || '').split(',')[0].trim();
+  const ocupado = !!contratoAtivoDo(im.id) || /ocupad/i.test(String(im.ocupacao || '')), alto = (+im.precoVenda || 0) >= 1500000 || (+im.pedido || 0) >= 8000, car = semAcento(String(im.caracteristicas || '') + ' ' + String(im.pets || '') + ' ' + String(im.descricao || ''));
+  const selos = [/animais|pet/.test(car) ? 'Aceita pet' : null, /terreo|sem degrau/.test(car) ? 'Térreo, sem degrau' : null, !compra ? 'Aluga sem fiador' : (im.financiavel ? 'Aceita financiamento' : null), 'Aceita autônomo'].filter(Boolean);
+  const k = DB.corretores[im.corretorId], pts = String(im.arredores || im.referencia || '').trim();
+  const renda = compra ? null : Math.ceil(tot * QF_RENDA_X / 100) * 100;
+  const cenas = [
+    ['0–3 s', ocupado || alto || !emOferta(im) ? `Rua e fachada SEM o número da casa. Legenda: "${im.descricao} · ${bairro}, ${cidade} · ${compra ? brl(cent(tot)) : brl(cent(tot)) + '/mês com condomínio e IPTU'}"` : `Rua e fachada SEM o número (imóvel vago). Legenda: "${im.descricao} · ${bairro}, ${cidade} · ${compra ? brl(cent(tot)) : brl(cent(tot)) + '/mês com condomínio e IPTU'}"`],
+    ['3–25 s', ocupado ? 'Imóvel ocupado: NÃO gravar o interior. Use fotos já aprovadas ou só a fachada; o vídeo completo é gravado no dia em que vagar.' : `${k ? k.nome + (k.creci ? ' (' + k.creci + ')' : '') : 'O corretor'} aparece e anda pelo imóvel, sem música e sem filtro, com o som ambiente. Cada cômodo com a metragem escrita na tela. Banheiro de perto (teto e rejunte)${alto ? '.' : ', quintal e quadro de luz.'}`],
+    ['25–33 s', alto ? 'Versão pública: sem planta. A planta com medidas vai só para quem tem cadastro conferido.' : 'Planta com as medidas de cada cômodo.'],
+    ['33–38 s', pts ? `Mapa com as distâncias: ${pts}.` : 'Mapa com as distâncias reais até escola, ponto de ônibus, mercado e farmácia (preencha "Arredores" no cadastro).'],
+    ['38–40 s', `"Gravado em [data] · Elora Imóveis · CRECI-J · confira o CRECI no site do CRECI-SP" e o botão "Quero visitar".`]];
+  const leve = `Versão leve (para quem tem pouco dado no celular): 1 foto da fachada sem número + áudio de 20 s do corretor: "${im.descricao} no ${bairro}, ${compra ? brl(cent(tot)) : brl(cent(tot)) + ' por mês com tudo'}. ${selos.join(', ')}. Quer que eu marque uma visita?"`;
+  return { compra, tot, cidade, bairro, selos, cenas, leve, ocupado, alto, publico: `${cidade}, ${compra ? 'compradores na faixa de ' + brl(cent(tot)) : 'renda familiar a partir de ' + brl(cent(renda)) + ' por mês'}, interessados em ${String(im.descricao || 'imóvel').toLowerCase()}` };
+}
+const VD_ETAPA = { roteiro: ['', 'Roteiro pronto'], gravado: ['gold', 'Gravado, falta o proprietário aprovar'], aprovado: ['cy', 'Aprovado pelo proprietário'], publicado: ['ok', 'Publicado'] };
+function abrirVideo(id) {
+  const im = DB.imoveis[id]; if (!im) return; const r = vdRoteiro(im), v = im.video || {}, dono = (DB.pessoas || {})[im.proprietarioId] || {};
+  const msgDono = `Olá${dono.nome ? ', ' + String(dono.nome).split(' ')[0] : ''}! Gravamos o vídeo do seu imóvel (${im.descricao}). ${v.link ? 'Veja aqui: ' + v.link + '. ' : ''}O número da casa não aparece${r.ocupado ? ' e o interior só será gravado quando o imóvel vagar' : ''}. Podemos publicar?`;
+  abrirDlg(`<h2>Vídeo do imóvel · ${esc(im.descricao)}</h2><p class="sub">Vertical, 40 s, sem música. Para quem: ${esc(r.publico)}.</p>
+    ${r.selos.length ? `<p>${r.selos.map(s => pill('cy', s)).join(' ')}</p>` : ''}${r.ocupado ? `<div class="banner"><span><b>Imóvel ocupado:</b> não grave o interior nem mostre quem mora lá.</span></div>` : ''}${r.alto ? `<div class="banner"><span><b>Alto padrão:</b> a versão pública não mostra número, planta nem quadro de luz.</span></div>` : ''}
+    <ol class="vd-cenas">${r.cenas.map(([t, x]) => `<li><b>${esc(t)}</b> ${esc(x)}</li>`).join('')}</ol><p class="sub">${esc(r.leve)}</p>
+    <form id="frm-vd" data-id="${esc(id)}" class="fgrid"><div class="f w"><label for="vd-link">Link do vídeo gravado</label><input id="vd-link" type="url" maxlength="300" placeholder="https://" value="${esc(v.link || '')}"></div></form>
+    <div class="acts" style="margin-top:12px">${pill(...(VD_ETAPA[v.etapa || 'roteiro']))}${bt('fechar', 'Fechar')}${bt('vd-salvar', 'Salvar o link (gravado)', { id }, '')}${v.etapa === 'gravado' ? zapBt(dono.telefone, msgDono, 'Pedir aprovação ao proprietário') + bt('vd-aprov', 'Proprietário aprovou', { id }) : ''}${v.etapa === 'aprovado' ? bt('vd-post', 'Mandar o Reels para aprovação', { id }, 'elora') : ''}</div>`, true);
+}
+const vdPend = () => lista('imoveis').filter(im => emOferta(im) && (im.anunciado || im.publicadoEm) && !((im.video || {}).etapa === 'publicado'));
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
 const chatNome = () => estado.perfil === 'corretor' && DB.corretores[eu()] ? DB.corretores[eu()].nome : (prefLer('chatNome') || '');
@@ -9803,7 +9947,7 @@ function abrirForm(col, id, extra) {
   const campo = c => { const v = o[c.k], idc = 'f-' + c.k, dis = edit && c.trava ? ' disabled' : '';
     if (c.t === 'sec') return `<div class="f w sec">${c.r}</div>`;
     if (c.t === 'galeria') return campoGaleria(o, edit ? id : null);
-    if (c.t === 'copyia') return `<div class="f w"><div class="acts" style="justify-content:flex-start">${bt('gal-ia', 'Escrever título, destaques e texto com a Elora AI', {}, 'elora')}${bt('an-rev', 'Revisar o anúncio', { id: id || '' })}${bt('an-teste', 'Testar com 20 clientes', { id: id || '' })}${edit ? bt('anuncio', 'Ver a prévia do anúncio salvo', { id }) : ''}</div><small>A Elora AI usa só o que está preenchido no cadastro. Ao salvar um anúncio novo ou alterado, o painel de clientes testa o texto sozinho.</small><div id="an-rev-out">${edit && o.anuncioTeste ? taHtml(o.anuncioTeste) : ''}</div></div>`;
+    if (c.t === 'copyia') return `<div class="f w"><div class="acts" style="justify-content:flex-start">${bt('gal-ia', 'Escrever título, destaques e texto com a Elora AI', {}, 'elora')}${bt('an-rev', 'Revisar o anúncio', { id: id || '' })}${bt('an-teste', 'Testar com 20 clientes', { id: id || '' })}${edit ? bt('anuncio', 'Ver a prévia do anúncio salvo', { id }) + bt('vd-roteiro', 'Roteiro do vídeo', { id }) : ''}</div><small>A Elora AI usa só o que está preenchido no cadastro. Ao salvar um anúncio novo ou alterado, o painel de clientes testa o texto sozinho.</small><div id="an-rev-out">${edit && o.anuncioTeste ? taHtml(o.anuncioTeste) : ''}</div></div>`;
     if (c.t === 'tags') { const atuais = tagsDe(o), baixo = atuais.map(x => x.toLowerCase()), todas = [...listaCarac(), ...atuais.filter(x => !listaCarac().some(y => y.toLowerCase() === x.toLowerCase()))];
       return `<div class="f w" id="f-tags"><label for="f-tag-outra">Características especiais</label><div class="tags">${todas.map((x, i) => `<span><input type="checkbox" id="f-tag-${i}" value="${esc(x)}"${baixo.includes(x.toLowerCase()) ? ' checked' : ''}><label for="f-tag-${i}">${esc(x)}</label></span>`).join('')}</div>
         <input id="f-tag-outra" type="text" maxlength="120" placeholder="Outras, separadas por vírgula"><small>Entram na ficha, na busca, no filtro da lista e na sugestão de imóveis. A lista de opções é editada no fim da tela Imóveis.</small></div>`; }
@@ -12477,7 +12621,7 @@ for (const p of BV_PERFIS) { const ini = AX_VIEWS[p].inicio, mais = AX_VIEWS[p].
   AX_VIEWS[p].inicio = feed => { const h = ini(feed), i = h.indexOf('</section>'); return i < 0 ? bvEntrada() + h : h.slice(0, i + 10) + bvEntrada() + h.slice(i + 10); };
   AX_VIEWS[p].mais = feed => mais(feed).replace('<div class="ax-lista">', `<div class="ax-lista"><button type="button" data-act="app-aba" data-aba="buscar">${ic('busca', 22, 'i')}<b>Buscar imóveis</b><small>Por voz ou por escrito, para comprar ou alugar</small>${ic('seta', 18, 's')}</button>`); }
 
-const RENDER = { portab: () => viewPortab(), testar: () => viewTestar(), laboratorio: () => viewLaboratorio(), investimento: () => viewInvestimento(), terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': () => viewLeadsCorretor() + ptPainelCorretor(), 'crm-c': viewCrmCorretor, 'imoveis-c': () => { estado.imc = { ...(estado.imc || {}), fin: 'locacao' }; return viewImoveisCorretor(); }, 'imoveis-cv': () => { estado.imc = { ...(estado.imc || {}), fin: 'venda' }; return viewImoveisCorretor(); }, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
+const RENDER = { atendia: () => viewAtendIA(), portab: () => viewPortab(), testar: () => viewTestar(), laboratorio: () => viewLaboratorio(), investimento: () => viewInvestimento(), terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': () => viewLeadsCorretor() + ptPainelCorretor(), 'crm-c': viewCrmCorretor, 'imoveis-c': () => { estado.imc = { ...(estado.imc || {}), fin: 'locacao' }; return viewImoveisCorretor(); }, 'imoveis-cv': () => { estado.imc = { ...(estado.imc || {}), fin: 'venda' }; return viewImoveisCorretor(); }, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
   agenda: () => viewAgenda(false), 'agenda-c': () => viewAgenda(true), ideias: () => viewIdeias(false), 'ideias-c': () => viewIdeias(true), inicio: viewInicio, carteira: viewCarteira, extrato: viewExtrato, ia: () => cab('Elora AI', 'Lê a sua carteira, o extrato e as pendências.') + painelIA('corretor'), proprietario: viewProprietario, inquilino: viewInquilino };
 // ---------- Elora Casa+: a venda ou a locação abre uma jornada de serviços ----------
 // O cliente escolhe profissionais parceiros no app; a Elora recebe uma comissão do parceiro quando o serviço é feito
@@ -13842,6 +13986,18 @@ Object.assign(ACOES, {
   'cp-ia': d => { const x = lacunasEstoque().find(y => y.k === d.k); if (x) cpGerarIA(x); },
   'cp-copiar': () => { const el = $('cp-msg'); const t = el ? el.value : ''; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Mensagem copiada.'), () => { if (el) el.select(); toast('Selecionada: use Ctrl+C.'); }); }
 });
+Object.assign(ACOES, {
+  'at-novo': async () => { await atNova(); render(); },
+  'at-abrir': d => { estado.atSel = d.id; if (estado.view !== 'atendia') ir('atendia'); else render(); },
+  'at-copiar': d => { (navigator.clipboard ? navigator.clipboard.writeText(d.t) : Promise.reject()).then(() => toast('Resposta copiada.'), () => toast('Selecione e copie com Ctrl+C.')); },
+  'at-acomp': async d => { const c = DB.atend[d.id]; if (!c) return; await store.salvar('atend', c.id, { ...c, acomp: new Date(AGORA()).toISOString(), msgs: [...(c.msgs || []), { de: 'ia', t: atAcompMsg(c), em: new Date(AGORA()).toISOString() }].slice(-60) }); toast('Acompanhamento registrado. Não haverá outro.'); },
+  'vd-roteiro': d => abrirVideo(d.id),
+  'vd-salvar': async d => { const im = DB.imoveis[d.id]; if (!im) return; const u = (($('vd-link') || {}).value || '').trim(); if (!urlOk(u)) return toast('Cole o link do vídeo (https://).'); await store.salvar('imoveis', im.id, { ...im, video: { ...(im.video || {}), link: u, etapa: 'gravado', gravadoEm: REF } }); registrar('Marketing', `Vídeo gravado: ${im.descricao}.`); abrirVideo(im.id); },
+  'vd-aprov': async d => { const im = DB.imoveis[d.id]; if (!im) return; await store.salvar('imoveis', im.id, { ...im, video: { ...(im.video || {}), etapa: 'aprovado', aprovadoEm: REF } }); registrar('Marketing', `Proprietário aprovou o vídeo: ${im.descricao}.`); abrirVideo(im.id); },
+  'vd-post': async d => { const im = DB.imoveis[d.id]; if (!im) return; const r = vdRoteiro(im), id = gzId('PO');
+    await store.salvar('posts', id, { id, data: REF, status: 'ideia', canal: 'Instagram', formato: 'Reels', publico: r.compra ? 'Compradores' : 'Locatários', imovelId: im.id, campanhaId: null, tema: `Vídeo · ${im.descricao} · ${r.bairro}`.slice(0, 120), texto: `${im.descricao} · ${r.bairro}, ${r.cidade}\n${r.compra ? brl(cent(r.tot)) : brl(cent(r.tot)) + '/mês com condomínio e IPTU'}\n${r.selos.join(' · ')}\nVídeo sem filtro, gravado pela Elora. Confira o CRECI no site do CRECI-SP.\n${(im.video || {}).link || ''}`.slice(0, 3000), segmento: r.publico, resultado: {}, criadoEm: REF });
+    await store.salvar('imoveis', im.id, { ...im, video: { ...(im.video || {}), etapa: 'publicado', postId: id } }); fecharDlg(); await aqPedirPost(id); }
+});
 Object.assign(ACOES, { 'pre-entregar': d => abrirDistribuicao(d.id), 'pre-abrir': () => { estado.preAberto = !estado.preAberto; render(); }, 'pre-ver': () => { estado.preVer = !estado.preVer; render(); } });
 Object.assign(ACOES, { 'manual-pdf': d => baixarManual(d.t, d.id), manuais: () => abrirManuais() });
 Object.assign(ACOES, {
@@ -13907,6 +14063,8 @@ document.addEventListener('submit', e => { const f = e.target; if (f.id !== 'frm
 
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && ACOES[b.dataset.act]) ACOES[b.dataset.act](b.dataset); });
 document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest && e.target.closest('[role="link"][data-act]'); if (b && ACOES[b.dataset.act]) { e.preventDefault(); ACOES[b.dataset.act](b.dataset); } });
+document.addEventListener('submit', async e => { const f = e.target; if (!f || f.id !== 'frm-at') return; e.preventDefault(); e.stopImmediatePropagation();
+  const c = DB.atend[f.dataset.id], t = ($('at-txt').value || '').trim(); if (!c || !t) return; await atGravar(c, t, $('at-aud').checked); render(); setTimeout(() => { const v = $('at-conv'); if (v) v.scrollTop = v.scrollHeight; const i = $('at-txt'); if (i) i.focus(); }, 30); }, true);
 document.addEventListener('submit', e => { const f = e.target, id = f && f.id; if (!['frm-pt', 'frm-pt-cfg', 'frm-pt-perda', 'frm-pt-dores', 'frm-ax-pt', 'frm-ax-ptind'].includes(id)) return; e.preventDefault(); e.stopImmediatePropagation();
   if (id === 'frm-pt') { const d = ptLerForm(f); if (!d.nome) return toast('Informe o nome do proprietário.'); const pid = f.dataset.id || 'PT-' + Date.now().toString(36); ptSalvar(pid, d, quemOpera() || (DB.corretores[eu()] || {}).nome || 'Equipe').then(o => { fecharDlg(); toast(ptPronto(o) ? `Pronta${o.corretorId ? ' e entregue a ' + DB.corretores[o.corretorId].nome : ''}.` : 'Salva. Faltam dados para ficar pronta.'); }); }
   else if (id === 'frm-pt-cfg') { const n = (i, d) => { const v = +$(i).value; return v > 0 ? v : d; }; salvarConfig({ portab: { ...ptCfg(), metaDias: n('pc-meta', 7), avisoPadrao: n('pc-aviso', 30), mesGratis: $('pc-gratis').checked, abaterMulta: $('pc-abate').checked, tetoMulta: n('pc-teto', 0), garantiaRepasse: $('pc-gar').checked, prazoRepasse: n('pc-prazo', 5) } }); registrar('Gestão', 'Configuração da Portabilidade alterada.'); fecharDlg(); toast('Configuração salva.'); }
@@ -14083,6 +14241,7 @@ const mkTrava = () => '';
 function viewMarketing() {
   const t = ['calendario', 'estudio', 'presenca'].includes(estado.mkTab) ? estado.mkTab : 'painel';
   return cab('Marketing', 'Plano, calendário de conteúdo, peças com a Elora AI e presença digital da Elora.', bt('mk-novo', 'Novo post', {}, '')) +
+    (vdPend().length ? `<section class="panel faca" id="vd-faca"><span class="faca-tag">Faça agora</span>${vdPend().slice(0, 3).map(im => `<div class="faca-row"><div><h2>Vídeo: ${esc(im.descricao)} · ${esc(String(im.local || '').split(',')[0])}</h2><p class="sub">${esc((VD_ETAPA[(im.video || {}).etapa || 'roteiro'] || [])[1] || '')}. O roteiro já está pronto.</p></div>${bt('vd-roteiro', 'Abrir o roteiro', { id: im.id }, 'elora')}</div>`).join('')}</section>` : '') +
     abas('mk-tab', t, [['painel', 'Visão geral'], ['calendario', 'Calendário'], ['estudio', 'Estúdio Elora AI'], ['presenca', 'Presença e metas']]) +
     ({ painel: mkPainel, calendario: mkCalendario, estudio: mkEstudio, presenca: mkPresenca }[t])();
 }
