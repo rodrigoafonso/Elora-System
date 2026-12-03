@@ -1,0 +1,55 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prompts do projeto</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f14;--card:#171a23;--line:rgba(255,255,255,.14);--txt:#f4f3f8;--muted:#d0cfd8;--faint:#b3b2bd;--accent:#f7b928;--warn:#ffd27a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:Montserrat,system-ui,sans-serif;font-size:14px;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:14px}
+h1{font-family:'Cormorant Garamond',serif;font-size:32px;line-height:1.05}
+header p{color:var(--muted);margin-top:6px}
+a.volta{color:var(--accent);font-weight:600;text-decoration:none;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:15px;margin-bottom:4px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:10px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px}.links a{color:var(--accent);font-size:13px;font-weight:600;text-decoration:none}
+pre{white-space:pre-wrap;word-break:break-word;background:#0f1118;border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--txt);margin-bottom:10px}
+button{font:inherit;font-size:13px;font-weight:600;color:#111;background:var(--accent);border:0;border-radius:10px;padding:9px 13px;cursor:pointer}
+.ok{color:var(--warn);font-size:12px}
+.aviso{color:var(--warn);font-size:12.5px}
+@media (max-width:600px){h1{font-size:26px}}
+</style></head><body><div class="wrap">
+<header><a class="volta" href="https://rodrigoafonso.github.io/Elora-System/uplife-completo/">← Voltar ao 3D</a><h1 style="margin-top:8px">Prompts do projeto</h1>
+<p>Uplife Residence · Planta 1. Textos que usamos e que continuam válidos. Os de imagem e vídeo estão em inglês porque as ferramentas respondem melhor assim.</p></header>
+<section class="card"><h2>Roteiro do tour 3D fiel à planta</h2><p class="sub">Para repetir o processo com outro empreendimento. Troque o que está entre colchetes.</p><pre id="p0">Monte um tour 3D navegável por dentro do apartamento [empreendimento, planta, área], fiel à planta enviada.
+Siga 7 etapas e espere minha aprovação entre elas:
+1. Leia a planta e liste o que está confirmado (áreas, ambientes, portas, janelas) e o que falta.
+2. Monte a estrutura: paredes, aberturas e pé-direito, sem inventar medidas. O que for estimado, marque como estimado.
+3. Materiais: só os do memorial descritivo. Sem memorial, use acabamentos neutros e marque como ilustrativos.
+4. Luz: manhã, fim de tarde e noite. Sem orientação solar informada, avise que a luz é conceitual.
+5. Tour guiado: uma parada por ambiente, com nome, área (se houver) e o que é confirmado, estimado ou ilustrativo.
+6. Revisão de fidelidade: compare cada ambiente com a planta e corrija o que divergir.
+7. Entregue duas versões: cliente (link que abre no celular) e incorporadora (com a proposta).
+Inclua o aviso: &quot;Representação ilustrativa. Consulte a planta aprovada e o memorial descritivo para confirmar medidas, materiais e acabamentos.&quot; </pre><button onclick="cp(0)">Copiar prompt</button> <span class="ok" id="o0"></span></section><section class="card"><h2>Vídeo realista do passeio (Higgsfield · Genjutsu, vídeo a vídeo, 720p)</h2><p class="sub">Envie o vídeo do passeio em mapa de cores e cole o prompt. Cada cor do vídeo vira um material. Orçamento consultado: 154 créditos (precisa de plano pago; a conta está no gratuito, então não foi gerado).</p><p class="links"><a href="https://rodrigoafonso.github.io/Elora-System/uplife-passeio/passeio-720.mp4" target="_blank" rel="noopener">Baixar o vídeo 720p ↗</a> <a href="https://rodrigoafonso.github.io/Elora-System/uplife-mapa/" target="_blank" rel="noopener">Ver o mapa de cores ↗</a></p><pre id="p1">Photorealistic interior walkthrough of a new Brazilian apartment, keep the exact geometry, camera path and timing of the input video.
+Cream #ede6d6 = smooth matte white painted walls.
+Light grey #c9ced6 floor = large light grey porcelain floor tiles with thin grout lines.
+Tan #c8955b floor = light oak wood-look flooring (bedrooms only).
+Near-white #faf7ff ceiling = flat white plaster ceiling with small recessed downlights.
+Cyan #6fd3e6 = clear frameless glass balcony railing with slim aluminium top edge.
+Dark grey #4b4f58 = dark grey granite kitchen countertops on white base cabinets.
+Purple #8c6e9e = taupe fabric sofa with soft cushions.
+Pink #f2c6c6 = bed with light linen bedding.
+Green #5e8c6a = built-in wardrobes in light natural wood veneer.
+Orange-brown #b5651d = solid wood furniture: TV rack, dining table, desk.
+Blue #3e7cb1 = stainless steel refrigerator and white washing machine.
+Terracotta #c4683f = terracotta plant pots on the balcony.
+Green #2f9e44 = lush tropical plants: monstera, raphis palm, philodendron.
+Sage #b9c2ad ground and light blue sky = view of tree canopies and distant mid-rise city buildings from an upper floor.
+Lighting: soft bright morning daylight entering from the balcony, as in the tropical landscape picture.
+No people, no text, no added furniture, do not change walls, openings or proportions.</pre><button onclick="cp(1)">Copiar prompt</button> <span class="ok" id="o1"></span></section><section class="card"><h2>Paisagismo da varanda: Tropical (escolhido)</h2><p class="sub">Imagem a partir do quadro da varanda (envie a imagem de referência junto). Gerado com Nano Banana 2 no plano gratuito.</p><p class="links"><a href="https://rodrigoafonso.github.io/Elora-System/uplife-passeio/quadro-varanda.png" target="_blank" rel="noopener">Imagem de referência ↗</a></p><pre id="p2">Photorealistic architectural render of this exact apartment balcony view. Keep the camera, walls, floor and glass railing exactly where they are (cream walls, light grey porcelain floor, clear glass railing). Landscape option TROPICAL: large planters with monstera, raphis palm and philodendron along the balcony, bright soft morning daylight. Beyond the railing, tree canopies and distant city buildings, upper-floor view. No people, no text.</pre><button onclick="cp(2)">Copiar prompt</button> <span class="ok" id="o2"></span></section><section class="card"><h2>Paisagismo da varanda: Jardim vertical</h2><p class="sub">Mesmo uso: envie o quadro da varanda como referência.</p><pre id="p3">Photorealistic architectural render of this exact apartment balcony view. Keep the camera, walls, floor and glass railing exactly where they are (cream walls, light grey porcelain floor, clear glass railing). Landscape option VERTICAL GARDEN: lush green vertical garden panel on the cream wall, a long low planter with ferns and trailing plants along the railing, warm golden late-afternoon sunset light. Beyond the railing, a soft city skyline at sunset, upper-floor view. No people, no text.</pre><button onclick="cp(3)">Copiar prompt</button> <span class="ok" id="o3"></span></section><section class="card"><h2>Paisagismo da varanda: Minimalista</h2><p class="sub">Mesmo uso: envie o quadro da varanda como referência.</p><pre id="p4">Photorealistic architectural render of this exact apartment balcony view. Keep the camera, walls, floor and glass railing exactly where they are (cream walls, light grey porcelain floor, clear glass railing). Landscape option MINIMALIST: one olive tree in a large matte white pot, ornamental grasses and lavender in slim planters, calm diffuse overcast daylight. Beyond the railing, green treetops and open sky, upper-floor view. No people, no text.</pre><button onclick="cp(4)">Copiar prompt</button> <span class="ok" id="o4"></span></section><section class="card"><h2>Paisagismo da varanda: Jardim noturno</h2><p class="sub">Mesmo uso: envie o quadro da varanda como referência.</p><pre id="p5">Photorealistic architectural render of this exact apartment balcony view. Keep the camera, walls, floor and glass railing exactly where they are (cream walls, light grey porcelain floor, clear glass railing). Landscape option NIGHT GARDEN: planters with palms and leafy shrubs uplit by small warm spotlights, warm string lights, blue-hour evening light. Beyond the railing, city lights at dusk, upper-floor view. No people, no text.</pre><button onclick="cp(5)">Copiar prompt</button> <span class="ok" id="o5"></span></section>
+<p class="aviso">Imagens e vídeos gerados por IA são ilustrativos. Consulte a planta aprovada e o memorial descritivo para confirmar medidas, materiais e acabamentos.</p>
+</div><script>
+function cp(i){const t=document.getElementById('p'+i).textContent,o=document.getElementById('o'+i);
+const f=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()};
+(navigator.clipboard?navigator.clipboard.writeText(t).catch(f):Promise.resolve(f())).then(()=>{o.textContent='Copiado';setTimeout(()=>o.textContent='',1800)})}
+</script></body></html>
