@@ -43,7 +43,7 @@ Enquanto não migra, a tela abre o protótipo embutido (`LegacyScreen`), sem o m
 | — | Reuniões | `reunioes` | ⏳ protótipo embutido |
 | — | Tickets e Kanban | `tickets` | ⏳ protótipo embutido |
 | — | Resultados e OKRs | `resultados` | ⏳ protótipo embutido |
-| — | Projeto Boa Ideia | `ideias` | ⏳ protótipo embutido |
+| — | Projeto Boa Ideia | `ideias` | ⏳ protótipo embutido (análise pelo conselho de IA na API: ADR 0006) |
 | — | Sala de guerra | `guerra` | ⏳ protótipo embutido |
 | — | Inteligência | `inteligencia` | ⏳ protótipo embutido |
 | — | Jurídico | `juridico` | ⏳ protótipo embutido |
@@ -68,7 +68,7 @@ Enquanto não migra, a tela abre o protótipo embutido (`LegacyScreen`), sem o m
 | Início | Elora Casa+ | `poschaves-c` | ⏳ protótipo embutido |
 | Início | Chat da equipe | `chat-c` | ⏳ protótipo embutido |
 | Início | Treinamento | `treino-c` | ⏳ protótipo embutido |
-| Início | Projeto Boa Ideia | `ideias-c` | ⏳ protótipo embutido |
+| Início | Projeto Boa Ideia | `ideias-c` | ⏳ protótipo embutido (análise pelo conselho de IA na API: ADR 0006) |
 | Início | Elora AI | `ia` | ⏳ protótipo embutido |
 
 ### App Elora (proprietário, locatário e comprador)

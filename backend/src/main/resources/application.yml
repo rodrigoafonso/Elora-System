@@ -42,3 +42,10 @@ elora:
     aceitar-cabecalho: false
   seguranca:
     desligada: false
+  # Conselho de IA do Projeto Boa Ideia (método LLM Council, via OpenRouter). Sem chave, a análise fica pendente.
+  conselho:
+    chave: ${OPENROUTER_API_KEY:}
+    url: ${OPENROUTER_URL:https://openrouter.ai/api/v1/chat/completions}
+    membros: ${CONSELHO_MEMBROS:openai/gpt-5.6-terra,google/gemini-4-argon,anthropic/claude-sonnet-5.5,x-ai/grok-4.7}
+    presidente: ${CONSELHO_PRESIDENTE:anthropic/claude-opus-5.5}
+    limite-segundos: ${CONSELHO_LIMITE_SEGUNDOS:120}

@@ -1,13 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { env } from '@/config/env';
 
 const ORIGEM_LEGADO = '/legacy/elora-partner-os.html';
+
+/** Com back-end ligado, o protótipo usa a API para o que já existe nela (ex.: conselho de IA do Projeto Boa Ideia). */
+const PONTE =
+  env.dataSource === 'api'
+    ? `&ponte.api=${encodeURIComponent(env.apiUrl)}&ponte.tenant=${encodeURIComponent(env.tenantId)}`
+    : '';
 
 /**
  * Ponte de migração (padrão Strangler Fig): telas ainda não reescritas em React abrem a versão
  * de referência (protótipo) embutida, sem o menu dela.
  * - Navegação lá dentro → a rota do React acompanha (e telas já migradas abrem a versão nova).
  * - Clique no menu do React → só troca o "#tela" do quadro, sem recarregar o protótipo.
+ * - Com VITE_DATA_SOURCE=api, passa ?ponte.api e ?ponte.tenant para o protótipo chamar a API.
  */
 export function LegacyScreen({
   tela,
@@ -21,7 +29,7 @@ export function LegacyScreen({
   const navegar = useNavigate();
   const ref = useRef<HTMLIFrameElement>(null);
   const [src] = useState(
-    () => `${ORIGEM_LEGADO}?embed=1${parametros ? `&${parametros}` : ''}#${encodeURIComponent(tela)}`,
+    () => `${ORIGEM_LEGADO}?embed=1${PONTE}${parametros ? `&${parametros}` : ''}#${encodeURIComponent(tela)}`,
   );
 
   useEffect(() => {

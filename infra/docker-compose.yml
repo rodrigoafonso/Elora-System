@@ -20,6 +20,8 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: dev
       DATABASE_URL: jdbc:postgresql://postgres:5432/elora
+      # Conselho de IA do Projeto Boa Ideia (opcional): exporte OPENROUTER_API_KEY antes do "up".
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
     ports: ["8080:8080"]
     depends_on:
       postgres: { condition: service_healthy }
