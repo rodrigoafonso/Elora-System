@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d1226">
+<title>Leadflow</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1226'/%3E%3Cpath d='M8 22l6-7 4 4 6-9' stroke='%23f7b928' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0d1226; --panel:#151c38; --panel2:#1b2447; --line:#2c3768;
+  --text:#f3f4fa; --muted:#d0cfd8; --faint:#b3b2bd;
+  --accent:#f7b928; --accent-ink:#17130a;
+  --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; --info:#7cc4ff; --violet:#a78bfa;
+  --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{min-height:100vh}
+a{color:var(--info)}
+button,input,select,textarea{font:inherit;color:var(--text)}
+input,select,textarea{background:#0f1530;border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+textarea{min-height:90px;resize:vertical}
+select option{background:#0f1530;color:var(--text)}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
+h1,h2,h3{margin:0 0 8px;line-height:1.2}
+h1{font-size:22px} h2{font-size:18px} h3{font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#4a578f}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn.ok{background:#14532d;border-color:#1f7a43;color:#eafff1}
+.btn.bad{background:#5b1a1a;border-color:#8a2a2a;color:#ffecec}
+.btn.sm{padding:5px 9px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:#0a0f20;border-right:1px solid var(--line);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px;font-weight:700;font-size:18px}
+.brand svg{flex:none}
+.nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:9px;color:var(--muted);text-decoration:none;margin-bottom:2px}
+.nav a.on{background:var(--panel2);color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
+.nav a:hover{color:var(--text)}
+.nav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:12px 10px 4px}
+.cnt{background:var(--accent);color:var(--accent-ink);border-radius:20px;font-size:11px;font-weight:700;padding:1px 7px}
+.foot{margin-top:auto;font-size:12px;color:var(--faint);padding:12px 8px 0}
+main{padding:20px 24px 40px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.who select{width:auto;padding:5px 8px}
+.demo-banner{background:#3a2a06;border:1px solid #7a5a12;color:#ffe9b8;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpi .v{font-size:28px;font-weight:700;margin:2px 0}
+.kpi .l{color:var(--muted);font-size:13px}
+.kpi .s{color:var(--faint);font-size:12px;margin-top:4px}
+.muted{color:var(--muted)} .faint{color:var(--faint);font-size:12.5px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:2px 9px;font-size:12px;border:1px solid var(--line);background:#0f1530;color:var(--muted);white-space:nowrap}
+.chip.demo{border-color:#7a5a12;color:#ffd77a}
+.chip.ok{border-color:#1f7a43;color:#86efac}
+.chip.warn{border-color:#8a5a0e;color:#fcd34d}
+.chip.bad{border-color:#8a2a2a;color:#fca5a5}
+.chip.info{border-color:#2a5a8a;color:#a5d8ff}
+.chip.vio{border-color:#5b4a9a;color:#c4b5fd}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--faint);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tbl{overflow-x:auto}
+.split{display:grid;grid-template-columns:300px 1fr;gap:12px;align-items:start}
+.split>*,.grid>*{min-width:0}
+.list .it{padding:10px;border-radius:10px;border:1px solid transparent;cursor:pointer}
+.list .it:hover{background:var(--panel2)}
+.list .it.on{background:var(--panel2);border-color:var(--line)}
+.msg{border-radius:12px;padding:9px 12px;margin:8px 0;max-width:86%}
+.msg.cli{background:#1d2850;border:1px solid var(--line)}
+.msg.eq{background:#14304a;border:1px solid #24507a;margin-left:auto}
+.msg .m{font-size:11.5px;color:var(--faint);margin-top:4px}
+.agent{border:1px solid #5b4a9a;background:#1a1838;border-radius:var(--r);padding:14px}
+.agent h3{color:#d8ccff}
+.box{border:1px dashed var(--line);border-radius:10px;padding:10px;margin-top:10px}
+.warnbox{background:#2a1d08;border:1px solid #6b4a10;color:#ffe2a8;border-radius:10px;padding:10px 12px;font-size:13.5px}
+.okbox{background:#0f2a1b;border:1px solid #1f6b3e;color:#c9f7d9;border-radius:10px;padding:10px 12px;font-size:13.5px}
+.bar{height:8px;background:#0f1530;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.hide{display:none!important}
+.back{display:none}
+.mb{margin-bottom:12px} .mt{margin-top:12px}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f2a1b;border:1px solid #1f6b3e;color:#d9ffe7;padding:10px 16px;border-radius:10px;z-index:99;max-width:90vw;box-shadow:0 10px 30px #0008}
+.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .card{width:min(560px,100%);max-height:88vh;overflow:auto}
+.mnav{display:none}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  main{padding:12px 16px calc(84px + env(safe-area-inset-bottom))}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split{grid-template-columns:1fr}
+  .split.det .lst{display:none}
+  .split:not(.det) .dtl{display:none}
+  .back{display:inline-flex}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack tr:first-child{display:none}
+  table.stack tr{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px;background:#11182f}
+  table.stack td{border:0;padding:4px 0}
+  table.stack td[data-l]::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--faint);margin-bottom:2px}
+  .mnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#0a0f20;border-top:1px solid var(--line);overflow-x:auto;z-index:40;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px;scrollbar-width:none}
+  .mnav::-webkit-scrollbar{display:none}
+  .mnav a{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);text-decoration:none;font-size:11px;padding:4px 9px;border-radius:9px;position:relative;min-width:62px}
+  .mnav a.on{color:var(--text);background:var(--panel2)}
+  .mnav a .cnt{position:absolute;top:0;right:4px;font-size:10px;padding:0 5px}
+  .mnav svg{width:20px;height:20px}
+  h1{font-size:19px}
+  .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
+  .kpi .v{font-size:24px}
+  .msg{max-width:94%}
+}
+@media (max-width:420px){ .g2{grid-template-columns:1fr} }
+@media (max-height:500px) and (orientation:landscape){
+  main{padding-bottom:64px}
+  .mnav{padding-top:3px;padding-bottom:3px}
+  .mnav svg{width:17px;height:17px}
+  .top .muted{display:none}
+  .toast{bottom:70px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><svg width="28" height="28" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1b2447"/><path d="M8 22l6-7 4 4 6-9" stroke="#f7b928" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Leadflow</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="foot">Powered by Elora Core AI</div>
+  </aside>
+  <main id="main"></main>
+</div>
+<nav class="mnav" id="mnav"></nav>
+<div id="modal"></div>
+<script>
+"use strict";
+/* ===================== utilidades ===================== */
+const KEY='leadflow.v1';
+const DAY=864e5;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=p=>(p||'id')+'_'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const now=()=>Date.now();
+const fD=t=>t?new Date(t).toLocaleDateString('pt-BR'):'—';
+const fDH=t=>t?new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+const fR=v=>(v==null||v===''||isNaN(v))?'—':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const fN=(v,d=0)=>(v==null||isNaN(v))?'—':Number(v).toLocaleString('pt-BR',{maximumFractionDigits:d});
+const dur=ms=>{if(ms==null)return '—';const m=Math.round(ms/6e4);if(m<60)return m+' min';const h=m/60;if(h<48)return fN(h,1)+' h';return fN(h/24,1)+' dias'};
+const toDateInput=t=>{if(!t)return '';const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fromDateInput=s=>s?new Date(s+'T12:00:00').getTime():null;
+const startOfDay=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y);const m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const num=v=>{if(v==null||v==='')return null;const n=Number(String(v).replace(/\./g,'').replace(',','.'));return isNaN(n)?null:n};
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+/* ===================== estado ===================== */
+const PERMS={aprovar_mensagem:'Aprovar mensagens externas',aprovar_preco:'Aprovar mudança de preço',aprovar_anuncio:'Aprovar publicação de anúncio',aprovar_documento:'Aprovar documentos',concluir_etapa:'Concluir etapas de negociação',ver_historico:'Ver histórico',configurar:'Alterar configurações e equipe'};
+const PERFIS={gestor:'Gestor(a)',corretor:'Corretor(a)',assistente:'Assistente'};
+function estadoVazio(){return{
+  versao:1, iniciado:false, usuarioId:'u1',
+  equipe:[
+    {id:'u1',nome:'Gestor(a)',perfil:'gestor',disp:[]},
+    {id:'u2',nome:'Corretor(a) 1',perfil:'corretor',disp:[{dia:1,ini:'09:00',fim:'12:00'},{dia:3,ini:'14:00',fim:'18:00'},{dia:6,ini:'09:00',fim:'13:00'}]},
+    {id:'u3',nome:'Corretor(a) 2',perfil:'corretor',disp:[{dia:2,ini:'09:00',fim:'12:00'},{dia:4,ini:'14:00',fim:'18:00'},{dia:5,ini:'09:00',fim:'12:00'}]},
+    {id:'u4',nome:'Assistente',perfil:'assistente',disp:[]}],
+  permissoes:{gestor:Object.keys(PERMS),corretor:['aprovar_mensagem','ver_historico'],assistente:['ver_historico']},
+  imoveis:[],leads:[],visitas:[],negociacoes:[],tarefas:[],aprovacoes:[],historico:[],estudos:[],
+  dispAtualizadaEm:null
+}}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(!S||!S.versao)S=estadoVazio();
+let memOnly=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){memOnly=true}}
+const UI={view:'painel',sel:null,periodo:30,sugestao:null};
+const eu=()=>S.equipe.find(u=>u.id===S.usuarioId)||S.equipe[0];
+const pode=p=>(S.permissoes[eu().perfil]||[]).includes(p);
+const pessoa=id=>S.equipe.find(u=>u.id===id);
+const nomeP=id=>pessoa(id)?.nome||'—';
+const imovel=id=>S.imoveis.find(i=>i.id===id);
+const lead=id=>S.leads.find(l=>l.id===id);
+const temDemo=()=>['imoveis','leads','visitas','negociacoes','tarefas','estudos','aprovacoes','historico'].some(k=>S[k].some(x=>x.demo));
+function log(ator,acao,detalhe,demo){S.historico.unshift({id:uid('h'),em:now(),ator,usuario:eu().nome,acao,detalhe,demo:!!demo})}
+const demoChip=x=>x&&x.demo?'<span class="chip demo">DEMO</span>':'';
+
+/* ===================== dados de demonstração ===================== */
+function carregarDemo(){
+  const t=now(), d=n=>t-n*DAY, h=n=>t-n*36e5;
+  const F=(valor,conf,dias)=>({valor,confirmado:conf,atualizadoEm:d(dias??10)});
+  const im=[
+    {id:'i1',titulo:'Apartamento 2 dorm. · Jardim Aquarius',tipo:'Apartamento',status:'disponivel',preco:520000,
+      campos:{area:F('68 m²',true),quartos:F('2 dormitórios (1 suíte)',true),vagas:F('1 vaga coberta',true),condominio:F('R$ 640/mês',true),endereco:F('Jardim Aquarius, São José dos Campos/SP',true),entrega:F('Pronto para morar',true),financiamento:F('Aceita financiamento bancário',true),pet:F('',false),lazer:F('Piscina, academia e salão de festas',true)}},
+    {id:'i2',titulo:'Casa 3 dorm. · Urbanova',tipo:'Casa',status:'disponivel',preco:980000,
+      campos:{area:F('180 m² construídos, terreno 300 m²',true),quartos:F('3 dormitórios (2 suítes)',true),vagas:F('2 vagas',true),condominio:F('R$ 450/mês',true),endereco:F('Urbanova, São José dos Campos/SP',true),entrega:F('Pronto para morar',true),financiamento:F('',false),pet:F('Condomínio aceita pets',true),lazer:F('',false)}},
+    {id:'i3',titulo:'Studio · Centro',tipo:'Apartamento',status:'reservado',preco:265000,
+      campos:{area:F('34 m²',true),quartos:F('Studio (1 ambiente)',true),vagas:F('Sem vaga',true),condominio:F('R$ 390/mês',true),endereco:F('Centro, São José dos Campos/SP',true),entrega:F('Pronto para morar',true),financiamento:F('Aceita financiamento bancário',true),pet:F('',false),lazer:F('',false)}},
+    {id:'i4',titulo:'Apartamento 1 dorm. · Vila Ema (lançamento)',tipo:'Apartamento',status:'disponivel',preco:310000,
+      campos:{area:F('38 m²',true),quartos:F('1 dormitório',true),vagas:F('1 vaga',true),condominio:F('',false),endereco:F('Vila Ema, São José dos Campos/SP',true),entrega:F('Previsão dez/2027',true),financiamento:F('Aceita financiamento bancário e FGTS',true),pet:F('',false),lazer:F('Piscina e coworking',true)}},
+    {id:'i5',titulo:'Apartamento 3 dorm. · Jardim Esplanada',tipo:'Apartamento',status:'vendido',preco:760000,
+      campos:{area:F('96 m²',true),quartos:F('3 dormitórios',true),vagas:F('2 vagas',true),condominio:F('R$ 820/mês',true),endereco:F('Jardim Esplanada, São José dos Campos/SP',true),entrega:F('Pronto para morar',true),financiamento:F('',false),pet:F('',false),lazer:F('',false)}},
+  ];
+  im.forEach(i=>{i.demo=true;i.anuncio='nao_publicado';i.historicoPreco=[{em:d(120),preco:Math.round(i.preco*1.04),por:'Cadastro inicial'},{em:d(60),preco:i.preco,por:'Gestor(a)'}];i.comparaveis=[];i.criadoEm=d(130)});
+  im[0].comparaveis=[
+    {id:uid('c'),descricao:'Apto 2 dorm., mesmo bairro',fonte:'Anúncio em portal (consulta manual)',data:d(25),valor:495000,area:64},
+    {id:uid('c'),descricao:'Apto 2 dorm. com suíte',fonte:'Venda registrada pela própria imobiliária',data:d(70),valor:540000,area:70},
+    {id:uid('c'),descricao:'Apto 2 dorm., andar baixo',fonte:'Anúncio em portal (consulta manual)',data:d(40),valor:505000,area:66}];
+  im[1].comparaveis=[{id:uid('c'),descricao:'Casa 3 dorm. no bairro',fonte:'Anúncio em portal (consulta manual)',data:d(300),valor:1050000,area:190}];
+  im[0].historicoPreco.push({em:d(5),preco:520000,por:'Gestor(a)'});
+  const L=(id,nome,contato,canal,imovelId,dias,msgs,o={})=>({id,nome,contato,canal,imovelId,criadoEm:d(dias),status:o.status||'novo',preferencias:o.pref||[],mensagens:msgs,autorizaAcompanhamento:o.aut!==false,primeiraRespostaEm:o.resp?d(dias)+o.resp:null,ultimaInteracao:o.ult?d(o.ult):d(dias),responsavel:o.resp_por||'u2',demo:true,origem:'Registro manual (demonstração)'});
+  const cm=(texto,dias)=>({id:uid('m'),de:'cliente',texto,em:d(dias)});
+  const em=(texto,dias,status)=>({id:uid('m'),de:'equipe',texto,em:d(dias),status:status||'enviada'});
+  S.imoveis=im;
+  S.leads=[
+    L('l1','Cliente Demo Ana','(12) 90000-0001','WhatsApp','i1',0.1,[cm('Oi! Vi o apartamento do Jardim Aquarius. Qual o valor do condomínio? Aceita pet? Tenho um cachorro. Procuro 2 quartos e posso visitar no sábado de manhã.',0.1)]),
+    L('l2','Cliente Demo Bruno','bruno.demo@exemplo.com','Portal','i2',2,[cm('Bom dia, a casa da Urbanova ainda está disponível? Aceita financiamento?',2),em('Bom dia! Está disponível sim. Vou confirmar a questão do financiamento com a equipe e já retorno.',1.9)],{status:'em_atendimento',resp:0.1*DAY,ult:1.9,resp_por:'u3'}),
+    L('l3','Cliente Demo Carla','(12) 90000-0003','Site','i4',5,[cm('Quero saber a previsão de entrega do lançamento da Vila Ema e se posso usar FGTS.',5),em('Olá! Previsão de entrega dez/2027 e aceita FGTS. Quer agendar uma visita ao decorado?',4.95)],{status:'visita_agendada',resp:0.05*DAY,ult:4}),
+    L('l4','Cliente Demo Diego','(12) 90000-0004','Instagram','i1',9,[cm('Quanto custa o apto do Aquarius?',9),em('Olá! O valor é R$ 520.000. Posso te enviar mais detalhes?',8.6)],{status:'em_atendimento',resp:0.4*DAY,ult:8.6,aut:true}),
+    L('l5','Cliente Demo Elisa','elisa.demo@exemplo.com','Indicação','i3',16,[cm('Tenho interesse no studio do centro, até 270 mil.',16),em('Oi Elisa! O studio está reservado no momento, mas aviso se liberar.',15.8)],{status:'em_atendimento',resp:0.2*DAY,ult:15.8,aut:false}),
+    L('l6','Cliente Demo Fábio','(12) 90000-0006','WhatsApp','i5',40,[cm('Fechei a compra, obrigado!',20),em('Parabéns pela conquista!',20)],{status:'cliente',resp:0.1*DAY,ult:20,resp_por:'u3'}),
+    L('l7','Cliente Demo Gabi','(12) 90000-0007','Portal','i2',22,[cm('Oi, gostaria de visitar a casa.',22),em('Claro! Temos horário na quinta às 14h.',21.7)],{status:'em_atendimento',resp:0.3*DAY,ult:13}),
+  ];
+  S.leads.forEach(l=>{if(l.id==='l3')l.preferencias=[{tipo:'Pagamento',valor:'Quer usar FGTS',trecho:'se posso usar FGTS',em:d(5),registradoPor:'Corretor(a) 1'}]});
+  const prox=(dia,hora)=>{const x=new Date();x.setDate(x.getDate()+((dia-x.getDay()+7)%7||7));x.setHours(hora,0,0,0);return x.getTime()};
+  S.visitas=[
+    {id:'v1',leadId:'l3',imovelId:'i4',corretorId:'u2',quando:prox(3,15),status:'agendada',demo:true,criadoEm:d(4)},
+    {id:'v2',leadId:'l7',imovelId:'i2',corretorId:'u3',quando:d(14),status:'realizada',demo:true,criadoEm:d(21)}];
+  const docsF=['Documento de identidade (RG/CNH) e CPF','Comprovante de estado civil','Comprovante de residência','Comprovante de renda (3 últimos)','Extrato do FGTS (se for usar)','Matrícula atualizada do imóvel','Certidões do vendedor','Proposta de compra assinada'];
+  const neg={id:'n1',leadId:'l3',imovelId:'i4',modalidade:'Financiamento',criadoEm:d(4),demo:true,
+    documentos:docsF.map((n,k)=>({id:'d'+k,nome:n,responsavel:k<5?'u4':'u2',prazo:d(k<3?-3:(k<5?2:-6)),situacao:k<2?'recebido':(k===2?'aprovado':'pendente')})),
+    etapas:ETAPAS.map((n,k)=>({id:'e'+k,nome:n,responsavel:k===0?'u2':(k===1?'u4':'u1'),prazo:d(-(k*10+3)),situacao:k===0?'concluida':(k===1?'em_andamento':'pendente')}))};
+  neg.documentos[2].aprovadoPor='Gestor(a)';
+  neg.documentos[5].prazo=d(2);
+  S.negociacoes=[neg];
+  S.tarefas=[{id:'t1',tipo:'Acompanhamento',leadId:'l7',descricao:'Perguntar se ficou alguma dúvida depois da visita à casa da Urbanova.',responsavel:'u3',prazo:d(-1),status:'aberta',criadoEm:d(2),origem:'Agente de Pós-venda',demo:true}];
+  S.estudos=[estudoDemo()];
+  S.aprovacoes=[];
+  S.historico=[];
+  log('Sistema','Dados de demonstração carregados','5 imóveis, 7 leads, 1 negociação, 1 estudo de viabilidade (todos fictícios)',true);
+  S.dispAtualizadaEm=d(3);
+  S.iniciado=true; save();
+}
+const ETAPAS=['Proposta aceita','Documentação completa','Análise de crédito','Contrato revisado pelo jurídico','Assinatura','Registro em cartório','Entrega das chaves'];
+const DOCS_PADRAO={'Financiamento':['Documento de identidade (RG/CNH) e CPF','Comprovante de estado civil','Comprovante de residência','Comprovante de renda (3 últimos)','Extrato do FGTS (se for usar)','Matrícula atualizada do imóvel','Certidões do vendedor','Proposta de compra assinada'],
+  'À vista':['Documento de identidade (RG/CNH) e CPF','Comprovante de estado civil','Comprovante de residência','Matrícula atualizada do imóvel','Certidões do vendedor','Proposta de compra assinada']};
+function campoV(valor,status,fonte){return{valor,status,fonte:fonte||''}}
+function estudoDemo(){return{id:uid('vb'),nome:'Terreno 1.200 m² · Putim (exemplo)',demo:true,criadoEm:now()-3*DAY,
+  campos:{
+    localizacao:campoV('Putim, São José dos Campos/SP','confirmado','Informado pelo proprietário'),
+    areaTerreno:campoV('1200','confirmado','Matrícula (cópia enviada)'),
+    areaVendavel:campoV('2400','hipotese','Estimativa da equipe, sem projeto aprovado'),
+    zoneamento:campoV('','falta',''),
+    documentacao:campoV('Matrícula recebida; certidões pendentes','confirmado','Pasta do cliente'),
+    restricoes:campoV('','falta',''),
+    custoTerreno:campoV('1800000','confirmado','Pedido do proprietário'),
+    custoObraM2:campoV('3200','hipotese','Referência média usada pela equipe'),
+    outrosCustosPct:campoV('12','hipotese','Projetos, licenças, marketing'),
+    precoVendaM2:campoV('7800','hipotese','Média de anúncios na região (consulta manual)'),
+    corretagemPct:campoV('5','confirmado','Política da imobiliária'),
+    impostosPct:campoV('6','hipotese','Confirmar com contador'),
+    prazoVendasMeses:campoV('24','hipotese','')},
+  cenarios:{pessimista:{preco:-10,custo:10},base:{preco:0,custo:0},otimista:{preco:8,custo:-5}}}}
+
+/* ===================== navegação ===================== */
+const IC={
+ painel:'<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>',
+ leads:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ carteira:'<path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ docs:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
+ posvenda:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
+ viabilidade:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+ aprovacoes:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+ historico:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+ integracoes:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+ ajustes:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
+const VIEWS=[
+ ['painel','Painel','Painel'],
+ ['grp','Agentes'],
+ ['leads','Atendimento de leads','Leads'],
+ ['carteira','Carteira e preços','Carteira'],
+ ['docs','Documentação','Docs'],
+ ['posvenda','Pós-venda','Pós-venda'],
+ ['viabilidade','Viabilidade','Viabilidade'],
+ ['grp','Controle'],
+ ['aprovacoes','Aprovações','Aprovações'],
+ ['historico','Histórico','Histórico'],
+ ['integracoes','Integrações','Integrações'],
+ ['ajustes','Equipe e ajustes','Ajustes']];
+const svg=k=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+function renderNav(){
+  const pend=S.aprovacoes.filter(a=>a.status==='pendente').length;
+  let h='',m='';
+  for(const v of VIEWS){
+    if(v[0]==='grp'){h+=`<div class="grp">${v[1]}</div>`;continue}
+    const c=v[0]==='aprovacoes'&&pend?`<span class="cnt">${pend}</span>`:'';
+    h+=`<a href="#${v[0]}" class="${UI.view===v[0]?'on':''}"><span class="row" style="gap:9px">${svg(v[0])}${v[1]}</span>${c}</a>`;
+    m+=`<a href="#${v[0]}" class="${UI.view===v[0]?'on':''}">${svg(v[0])}${v[2]}${c}</a>`;
+  }
+  $('#nav').innerHTML=h;$('#mnav').innerHTML=m;
+  const on=$('#mnav a.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
+}
+function topo(titulo,sub){
+  const sel=`<select id="quem" aria-label="Quem está usando">${S.equipe.map(u=>`<option value="${u.id}" ${u.id===S.usuarioId?'selected':''}>${esc(u.nome)} · ${PERFIS[u.perfil]}</option>`).join('')}</select>`;
+  return `<div class="top"><div><h1>${titulo}</h1>${sub?`<div class="muted" style="font-size:13.5px">${sub}</div>`:''}</div><div class="who">Usando como ${sel}</div></div>`+
+  (temDemo()?`<div class="demo-banner"><span><b>Dados de demonstração visíveis.</b> Nomes, contatos e valores marcados com DEMO são fictícios.</span><button class="btn sm" data-act="apagarDemo">Apagar dados DEMO</button></div>`:'')+
+  (memOnly?`<div class="warnbox mb">Este navegador não deixa salvar dados (modo privado?). O que você fizer some ao fechar a página.</div>`:'');
+}
+function render(){
+  const v=location.hash.slice(1)||'painel';
+  if(v!==UI.view){UI.view=v;UI.sel=null;UI.sugestao=null}
+  renderNav();
+  const fn=V[UI.view]||V.painel;
+  $('#main').innerHTML=S.iniciado?fn():V.inicio();
+  bindTopo();
+}
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+function bindTopo(){const q=$('#quem');if(q)q.onchange=()=>{S.usuarioId=q.value;save();toast('Agora usando como '+eu().nome);render()}}
+
+/* ===================== telas ===================== */
+const V={};
+V.inicio=()=>`<div class="card" style="max-width:640px;margin:40px auto">
+<h1>Bem-vindo ao Leadflow</h1>
+<p class="muted">Central de atendimento e acompanhamento da imobiliária, com 5 agentes que <b>sugerem</b> ações. Nenhuma mensagem, preço, anúncio ou documento muda sem a aprovação de uma pessoa da equipe.</p>
+<div class="warnbox mb">Os dados ficam salvos <b>só neste navegador</b>. Nada é enviado para servidor ou publicado. Para a equipe inteira usar junto, com login, é preciso conectar um banco de dados (veja Integrações).</div>
+<div class="row"><button class="btn pri" data-act="iniciarDemo">Testar com dados de demonstração</button><button class="btn" data-act="iniciarVazio">Começar vazio</button></div>
+<p class="faint mt">Powered by Elora Core AI</p></div>`;
+
+/* ---------- PAINEL ---------- */
+V.painel=()=>{
+  const p=UI.periodo, ini=now()-p*DAY;
+  const novos=S.leads.filter(l=>l.criadoEm>=ini);
+  const resp=novos.filter(l=>l.primeiraRespostaEm).map(l=>l.primeiraRespostaEm-l.criadoEm);
+  const semResp=novos.filter(l=>!l.primeiraRespostaEm).length;
+  const visitas=S.visitas.filter(v=>v.status==='agendada'&&v.quando>=startOfDay(now()));
+  const disp=S.imoveis.filter(i=>i.status==='disponivel');
+  const pendDocs=S.negociacoes.flatMap(n=>n.documentos).filter(d=>d.situacao!=='aprovado');
+  const vencDocs=pendDocs.filter(d=>d.prazo&&d.prazo<startOfDay(now()));
+  const tarefas=S.tarefas.filter(t=>t.status==='aberta');
+  const tAtras=tarefas.filter(t=>t.prazo&&t.prazo<startOfDay(now()));
+  const pend=S.aprovacoes.filter(a=>a.status==='pendente').length;
+  const nDemo=k=>S[k].filter(x=>x.demo).length;
+  const orig=(k,extra)=>`<div class="s">Origem: ${k} cadastrados neste navegador${extra||''}</div>`;
+  const canais={};novos.forEach(l=>canais[l.canal]=(canais[l.canal]||0)+1);
+  const maxC=Math.max(1,...Object.values(canais));
+  return topo('Painel',`Período: últimos ${p} dias (${fD(ini)} a ${fD(now())}). Calculado na hora a partir dos registros do sistema.`)+
+  `<div class="row mb"><span class="muted" style="font-size:13px">Período:</span>${[7,30,90].map(x=>`<button class="btn sm ${x===p?'pri':''}" data-act="periodo" data-v="${x}">${x} dias</button>`).join('')}</div>
+  <div class="grid g3">
+   <div class="card kpi"><div class="l">Novos leads</div><div class="v">${novos.length}</div><div class="s">${semResp} ainda sem primeira resposta</div>${orig('leads',nDemo('leads')?` · ${nDemo('leads')} DEMO`:'')}</div>
+   <div class="card kpi"><div class="l">Tempo de 1ª resposta (mediana)</div><div class="v">${resp.length?dur(median(resp)):'—'}</div><div class="s">${resp.length?`Base: ${resp.length} lead(s) respondido(s) no período`:'Sem respostas registradas no período'}</div>${orig('mensagens enviadas e marcadas pela equipe')}</div>
+   <div class="card kpi"><div class="l">Visitas agendadas (a partir de hoje)</div><div class="v">${visitas.length}</div><div class="s">Só visitas confirmadas pelo cliente</div>${orig('visitas',nDemo('visitas')?` · ${nDemo('visitas')} DEMO`:'')}</div>
+   <div class="card kpi"><div class="l">Imóveis disponíveis</div><div class="v">${disp.length}</div><div class="s">de ${S.imoveis.length} na carteira</div>${orig('imóveis',nDemo('imoveis')?` · ${nDemo('imoveis')} DEMO`:'')}</div>
+   <div class="card kpi"><div class="l">Pendências documentais</div><div class="v">${pendDocs.length}</div><div class="s">${vencDocs.length} com prazo vencido</div>${orig('negociações',nDemo('negociacoes')?` · ${nDemo('negociacoes')} DEMO`:'')}</div>
+   <div class="card kpi"><div class="l">Tarefas de acompanhamento abertas</div><div class="v">${tarefas.length}</div><div class="s">${tAtras.length} atrasada(s)</div>${orig('tarefas',nDemo('tarefas')?` · ${nDemo('tarefas')} DEMO`:'')}</div>
+  </div>
+  <div class="grid g2 mt">
+   <div class="card"><h3>Novos leads por canal</h3>${Object.keys(canais).length?Object.entries(canais).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<div class="row between" style="margin-top:8px"><span>${esc(c)}</span><b>${n}</b></div><div class="bar"><i style="width:${n/maxC*100}%"></i></div>`).join(''):'<p class="muted">Nenhum lead no período.</p>'}
+   <p class="faint mt">Canal informado no registro do lead. Nenhum canal está conectado automaticamente ainda.</p></div>
+   <div class="card"><h3>O que precisa de atenção</h3>
+    ${linhaAt(pend,'aprovação(ões) esperando uma pessoa','aprovacoes')}
+    ${linhaAt(semResp,'lead(s) novo(s) sem resposta','leads')}
+    ${linhaAt(vencDocs.length,'documento(s) com prazo vencido','docs')}
+    ${linhaAt(tAtras.length,'tarefa(s) de acompanhamento atrasada(s)','posvenda')}
+    ${linhaAt(sinaisCarteira().length,'sinal(is) da carteira para análise','carteira')}
+    <p class="faint mt">Este painel mostra só números. Nomes e contatos ficam nas telas internas.</p></div>
+  </div>
+  <p class="faint mt">Não há taxa de conversão nem previsão de vendas aqui de propósito: o sistema ainda não tem histórico suficiente para calcular isso com honestidade.</p>`;
+};
+const linhaAt=(n,t,v)=>`<a href="#${v}" class="row between" style="padding:8px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none"><span>${t}</span><span class="chip ${n?'warn':'ok'}">${n}</span></a>`;
+
+/* ---------- LEADS / AGENTE DE ATENDIMENTO ---------- */
+const ST_LEAD={novo:['Novo','info'],em_atendimento:['Em atendimento','vio'],aguardando_equipe:['Aguardando equipe','warn'],visita_agendada:['Visita agendada','ok'],cliente:['Cliente','ok'],encerrado:['Encerrado','']};
+const stLead=s=>{const x=ST_LEAD[s]||[s,''];return `<span class="chip ${x[1]}">${x[0]}</span>`};
+V.leads=()=>{
+  const ls=[...S.leads].sort((a,b)=>(b.ultimaInteracao||b.criadoEm)-(a.ultimaInteracao||a.criadoEm));
+  const l=UI.sel&&lead(UI.sel);
+  return topo('Agente de Atendimento de Leads','Organiza contatos, responde só com dados confirmados, registra preferências ditas pela pessoa e sugere horários reais do corretor.')+
+  `<div class="split ${l?'det':''}">
+   <div class="card lst"><div class="row between mb"><h3 style="margin:0">Contatos (${ls.length})</h3><button class="btn sm pri" data-act="novoLead">+ Registrar contato</button></div>
+    <div class="list">${ls.length?ls.map(x=>`<div class="it ${x.id===UI.sel?'on':''}" data-act="selLead" data-id="${x.id}">
+     <div class="row between"><b>${esc(x.nome)}</b>${stLead(x.status)}</div>
+     <div class="faint">${esc(x.canal)} · ${esc(imovel(x.imovelId)?.titulo||'Sem imóvel')}</div>
+     <div class="faint">Entrou em ${fDH(x.criadoEm)} ${x.primeiraRespostaEm?'':'· <span style="color:#fcd34d">sem resposta</span>'} ${demoChip(x)}</div></div>`).join(''):'<div class="empty">Nenhum contato ainda.</div>'}</div>
+    <p class="faint mt">Todos os interessados aparecem aqui. O sistema não pontua nem descarta ninguém.</p></div>
+   <div class="dtl">${l?detLead(l):'<div class="card empty">Escolha um contato à esquerda.</div>'}</div></div>`;
+};
+function detLead(l){
+  const im=imovel(l.imovelId);
+  const msgs=l.mensagens.map(m=>`<div class="msg ${m.de==='cliente'?'cli':'eq'}">${esc(m.texto)}<div class="m">${m.de==='cliente'?'Cliente':'Equipe'} · ${fDH(m.em)}${m.de==='equipe'?' · '+stMsg(m):''}</div>
+    ${m.de==='equipe'&&m.status==='aprovada'?`<div class="row mt"><button class="btn sm" data-act="copiar" data-t="${esc(m.texto)}">Copiar texto</button><button class="btn sm ok" data-act="marcarEnviada" data-lead="${l.id}" data-id="${m.id}">Já enviei pelo ${esc(l.canal)}</button></div>`:''}</div>`).join('');
+  const vis=S.visitas.filter(v=>v.leadId===l.id);
+  const sug=UI.sugestao&&UI.sugestao.leadId===l.id?UI.sugestao:null;
+  return `<button class="btn sm back mb" data-act="voltar">← Voltar</button>
+  <div class="card mb"><div class="row between"><h2 style="margin:0">${esc(l.nome)} ${demoChip(l)}</h2>${stLead(l.status)}</div>
+   <div class="faint mt">Contato: ${esc(l.contato)} · Canal: ${esc(l.canal)} · Responsável: ${esc(nomeP(l.responsavel))}</div>
+   <div class="faint">Imóvel de interesse: ${esc(im?.titulo||'—')} · Origem do registro: ${esc(l.origem||'Registro manual')}</div>
+   <div class="faint">Acompanhamento pós-atendimento: ${l.autorizaAcompanhamento?'<span style="color:#86efac">autorizado pela pessoa</span>':'<span style="color:#fcd34d">não autorizado</span>'}</div>
+   <div class="row mt"><select data-chg="statusLead" data-id="${l.id}" style="width:auto">${Object.entries(ST_LEAD).map(([k,v])=>`<option value="${k}" ${k===l.status?'selected':''}>${v[0]}</option>`).join('')}</select>
+   <select data-chg="respLead" data-id="${l.id}" style="width:auto">${S.equipe.filter(u=>u.perfil!=='assistente').map(u=>`<option value="${u.id}" ${u.id===l.responsavel?'selected':''}>${esc(u.nome)}</option>`).join('')}</select></div></div>
+  <div class="card mb"><h3>Conversa</h3>${msgs||'<p class="muted">Sem mensagens.</p>'}
+   <label for="nova-msg">Registrar mensagem recebida do cliente (cole aqui o que a pessoa escreveu)</label>
+   <textarea id="nova-msg" placeholder="Ex.: Qual o valor do condomínio? Posso visitar sábado?"></textarea>
+   <div class="row mt"><button class="btn" data-act="addMsgCli" data-id="${l.id}">Registrar mensagem</button><button class="btn pri" data-act="sugerir" data-id="${l.id}">Pedir sugestão ao agente</button></div></div>
+  ${sug?cardSugestao(l,sug):''}
+  <div class="grid g2">
+   <div class="card"><h3>Preferências informadas pela pessoa</h3>${l.preferencias.length?l.preferencias.map((p,k)=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${esc(p.tipo)}:</b> ${esc(p.valor)}<div class="faint">“${esc(p.trecho)}” · registrado por ${esc(p.registradoPor)} em ${fD(p.em)} <button class="btn sm" data-act="rmPref" data-id="${l.id}" data-k="${k}">remover</button></div></div>`).join(''):'<p class="muted">Nada registrado. O agente só registra o que a própria pessoa disse.</p>'}</div>
+   <div class="card"><h3>Visitas</h3>${vis.length?vis.map(v=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)">${fDH(v.quando)} · ${esc(nomeP(v.corretorId))} ${chipVisita(v.status)}
+     ${v.status==='proposta'?`<div class="row mt"><button class="btn sm ok" data-act="visitaConf" data-id="${v.id}">Cliente confirmou</button><button class="btn sm" data-act="visitaCanc" data-id="${v.id}">Cancelar</button></div>`:''}
+     ${v.status==='agendada'?`<div class="row mt"><button class="btn sm" data-act="visitaFeita" data-id="${v.id}">Marcar como realizada</button><button class="btn sm" data-act="visitaCanc" data-id="${v.id}">Cancelar</button></div>`:''}</div>`).join(''):'<p class="muted">Nenhuma visita.</p>'}</div></div>`;
+}
+const stMsg=m=>({aguardando_aprovacao:'<span style="color:#fcd34d">aguardando aprovação</span>',aprovada:'<span style="color:#a5d8ff">aprovada · falta enviar</span>',enviada:'<span style="color:#86efac">enviada</span>',rejeitada:'<span style="color:#fca5a5">não aprovada</span>'}[m.status]||m.status);
+const chipVisita=s=>({proposta:'<span class="chip warn">horário sugerido · falta o cliente confirmar</span>',agendada:'<span class="chip ok">agendada</span>',realizada:'<span class="chip info">realizada</span>',cancelada:'<span class="chip">cancelada</span>'}[s]);
+
+const TOPICOS=[
+ ['preco',/pre[cç]o|valor(?! do condom)|quanto (custa|é|sai)|custa/i,'Preço'],
+ ['condominio',/condom/i,'Condomínio'],
+ ['area',/metrag|m²|m2\b|tamanho|[áa]rea/i,'Área'],
+ ['quartos',/quarto|dorm|su[ií]te/i,'Dormitórios'],
+ ['vagas',/vaga|garagem/i,'Vagas'],
+ ['entrega',/entrega|pronto|obra/i,'Entrega'],
+ ['endereco',/endere[cç]o|onde fica|localiza|bairro/i,'Localização'],
+ ['financiamento',/financ|fgts/i,'Financiamento'],
+ ['pet',/\bpets?\b|cachorr|gat[oa]|animal/i,'Pets'],
+ ['lazer',/lazer|piscina|academia|churrasq/i,'Lazer'],
+ ['disponivel',/dispon[ií]vel|ainda (tem|est)/i,'Disponibilidade']];
+function extrairPreferencias(txt){
+  const out=[],add=(tipo,valor,re)=>{const m=txt.match(re);if(m)out.push({tipo,valor,trecho:m[0].trim()})};
+  let m;
+  if((m=txt.match(/(\d)\s*(quartos|dormit[óo]rios|dorms?)/i)))out.push({tipo:'Dormitórios',valor:m[1]+' dormitório(s)',trecho:m[0]});
+  if((m=txt.match(/at[ée]\s*(R\$\s*)?([\d\.,]+)\s*(mil|k)?/i))){let v=num(m[2]);if(v!=null){if(m[3]||v<5000)v*=1000;out.push({tipo:'Orçamento',valor:'até '+fR(v),trecho:m[0]})}}
+  if((m=txt.match(/(\d)\s*vagas?/i)))out.push({tipo:'Vagas',valor:m[1]+' vaga(s)',trecho:m[0]});
+  add('Pet','Tem animal de estimação',/tenho (um |uma |dois |duas )?(cachorr\w*|gat\w*|pets?)/i);
+  add('Pagamento','Quer usar FGTS',/fgts/i);
+  add('Pagamento','Pergunta sobre financiamento',/financ\w*/i);
+  if((m=txt.match(/(s[áa]bado|domingo|segunda|ter[çc]a|quarta|quinta|sexta|fim de semana)( (de |à |a )?(manh[ãa]|tarde|noite))?/i)))out.push({tipo:'Melhor horário para visita',valor:m[0],trecho:m[0]});
+  else add('Melhor horário para visita','Período citado',/(de |à |pela )(manh[ãa]|tarde|noite)/i);
+  if((m=txt.match(/(perto d[eoa]s?|na regi[ãa]o d[eoa]s?|no bairro)\s+([A-ZÀ-Ú][\wÀ-ú]+(?:\s+[A-ZÀ-Ú][\wÀ-ú]+){0,3})/)))out.push({tipo:'Região',valor:m[2],trecho:m[0]});
+  return out;
+}
+function horariosLivres(corretorId,qtd){
+  const c=pessoa(corretorId);if(!c||!c.disp?.length)return[];
+  const ocup=new Set(S.visitas.filter(v=>v.corretorId===corretorId&&['proposta','agendada'].includes(v.status)).map(v=>v.quando));
+  const res=[];const base=new Date();base.setMinutes(0,0,0);
+  for(let dd=0;dd<14&&res.length<qtd;dd++){
+    const dia=new Date(base);dia.setDate(base.getDate()+dd);
+    for(const f of c.disp.filter(f=>f.dia===dia.getDay())){
+      const [hi]=f.ini.split(':').map(Number),[hf]=f.fim.split(':').map(Number);
+      for(let hh=hi;hh<hf&&res.length<qtd;hh++){const t=new Date(dia);t.setHours(hh,0,0,0);
+        if(t.getTime()>now()+3*36e5&&!ocup.has(t.getTime()))res.push(t.getTime())}
+    }
+  }
+  return res;
+}
+function sugerir(l){
+  const ultimas=l.mensagens.filter(m=>m.de==='cliente');
+  const txt=ultimas.slice(-1)[0]?.texto||'';
+  const im=imovel(l.imovelId);
+  const respostas=[],naoSei=[];
+  for(const [k,re,nome] of TOPICOS){
+    if(!re.test(txt))continue;
+    if(k==='disponivel'){if(im)respostas.push({nome,txt:im.status==='disponivel'?'Está disponível.':(im.status==='reservado'?'No momento está reservado.':'Já foi vendido.'),fonte:'Situação cadastrada na carteira'});continue}
+    if(k==='preco'){if(im&&im.preco)respostas.push({nome,txt:'O valor anunciado é '+fR(im.preco)+'.',fonte:'Preço cadastrado na carteira em '+fD(im.historicoPreco?.slice(-1)[0]?.em)});else naoSei.push(nome);continue}
+    const c=im?.campos?.[k];
+    if(c&&c.confirmado&&c.valor)respostas.push({nome,txt:c.valor+'.',fonte:'Ficha do imóvel, confirmado em '+fD(c.atualizadoEm)});
+    else naoSei.push(nome);
+  }
+  const querVisita=/visit|conhecer|ver (o|a|pessoalmente)|agendar/i.test(txt);
+  const slots=horariosLivres(l.responsavel,3);
+  const prefs=extrairPreferencias(txt).filter(p=>!l.preferencias.some(q=>q.tipo===p.tipo&&q.valor===p.valor));
+  let rascunho='Olá! Obrigado pelo contato'+(im?' sobre o '+im.titulo.split('·')[0].trim().replace(/\.$/,'').toLowerCase():'')+'.';
+  respostas.forEach(r=>rascunho+=`\n• ${r.nome}: ${r.txt}`);
+  if(naoSei.length)rascunho+=`\nSobre ${naoSei.join(', ').toLowerCase()}, vou confirmar com a equipe e te retorno.`;
+  if(querVisita&&slots.length)rascunho+=`\nPara a visita, tenho estes horários: ${slots.map(s=>fDH(s)).join('; ')}. Qual fica melhor?`;
+  else if(querVisita)rascunho+='\nVou verificar os horários de visita e te passo.';
+  return {leadId:l.id,texto:txt,respostas,naoSei,prefs,slots,querVisita,rascunho};
+}
+function cardSugestao(l,s){
+  const c=pessoa(l.responsavel);
+  return `<div class="agent mb"><div class="row between"><h3 style="margin:0">Sugestão do agente</h3><span class="chip vio">regras transparentes · sem IA externa</span></div>
+  <p class="faint">Analisou a última mensagem do cliente: “${esc(s.texto.slice(0,180))}${s.texto.length>180?'…':''}”</p>
+  <div class="box"><b>Respondo com dados confirmados</b>${s.respostas.length?s.respostas.map(r=>`<div style="margin-top:6px">✓ <b>${esc(r.nome)}:</b> ${esc(r.txt)}<div class="faint">Fonte: ${esc(r.fonte)}</div></div>`).join(''):'<p class="muted">Nenhuma pergunta reconhecida com dado confirmado.</p>'}</div>
+  ${s.naoSei.length?`<div class="box"><b style="color:#fcd34d">Não sei responder com segurança:</b> ${esc(s.naoSei.join(', '))}<p class="faint">Esses dados não estão confirmados na ficha do imóvel. O agente não inventa resposta.</p><button class="btn sm" data-act="encaminhar" data-id="${l.id}" data-t="${esc(s.naoSei.join(', '))}">Encaminhar para uma pessoa da equipe</button></div>`:''}
+  ${s.prefs.length?`<div class="box"><b>Preferências que a pessoa disse</b>${s.prefs.map((p,k)=>`<div class="row between" style="margin-top:6px"><span><b>${esc(p.tipo)}:</b> ${esc(p.valor)} <span class="faint">“${esc(p.trecho)}”</span></span><button class="btn sm" data-act="regPref" data-id="${l.id}" data-k="${k}">Registrar</button></div>`).join('')}</div>`:''}
+  ${s.querVisita?`<div class="box"><b>Horários livres de ${esc(c?.nome||'—')}</b>${s.slots.length?`<div class="row mt">${s.slots.map(t=>`<button class="btn sm" data-act="proporVisita" data-id="${l.id}" data-t="${t}">${fDH(t)}</button>`).join('')}</div><p class="faint">Da disponibilidade cadastrada na tela Equipe (atualizada em ${fD(S.dispAtualizadaEm)}), sem horários já ocupados por visitas. Agenda Google/Outlook não conectada. Clicar só reserva o horário como “sugerido”.</p>`:'<p class="muted">Este corretor não tem disponibilidade cadastrada. Cadastre em Equipe e ajustes.</p>'}</div>`:''}
+  <label for="rasc">Rascunho de resposta (edite à vontade)</label><textarea id="rasc" style="min-height:130px">${esc(s.rascunho)}</textarea>
+  <div class="row mt"><button class="btn pri" data-act="pedirAprov" data-id="${l.id}">Enviar para aprovação</button><button class="btn" data-act="fecharSug">Descartar sugestão</button></div>
+  <p class="faint">Nada é enviado ao cliente automaticamente. Depois de aprovado, alguém da equipe envia pelo ${esc(l.canal)}, porque esse canal ainda não está conectado.</p></div>`;
+}
+function modalNovoLead(){
+  abrirModal(`<h2>Registrar novo contato</h2><p class="faint">Peça só o necessário para o atendimento.</p>
+  <label>Nome</label><input id="f-nome">
+  <label>Telefone ou e-mail</label><input id="f-contato">
+  <label>Canal de origem</label><select id="f-canal">${['WhatsApp','Portal','Site','Instagram','Telefone','Indicação','Presencial'].map(c=>`<option>${c}</option>`).join('')}</select>
+  <label>Imóvel de interesse</label><select id="f-imovel"><option value="">Não informado</option>${S.imoveis.map(i=>`<option value="${i.id}">${esc(i.titulo)}</option>`).join('')}</select>
+  <label>Responsável</label><select id="f-resp">${S.equipe.filter(u=>u.perfil==='corretor').map(u=>`<option value="${u.id}">${esc(u.nome)}</option>`).join('')}</select>
+  <label>Primeira mensagem da pessoa (opcional)</label><textarea id="f-msg"></textarea>
+  <label class="row" style="color:var(--text)"><input type="checkbox" id="f-aut" style="width:auto"> A pessoa autorizou receber acompanhamento depois do atendimento</label>
+  <div class="row mt"><button class="btn pri" data-act="salvarLead">Salvar</button><button class="btn" data-act="fecharModal">Cancelar</button></div>`);
+}
+
+/* ---------- CARTEIRA ---------- */
+const ST_IM={disponivel:['Disponível','ok'],reservado:['Reservado','warn'],vendido:['Vendido','bad'],negociacao:['Em negociação','vio']};
+const CAMPOS={area:'Área',quartos:'Dormitórios',vagas:'Vagas',condominio:'Condomínio',endereco:'Localização',entrega:'Entrega',financiamento:'Financiamento',pet:'Pets',lazer:'Lazer'};
+function compValidos(i){return(i.comparaveis||[]).filter(c=>c.fonte&&c.data&&now()-c.data<=180*DAY&&c.valor>0&&c.area>0)}
+function areaNum(i){const m=String(i.campos?.area?.valor||'').match(/([\d\.,]+)\s*m/);return m?num(m[1]):null}
+function estimativa(i){
+  const cv=compValidos(i);if(cv.length<3)return null;
+  const a=areaNum(i);if(!a)return null;
+  const m2=cv.map(c=>c.valor/c.area);
+  return{n:cv.length,min:Math.min(...m2)*a,max:Math.max(...m2)*a,med:median(m2)*a,m2:median(m2)};
+}
+function sinaisCarteira(){
+  const out=[];
+  for(const i of S.imoveis){
+    if(i.status==='vendido')continue;
+    const ls=S.leads.filter(l=>l.imovelId===i.id);
+    const ult=Math.max(0,...ls.map(l=>l.ultimaInteracao||l.criadoEm));
+    if(i.status==='disponivel'&&(!ls.length||now()-ult>30*DAY))out.push({i,t:'Sem atendimento registrado há mais de 30 dias',k:'warn'});
+    const vis=S.visitas.filter(v=>v.imovelId===i.id&&v.status!=='cancelada').length;
+    if(ls.length>=3&&vis===0)out.push({i,t:`${ls.length} contatos e nenhuma visita registrada`,k:'info'});
+    const e=estimativa(i);
+    if(e&&i.preco&&(i.preco>e.max||i.preco<e.min))out.push({i,t:`Preço cadastrado fora da faixa dos ${e.n} comparáveis (${fR(e.min)} a ${fR(e.max)}): vale a equipe analisar`,k:'vio'});
+    const falt=Object.entries(i.campos||{}).filter(([k,c])=>!c.confirmado).map(([k])=>CAMPOS[k]);
+    if(falt.length)out.push({i,t:'Dados sem confirmação na ficha: '+falt.join(', '),k:''});
+    if((i.comparaveis||[]).length&&!estimativa(i))out.push({i,t:'Comparáveis insuficientes ou antigos para estimativa (precisa de 3 com fonte e data dos últimos 180 dias)',k:''});
+  }
+  return out;
+}
+V.carteira=()=>{
+  const i=UI.sel&&imovel(UI.sel);
+  const sin=sinaisCarteira();
+  return topo('Agente de Carteira e Precificação','Acompanha imóveis, preços e atendimento. Sinaliza para a equipe analisar. Não muda preço nem publica nada sozinho.')+
+  `<div class="split ${i?'det':''}"><div class="lst">
+   <div class="card mb"><div class="row between mb"><h3 style="margin:0">Imóveis (${S.imoveis.length})</h3><button class="btn sm pri" data-act="novoImovel">+ Imóvel</button></div>
+   <div class="list">${S.imoveis.map(x=>`<div class="it ${x.id===UI.sel?'on':''}" data-act="selIm" data-id="${x.id}"><div class="row between"><b>${esc(x.titulo)}</b></div><div class="row mt">${chipIm(x.status)}<span class="faint">${fR(x.preco)}</span>${demoChip(x)}</div></div>`).join('')||'<div class="empty">Nenhum imóvel.</div>'}</div></div>
+   <div class="agent"><h3>Sinais para análise (${sin.length})</h3>${sin.length?sin.map(s=>`<div style="padding:6px 0;border-bottom:1px solid #3a3470"><b>${esc(s.i.titulo)}</b><div class="faint" style="color:var(--muted)">${esc(s.t)}</div></div>`).join(''):'<p class="muted">Nada a sinalizar.</p>'}</div></div>
+   <div class="dtl">${i?detIm(i):'<div class="card empty">Escolha um imóvel.</div>'}</div></div>`;
+};
+const chipIm=s=>{const x=ST_IM[s]||[s,''];return `<span class="chip ${x[1]}">${x[0]}</span>`};
+function detIm(i){
+  const ls=S.leads.filter(l=>l.imovelId===i.id),vis=S.visitas.filter(v=>v.imovelId===i.id&&v.status!=='cancelada');
+  const e=estimativa(i);const cv=compValidos(i);
+  const pendP=S.aprovacoes.find(a=>a.status==='pendente'&&a.tipo==='preco'&&a.dados.imovelId===i.id);
+  const pendA=S.aprovacoes.find(a=>a.status==='pendente'&&a.tipo==='anuncio'&&a.dados.imovelId===i.id);
+  return `<button class="btn sm back mb" data-act="voltar">← Voltar</button>
+  <div class="card mb"><div class="row between"><h2 style="margin:0">${esc(i.titulo)} ${demoChip(i)}</h2>${chipIm(i.status)}</div>
+   <div class="row mt"><select data-chg="statusIm" data-id="${i.id}" style="width:auto">${Object.entries(ST_IM).map(([k,v])=>`<option value="${k}" ${k===i.status?'selected':''}>${v[0]}</option>`).join('')}</select>
+   <span class="faint">Anúncio: ${{nao_publicado:'não publicado',aprovado_aguardando_integracao:'aprovado · aguardando integração com portal'}[i.anuncio]||'—'}</span></div></div>
+  <div class="grid g2 mb">
+   <div class="card"><h3>Fatos cadastrados</h3>
+    <table><tr><td>Preço</td><td><b>${fR(i.preco)}</b><div class="faint">Atualizado em ${fD(i.historicoPreco?.slice(-1)[0]?.em)}</div></td></tr>
+    ${Object.entries(CAMPOS).map(([k,n])=>{const c=i.campos?.[k]||{};return `<tr><td>${n}</td><td>${c.confirmado&&c.valor?esc(c.valor)+` <span class="chip ok">confirmado</span>`:`<span class="chip warn">não confirmado</span>`} <button class="btn sm" data-act="editCampo" data-id="${i.id}" data-k="${k}">editar</button></td></tr>`}).join('')}</table>
+    <p class="faint">O agente de atendimento só usa o que está marcado como confirmado.</p></div>
+   <div class="card"><h3>Atendimento deste imóvel</h3>
+    <table><tr><td>Contatos</td><td>${ls.length}</td></tr><tr><td>Visitas</td><td>${vis.length}</td></tr><tr><td>Último contato</td><td>${ls.length?fD(Math.max(...ls.map(l=>l.ultimaInteracao||l.criadoEm))):'—'}</td></tr></table>
+    <h3 class="mt">Histórico de preço</h3><table>${(i.historicoPreco||[]).slice().reverse().map(h=>`<tr><td>${fD(h.em)}</td><td>${fR(h.preco)}</td><td class="faint">${esc(h.por)}</td></tr>`).join('')}</table></div></div>
+  <div class="agent mb"><h3>Estimativa (não é avaliação oficial)</h3>
+   ${e?`<p>Faixa pelos comparáveis: <b>${fR(e.min)} a ${fR(e.max)}</b> · mediana ${fR(e.med)} (${fR(e.m2)}/m²)</p><p class="faint">Base: ${e.n} comparáveis com fonte e data dos últimos 180 dias, listados abaixo. Área usada: ${fN(areaNum(i),2)} m² da ficha.</p>`:
+   `<p class="muted">Sem estimativa: precisa de pelo menos 3 comparáveis com fonte, data (até 180 dias), valor e área${areaNum(i)?'':', e a área do imóvel confirmada em m²'}. Hoje há ${cv.length} válido(s).</p>`}
+   <div class="tbl"><table class="stack"><tr><th>Comparável</th><th>Fonte</th><th>Data</th><th>Valor</th><th>R$/m²</th></tr>${(i.comparaveis||[]).map(c=>`<tr><td><b>${esc(c.descricao)}</b></td><td data-l="Fonte">${esc(c.fonte)}</td><td data-l="Data">${fD(c.data)}${now()-c.data>180*DAY?' <span class="chip warn">antigo</span>':''}</td><td data-l="Valor">${fR(c.valor)}</td><td data-l="R$/m²">${fR(c.valor/c.area)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Nenhum comparável cadastrado.</td></tr>'}</table></div>
+   <button class="btn sm mt" data-act="novoComp" data-id="${i.id}">+ Comparável</button></div>
+  <div class="card"><h3>Ações que precisam de aprovação</h3>
+   <div class="row">${pendP?'<span class="chip warn">Mudança de preço aguardando aprovação</span>':`<button class="btn" data-act="proporPreco" data-id="${i.id}">Propor novo preço</button>`}
+   ${pendA?'<span class="chip warn">Publicação aguardando aprovação</span>':(i.anuncio==='nao_publicado'?`<button class="btn" data-act="proporAnuncio" data-id="${i.id}">Pedir publicação do anúncio</button>`:'')}</div>
+   <p class="faint">Mudança de preço e anúncio só acontecem depois que alguém com permissão aprova em Aprovações.</p></div>`;
+}
+
+/* ---------- DOCUMENTAÇÃO ---------- */
+const ST_DOC={pendente:['Pendente','warn'],solicitado:['Solicitado ao cliente','info'],recebido:['Recebido · falta conferir','vio'],aprovado:['Conferido e aprovado','ok']};
+const ST_ET={pendente:['Pendente',''],em_andamento:['Em andamento','info'],concluida:['Concluída','ok']};
+V.docs=()=>{
+  const n=UI.sel&&S.negociacoes.find(x=>x.id===UI.sel);
+  const hoje=startOfDay(now());
+  const alertas=S.negociacoes.flatMap(x=>x.documentos.filter(d=>d.situacao!=='aprovado'&&d.prazo&&d.prazo<hoje+3*DAY).map(d=>({x,d})));
+  return topo('Agente de Documentação e Andamento','Lista documentos e etapas de cada negociação, com responsável, prazo e situação. Não interpreta contrato, não aprova documento e não movimenta valores.')+
+  `<div class="split ${n?'det':''}"><div class="lst">
+   <div class="card mb"><div class="row between mb"><h3 style="margin:0">Negociações (${S.negociacoes.length})</h3><button class="btn sm pri" data-act="novaNeg">+ Negociação</button></div>
+   <div class="list">${S.negociacoes.map(x=>{const p=x.documentos.filter(d=>d.situacao!=='aprovado').length;return `<div class="it ${x.id===UI.sel?'on':''}" data-act="selNeg" data-id="${x.id}"><b>${esc(lead(x.leadId)?.nome||'—')}</b><div class="faint">${esc(imovel(x.imovelId)?.titulo||'—')}</div><div class="row mt"><span class="chip ${p?'warn':'ok'}">${p} doc. pendente(s)</span>${demoChip(x)}</div></div>`}).join('')||'<div class="empty">Nenhuma negociação.</div>'}</div></div>
+   <div class="agent"><h3>Avisos para a equipe (${alertas.length})</h3>${alertas.length?alertas.map(({x,d})=>`<div style="padding:6px 0;border-bottom:1px solid #3a3470"><b>${esc(d.nome)}</b><div class="faint" style="color:var(--muted)">${esc(lead(x.leadId)?.nome||'')} · ${d.prazo<hoje?'<span style="color:#fca5a5">vencido em '+fD(d.prazo)+'</span>':'vence em '+fD(d.prazo)} · ${esc(nomeP(d.responsavel))}</div></div>`).join(''):'<p class="muted">Nenhuma pendência vencendo.</p>'}</div></div>
+   <div class="dtl">${n?detNeg(n):'<div class="card empty">Escolha uma negociação.</div>'}</div></div>`;
+};
+function detNeg(n){
+  const l=lead(n.leadId),hoje=startOfDay(now());
+  const optsP=sel=>S.equipe.map(u=>`<option value="${u.id}" ${u.id===sel?'selected':''}>${esc(u.nome)}</option>`).join('');
+  const pendAp=(tipo,id)=>S.aprovacoes.some(a=>a.status==='pendente'&&a.tipo===tipo&&a.dados.negId===n.id&&a.dados.itemId===id);
+  return `<button class="btn sm back mb" data-act="voltar">← Voltar</button>
+  <div class="card mb"><h2>${esc(l?.nome||'—')} ${demoChip(n)}</h2><div class="faint">${esc(imovel(n.imovelId)?.titulo||'—')} · ${esc(n.modalidade)} · aberta em ${fD(n.criadoEm)}</div></div>
+  <div class="card mb"><div class="row between"><h3 style="margin:0">Documentos</h3><button class="btn sm" data-act="lembrete" data-id="${n.id}">Preparar lembrete ao cliente</button></div>
+   <div class="tbl"><table class="stack"><tr><th>Documento</th><th>Responsável</th><th>Prazo</th><th>Situação</th><th></th></tr>
+   ${n.documentos.map(d=>`<tr><td>${esc(d.nome)}${d.aprovadoPor?`<div class="faint">aprovado por ${esc(d.aprovadoPor)}</div>`:''}</td>
+    <td data-l="Responsável"><select data-chg="docResp" data-neg="${n.id}" data-id="${d.id}">${optsP(d.responsavel)}</select></td>
+    <td data-l="Prazo"><input type="date" value="${toDateInput(d.prazo)}" data-chg="docPrazo" data-neg="${n.id}" data-id="${d.id}">${d.situacao!=='aprovado'&&d.prazo&&d.prazo<hoje?'<div style="color:#fca5a5;font-size:12px">vencido</div>':''}</td>
+    <td data-l="Situação">${d.situacao==='aprovado'?`<span class="chip ok">Conferido e aprovado</span>`:`<select data-chg="docSit" data-neg="${n.id}" data-id="${d.id}">${['pendente','solicitado','recebido'].map(k=>`<option value="${k}" ${k===d.situacao?'selected':''}>${ST_DOC[k][0]}</option>`).join('')}</select>`}</td>
+    <td>${d.situacao==='recebido'?(pendAp('documento',d.id)?'<span class="chip warn">aguardando aprovação</span>':`<button class="btn sm" data-act="pedirAprovDoc" data-neg="${n.id}" data-id="${d.id}">Pedir aprovação</button>`):''}</td></tr>`).join('')}</table></div>
+   <p class="faint">Um documento só vira “aprovado” quando uma pessoa com permissão confere e aprova. O sistema não lê nem interpreta o conteúdo.</p></div>
+  <div class="card"><h3>Etapas</h3><div class="tbl"><table class="stack"><tr><th>Etapa</th><th>Responsável</th><th>Prazo</th><th>Situação</th><th></th></tr>
+   ${n.etapas.map(e=>`<tr><td>${esc(e.nome)}</td><td data-l="Responsável"><select data-chg="etResp" data-neg="${n.id}" data-id="${e.id}">${optsP(e.responsavel)}</select></td>
+   <td data-l="Prazo"><input type="date" value="${toDateInput(e.prazo)}" data-chg="etPrazo" data-neg="${n.id}" data-id="${e.id}"></td>
+   <td data-l="Situação">${e.situacao==='concluida'?'<span class="chip ok">Concluída</span>':`<select data-chg="etSit" data-neg="${n.id}" data-id="${e.id}">${['pendente','em_andamento'].map(k=>`<option value="${k}" ${k===e.situacao?'selected':''}>${ST_ET[k][0]}</option>`).join('')}</select>`}</td>
+   <td>${e.situacao!=='concluida'?(pendAp('etapa',e.id)?'<span class="chip warn">aguardando aprovação</span>':`<button class="btn sm" data-act="pedirAprovEt" data-neg="${n.id}" data-id="${e.id}">Concluir (pedir aprovação)</button>`):''}</td></tr>`).join('')}</table></div>
+   <p class="faint">Análise de crédito, contrato e pagamentos acontecem fora do sistema, com o banco, o jurídico e o cartório.</p></div>`;
+}
+
+/* ---------- PÓS-VENDA ---------- */
+function candidatosPos(){
+  const out=[],hoje=startOfDay(now());
+  for(const l of S.leads){
+    if(!l.autorizaAcompanhamento||l.status==='encerrado')continue;
+    const motivos=[];
+    const dias=Math.floor((now()-(l.ultimaInteracao||l.criadoEm))/DAY);
+    if(dias>=7&&l.status!=='cliente')motivos.push({t:`Sem interação há ${dias} dias`,a:'Perguntar se ficou alguma dúvida sobre o imóvel e se a pessoa quer ajuda com algo.'});
+    const vr=S.visitas.find(v=>v.leadId===l.id&&v.status==='realizada'&&(l.ultimaInteracao||0)<=v.quando+DAY);
+    if(vr)motivos.push({t:`Visitou em ${fD(vr.quando)} e não houve retorno depois`,a:'Perguntar como foi a visita e se ficou alguma dúvida.'});
+    for(const n of S.negociacoes.filter(n=>n.leadId===l.id)){const v=n.documentos.filter(d=>d.situacao!=='aprovado'&&d.prazo&&d.prazo<hoje);if(v.length)motivos.push({t:`${v.length} documento(s) com prazo vencido`,a:'Oferecer ajuda para reunir os documentos que faltam, sem pressionar.'})}
+    if(l.status==='cliente'&&dias>=14)motivos.push({t:`Cliente há ${dias} dias sem contato`,a:'Perguntar se está tudo bem com o imóvel e se precisa de alguma indicação ou ajuda.'});
+    const aberta=S.tarefas.some(t=>t.leadId===l.id&&t.status==='aberta');
+    if(motivos.length)out.push({l,motivos,aberta});
+  }
+  return out;
+}
+V.posvenda=()=>{
+  const c=candidatosPos();
+  const semAut=S.leads.filter(l=>!l.autorizaAcompanhamento).length;
+  const tar=S.tarefas.slice().sort((a,b)=>(a.status>b.status?1:-1)||(a.prazo-b.prazo));
+  return topo('Agente de Pós-venda e Acompanhamento','Mostra quem pode precisar de um retorno e sugere uma próxima ação respeitosa. Cria tarefa para um corretor. Não envia nada sozinho.')+
+  `<div class="agent mb"><h3>Quem pode precisar de retorno (${c.length})</h3>
+   ${c.length?c.map(({l,motivos,aberta})=>`<div class="box"><div class="row between"><b>${esc(l.nome)} ${demoChip(l)}</b><span class="faint">${esc(nomeP(l.responsavel))}</span></div>
+   ${motivos.map((m,k)=>`<div style="margin-top:6px"><span class="muted">Motivo:</span> ${esc(m.t)}<div><span class="muted">Sugestão:</span> ${esc(m.a)}</div>${aberta?'':`<button class="btn sm mt" data-act="criarTarefa" data-id="${l.id}" data-t="${esc(m.a)}">Criar tarefa para o corretor</button>`}</div>`).join('')}
+   ${aberta?'<div class="faint mt">Já existe tarefa aberta para esta pessoa.</div>':''}</div>`).join(''):'<p class="muted">Ninguém precisando de retorno agora.</p>'}
+   <p class="faint mt">Base: interações, visitas e pendências registradas no sistema. ${semAut} pessoa(s) sem autorização de acompanhamento ficam de fora.</p></div>
+  <div class="card"><h3>Tarefas</h3><div class="tbl"><table class="stack"><tr><th>Tarefa</th><th>Cliente</th><th>Responsável</th><th>Prazo</th><th></th></tr>
+   ${tar.map(t=>`<tr><td>${esc(t.descricao)}<div class="faint">${esc(t.origem||'')} ${demoChip(t)}</div></td><td data-l="Cliente">${esc(lead(t.leadId)?.nome||'—')}</td><td data-l="Responsável">${esc(nomeP(t.responsavel))}</td><td data-l="Prazo">${fD(t.prazo)}${t.status==='aberta'&&t.prazo<startOfDay(now())?' <span class="chip bad">atrasada</span>':''}</td>
+   <td>${t.status==='aberta'?`<button class="btn sm ok" data-act="concluirTarefa" data-id="${t.id}">Concluir</button>`:'<span class="chip ok">feita</span>'}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Nenhuma tarefa.</td></tr>'}</table></div></div>`;
+};
+
+/* ---------- VIABILIDADE ---------- */
+const VCAMPOS=[['localizacao','Localização','t'],['areaTerreno','Área do terreno (m²)','n'],['areaVendavel','Área vendável (m²)','n'],['zoneamento','Zoneamento / coeficiente','t'],['documentacao','Documentação','t'],['restricoes','Restrições informadas','t'],['custoTerreno','Custo do terreno (R$)','n'],['custoObraM2','Custo de obra (R$/m²)','n'],['outrosCustosPct','Outros custos (% da obra)','n'],['precoVendaM2','Preço de venda (R$/m²)','n'],['corretagemPct','Corretagem (% do VGV)','n'],['impostosPct','Impostos (% do VGV)','n'],['prazoVendasMeses','Prazo de vendas (meses)','n']];
+const ST_V={confirmado:['Confirmado','ok'],hipotese:['Hipótese','vio'],falta:['Falta','warn']};
+function calcCenario(e,cen){
+  const g=k=>num(e.campos[k]?.valor);
+  const av=g('areaVendavel'),pv=g('precoVendaM2'),ct=g('custoTerreno'),co=g('custoObraM2'),oc=g('outrosCustosPct')||0,cr=g('corretagemPct')||0,im=g('impostosPct')||0;
+  if([av,pv,ct,co].some(v=>v==null))return null;
+  const preco=pv*(1+cen.preco/100),obra=co*(1+cen.custo/100)*av;
+  const vgv=av*preco,custo=ct+obra+obra*oc/100+vgv*(cr+im)/100,res=vgv-custo;
+  return{vgv,custo,res,margem:vgv?res/vgv*100:0};
+}
+V.viabilidade=()=>{
+  const e=UI.sel&&S.estudos.find(x=>x.id===UI.sel);
+  return topo('Agente de Viabilidade (opcional)','Organiza dados de terreno ou imóvel para lançamentos e investidores. Mostra o que está confirmado, o que falta e quais hipóteses foram usadas.')+
+  `<div class="warnbox mb"><b>Não é laudo, avaliação oficial nem recomendação de compra.</b> São cenários editáveis para conversa da equipe. Decisões precisam de engenheiro, avaliador e contador.</div>
+  <div class="split ${e?'det':''}"><div class="card lst"><div class="row between mb"><h3 style="margin:0">Estudos (${S.estudos.length})</h3><button class="btn sm pri" data-act="novoEstudo">+ Estudo</button></div>
+  <div class="list">${S.estudos.map(x=>`<div class="it ${x.id===UI.sel?'on':''}" data-act="selEst" data-id="${x.id}"><b>${esc(x.nome)}</b><div class="row mt">${demoChip(x)}<span class="faint">${Object.values(x.campos).filter(c=>c.status==='falta').length} dado(s) faltando</span></div></div>`).join('')||'<div class="empty">Nenhum estudo.</div>'}</div></div>
+  <div class="dtl">${e?detEst(e):'<div class="card empty">Escolha um estudo.</div>'}</div></div>`;
+};
+function detEst(e){
+  const cont={confirmado:0,hipotese:0,falta:0};Object.values(e.campos).forEach(c=>cont[c.status]++);
+  const res=Object.entries(e.cenarios).map(([k,c])=>[k,c,calcCenario(e,c)]);
+  return `<button class="btn sm back mb" data-act="voltar">← Voltar</button>
+  <div class="card mb"><div class="row between"><h2 style="margin:0">${esc(e.nome)} ${demoChip(e)}</h2><span class="row"><span class="chip ok">${cont.confirmado} confirmados</span><span class="chip vio">${cont.hipotese} hipóteses</span><span class="chip warn">${cont.falta} faltando</span></span></div></div>
+  <div class="card mb"><h3>Dados</h3><div class="tbl"><table class="stack"><tr><th>Item</th><th>Valor</th><th>Situação</th><th>Fonte</th></tr>
+  ${VCAMPOS.map(([k,n,t])=>{const c=e.campos[k]||{valor:'',status:'falta',fonte:''};return `<tr><td><b>${n}</b></td><td data-l="Valor"><input value="${esc(c.valor)}" ${t==='n'?'inputmode="decimal"':''} data-chg="vVal" data-id="${e.id}" data-k="${k}"></td>
+  <td data-l="Situação"><select data-chg="vSt" data-id="${e.id}" data-k="${k}">${Object.entries(ST_V).map(([s,v])=>`<option value="${s}" ${s===c.status?'selected':''}>${v[0]}</option>`).join('')}</select></td>
+  <td data-l="Fonte"><input value="${esc(c.fonte)}" placeholder="de onde veio" data-chg="vFonte" data-id="${e.id}" data-k="${k}"></td></tr>`}).join('')}</table></div></div>
+  <div class="agent"><h3>Cenários hipotéticos</h3>
+  <div class="tbl"><table class="stack"><tr><th>Cenário</th><th>Variação preço %</th><th>Variação custo %</th><th>VGV</th><th>Custo total</th><th>Resultado</th><th>Margem</th></tr>
+  ${res.map(([k,c,r])=>`<tr><td style="text-transform:capitalize"><b>${k}</b></td><td data-l="Variação do preço (%)"><input style="width:80px" inputmode="decimal" value="${c.preco}" data-chg="cen" data-id="${e.id}" data-k="${k}" data-f="preco"></td><td data-l="Variação do custo (%)"><input style="width:80px" inputmode="decimal" value="${c.custo}" data-chg="cen" data-id="${e.id}" data-k="${k}" data-f="custo"></td>
+  ${r?`<td data-l="VGV">${fR(r.vgv)}</td><td data-l="Custo total">${fR(r.custo)}</td><td data-l="Resultado" style="color:${r.res>=0?'#86efac':'#fca5a5'}">${fR(r.res)}</td><td data-l="Margem">${fN(r.margem,1)}%</td>`:'<td colspan="4" class="muted">Preencha área vendável, preço/m², custo do terreno e custo de obra.</td>'}</tr>`).join('')}</table></div>
+  <p class="faint">Conta usada: VGV = área vendável × preço/m². Custo = terreno + obra + outros custos + corretagem + impostos. Não inclui custo financeiro, inflação nem prazo de obra.</p>
+  ${cont.falta?`<p style="color:#fcd34d;font-size:13.5px">Faltam: ${VCAMPOS.filter(([k])=>(e.campos[k]?.status||'falta')==='falta').map(x=>x[1]).join(', ')}.</p>`:''}
+  ${cont.hipotese?`<p class="faint">Hipóteses usadas: ${VCAMPOS.filter(([k])=>e.campos[k]?.status==='hipotese').map(x=>x[1]).join(', ')}.</p>`:''}</div>`;
+}
+
+/* ---------- APROVAÇÕES ---------- */
+const TIPO_AP={mensagem:['Mensagem externa','aprovar_mensagem'],preco:['Mudança de preço','aprovar_preco'],anuncio:['Publicação de anúncio','aprovar_anuncio'],documento:['Aprovação de documento','aprovar_documento'],etapa:['Conclusão de etapa','concluir_etapa']};
+V.aprovacoes=()=>{
+  const p=S.aprovacoes.filter(a=>a.status==='pendente'),d=S.aprovacoes.filter(a=>a.status!=='pendente').slice(0,30);
+  return topo('Aprovações','Tudo que sai para fora ou muda algo importante passa por aqui antes.')+
+  `<div class="card mb"><h3>Esperando decisão (${p.length})</h3>${p.length?p.map(a=>cardAp(a,true)).join(''):'<p class="muted">Nada pendente.</p>'}</div>
+   <div class="card"><h3>Decididas recentemente</h3>${d.length?d.map(a=>cardAp(a,false)).join(''):'<p class="muted">Nenhuma ainda.</p>'}</div>`;
+};
+function cardAp(a,ativo){
+  const [nome,perm]=TIPO_AP[a.tipo];const ok=pode(perm);
+  return `<div class="box"><div class="row between"><b>${nome}</b><span class="row">${demoChip(a)}${a.status==='pendente'?'<span class="chip warn">pendente</span>':a.status==='aprovado'?'<span class="chip ok">aprovado</span>':'<span class="chip bad">recusado</span>'}</span></div>
+  <div class="muted" style="white-space:pre-wrap;margin-top:6px">${esc(a.resumo)}</div>
+  <div class="faint mt">Pedido por ${esc(a.pedidoPor)} (${esc(a.origem)}) em ${fDH(a.em)}${a.decididoPor?` · ${a.status==='aprovado'?'aprovado':'recusado'} por ${esc(a.decididoPor)} em ${fDH(a.decididoEm)}${a.motivo?' · motivo: '+esc(a.motivo):''}`:''}</div>
+  ${ativo?(ok?`<div class="row mt"><button class="btn sm ok" data-act="aprovar" data-id="${a.id}">Aprovar</button><button class="btn sm bad" data-act="recusar" data-id="${a.id}">Recusar</button></div>`:`<p class="faint" style="color:#fcd34d">Seu perfil (${PERFIS[eu().perfil]}) não pode aprovar isto. Troque o usuário no topo ou ajuste permissões.</p>`):''}</div>`;
+}
+function pedirAprovacao(tipo,origem,resumo,dados,demo){
+  const a={id:uid('ap'),tipo,origem,resumo,dados,status:'pendente',pedidoPor:eu().nome,em:now(),demo:!!demo};
+  S.aprovacoes.unshift(a);log(origem,'Pediu aprovação: '+TIPO_AP[tipo][0],resumo.slice(0,160),demo);return a;
+}
+function decidir(id,aprovar,motivo){
+  const a=S.aprovacoes.find(x=>x.id===id);if(!a||a.status!=='pendente')return;
+  if(!pode(TIPO_AP[a.tipo][1])){toast('Sem permissão');return}
+  a.status=aprovar?'aprovado':'recusado';a.decididoPor=eu().nome;a.decididoEm=now();a.motivo=motivo||'';
+  const D=a.dados;
+  if(a.tipo==='mensagem'){const l=lead(D.leadId);const m=l?.mensagens.find(m=>m.id===D.msgId);if(m)m.status=aprovar?'aprovada':'rejeitada'}
+  if(a.tipo==='preco'&&aprovar){const i=imovel(D.imovelId);if(i){i.preco=D.para;i.historicoPreco.push({em:now(),preco:D.para,por:eu().nome+' (aprovado)'})}}
+  if(a.tipo==='anuncio'&&aprovar){const i=imovel(D.imovelId);if(i)i.anuncio='aprovado_aguardando_integracao'}
+  if(a.tipo==='documento'&&aprovar){const d=S.negociacoes.find(n=>n.id===D.negId)?.documentos.find(d=>d.id===D.itemId);if(d){d.situacao='aprovado';d.aprovadoPor=eu().nome}}
+  if(a.tipo==='etapa'&&aprovar){const e=S.negociacoes.find(n=>n.id===D.negId)?.etapas.find(e=>e.id===D.itemId);if(e)e.situacao='concluida'}
+  log('Pessoa da equipe',(aprovar?'Aprovou: ':'Recusou: ')+TIPO_AP[a.tipo][0],a.resumo.slice(0,160)+(motivo?' · motivo: '+motivo:''),a.demo);
+  save();
+}
+
+/* ---------- HISTÓRICO ---------- */
+V.historico=()=>{
+  if(!pode('ver_historico'))return topo('Histórico')+'<div class="card">Seu perfil não pode ver o histórico.</div>';
+  const f=UI.filtroH||'';
+  const hs=S.historico.filter(h=>!f||h.ator===f);
+  const atores=[...new Set(S.historico.map(h=>h.ator))];
+  return topo('Histórico','Recomendações dos agentes, aprovações e alterações, com quem fez e quando.')+
+  `<div class="card"><div class="row between mb"><select data-chg="filtroH" style="width:auto"><option value="">Todos</option>${atores.map(a=>`<option ${a===f?'selected':''}>${esc(a)}</option>`).join('')}</select><button class="btn sm" data-act="exportCSV">Baixar CSV</button></div>
+  <div class="tbl"><table class="stack"><tr><th>Quando</th><th>Quem</th><th>Ação</th><th>Detalhe</th></tr>
+  ${hs.slice(0,300).map(h=>`<tr><td style="white-space:nowrap">${fDH(h.em)}</td><td>${esc(h.ator)}<div class="faint">${esc(h.usuario)}</div></td><td>${esc(h.acao)} ${demoChip(h)}</td><td class="muted">${esc(h.detalhe)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Vazio.</td></tr>'}</table></div>
+  <p class="faint">O histórico não pode ser editado pela tela. Fica neste navegador junto com os demais dados.</p></div>`;
+};
+
+/* ---------- INTEGRAÇÕES ---------- */
+const INTEG=[
+ ['Entrada manual de leads','ativo','Funcionando. A equipe registra o contato e cola as mensagens recebidas.',''],
+ ['WhatsApp Business (API oficial)','nao','Não configurado.','Conta Meta Business verificada, número dedicado, token de acesso e um servidor para receber as mensagens (webhook). Envio de mensagens tem custo por conversa.'],
+ ['Formulário do site / 3D','nao','Não configurado.','Um endereço (servidor ou serviço de formulários) para o site enviar os contatos direto para cá.'],
+ ['Portais (ZAP, Viva Real, OLX)','nao','Não configurado.','Contrato com o portal e credenciais do feed de anúncios e de leads.'],
+ ['Agenda do corretor (Google/Outlook)','nao','Não configurado. Hoje a disponibilidade é cadastrada à mão em Equipe e ajustes.','Login Google/Microsoft de cada corretor (OAuth) e um servidor para guardar a autorização.'],
+ ['E-mail de envio','nao','Não configurado.','Conta de envio (SMTP ou serviço de e-mail) com domínio da imobiliária.'],
+ ['IA de linguagem (Claude)','nao','Não configurado. Os agentes usam regras transparentes e não inventam respostas.','Chave de API da Anthropic guardada em um servidor. A chave não pode ficar em página pública.'],
+ ['Banco de dados e login da equipe','nao','Não configurado. Os dados ficam só neste navegador.','Um banco com login (ex.: Supabase ou Firebase) para a equipe usar junto, com permissões de verdade e cópia de segurança.']];
+V.integracoes=()=>topo('Integrações','O que está ligado de verdade e o que falta. Nada aqui é simulado.')+
+ `<div class="grid g2">${INTEG.map(([n,s,st,f])=>`<div class="card"><div class="row between"><h3 style="margin:0">${n}</h3>${s==='ativo'?'<span class="chip ok">Funcionando</span>':'<span class="chip warn">Não configurado</span>'}</div><p class="muted" style="margin:8px 0 4px">${st}</p>${f?`<div class="faint"><b>O que falta:</b> ${f}</div>`:''}</div>`).join('')}</div>`;
+
+/* ---------- AJUSTES ---------- */
+const DIAS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+V.ajustes=()=>{
+  const cfg=pode('configurar');
+  return topo('Equipe e ajustes')+
+  (cfg?'':'<div class="warnbox mb">Seu perfil só pode ver. Para alterar, use um perfil de Gestor(a).</div>')+
+  `<div class="card mb"><h3>Equipe</h3><div class="tbl"><table class="stack"><tr><th>Nome</th><th>Perfil</th><th>Disponibilidade para visitas</th></tr>
+   ${S.equipe.map(u=>`<tr><td><input value="${esc(u.nome)}" data-chg="uNome" data-id="${u.id}" ${cfg?'':'disabled'}></td><td><select data-chg="uPerfil" data-id="${u.id}" ${cfg?'':'disabled'}>${Object.entries(PERFIS).map(([k,v])=>`<option value="${k}" ${k===u.perfil?'selected':''}>${v}</option>`).join('')}</select></td>
+   <td>${u.perfil==='corretor'?`${(u.disp||[]).map((f,k)=>`<div class="row" style="margin-bottom:4px"><span class="chip">${DIAS[f.dia]} ${f.ini}–${f.fim}</span>${cfg?`<button class="btn sm" data-act="rmDisp" data-id="${u.id}" data-k="${k}">remover</button>`:''}</div>`).join('')||'<span class="muted">nenhuma</span>'}
+     ${cfg?`<div class="row mt"><select id="dd-${u.id}" style="width:auto">${DIAS.map((d,k)=>`<option value="${k}">${d}</option>`).join('')}</select><input type="time" id="di-${u.id}" value="09:00" style="width:auto"><input type="time" id="df-${u.id}" value="12:00" style="width:auto"><button class="btn sm" data-act="addDisp" data-id="${u.id}">+</button></div>`:''}`:'<span class="faint">—</span>'}</td></tr>`).join('')}</table></div>
+   ${cfg?'<button class="btn sm mt" data-act="addPessoa">+ Pessoa</button>':''}
+   <p class="faint">Disponibilidade atualizada em ${fD(S.dispAtualizadaEm)}. Sem login, “Usando como” no topo identifica quem age, mas não é uma senha. Para controle real de acesso, conecte um banco com login.</p></div>
+  <div class="card mb"><h3>Permissões por perfil</h3><div class="tbl"><table><tr><th>Permissão</th>${Object.values(PERFIS).map(p=>`<th>${p}</th>`).join('')}</tr>
+   ${Object.entries(PERMS).map(([k,n])=>`<tr><td>${n}</td>${Object.keys(PERFIS).map(p=>`<td><input type="checkbox" style="width:auto" data-chg="perm" data-p="${p}" data-k="${k}" ${S.permissoes[p]?.includes(k)?'checked':''} ${cfg&&!(p==='gestor'&&k==='configurar')?'':'disabled'}></td>`).join('')}</tr>`).join('')}</table></div></div>
+  <div class="card mb"><h3>Dados</h3><div class="row">
+   <button class="btn" data-act="exportJSON">Baixar cópia de segurança</button>
+   <label class="btn" style="margin:0">Restaurar cópia<input type="file" accept=".json" id="impJSON" class="hide"></label>
+   ${cfg?`<button class="btn" data-act="carregarDemo">Recarregar dados DEMO</button><button class="btn bad" data-act="apagarTudo">Apagar tudo</button>`:''}</div>
+   <p class="faint mt">Privacidade: os dados ficam só neste navegador. O endereço da página é público, mas ele não contém nenhum dado de cliente. O painel mostra só números. O sistema não busca contatos em redes sociais, não faz inferências sobre características pessoais e não usa pontuação para restringir atendimento.</p></div>
+  <p class="faint">Powered by Elora Core AI</p>`;
+};
+
+/* ===================== modal ===================== */
+function abrirModal(html){$('#modal').innerHTML=`<div class="modal" data-act="fundoModal"><div class="card">${html}</div></div>`}
+function fecharModal(){$('#modal').innerHTML=''}
+
+/* ===================== ações ===================== */
+const A={
+ iniciarDemo(){carregarDemo();render()},
+ iniciarVazio(){S.iniciado=true;log('Sistema','Sistema iniciado vazio','');save();render()},
+ carregarDemo(){if(confirmar('Isto substitui os dados atuais pelos dados de demonstração. Continuar?'))carregarDemo(),render()},
+ apagarTudo(){if(confirmar('Apagar todos os dados deste navegador?')){const e=S.equipe,p=S.permissoes;S=estadoVazio();S.equipe=e;S.permissoes=p;S.iniciado=true;log('Sistema','Todos os dados apagados','');save();render()}},
+ apagarDemo(){for(const k of ['imoveis','leads','visitas','negociacoes','tarefas','estudos','aprovacoes'])S[k]=S[k].filter(x=>!x.demo);S.historico=S.historico.filter(h=>!h.demo);log('Sistema','Dados de demonstração apagados','');save();UI.sel=null;render();toast('Dados DEMO apagados')},
+ periodo(el){UI.periodo=+el.dataset.v;render()},
+ voltar(){UI.sel=null;UI.sugestao=null;render()},
+ selLead(el){UI.sel=el.dataset.id;UI.sugestao=null;render()},
+ novoLead:modalNovoLead,
+ fecharModal, fundoModal(el,ev){if(ev.target===el)fecharModal()},
+ salvarLead(){
+  const nome=$('#f-nome').value.trim(),contato=$('#f-contato').value.trim();
+  if(!nome||!contato){toast('Preencha nome e contato');return}
+  const msg=$('#f-msg').value.trim();
+  const l={id:uid('l'),nome,contato,canal:$('#f-canal').value,imovelId:$('#f-imovel').value||null,criadoEm:now(),status:'novo',preferencias:[],mensagens:msg?[{id:uid('m'),de:'cliente',texto:msg,em:now()}]:[],autorizaAcompanhamento:$('#f-aut').checked,primeiraRespostaEm:null,ultimaInteracao:now(),responsavel:$('#f-resp').value,origem:'Registro manual'};
+  S.leads.push(l);log('Agente de Atendimento','Novo contato organizado',`${l.canal} · imóvel: ${imovel(l.imovelId)?.titulo||'não informado'}`);save();fecharModal();UI.sel=l.id;render();
+ },
+ addMsgCli(el){const t=$('#nova-msg').value.trim();if(!t)return;const l=lead(el.dataset.id);l.mensagens.push({id:uid('m'),de:'cliente',texto:t,em:now()});l.ultimaInteracao=now();log('Equipe','Registrou mensagem recebida',l.nome+' · '+t.slice(0,80),l.demo);save();UI.sugestao=null;render()},
+ sugerir(el){const l=lead(el.dataset.id);const t=$('#nova-msg').value.trim();if(t){l.mensagens.push({id:uid('m'),de:'cliente',texto:t,em:now()});l.ultimaInteracao=now()}
+  if(!l.mensagens.some(m=>m.de==='cliente')){toast('Registre primeiro a mensagem do cliente');return}
+  UI.sugestao=sugerir(l);const s=UI.sugestao;
+  log('Agente de Atendimento','Sugeriu resposta',`${l.nome}: ${s.respostas.length} resposta(s) confirmada(s), ${s.naoSei.length} sem dado confirmado (${s.naoSei.join(', ')||'—'}), ${s.prefs.length} preferência(s) detectada(s)`,l.demo);save();render();
+  setTimeout(()=>document.querySelector('.agent')?.scrollIntoView({behavior:'smooth',block:'start'}),50)},
+ fecharSug(){UI.sugestao=null;render()},
+ regPref(el){const l=lead(el.dataset.id),p=UI.sugestao.prefs.splice(+el.dataset.k,1)[0];l.preferencias.push({...p,em:now(),registradoPor:eu().nome});log('Agente de Atendimento','Preferência registrada (dita pela pessoa)',`${l.nome}: ${p.tipo} = ${p.valor}`,l.demo);save();render()},
+ rmPref(el){const l=lead(el.dataset.id);const p=l.preferencias.splice(+el.dataset.k,1)[0];log('Equipe','Removeu preferência',`${l.nome}: ${p.tipo}`,l.demo);save();render()},
+ encaminhar(el){const l=lead(el.dataset.id);l.status='aguardando_equipe';S.tarefas.push({id:uid('t'),tipo:'Atendimento',leadId:l.id,descricao:`Responder ao cliente sobre: ${el.dataset.t} (o agente não tinha dado confirmado)`,responsavel:l.responsavel,prazo:now()+DAY,status:'aberta',criadoEm:now(),origem:'Agente de Atendimento',demo:l.demo});
+  log('Agente de Atendimento','Encaminhou para pessoa da equipe',`${l.nome}: ${el.dataset.t}`,l.demo);save();render();toast('Tarefa criada para '+nomeP(l.responsavel))},
+ proporVisita(el){const l=lead(el.dataset.id),t=+el.dataset.t;S.visitas.push({id:uid('v'),leadId:l.id,imovelId:l.imovelId,corretorId:l.responsavel,quando:t,status:'proposta',criadoEm:now(),demo:l.demo});UI.sugestao.slots=UI.sugestao.slots.filter(x=>x!==t);
+  log('Agente de Atendimento','Sugeriu horário de visita',`${l.nome}: ${fDH(t)} com ${nomeP(l.responsavel)} (falta o cliente confirmar)`,l.demo);save();render();toast('Horário reservado como sugestão')},
+ visitaConf(el){const v=S.visitas.find(x=>x.id===el.dataset.id);v.status='agendada';const l=lead(v.leadId);if(l){l.status='visita_agendada';l.ultimaInteracao=now()}log('Equipe','Visita confirmada pelo cliente',`${l?.nome}: ${fDH(v.quando)}`,v.demo);save();render()},
+ visitaCanc(el){const v=S.visitas.find(x=>x.id===el.dataset.id);v.status='cancelada';log('Equipe','Visita cancelada',`${lead(v.leadId)?.nome}: ${fDH(v.quando)}`,v.demo);save();render()},
+ visitaFeita(el){const v=S.visitas.find(x=>x.id===el.dataset.id);v.status='realizada';log('Equipe','Visita realizada',`${lead(v.leadId)?.nome}: ${fDH(v.quando)}`,v.demo);save();render()},
+ pedirAprov(el){const l=lead(el.dataset.id),t=$('#rasc').value.trim();if(!t)return;const m={id:uid('m'),de:'equipe',texto:t,em:now(),status:'aguardando_aprovacao'};l.mensagens.push(m);
+  pedirAprovacao('mensagem','Agente de Atendimento',`Para ${l.nome} via ${l.canal}:\n${t}`,{leadId:l.id,msgId:m.id},l.demo);UI.sugestao=null;if(l.status==='novo')l.status='em_atendimento';save();render();toast('Enviado para aprovação')},
+ marcarEnviada(el){const l=lead(el.dataset.lead),m=l.mensagens.find(x=>x.id===el.dataset.id);m.status='enviada';m.enviadaEm=now();if(!l.primeiraRespostaEm)l.primeiraRespostaEm=now();l.ultimaInteracao=now();log('Equipe','Mensagem enviada manualmente',`${l.nome} via ${l.canal}`,l.demo);save();render()},
+ copiar(el){const t=el.dataset.t;(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('Texto copiado'),()=>{abrirModal(`<h3>Copie o texto</h3><textarea style="min-height:160px">${esc(t)}</textarea><button class="btn mt" data-act="fecharModal">Fechar</button>`)})},
+ selIm(el){UI.sel=el.dataset.id;render()},
+ novoImovel(){abrirModal(`<h2>Novo imóvel</h2><label>Título</label><input id="f-tit" placeholder="Ex.: Apartamento 2 dorm. · Bairro"><label>Tipo</label><select id="f-tipo"><option>Apartamento</option><option>Casa</option><option>Terreno</option><option>Comercial</option></select><label>Preço (R$)</label><input id="f-preco" inputmode="decimal"><label>Área (ex.: 68 m²)</label><input id="f-area"><p class="faint">Os demais dados você completa na ficha. Só o que for marcado como confirmado é usado nas respostas.</p><div class="row mt"><button class="btn pri" data-act="salvarImovel">Salvar</button><button class="btn" data-act="fecharModal">Cancelar</button></div>`)},
+ salvarImovel(){const t=$('#f-tit').value.trim();if(!t){toast('Informe o título');return}const p=num($('#f-preco').value);const a=$('#f-area').value.trim();
+  const campos={};Object.keys(CAMPOS).forEach(k=>campos[k]={valor:'',confirmado:false,atualizadoEm:now()});if(a)campos.area={valor:a,confirmado:true,atualizadoEm:now()};
+  const i={id:uid('i'),titulo:t,tipo:$('#f-tipo').value,status:'disponivel',preco:p,campos,anuncio:'nao_publicado',historicoPreco:p?[{em:now(),preco:p,por:eu().nome+' (cadastro)'}]:[],comparaveis:[],criadoEm:now()};
+  S.imoveis.push(i);log('Equipe','Cadastrou imóvel',t);save();fecharModal();UI.sel=i.id;render()},
+ editCampo(el){const i=imovel(el.dataset.id),k=el.dataset.k,c=i.campos[k]||{};abrirModal(`<h2>${CAMPOS[k]}</h2><label>Valor</label><input id="f-cv" value="${esc(c.valor)}"><label class="row" style="color:var(--text)"><input type="checkbox" id="f-cc" style="width:auto" ${c.confirmado?'checked':''}> Confirmado (pode ser usado nas respostas ao cliente)</label><div class="row mt"><button class="btn pri" data-act="salvarCampo" data-id="${i.id}" data-k="${k}">Salvar</button><button class="btn" data-act="fecharModal">Cancelar</button></div>`)},
+ salvarCampo(el){const i=imovel(el.dataset.id),k=el.dataset.k;const v=$('#f-cv').value.trim(),c=$('#f-cc').checked&&!!v;i.campos[k]={valor:v,confirmado:c,atualizadoEm:now()};log('Equipe','Atualizou ficha do imóvel',`${i.titulo}: ${CAMPOS[k]} = ${v||'(vazio)'} ${c?'(confirmado)':'(não confirmado)'}`,i.demo);save();fecharModal();render()},
+ novoComp(el){abrirModal(`<h2>Novo comparável</h2><label>Descrição</label><input id="f-cd"><label>Fonte (obrigatória)</label><input id="f-cf" placeholder="Ex.: anúncio no portal X, venda registrada"><label>Data da informação</label><input type="date" id="f-cdt" value="${toDateInput(now())}"><label>Valor (R$)</label><input id="f-cvl" inputmode="decimal"><label>Área (m²)</label><input id="f-ca" inputmode="decimal"><div class="row mt"><button class="btn pri" data-act="salvarComp" data-id="${el.dataset.id}">Salvar</button><button class="btn" data-act="fecharModal">Cancelar</button></div>`)},
+ salvarComp(el){const i=imovel(el.dataset.id);const c={id:uid('c'),descricao:$('#f-cd').value.trim()||'Comparável',fonte:$('#f-cf').value.trim(),data:fromDateInput($('#f-cdt').value),valor:num($('#f-cvl').value),area:num($('#f-ca').value)};
+  if(!c.fonte||!c.data||!c.valor||!c.area){toast('Preencha fonte, data, valor e área');return}i.comparaveis.push(c);log('Equipe','Adicionou comparável',`${i.titulo}: ${fR(c.valor)} · ${c.fonte} · ${fD(c.data)}`,i.demo);save();fecharModal();render()},
+ proporPreco(el){const i=imovel(el.dataset.id);const e=estimativa(i);abrirModal(`<h2>Propor novo preço</h2><p class="muted">Atual: ${fR(i.preco)}${e?` · faixa estimada pelos comparáveis: ${fR(e.min)} a ${fR(e.max)}`:''}</p><label>Novo preço (R$)</label><input id="f-np" inputmode="decimal"><label>Justificativa</label><textarea id="f-nj"></textarea><div class="row mt"><button class="btn pri" data-act="salvarPreco" data-id="${i.id}">Enviar para aprovação</button><button class="btn" data-act="fecharModal">Cancelar</button></div>`)},
+ salvarPreco(el){const i=imovel(el.dataset.id),p=num($('#f-np').value),j=$('#f-nj').value.trim();if(!p){toast('Informe o preço');return}
+  pedirAprovacao('preco','Agente de Carteira',`${i.titulo}\nDe ${fR(i.preco)} para ${fR(p)}\nJustificativa: ${j||'—'}`,{imovelId:i.id,de:i.preco,para:p},i.demo);save();fecharModal();render();toast('Enviado para aprovação')},
+ proporAnuncio(el){const i=imovel(el.dataset.id);pedirAprovacao('anuncio','Agente de Carteira',`Publicar anúncio: ${i.titulo} por ${fR(i.preco)}\nObs.: a publicação automática depende da integração com portais (não configurada).`,{imovelId:i.id},i.demo);save();render();toast('Enviado para aprovação')},
+ selNeg(el){UI.sel=el.dataset.id;render()},
+ novaNeg(){if(!S.leads.length||!S.imoveis.length){toast('Cadastre antes um contato e um imóvel');return}
+  abrirModal(`<h2>Nova negociação</h2><label>Cliente</label><select id="f-nl">${S.leads.map(l=>`<option value="${l.id}">${esc(l.nome)}</option>`).join('')}</select><label>Imóvel</label><select id="f-ni">${S.imoveis.map(i=>`<option value="${i.id}">${esc(i.titulo)}</option>`).join('')}</select><label>Modalidade</label><select id="f-nm"><option>Financiamento</option><option>À vista</option></select><p class="faint">O agente cria a lista padrão de documentos e etapas. Você ajusta responsáveis e prazos.</p><div class="row mt"><button class="btn pri" data-act="salvarNeg">Criar</button><button class="btn" data-act="fecharModal">Cancelar</button></div>`)},
+ salvarNeg(){const mod=$('#f-nm').value,l=lead($('#f-nl').value);const resp=l?.responsavel||'u2';
+  const n={id:uid('n'),leadId:l.id,imovelId:$('#f-ni').value,modalidade:mod,criadoEm:now(),demo:false,
+   documentos:DOCS_PADRAO[mod].map(nm=>({id:uid('d'),nome:nm,responsavel:resp,prazo:now()+7*DAY,situacao:'pendente'})),
+   etapas:ETAPAS.map((nm,k)=>({id:uid('e'),nome:nm,responsavel:resp,prazo:now()+(k+1)*10*DAY,situacao:'pendente'}))};
+  S.negociacoes.push(n);log('Agente de Documentação','Criou lista de documentos e etapas',`${l.nome} · ${mod} · ${n.documentos.length} documentos, ${n.etapas.length} etapas`);save();fecharModal();UI.sel=n.id;render()},
+ pedirAprovDoc(el){const n=S.negociacoes.find(x=>x.id===el.dataset.neg),d=n.documentos.find(x=>x.id===el.dataset.id);pedirAprovacao('documento','Agente de Documentação',`${lead(n.leadId)?.nome}: ${d.nome}\nRecebido. Uma pessoa precisa conferir o documento antes de aprovar.`,{negId:n.id,itemId:d.id},n.demo);save();render()},
+ pedirAprovEt(el){const n=S.negociacoes.find(x=>x.id===el.dataset.neg),e=n.etapas.find(x=>x.id===el.dataset.id);pedirAprovacao('etapa','Agente de Documentação',`${lead(n.leadId)?.nome}: concluir etapa “${e.nome}”`,{negId:n.id,itemId:e.id},n.demo);save();render()},
+ lembrete(el){const n=S.negociacoes.find(x=>x.id===el.dataset.id),l=lead(n.leadId);const p=n.documentos.filter(d=>['pendente','solicitado'].includes(d.situacao));
+  if(!p.length){toast('Nenhum documento pendente com o cliente');return}
+  const t=`Olá, ${l.nome.split(' ').slice(-1)[0]}! Tudo bem? Para seguirmos com a sua negociação, ainda faltam:\n${p.map(d=>'• '+d.nome+(d.prazo?' (até '+fD(d.prazo)+')':'')).join('\n')}\nSe precisar de ajuda com algum deles, é só me chamar.`;
+  abrirModal(`<h2>Lembrete ao cliente</h2><p class="faint">Revise o texto. Ele vai para aprovação e depois alguém envia pelo ${esc(l.canal)}.</p><textarea id="f-lt" style="min-height:180px">${esc(t)}</textarea><div class="row mt"><button class="btn pri" data-act="salvarLembrete" data-id="${n.id}">Enviar para aprovação</button><button class="btn" data-act="fecharModal">Cancelar</button></div>`)},
+ salvarLembrete(el){const n=S.negociacoes.find(x=>x.id===el.dataset.id),l=lead(n.leadId),t=$('#f-lt').value.trim();const m={id:uid('m'),de:'equipe',texto:t,em:now(),status:'aguardando_aprovacao'};l.mensagens.push(m);
+  pedirAprovacao('mensagem','Agente de Documentação',`Lembrete para ${l.nome} via ${l.canal}:\n${t}`,{leadId:l.id,msgId:m.id},n.demo);save();fecharModal();render();toast('Lembrete enviado para aprovação. Depois de aprovado, aparece na conversa do lead para envio.')},
+ criarTarefa(el){const l=lead(el.dataset.id);S.tarefas.push({id:uid('t'),tipo:'Acompanhamento',leadId:l.id,descricao:el.dataset.t,responsavel:l.responsavel,prazo:now()+2*DAY,status:'aberta',criadoEm:now(),origem:'Agente de Pós-venda',demo:l.demo});
+  log('Agente de Pós-venda','Criou tarefa para corretor',`${l.nome} → ${nomeP(l.responsavel)}: ${el.dataset.t}`,l.demo);save();render();toast('Tarefa criada')},
+ concluirTarefa(el){const t=S.tarefas.find(x=>x.id===el.dataset.id);t.status='feita';t.feitaEm=now();log('Equipe','Concluiu tarefa',t.descricao.slice(0,120),t.demo);save();render()},
+ selEst(el){UI.sel=el.dataset.id;render()},
+ novoEstudo(){const nome=prompt2('Nome do estudo (ex.: Terreno 800 m² · Bairro)');if(!nome)return;const campos={};VCAMPOS.forEach(([k])=>campos[k]={valor:'',status:'falta',fonte:''});
+  const e={id:uid('vb'),nome,campos,criadoEm:now(),cenarios:{pessimista:{preco:-10,custo:10},base:{preco:0,custo:0},otimista:{preco:8,custo:-5}}};S.estudos.push(e);log('Agente de Viabilidade','Criou estudo',nome);save();UI.sel=e.id;render()},
+ aprovar(el){decidir(el.dataset.id,true);render();toast('Aprovado e registrado no histórico')},
+ recusar(el){abrirModal(`<h2>Recusar</h2><label>Motivo (opcional)</label><input id="f-mot"><div class="row mt"><button class="btn bad" data-act="confRecusa" data-id="${el.dataset.id}">Recusar</button><button class="btn" data-act="fecharModal">Cancelar</button></div>`)},
+ confRecusa(el){decidir(el.dataset.id,false,$('#f-mot').value.trim());fecharModal();render()},
+ exportCSV(){const rows=[['quando','ator','usuario','acao','detalhe','demo'],...S.historico.map(h=>[new Date(h.em).toISOString(),h.ator,h.usuario,h.acao,h.detalhe,h.demo?'sim':'não'])];
+  baixar('leadflow-historico.csv',rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(';')).join('\n'),'text/csv')},
+ exportJSON(){baixar('leadflow-copia-'+toDateInput(now())+'.json',JSON.stringify(S,null,1),'application/json');log('Equipe','Baixou cópia de segurança','');save()},
+ addDisp(el){const u=pessoa(el.dataset.id);const d=+$('#dd-'+u.id).value,i=$('#di-'+u.id).value,f=$('#df-'+u.id).value;if(!i||!f||f<=i){toast('Horário inválido');return}u.disp=u.disp||[];u.disp.push({dia:d,ini:i,fim:f});S.dispAtualizadaEm=now();log('Equipe','Atualizou disponibilidade',`${u.nome}: ${DIAS[d]} ${i}–${f}`);save();render()},
+ rmDisp(el){const u=pessoa(el.dataset.id);const f=u.disp.splice(+el.dataset.k,1)[0];S.dispAtualizadaEm=now();log('Equipe','Removeu disponibilidade',`${u.nome}: ${DIAS[f.dia]} ${f.ini}–${f.fim}`);save();render()},
+ addPessoa(){S.equipe.push({id:uid('u'),nome:'Nova pessoa',perfil:'corretor',disp:[]});log('Equipe','Adicionou pessoa à equipe','');save();render()},
+};
+function confirmar(t){return window.confirm(t)}
+function prompt2(t){return window.prompt(t)}
+function baixar(nome,conteudo,tipo){const b=new Blob(['﻿'+conteudo],{type:tipo+';charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+const C={
+ statusLead(el){const l=lead(el.dataset.id);const de=l.status;l.status=el.value;log('Equipe','Mudou situação do lead',`${l.nome}: ${ST_LEAD[de]?.[0]} → ${ST_LEAD[l.status][0]}`,l.demo)},
+ respLead(el){const l=lead(el.dataset.id);l.responsavel=el.value;log('Equipe','Mudou responsável',`${l.nome} → ${nomeP(el.value)}`,l.demo)},
+ statusIm(el){const i=imovel(el.dataset.id);const de=i.status;i.status=el.value;log('Equipe','Mudou situação do imóvel',`${i.titulo}: ${ST_IM[de][0]} → ${ST_IM[i.status][0]}`,i.demo)},
+ docResp(el){const d=item(el,'documentos');d.responsavel=el.value},
+ docPrazo(el){const d=item(el,'documentos');d.prazo=fromDateInput(el.value)},
+ docSit(el){const d=item(el,'documentos');d.situacao=el.value;log('Agente de Documentação','Situação de documento',`${d.nome}: ${ST_DOC[d.situacao][0]}`,negOf(el).demo)},
+ etResp(el){item(el,'etapas').responsavel=el.value},
+ etPrazo(el){item(el,'etapas').prazo=fromDateInput(el.value)},
+ etSit(el){const e=item(el,'etapas');e.situacao=el.value;log('Equipe','Situação de etapa',`${e.nome}: ${ST_ET[e.situacao][0]}`,negOf(el).demo)},
+ vVal(el){est(el).campos[el.dataset.k].valor=el.value.trim()},
+ vSt(el){est(el).campos[el.dataset.k].status=el.value},
+ vFonte(el){est(el).campos[el.dataset.k].fonte=el.value.trim()},
+ cen(el){est(el).cenarios[el.dataset.k][el.dataset.f]=num(el.value)||0},
+ filtroH(el){UI.filtroH=el.value},
+ uNome(el){if(!pode('configurar'))return;pessoa(el.dataset.id).nome=el.value.trim()||'Sem nome'},
+ uPerfil(el){if(!pode('configurar'))return;const u=pessoa(el.dataset.id);if(u.id===S.usuarioId&&el.value!=='gestor'&&!S.equipe.some(x=>x.id!==u.id&&x.perfil==='gestor')){toast('Precisa ficar pelo menos um Gestor(a)');return}u.perfil=el.value;log('Equipe','Mudou perfil',`${u.nome}: ${PERFIS[u.perfil]}`)},
+ perm(el){if(!pode('configurar'))return;const p=el.dataset.p,k=el.dataset.k;const a=S.permissoes[p]||(S.permissoes[p]=[]);if(el.checked){if(!a.includes(k))a.push(k)}else S.permissoes[p]=a.filter(x=>x!==k);log('Equipe','Alterou permissão',`${PERFIS[p]}: ${PERMS[k]} = ${el.checked?'sim':'não'}`)},
+};
+const negOf=el=>S.negociacoes.find(n=>n.id===el.dataset.neg);
+const item=(el,lista)=>negOf(el)[lista].find(x=>x.id===el.dataset.id);
+const est=el=>S.estudos.find(x=>x.id===el.dataset.id);
+
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-act]');if(!el)return;
+  const f=A[el.dataset.act];if(f){if(el.dataset.act!=='fundoModal'||ev.target===el)f(el,ev)}
+});
+document.addEventListener('change',ev=>{
+  const el=ev.target;
+  if(el.id==='impJSON'){const file=el.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.versao||!Array.isArray(d.leads))throw 0;if(confirmar('Substituir os dados atuais pela cópia?')){S=d;log('Equipe','Restaurou cópia de segurança',file.name);save();render()}}catch(e){toast('Arquivo inválido')}};r.readAsText(file);return}
+  const c=el.dataset?.chg;if(c&&C[c]){C[c](el);save();render()}
+});
+render();
+</script>
+</body>
+</html>
