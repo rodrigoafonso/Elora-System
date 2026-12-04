@@ -91,13 +91,24 @@ body.andar #pad{display:grid}body.andar #lista,body.andar #fig{display:none!impo
  #mais{display:none!important}
  #aviso{bottom:6px;padding:5px 8px;font-size:10px}
 }
+
+#fig{z-index:1}#top,#painel,#lista,#aviso,#pad,#dica{z-index:3}
+body.real #fig.on{left:0!important;right:0!important;top:0!important;bottom:0;width:auto!important;border-radius:0;border:0;background:#05070c;transform:none}
+body.real #fig.on .ph{position:relative;height:100%!important;aspect-ratio:auto;cursor:default}
+body.real #fig.on .ph::before{content:'';position:absolute;inset:-60px;background:var(--fundo) center/cover no-repeat;filter:blur(34px) brightness(.45)}
+body.real #fig.on img{position:relative;object-fit:contain}
+body.real #fig.on figcaption,body.real #fig.on>p{display:none}
+#realTag{display:none;position:fixed;z-index:3;left:50%;transform:translateX(-50%);top:auto;bottom:66px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:5px 10px;border-radius:99px;white-space:nowrap}
+body.real #fig.on~#realTag{display:block}
+@media (max-width:760px){#realTag{bottom:auto;top:178px}}
+@media (orientation:landscape) and (max-height:500px){#realTag{bottom:auto;top:62px;left:auto;right:12px;transform:none}}
 </style>
 </head>
 <body>
 <div id="top">
   <div id="brand" class="glass"><h1>Pátio Europa · Zurique</h1><p>Planta Belvoir · 3 dormitórios · 75,29 m²</p><p id="estiloTag"></p></div>
   <div id="tog" class="glass">
-    <span class="grp"><button id="mTour" class="on">Tour</button><button id="mCasa">Casa de bonecas</button><button id="mAndar">Andar</button></span>
+    <span class="grp"><button id="bReal" class="on">Foto real</button></span><span class="grp"><button id="mTour" class="on">Tour</button><button id="mCasa">Casa de bonecas</button><button id="mAndar">Andar</button></span>
     <span class="grp"><button id="lManha" class="on">Manhã</button><button id="lTarde">Fim de tarde</button><button id="lNoite">Noite</button></span>
     <label class="sel"><span>Decoração</span><select id="sEstilo"><option value="decorado">Decorado</option><option value="contemporaneo">Contemporânea</option><option value="escandinavo">Escandinava</option><option value="alto">Alto padrão</option><option value="vazio">Sem móveis</option></select></label>
     <button id="bPlanta">Planta oficial</button><button id="bFonte">O que é confirmado</button><button id="b360">Fotos do decorado ↗</button><button id="bVista">Página do prédio ↗</button>
@@ -114,7 +125,7 @@ body.andar #pad{display:grid}body.andar #lista,body.andar #fig{display:none!impo
   <button id="cta" title="Plantão JNZ">Agendar visita · (12) 3962-7344</button>
 </div>
 <figure id="fig" class="glass"><div class="ph"><img alt="Foto do decorado"></div><figcaption><span><b id="figNome"></b> · foto do decorado</span><a href="../decorado.html" target="_blank" rel="noopener">Galeria ↗</a></figcaption><p>Imagem ilustrativa do book Pátio Europa (JNZ). Referência de estilo.</p></figure>
-<div id="lista" class="glass"><h3>Ambientes</h3></div>
+<div id="realTag"></div><div id="lista" class="glass"><h3>Ambientes</h3></div>
 <div id="aviso" class="glass">Representação ilustrativa. Consulte a planta aprovada e o memorial descritivo para confirmar medidas, materiais e acabamentos. Medidas internas estimadas pela área total.</div>
 <div id="pad"><button data-k="f">▲</button><button data-k="l">◀</button><button data-k="b">▼</button><button data-k="r">▶</button></div>
 <div id="dica" class="glass">Arraste para girar · role para aproximar</div>
@@ -135,9 +146,9 @@ const X = f => f * W - W / 2, Z = f => f * D - D / 2
 const SEM = 'Área do cômodo não informada no book.'
 const PARADAS = [
   { nome: 'Visão geral', area: 'Área privativa: 75,29 m² (book Pátio Europa)', tags: ['c:Área total confirmada', 'e:Medidas internas estimadas'], nota: 'Vista de cima com o teto aberto. Planta Belvoir, finais 5 e 7 da Torre Zurique: 3 dormitórios (1 suíte), sala, varanda gourmet e 1 vaga.', geral: true },
-  { nome: 'Sala', cam: [0.62, 0.62], alvo: [0.72, 0.85], area: SEM, tags: ['c:Ambiente na planta', 'i:Móveis ilustrativos'], nota: 'Sala de estar integrada ao jantar e à cozinha, como na planta do book.', foto: 'sala' },
-  { nome: 'Jantar e cozinha', cam: [0.70, 0.60], alvo: [0.95, 0.55], area: SEM, tags: ['c:Cozinha integrada (planta)', 'i:Bancadas e eletros ilustrativos'], nota: 'Cozinha linear ao longo da parede, aberta para o jantar e a sala.', foto: 'cozinha' },
-  { nome: 'Varanda gourmet', cam: [0.82, 0.45], alvo: [0.83, 0.12], area: SEM, tags: ['c:Varanda gourmet (book)', 'i:Mesa e bancada ilustrativas'], nota: 'Varanda gourmet com mesa para refeições, ligada à sala por porta de vidro.', foto: 'varanda' },
+  { nome: 'Sala', cam: [0.62, 0.62], alvo: [0.72, 0.85], area: SEM, tags: ['c:Ambiente na planta', 'i:Móveis ilustrativos'], nota: 'Sala de estar integrada ao jantar e à cozinha, como na planta do book.', foto: 'sala', fotoTxt: 'Foto real do book · Living Belvoir' },
+  { nome: 'Jantar e cozinha', cam: [0.70, 0.60], alvo: [0.95, 0.55], area: SEM, tags: ['c:Cozinha integrada (planta)', 'i:Bancadas e eletros ilustrativos'], nota: 'Cozinha linear ao longo da parede, aberta para o jantar e a sala. Foto do decorado da planta Limmat, a cozinha da Belvoir não tem foto no book.', foto: 'cozinha', fotoTxt: 'Foto real do book · Cozinha Limmat (outra planta)' },
+  { nome: 'Varanda gourmet', cam: [0.82, 0.45], alvo: [0.83, 0.12], area: SEM, tags: ['c:Varanda gourmet (book)', 'i:Mesa e bancada ilustrativas'], nota: 'Varanda gourmet com mesa para refeições, ligada à sala por porta de vidro.', foto: 'varanda', fotoTxt: 'Foto real do book · Gourmet Belvoir' },
   { nome: 'Dormitório 1', cam: [0.45, 0.50], alvo: [0.42, 0.15], area: SEM, tags: ['c:Ambiente na planta', 'i:Camas ilustrativas'], nota: 'Dormitório com armários em L, como no desenho do book.' },
   { nome: 'Dormitório 2', cam: [0.66, 0.50], alvo: [0.65, 0.15], area: SEM, tags: ['c:Ambiente na planta', 'i:Escrivaninha ilustrativa'], nota: 'Dormitório com cama, armário e espaço para home office.' },
   { nome: 'Suíte', cam: [0.31, 0.55], alvo: [0.30, 0.85], area: SEM, tags: ['c:Suíte (book)', 'i:Cama e armários ilustrativos'], nota: 'Suíte com armário ao longo da parede e banheiro próprio.' },
@@ -375,7 +386,7 @@ function mostrarTexto(p, i) {
   $('tags').innerHTML = tg.map(t => { const [k, s] = [t.slice(0, 1), t.slice(2)]; return `<span class="tag ${k}">${s}</span>` }).join('')
   $('nota').textContent = p.nota
   const f = $('fig')
-  if (p.foto) { const img = f.querySelector('img'); img.classList.remove('kb'); img.src = `img/foto-${p.foto}.webp`; void img.offsetWidth; img.classList.add('kb'); $('figNome').textContent = p.nome; f.classList.add('on') } else f.classList.remove('on')
+  if (p.foto) { const img = f.querySelector('img'); img.classList.remove('kb'); img.src = `img/foto-${p.foto}.webp`; f.querySelector('.ph').style.setProperty('--fundo', `url(img/foto-${p.foto}.webp)`); $('realTag').textContent = p.fotoTxt || 'Foto real do book Pátio Europa'; void img.offsetWidth; img.classList.add('kb'); $('figNome').textContent = p.nome; f.classList.add('on') } else f.classList.remove('on')
   ;[...lista.querySelectorAll('button')].forEach((b, j) => b.classList.toggle('on', j === i))
 }
 function ir(i) {
@@ -440,7 +451,7 @@ $('cta').onclick = () => abrir('img/planta-oficial.webp', 'Plantão JNZ Constru�
 /* dica de arrastar */
 setTimeout(() => { if (fp.on) return; $('dica').style.opacity = 1; setTimeout(() => $('dica').style.opacity = 0, 2600) }, 900)
 
-setLuz('manha'); setEstilo('decorado'); resize(); ir(0); alvoCam(PARADAS[0], true); posFig(); $('tog').scrollLeft = 0
+document.body.classList.add('real'); $('bReal').onclick = () => { $('bReal').classList.toggle('on', document.body.classList.toggle('real')) }; setLuz('manha'); setEstilo('decorado'); resize(); ir(0); alvoCam(PARADAS[0], true); posFig(); $('tog').scrollLeft = 0
 const qs = new URLSearchParams(location.search)
 if (qs.has('p')) setTimeout(() => ir(+qs.get('p')), 50)
 if (qs.has('luz')) setLuz(qs.get('luz'))
