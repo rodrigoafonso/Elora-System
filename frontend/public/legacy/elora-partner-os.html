@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 89). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 90). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -3511,7 +3511,7 @@ const VIEWS = {
   // As pastas de acesso continuam as mesmas: Dinheiro = operacoes, Empresa = equipe (PASTA_ALIAS).
   equipe: [['#', 'Hoje'], ['meudia', 'Meu dia'], ['aprovacoes', 'Aprovações'], ['agenda', 'Agenda'], ['chat', 'Chat da equipe'],
     ['#', 'CRM'], ['comercial', 'Funil'], ['atendia', 'Atendimento Elora AI'], ['portab', 'Portabilidade'], ['radar', 'Radar'], ['casamento', 'Melhores opções'], ['compradores', 'Compradores'], ['flows', 'Sequências'], ['pessoas', 'Pessoas'],
-    ['#', 'Imóveis'], ['im-locacao', 'Para locação'], ['im-venda', 'Compra e venda'], ['im-cuidado', 'Recebimento e manutenção'], ['prospeccao', 'Captação'], ['investimento', 'Análise de investimento'],
+    ['#', 'Imóveis'], ['im-locacao', 'Para locação'], ['im-venda', 'Compra e venda'], ['im-cuidado', 'Recebimento e manutenção'], ['im-anuncios', 'Anúncios públicos'], ['prospeccao', 'Captação'], ['investimento', 'Análise de investimento'],
     ['#', 'Imóveis para locação'], ['locacao', 'Contratos de locação'], ['financeiro', 'Financeiro'], ['posvenda', 'Elora Casa+'],
     ['#', 'Marketing'], ['marketing', 'Marketing'], ['campanhas', 'Campanhas'], ['testar', 'Testar antes de gastar'], ['paginas', 'Páginas de bairro'], ['relocacao', 'Parcerias de relocação'],
     ['#', 'Empresa'], ['mapa', 'Mapa da empresa'], ['reunioes', 'Reuniões'], ['tickets', 'Tickets e Kanban'], ['rede', 'Corretores'], ['rodizio', 'Rodízio e funil'], ['ideias', 'Projeto Boa Ideia'],
@@ -3526,7 +3526,7 @@ const VIEWS = {
   inquilino: [['inquilino', 'Minha locação']],
 };
 // Telas irmãs: uma entrada no menu e abas no alto da tela.
-const GRUPOS_TELA = [['Hoje', ['meudia', 'aprovacoes', 'agenda']], ['CRM', ['comercial', 'atendia', 'portab', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'prospeccao', 'investimento']],
+const GRUPOS_TELA = [['Hoje', ['meudia', 'aprovacoes', 'agenda']], ['CRM', ['comercial', 'atendia', 'portab', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'im-anuncios', 'prospeccao', 'investimento']],
   ['Imóveis para locação', ['locacao', 'financeiro', 'posvenda']], ['Marketing', ['marketing', 'campanhas', 'testar', 'paginas', 'relocacao']], ['Empresa', ['mapa', 'reunioes', 'tickets', 'rede', 'rodizio', 'ideias']],
   ['Análises', ['central', 'desempenho', 'resultados', 'inteligencia', 'guerra', 'terminal', 'laboratorio']], ['Configurações', ['automacoes', 'fontes', 'integracoes', 'juridico', 'acessos', 'dados']],
   ['Hoje', ['inicio', 'agenda-c', 'flows-c', 'radar-c']], ['CRM', ['crm-c', 'leads-c', 'compradores-c']], ['Imóveis', ['imoveis-c', 'imoveis-cv', 'capt-c', 'prosp-c']],
@@ -4436,7 +4436,7 @@ function viewCompradores(soCorretor) {
       return `<tr><td><b>${esc(l.nome)}</b><small>${esc(cp.cidade || l.regiao || '—')}${(DB.corretores[l.corretorId] || {}).nome ? ' · ' + esc(DB.corretores[l.corretorId].nome) : ''}</small></td>
         <td>${reais(cp.rendaFamiliar)}<small>${cap ? cap.faixa.rot : '—'}${cp.programa === 'sbpe' ? ' · financiamento comum' : ''}</small></td><td class="r num">${cap ? reais(cap.max) : '—'}<small>${cap ? (cap.aprovado ? 'pelo crédito aprovado' : 'estimativa') : ''}</small></td>
         <td>${pill(CRED_ST[st][0], CRED_ST[st][1])}${cp.credito && cp.credito.validade ? `<small>válido até ${fmtData(cp.credito.validade)}</small>` : ''}</td><td>${pill(nd === Object.keys(DOCS_COMP).length ? 'ok' : nd ? 'gold' : '', `${nd} de ${Object.keys(DOCS_COMP).length}`)}</td>
-        <td class="r num">${cb}</td><td><div class="acts">${bt('comp-abrir', 'Abrir', { id: l.id })}${zapBt(l.telefone, `Olá, ${tratar(l.nome)}! Aqui é ${quemSou()}.`, 'WhatsApp', { id: l.id })}</div></td></tr>`; }).join('')}</table></div>` : vazio(ab.length ? 'Nenhum comprador neste filtro.' : 'Nenhum comprador cadastrado. Use "Novo comprador".')}
+        <td class="r num">${cb}</td><td><div class="acts">${bt('comp-abrir', 'Abrir', { id: l.id })}${zapBt(l.telefone, `Olá, ${tratar(l.nome)}! Aqui é ${quemSou()}.`, 'WhatsApp', { id: l.id })}</div></td></tr>`; }).join('')}</table></div>` : vazio(ab.length ? 'Nenhum comprador neste filtro.' : 'Nenhum comprador cadastrado. Use "Novo comprador".')}<p class="sub">Capacidade "estimativa": parcela de até ${(mcmvCfg() || {}).comprometimento || 30}% da renda, juros da faixa e prazo de ${(mcmvCfg() || {}).prazo || 420} meses configurados pela Elora (Configurar faixas). ${EST_AVISO} Quem aprova é o banco.</p>
     <p class="sub">Faixa e capacidade são estimativas pelas regras do Minha Casa Minha Vida (renda até ${reais(m.f1)} na Faixa 1, ${reais(m.f2)} na Faixa 2, ${reais(m.f3)} na Faixa 3 e ${reais(m.f4)} na Faixa 4) e por uma parcela de até ${m.comprometimento}% da renda em ${m.prazo} meses. Quem aprova o crédito e o subsídio é o banco. Os documentos ficam só como checklist: os arquivos ficam com o correspondente ou o banco.</p></section>`;
 }
 function abrirComprador(id) {
@@ -5606,6 +5606,7 @@ function integracoes() {
     ['Anúncios pagos (Meta e Google)', '', 'Não conectada', 'O sistema não altera campanhas nem gasta dinheiro. Investimento é lançado à mão em Campanhas.', 'Conta de anúncios e acesso de leitura à API de anúncios (META_ADS_TOKEN). Alteração de campanha só com aprovação.'],
     ['Formulário do site e portais', '', 'Aguardando a plataforma', 'Leads entram colando a lista em Fontes de captação.', 'Plataforma no ar com o endereço POST /api/v1/captacao/receber/{código} e o domínio da Elora.'],
     ['Portais (ZAP, Viva Real, OLX)', '', 'Não conectada', 'Anúncio feito no painel de cada portal.', 'Contrato com o portal e o arquivo XML de carga (feed) gerado pela plataforma.'],
+    ['Assistentes de IA (ChatGPT, Claude e outros)', '', 'Não conectado', 'As páginas públicas dos anúncios podem ser lidas por buscadores e assistentes que navegam na web, mas nenhum deles é obrigado a consultar ou recomendar. Nada é enviado a eles.', 'Integração direta (feed, conector ou servidor MCP) exige o site no ar, a sua autorização e, conforme a plataforma, cadastro ou custo. Não foi criada.'],
     ['Motor 24 horas (n8n)', '', 'Aguardando o servidor', 'Os robôs, o rodízio e o Atendimento Elora AI rodam com o sistema aberto. As regras já estão prontas para o motor 24 h.', 'Servidor com o n8n, API do Claude e, para o WhatsApp, a API oficial (exige CNPJ). Fluxos descritos abaixo.'],
     ['Banco e PIX', c.pixChave ? 'gold' : '', c.pixChave ? 'PIX manual' : 'Não conectado', 'QR Code PIX com a chave da Elora; a baixa do pagamento é feita pela equipe.', 'Conta PJ com API de cobrança (boleto e PIX com baixa automática) e as credenciais do banco parceiro.'],
   ];
@@ -5821,7 +5822,7 @@ setInterval(() => { try { if (estado.view === 'mapa' && !document.querySelector(
 const OF_SETOR = { Comercial: 'comercial', Corretores: 'comercial', Marketing: 'marketing', 'Imóveis': 'imoveis', 'Locação': 'operacoes', Financeiro: 'operacoes', 'Pós-venda': 'casamais', 'Gestão': 'gestao', Dados: 'tecnologia', Tecnologia: 'tecnologia', 'Jurídico': 'diretoria' };
 // Tela → sala. Telas de "Hoje" ficam na recepção.
 function ofDeptoDaTela(v) {
-  const m = { marketing: 'marketing', campanhas: 'marketing', 'im-locacao': 'imoveis', 'im-venda': 'imoveis', 'im-cuidado': 'imoveis', prospeccao: 'imoveis', 'capt-c': 'imoveis', 'prosp-c': 'imoveis', 'imoveis-c': 'imoveis',
+  const m = { marketing: 'marketing', campanhas: 'marketing', 'im-locacao': 'imoveis', 'im-venda': 'imoveis', 'im-cuidado': 'imoveis', 'im-anuncios': 'imoveis', prospeccao: 'imoveis', 'capt-c': 'imoveis', 'prosp-c': 'imoveis', 'imoveis-c': 'imoveis',
     locacao: 'operacoes', financeiro: 'operacoes', posvenda: 'casamais', 'poschaves-c': 'casamais', rede: 'gestao', rodizio: 'gestao', tickets: 'gestao', reunioes: 'gestao', ideias: 'gestao', 'ideias-c': 'gestao', 'treino-c': 'gestao',
     desempenho: 'diretoria', resultados: 'diretoria', inteligencia: 'diretoria', guerra: 'diretoria', juridico: 'diretoria', acessos: 'tecnologia', integracoes: 'tecnologia', dados: 'tecnologia' };
   if (m[v]) return m[v];
@@ -6590,6 +6591,7 @@ function viewInvestimento() {
   <div class="kpis six" id="inv-kpis"><div><span>Rendimento bruto</span><b>${pc(r.brutoPct)}</b><em>aluguel × 12 ÷ preço</em></div><div><span>Rendimento líquido (cap rate)</span><b>${pc(r.cap)}</b><em>resultado operacional ÷ preço</em></div>
     <div><span>Retorno sobre o dinheiro investido</span><b>${pc(r.coc)}</b><em>caixa do ano 1 ÷ (entrada + custos)</em></div><div><span>Cobertura da parcela</span><b>${r.dscr == null ? '—' : r.dscr.toFixed(2).replace('.', ',') + 'x'}</b><em>${r.dscr == null ? 'sem financiamento' : 'ideal acima de 1,2x'}</em></div>
     <div><span>Parcela mensal</span><b>${r.parcela ? R(r.parcela) : '—'}</b><em>${r.fin ? 'financiado ' + R(r.fin) : 'à vista'}</em></div><div><span>Dinheiro para entrar</span><b>${R(r.inv)}</b><em>entrada + custos de compra</em></div></div>
+  <p class="sub" id="inv-aviso">${EST_AVISO} As premissas estão nos campos acima e valem para ${fmtData(REF)}.</p>
   ${r.alertas.length ? `<section class="panel" id="inv-alertas">${r.alertas.map(a => `<p class="rd-t">⚠️ ${esc(a)}</p>`).join('')}</section>` : ''}
   <section class="panel"><h2>Projeção de 5 anos</h2><div class="tbl"><table id="inv-tab"><thead><tr><th>Ano</th><th class="r">Aluguel bruto</th><th class="r">Com vacância</th><th class="r">Despesas</th><th class="r">Resultado operacional</th><th class="r">Parcelas</th><th class="r">Caixa</th></tr></thead><tbody>
     ${r.anos.map((a, k) => `<tr><td>${k + 1}</td><td class="r num">${R(a.bruto)}</td><td class="r num">${R(a.efet)}</td><td class="r num">${R(a.desp)}</td><td class="r num">${R(a.noi)}</td><td class="r num">${R(a.divida)}</td><td class="r num"${a.caixa < 0 ? ' style="color:var(--bad)"' : ''}>${R(a.caixa)}</td></tr>`).join('')}</tbody></table></div>
@@ -7371,7 +7373,7 @@ function atResponder(c, txt, audio = false) {
     if (!d.valor) r = 'Me diz um valor máximo, mesmo que aproximado? Assim eu só mando o que cabe.';
     else if (d.muda === 'mais') { passo = 9; acao = 'alerta'; r = `Sem pressa, combinado. Vou te avisar por aqui uma vez por mês quando entrar imóvel em ${d.cidade} até ${brl(cent(d.valor))}${d.obj === 'comprar' ? '' : ' por mês'}. Para parar, é só escrever SAIR.`; }
     else { const ops = atOpcoes(d); d.ops = ops.map(x => x.id); passo = 3;
-      r = ops.length ? `Separei ${ops.length === 1 ? 'esta opção' : `estas ${ops.length} opções`} que cabem:\n${ops.map((im, i) => `${i + 1}) ${im.descricao}, ${String(im.local || '').split(',')[0]} · ${atTotal(im, d.obj === 'comprar')}${(im.video || {}).link ? ' · tem vídeo' : ''}`).join('\n')}\nAlguma te interessa? Pode responder com o número ou por áudio.`
+      r = ops.length ? `Separei ${ops.length === 1 ? 'esta opção' : `estas ${ops.length} opções`} que cabem:\n${ops.map((im, i) => `${i + 1}) ${im.descricao}, ${String(im.local || '').split(',')[0]} · ${atTotal(im, d.obj === 'comprar')}${urlOk(im.video) ? ' · tem vídeo' : ''}`).join('\n')}\nAlguma te interessa? Pode responder com o número ou por áudio.`
         : (acao = 'alerta', passo = 9, `Vou ser sincera: hoje não tenho nada em ${d.cidade} até ${brl(cent(d.valor))}${d.obj === 'comprar' ? '' : ' por mês'}. Assim que entrar um imóvel que caiba, eu te aviso por aqui. Se quiser, o ${kn} procura com você outra região ou outro tipo de imóvel: é só escrever CORRETOR.`); }
   } else if (passo === 3) {
     const i = (+(/\b([1-3])\b/.exec(s) || [])[1] || 0) - 1, ids = d.ops || []; d.im = ids[i] || (/sim|essa|gostei|quero/.test(s) ? ids[0] : null);
@@ -7386,6 +7388,7 @@ function atResponder(c, txt, audio = false) {
     if (!h) r = 'Qual dos horários? Me diz 1 ou 2.';
     else { d.visita = h; passo = 6; acao = 'agendar'; const im = DB.imoveis[d.im]; r = `Visita marcada: ${atDia(h.data)} às ${h.hora}${im ? `, ${im.descricao} (${String(im.local || '').split(',')[0]})` : ''}, com o ${kn}. Um dia antes eu te lembro por aqui. Você não paga nada antes de assinar o contrato.`; }
   } else r = `O ${kn} já está com o seu atendimento. Se precisar de algo, é só escrever CORRETOR.`;
+  if (/consorc/.test(s)) r += '\nSobre consórcio: dá para usar carta contemplada em imóveis cujo proprietário aceite, mas a aceitação depende da administradora do consórcio. Não garantimos contemplação nem lance; o corretor confere cada imóvel com você.';
   if (audio) r = '🎙 Responder em áudio (até 20 s), com este texto:\n' + r;
   return { ...fim, dados: d, passo, status: acao === 'agendar' ? 'agendada' : acao === 'alerta' ? 'alerta' : c.status || 'aberta', resp: r, acao };
 }
@@ -7447,7 +7450,7 @@ function vdRoteiro(im) {
 }
 const VD_ETAPA = { roteiro: ['', 'Roteiro pronto'], gravado: ['gold', 'Gravado, falta o proprietário aprovar'], aprovado: ['cy', 'Aprovado pelo proprietário'], publicado: ['ok', 'Publicado'] };
 function abrirVideo(id) {
-  const im = DB.imoveis[id]; if (!im) return; const r = vdRoteiro(im), v = im.video || {}, dono = (DB.pessoas || {})[im.proprietarioId] || {};
+  const im = DB.imoveis[id]; if (!im) return; const r = vdRoteiro(im), v = { ...(im.videoRot || {}), link: urlOk(im.video) ? im.video : '' }, dono = (DB.pessoas || {})[im.proprietarioId] || {};
   const msgDono = `Olá${dono.nome ? ', ' + String(dono.nome).split(' ')[0] : ''}! Gravamos o vídeo do seu imóvel (${im.descricao}). ${v.link ? 'Veja aqui: ' + v.link + '. ' : ''}O número da casa não aparece${r.ocupado ? ' e o interior só será gravado quando o imóvel vagar' : ''}. Podemos publicar?`;
   abrirDlg(`<h2>Vídeo do imóvel · ${esc(im.descricao)}</h2><p class="sub">Vertical, 40 s, sem música. Para quem: ${esc(r.publico)}.</p>
     ${r.selos.length ? `<p>${r.selos.map(s => pill('cy', s)).join(' ')}</p>` : ''}${r.ocupado ? `<div class="banner"><span><b>Imóvel ocupado:</b> não grave o interior nem mostre quem mora lá.</span></div>` : ''}${r.alto ? `<div class="banner"><span><b>Alto padrão:</b> a versão pública não mostra número, planta nem quadro de luz.</span></div>` : ''}
@@ -7455,7 +7458,125 @@ function abrirVideo(id) {
     <form id="frm-vd" data-id="${esc(id)}" class="fgrid"><div class="f w"><label for="vd-link">Link do vídeo gravado</label><input id="vd-link" type="url" maxlength="300" placeholder="https://" value="${esc(v.link || '')}"></div></form>
     <div class="acts" style="margin-top:12px">${pill(...(VD_ETAPA[v.etapa || 'roteiro']))}${bt('fechar', 'Fechar')}${bt('vd-salvar', 'Salvar o link (gravado)', { id }, '')}${v.etapa === 'gravado' ? zapBt(dono.telefone, msgDono, 'Pedir aprovação ao proprietário') + bt('vd-aprov', 'Proprietário aprovou', { id }) : ''}${v.etapa === 'aprovado' ? bt('vd-post', 'Mandar o Reels para aprovação', { id }, 'elora') : ''}</div>`, true);
 }
-const vdPend = () => lista('imoveis').filter(im => emOferta(im) && (im.anunciado || im.publicadoEm) && !((im.video || {}).etapa === 'publicado'));
+const vdPend = () => lista('imoveis').filter(im => emOferta(im) && (im.anunciado || im.publicadoEm) && !((im.videoRot || {}).etapa === 'publicado'));
+// ---------- Anúncios públicos confiáveis: dados organizados, revisão, publicação, origem e página com metadados ----------
+// Princípios: nada é inventado (campo vazio aparece "a informar"); só publica com autorização do proprietário, fonte declarada
+// e dados conferidos há no máximo 30 dias; dados pessoais do proprietário e do inquilino nunca vão para a página;
+// endereço completo só quando o cadastro permite. Despublicar sempre pede o motivo. Tudo fica no histórico do anúncio.
+// A página pública é um arquivo HTML para o site da Elora: o sistema não publica em lugar nenhum sozinho.
+const AN_FONTE = { captacao: 'Captação própria da Elora, com autorização do proprietário', proprietario: 'Informado pelo proprietário', incorporadora: 'Material oficial da incorporadora ou construtora', parceiro: 'Imobiliária parceira, com contrato de parceria' };
+const AN_ST = { rascunho: ['', 'Rascunho'], revisao: ['gold', 'Em revisão'], publicado: ['ok', 'Publicado'], despublicado: ['bad', 'Despublicado'] };
+const CONS_SIT = { nao_verificado: 'Compatibilidade com consórcio não verificada', aceita: 'Proprietário aceita carta de consórcio contemplada', nao_aceita: 'Proprietário não aceita carta de consórcio' };
+const CONS_AVISO = 'O uso de carta de consórcio depende da contemplação e da análise da administradora do consórcio. A Elora não garante contemplação, aceitação da carta, lance vencedor nem prazo.';
+const EST_AVISO = 'Projeção ilustrativa: depende das premissas informadas e pode mudar. Não é proposta, aprovação de crédito, promessa de renda nem de valorização.';
+const AN_ATUAL_DIAS = 30;
+const AN_TIPO = { residencial: 'Residencial', comercial: 'Comercial', industrial: 'Industrial ou logístico', terreno: 'Terreno' };
+const anCidade = im => String(im.local || '').split(',').slice(-1)[0].trim();
+const anBairro = im => String(im.local || '').split(',')[0].trim();
+const anPub = im => im.pub || { status: 'rascunho', hist: [] };
+const anAtualizado = im => baseConfirmacao(im) || null;
+// Ficha pública: os mesmos campos, na mesma ordem, para todo imóvel. Valores ausentes ficam null (aparecem "a informar").
+function anFicha(im) {
+  const loc = paraLocacao(im), ven = aVenda(im), oc = !!im.sobConsulta, alug = contratoAtivoDo(im.id), cons = im.consorcioSit || 'nao_verificado';
+  const disp = !emOferta(im) ? (ven && im.vendaStatus === 'vendido' ? 'Vendido' : alug ? 'Alugado' : 'Indisponível') : ven && im.vendaStatus === 'proposta' ? 'Disponível, com proposta em análise' : 'Disponível';
+  return {
+    codigo: im.id, titulo: im.tituloAnuncio || im.descricao || null, tipo: AN_TIPO[im.tipo] || null, descricaoImovel: im.descricao || null,
+    finalidade: loc && ven ? 'Locação e venda' : ven ? 'Venda' : 'Locação',
+    bairro: anBairro(im) || null, cidade: anCidade(im) || null, endereco: im.endereco && !im.ocultarEndereco ? im.endereco : null,
+    aluguel: loc && !alug && +im.pedido > 0 ? (oc ? 'sob consulta' : +im.pedido) : null, venda: ven && im.vendaStatus !== 'vendido' && +im.precoVenda > 0 ? (oc ? 'sob consulta' : +im.precoVenda) : null,
+    condominio: +im.condominio > 0 ? +im.condominio : null, iptuAno: +im.iptuAno > 0 ? +im.iptuAno : null,
+    area: +im.area > 0 ? +im.area : null, areaTotal: +im.areaTotal > 0 ? +im.areaTotal : null, quartos: im.quartos != null && im.quartos !== '' ? +im.quartos : null, suites: +im.suites > 0 ? +im.suites : null,
+    banheiros: +im.banheiros > 0 ? +im.banheiros : null, vagas: im.vagas != null && im.vagas !== '' ? +im.vagas : null,
+    disponibilidade: disp, disponivel: emOferta(im),
+    condicoes: ven ? [im.financiavel === true || im.financiavel === 'sim' ? 'Aceita financiamento bancário' : im.financiavel === false || im.financiavel === 'nao' ? 'Não aceita financiamento bancário' : null, im.permuta ? 'Aceita permuta' : null, +im.entrada > 0 && !oc ? `Entrada de ${reais(im.entrada)}${+im.parcelas > 0 ? ` e ${im.parcelas} parcela(s)${+im.valorParcela > 0 ? ' de ' + reais(im.valorParcela) : ''}` : ''}` : null].filter(Boolean) : [],
+    consorcio: ven ? { sit: cons, texto: CONS_SIT[cons] + (cons !== 'nao_verificado' && im.consorcioEm ? ` (conferido em ${fmtData(im.consorcioEm)})` : ''), aviso: CONS_AVISO } : null,
+    caracteristicas: tagsDe(im), texto: im.detalhes || null,
+    fonte: AN_FONTE[im.fonteAnuncio] || null, atualizadoEm: anAtualizado(im), publicadoEm: anPub(im).em || null, video: urlOk(im.video) ? im.video : null
+  };
+}
+// O que impede publicar (mesmas regras para todos; nada de exceção escondida).
+function anPendencias(im) {
+  const f = anFicha(im), p = [];
+  if (!im.autorizacaoEm) p.push('autorização escrita do proprietário');
+  if (situacaoAceite(im) !== 'aceito') p.push('recebimento (aceite) do imóvel');
+  if (!f.fonte) p.push('fonte dos dados do anúncio');
+  if (!f.tipo) p.push('tipo do imóvel'); if (!f.bairro || !f.cidade) p.push('bairro e cidade');
+  if (f.aluguel == null && f.venda == null) p.push('preço');
+  if (im.tipo !== 'terreno' && !f.area) p.push('área');
+  const at = f.atualizadoEm; if (!at || dias(at, REF) > AN_ATUAL_DIAS) p.push(`conferir disponibilidade e valor com o proprietário (última conferência ${at ? 'em ' + fmtData(at) : 'não registrada'})`);
+  if (!f.disponivel) p.push('imóvel não está disponível');
+  return p;
+}
+async function anGravar(im, mud, txt) {
+  const pub = anPub(im), q = new Date(AGORA()).toISOString(), quem = quemOpera() || 'Equipe';
+  const o = { ...im, pub: { ...pub, ...mud, hist: [{ em: q, por: quem, txt }, ...(pub.hist || [])].slice(0, 40) } };
+  await store.salvar('imoveis', im.id, o); registrar('Imóveis', `Anúncio ${im.id}: ${txt}`); return o;
+}
+// Alertas: publicado que ficou desatualizado ou deixou de estar disponível (a página passa a dizer isso e sai da busca).
+const anAlertas = () => lista('imoveis').filter(im => anPub(im).status === 'publicado' && (!emOferta(im) || !anAtualizado(im) || dias(anAtualizado(im), REF) > AN_ATUAL_DIAS));
+function viewAnuncios() {
+  const f = estado.anF || 'todos', ims = lista('imoveis').filter(im => f === 'todos' || anPub(im).status === f).sort((a, b) => String(a.id).localeCompare(String(b.id))), al = anAlertas(), cfg = DB.config || {};
+  return cab('Anúncios públicos', 'Revise, confira, publique ou tire do ar cada anúncio. A página pública só mostra dados conferidos e autorizados.', urlOk(cfg.site) ? bt('an-sitemap', 'Baixar sitemap.xml', {}) : '') + `
+  ${al.length ? `<section class="panel faca"><span class="faca-tag">Faça agora</span>${al.slice(0, 3).map(im => `<div class="faca-row"><div><h2>${esc(im.id)} · ${esc(im.descricao)}</h2><p class="sub">${emOferta(im) ? 'Publicado com dados vencidos: confirme com o proprietário.' : 'Não está mais disponível: tire do ar.'}</p></div>${emOferta(im) ? bt('an-conferir', 'Confirmei hoje', { id: im.id }, 'elora') : bt('an-despub', 'Despublicar', { id: im.id }, 'elora')}</div>`).join('')}</section>` : ''}
+  <section class="panel"><div class="chips" role="group" aria-label="Filtrar">${[['todos', 'Todos'], ...Object.entries(AN_ST).map(([k, v]) => [k, v[1]])].map(([k, t]) => `<button type="button" data-act="an-f" data-v="${k}" aria-pressed="${f === k}">${t}</button>`).join('')}</div>
+    ${ims.length ? `<div class="list" id="an-lista">${ims.slice(0, 80).map(im => { const pb = anPub(im), pe = anPendencias(im), at = anAtualizado(im);
+      return `<div class="item"><h3>${esc(im.id)} · ${esc(im.descricao)} · ${esc(anBairro(im))}</h3><p>Fonte: ${esc(AN_FONTE[im.fonteAnuncio] || 'a informar')} · conferido ${at ? 'em ' + fmtData(at) : 'nunca'}${pb.em && pb.status === 'publicado' ? ' · publicado em ' + fmtData(String(pb.em).slice(0, 10)) : ''}</p>${pe.length ? `<p class="sub">Para publicar falta: ${esc(pe.join('; '))}.</p>` : ''}
+        <div class="acts">${bt('an-rev', 'Revisar', { id: im.id })}${bt('an-conferir', 'Confirmei hoje', { id: im.id })}${pb.status !== 'publicado' && !pe.length ? bt('an-publicar', 'Publicar', { id: im.id }, 'elora') : ''}${pb.status === 'publicado' ? bt('an-despub', 'Despublicar', { id: im.id }) : ''}${bt('an-html', 'Baixar a página', { id: im.id })}</div>
+        <div class="side-r">${pill(...(AN_ST[pb.status] || AN_ST.rascunho))}</div></div>`; }).join('')}</div>` : vazio('Nenhum imóvel neste filtro.')}</section>
+  <section class="panel"><h2>Buscadores e assistentes de IA</h2><p class="sub">A página de cada anúncio publicado tem título, descrição, endereço próprio e dados estruturados que repetem só o que está visível. Isso ajuda buscadores e assistentes que leem a web a entender o anúncio, mas nenhum deles é obrigado a mostrar ou recomendar. Nada é enviado a ChatGPT, Claude ou outro serviço: integração direta (feed, conector ou servidor MCP) só com a sua autorização (veja Integrações).</p>
+    ${urlOk(cfg.site) ? '' : '<p><b>Endereço do site não configurado:</b> as páginas baixadas saem sem endereço oficial (canônico) e ficam marcadas para não aparecer em buscas até o site estar no ar. Configure em Empresa e jurídico.</p>'}</section>`;
+}
+function abrirAnRev(id) {
+  const im = DB.imoveis[id]; if (!im) return; const f = anFicha(im), pb = anPub(im), pe = anPendencias(im), v = x => x == null || x === '' ? '<i>a informar</i>' : esc(String(x)), R = x => x == null ? '<i>a informar</i>' : x === 'sob consulta' ? 'sob consulta' : reais(x);
+  const linhas = [['Código', f.codigo], ['Tipo', f.tipo], ['Finalidade', f.finalidade], ['Bairro', f.bairro], ['Cidade', f.cidade], ['Endereço na página', f.endereco || 'só o bairro'], ['Disponibilidade', f.disponibilidade], ['Área', f.area && f.area + ' m²'], ['Dormitórios', f.quartos], ['Banheiros', f.banheiros], ['Vagas', f.vagas], ['Condomínio', f.condominio && reais(f.condominio) + '/mês'], ['IPTU', f.iptuAno && reais(f.iptuAno) + '/ano'], ['Fonte', f.fonte], ['Dados conferidos em', f.atualizadoEm && fmtData(f.atualizadoEm)]];
+  abrirDlg(`<h2>Revisar anúncio ${esc(im.id)}</h2><p class="sub">${pill(...(AN_STatus(pb)))} Assim a página pública vai mostrar. Corrija no cadastro do imóvel.</p>
+    <div class="facts">${f.aluguel != null || paraLocacao(im) ? `<div><span>Aluguel</span>${R(f.aluguel)}</div>` : ''}${aVenda(im) ? `<div><span>Venda</span>${R(f.venda)}</div>` : ''}${linhas.map(([a, b]) => `<div><span>${esc(a)}</span>${v(b)}</div>`).join('')}</div>
+    ${f.consorcio ? `<p><b>${esc(f.consorcio.texto)}.</b> ${esc(f.consorcio.aviso)}</p>` : ''}${f.condicoes.length ? `<p>${esc(f.condicoes.join(' · '))}</p>` : ''}
+    <p class="sub">Nunca vão para a página: nome, telefone e documentos do proprietário e do inquilino, chave, códigos de luz e água, matrícula.</p>
+    ${pe.length ? `<div class="banner"><span><b>Para publicar falta:</b> ${esc(pe.join('; '))}.</span></div>` : ''}
+    <h3>Histórico do anúncio</h3>${(pb.hist || []).length ? `<ul class="ax-lista">${pb.hist.slice(0, 12).map(h => `<li>${fmtDataHora(h.em)} · ${esc(h.por)}: ${esc(h.txt)}</li>`).join('')}</ul>` : '<p class="sub">Sem registros ainda.</p>'}
+    <div class="acts" style="margin-top:12px">${bt('fechar', 'Fechar')}${bt('editar', 'Corrigir no cadastro', { col: 'imoveis', id })}${bt('an-html', 'Baixar a página', { id })}</div>`, true);
+}
+const AN_STatus = pb => AN_ST[pb.status] || AN_ST.rascunho;
+function abrirAnDespub(id) {
+  const im = DB.imoveis[id]; if (!im) return;
+  abrirDlg(`<h2>Despublicar ${esc(im.id)}</h2><form id="frm-an-despub" data-id="${esc(id)}"><div class="f w"><label for="an-mot">Motivo</label><select id="an-mot"><option value="alugado">Alugado</option><option value="vendido">Vendido</option><option value="proprietario">Pedido do proprietário</option><option value="dados">Dados errados ou desatualizados</option><option value="outro">Outro</option></select></div><div class="f w"><label for="an-obs">Observação</label><input id="an-obs" type="text" maxlength="160"></div>
+    <div class="acts" style="margin-top:12px">${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Despublicar</button></div></form>`);
+}
+// Página pública do anúncio: HTML completo, com metadados e dados estruturados iguais ao conteúdo visível.
+function anPaginaHTML(im) {
+  const f = anFicha(im), cfg = DB.config || {}, e = esc, pb = anPub(im), noar = pb.status === 'publicado' && f.disponivel && urlOk(cfg.site), url = urlOk(cfg.site) ? cfg.site.replace(/\/+$/, '') + '/imovel/' + encodeURIComponent(im.id) : null;
+  const fin = f.venda != null && f.aluguel != null ? 'à venda e para alugar' : f.venda != null ? 'à venda' : 'para alugar', preco = f.aluguel != null ? (f.aluguel === 'sob consulta' ? 'aluguel sob consulta' : 'aluguel de ' + reais(f.aluguel)) : f.venda != null ? (f.venda === 'sob consulta' ? 'valor sob consulta' : reais(f.venda)) : '';
+  const titulo = `${f.descricaoImovel || f.tipo || 'Imóvel'} ${fin} em ${f.bairro || ''}${f.cidade ? ', ' + f.cidade : ''} | ${EMPRESA}`.replace(/\s+/g, ' ');
+  const desc = [`${f.descricaoImovel || 'Imóvel'} ${fin} no ${f.bairro || 'bairro a informar'}${f.cidade ? ', ' + f.cidade : ''}`, f.area ? f.area + ' m²' : null, f.quartos != null ? f.quartos + ' dormitório(s)' : null, preco || null, f.disponibilidade + (f.atualizadoEm ? ', conferido em ' + fmtData(f.atualizadoEm) : '')].filter(Boolean).join(' · ').slice(0, 300);
+  const A = (r, x) => `<div><dt>${e(r)}</dt><dd>${x == null || x === '' ? 'a informar' : e(String(x))}</dd></div>`;
+  const tipoLd = /apart/i.test(f.descricaoImovel || '') ? 'Apartment' : /casa|sobrado/i.test(f.descricaoImovel || '') ? 'House' : 'Accommodation';
+  const offers = [f.aluguel, f.venda].map((v, i) => v != null && v !== 'sob consulta' ? { '@type': 'Offer', price: v, priceCurrency: 'BRL', businessFunction: i ? 'http://purl.org/goodrelations/v1#Sell' : 'http://purl.org/goodrelations/v1#LeaseOut', availability: f.disponivel ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut' } : null).filter(Boolean);
+  const ld = { '@context': 'https://schema.org', '@type': 'RealEstateListing', name: titulo.split(' | ')[0], description: desc, ...(url ? { url } : {}), ...(f.publicadoEm ? { datePosted: String(f.publicadoEm).slice(0, 10) } : {}), ...(f.atualizadoEm ? { dateModified: f.atualizadoEm } : {}),
+    ...(offers.length ? { offers: offers.length === 1 ? offers[0] : offers } : {}),
+    about: { '@type': tipoLd, ...(f.area ? { floorSize: { '@type': 'QuantitativeValue', value: f.area, unitCode: 'MTK' } } : {}), ...(f.quartos != null ? { numberOfBedrooms: f.quartos } : {}), ...(f.banheiros ? { numberOfBathroomsTotal: f.banheiros } : {}),
+      address: { '@type': 'PostalAddress', ...(f.endereco ? { streetAddress: f.endereco } : {}), ...(f.cidade ? { addressLocality: f.cidade } : {}), addressRegion: 'SP', addressCountry: 'BR' } },
+    provider: { '@type': 'RealEstateAgent', name: EMPRESA } };
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(titulo)}</title>
+<meta name="description" content="${e(desc)}">${url ? `<link rel="canonical" href="${e(url)}">` : ''}<meta name="robots" content="${noar ? 'index,follow' : 'noindex,nofollow'}">
+<meta property="og:type" content="website"><meta property="og:title" content="${e(titulo)}"><meta property="og:description" content="${e(desc)}">${url ? `<meta property="og:url" content="${e(url)}">` : ''}<meta property="og:locale" content="pt_BR">
+${f.disponivel ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}<\/script>` : ''}
+<style>body{margin:0;font:16px/1.55 system-ui,Arial,sans-serif;color:#1E2A1F;background:#fff}main{max-width:820px;margin:0 auto;padding:24px 16px}h1{font:600 28px/1.2 Georgia,serif;margin:0 0 6px}.p{font-size:22px;font-weight:700;margin:10px 0}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 18px;margin:16px 0}dt{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#5A6459}dd{margin:0;font-weight:600}.av{background:#F6F4EE;border-radius:8px;padding:10px 12px;font-size:14px}.ind{background:#FDECEA;padding:10px 12px;border-radius:8px;font-weight:600}footer{margin-top:24px;font-size:13px;color:#5A6459;border-top:1px solid #ddd;padding-top:10px}a{color:#1d5fa8}</style></head>
+<body><main><p><a href="${url ? e(cfg.site.replace(/\/+$/, '')) : '#'}">${e(EMPRESA)}</a></p>
+${f.disponivel ? '' : `<p class="ind">Este imóvel não está mais disponível (${e(f.disponibilidade.toLowerCase())}).</p>`}
+<h1>${e(f.titulo || f.descricaoImovel || 'Imóvel')}</h1><p>${e(f.descricaoImovel || '')} ${e(fin)} · ${e([f.endereco, f.bairro, f.cidade].filter(Boolean).join(', '))}</p>
+${preco ? `<p class="p">${e(preco.charAt(0).toUpperCase() + preco.slice(1))}${f.aluguel != null && f.venda != null && f.venda !== 'sob consulta' ? ' · venda ' + reais(f.venda) : ''}</p>` : ''}
+<dl>${A('Código', f.codigo)}${A('Tipo', f.tipo)}${A('Disponibilidade', f.disponibilidade)}${A('Área privativa', f.area && f.area + ' m²')}${A('Dormitórios', f.quartos != null ? f.quartos + (f.suites ? ` (${f.suites} suíte${f.suites > 1 ? 's' : ''})` : '') : null)}${A('Banheiros', f.banheiros)}${A('Vagas', f.vagas)}${A('Condomínio', f.condominio && reais(f.condominio) + ' por mês')}${A('IPTU', f.iptuAno && reais(f.iptuAno) + ' por ano')}</dl>
+${f.condicoes.length ? `<p><b>Condições:</b> ${e(f.condicoes.join(' · '))}.</p>` : ''}
+${f.consorcio ? `<p class="av"><b>${e(f.consorcio.texto)}.</b> ${e(f.consorcio.aviso)}</p>` : ''}
+${f.texto ? `<p>${e(f.texto)}</p>` : ''}${f.caracteristicas.length ? `<p><b>Características:</b> ${e(f.caracteristicas.join(', '))}.</p>` : ''}${f.video ? `<p><a href="${e(f.video)}" rel="noopener">Ver o vídeo do imóvel</a></p>` : ''}
+<footer>Fonte dos dados: ${e(f.fonte || 'a informar')}. Dados conferidos em ${f.atualizadoEm ? e(fmtData(f.atualizadoEm)) : 'data a informar'}. Valores e disponibilidade podem mudar; confirme com a Elora antes de decidir.<br>${e(rodapeFicha(im))} · Cód. ${e(im.id)}</footer></main></body></html>`;
+}
+function anSitemap() {
+  const cfg = DB.config || {}; if (!urlOk(cfg.site)) return null; const b = cfg.site.replace(/\/+$/, '');
+  const us = lista('imoveis').filter(im => anPub(im).status === 'publicado' && emOferta(im)).map(im => `<url><loc>${esc(b + '/imovel/' + encodeURIComponent(im.id))}</loc>${anAtualizado(im) ? `<lastmod>${anAtualizado(im)}</lastmod>` : ''}</url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${us.join('')}</urlset>\n`;
+}
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
 const chatNome = () => estado.perfil === 'corretor' && DB.corretores[eu()] ? DB.corretores[eu()].nome : (prefLer('chatNome') || '');
@@ -9849,6 +9970,8 @@ const CAMPOS = {
     { k: 'condominio', r: 'Condomínio (R$ por mês)', t: 'num' }, { k: 'iptuAno', r: 'IPTU (R$ por ano)', t: 'num' },
     { k: 'taxaAdm', r: 'Taxa de administração combinada (%)', t: 'num', dica: 'Vira o padrão do contrato de locação deste imóvel.' }, { k: 'comissaoVenda', r: 'Comissão de venda combinada (%)', t: 'num', dica: 'Vira o padrão ao registrar a venda. Em branco, vale o percentual geral.' },
     { k: 'permuta', r: 'Aceita permuta', t: 'ck' }, { k: 'sobConsulta', r: 'Na divulgação, mostrar "valor sob consulta"', t: 'ck' },
+    { k: 'fonteAnuncio', r: 'Fonte dos dados do anúncio', t: 'sel', op: AN_FONTE, dica: 'De onde vieram as informações. Aparece na página pública. Sem fonte, o anúncio não é publicado.' },
+    { k: 'consorcioSit', r: 'Venda: carta de consórcio', t: 'sel', op: CONS_SIT, dica: 'Só marque "aceita" depois de confirmar com o proprietário. A página sempre avisa que depende da administradora.' }, { k: 'consorcioEm', r: 'Consórcio: conferido com o proprietário em', t: 'date' },
     { t: 'sec', r: 'Características e mídias' },
     { k: 'area', r: 'Área privativa ou útil (m²)', t: 'num' }, { k: 'areaTotal', r: 'Área total (m²)', t: 'num' }, { k: 'quartos', r: 'Dormitórios', t: 'num' }, { k: 'suites', r: 'Suítes', t: 'num' }, { k: 'banheiros', r: 'Banheiros', t: 'num' }, { k: 'salas', r: 'Salas', t: 'num' }, { k: 'vagas', r: 'Vagas de garagem', t: 'num' },
     { k: 'terrenoFrente', r: 'Terreno: frente (m)', t: 'num' }, { k: 'terrenoFundo', r: 'Terreno: fundo (m)', t: 'num' }, { k: 'mobilia', r: 'Mobília', t: 'sel', op: MOBILIA }, { k: 'ocupacao', r: 'Ocupação', t: 'sel', op: OCUPACAO }, { k: 'fotos', r: 'Link da pasta de fotos', dica: 'Endereço da pasta na nuvem, começando com https://' },
@@ -10940,7 +11063,7 @@ footer{border-top:1px solid #D3D0C6;padding-top:4mm;font:9.5pt Arial,sans-serif;
 <div><h1>${e(im.descricao)}</h1><h2>${e(enderecoPublico(im))}</h2></div>
 <div class="g"><div style="display:grid;gap:7mm"><div class="d">${dadosFicha(im, true).map(([a, b]) => `<div><span>${e(a)}</span><b>${e(b)}</b></div>`).join('')}</div>${im.detalhes ? `<p>${e(im.detalhes)}</p>` : ''}${im.caracteristicas ? `<p><b>Características:</b> ${e(im.caracteristicas)}.</p>` : ''}</div>
 <div class="q">${lk ? qrSVG(lk.url) + 'Aponte a câmera do celular para falar com a Elora sobre este imóvel.' : ''}</div></div>
-<footer>${e(rodapeFicha(im))} · Cód. ${e(im.id)}</footer></div></body></html>`;
+<footer>${e(rodapeFicha(im))} · Cód. ${e(im.id)}${anAtualizado(im) ? ' · dados conferidos em ' + e(fmtData(anAtualizado(im))) : ''}${aVenda(im) ? ' · ' + e(CONS_SIT[im.consorcioSit || 'nao_verificado']) : ''}</footer></div></body></html>`;
 }
 // ---------- Divulgação: link com aviso de abertura, envio no WhatsApp e brochure ----------
 // Cada envio ganha um código curto. O link leva só o código: corretor e cliente ficam no sistema, não na URL.
@@ -11720,7 +11843,7 @@ function saidaFin() {
   const i = Math.pow(1 + ta / 100, 1 / 12) - 1, price = i > 0 ? pv * i / (1 - Math.pow(1 + i, -n)) : pv / n, am = pv / n;
   return `<div><span>Entrada (${pct(e)})</span><span>${reais(v - pv)}</span></div><div><span>Valor financiado em ${n} meses</span><span>${reais(pv)}</span></div>
     <div class="t"><span>Parcela fixa (tabela Price)</span><span>${reais(price)}</span></div><div><span>Parcelas decrescentes (SAC): primeira e última</span><span>${reais(am + pv * i)} a ${reais(am * (1 + i))}</span></div>
-    <p>Simulação sem seguros, taxas e correção. A taxa de juros é a que você informou; as condições reais dependem da análise do banco.</p>`;
+    <p>Simulação sem seguros, taxas e correção. A taxa de juros é a que você informou; as condições reais dependem da análise do banco.</p><p><b>Premissas usadas em ${fmtData(REF)}:</b> valor ${reais(v)}, entrada ${pct(e)}, juros de ${String(ta).replace('.', ',')}% ao ano (informados por quem simula), ${n} meses. ${EST_AVISO}</p>`;
 }
 
 // ---------- Relatórios para imprimir ----------
@@ -12621,7 +12744,7 @@ for (const p of BV_PERFIS) { const ini = AX_VIEWS[p].inicio, mais = AX_VIEWS[p].
   AX_VIEWS[p].inicio = feed => { const h = ini(feed), i = h.indexOf('</section>'); return i < 0 ? bvEntrada() + h : h.slice(0, i + 10) + bvEntrada() + h.slice(i + 10); };
   AX_VIEWS[p].mais = feed => mais(feed).replace('<div class="ax-lista">', `<div class="ax-lista"><button type="button" data-act="app-aba" data-aba="buscar">${ic('busca', 22, 'i')}<b>Buscar imóveis</b><small>Por voz ou por escrito, para comprar ou alugar</small>${ic('seta', 18, 's')}</button>`); }
 
-const RENDER = { atendia: () => viewAtendIA(), portab: () => viewPortab(), testar: () => viewTestar(), laboratorio: () => viewLaboratorio(), investimento: () => viewInvestimento(), terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': () => viewLeadsCorretor() + ptPainelCorretor(), 'crm-c': viewCrmCorretor, 'imoveis-c': () => { estado.imc = { ...(estado.imc || {}), fin: 'locacao' }; return viewImoveisCorretor(); }, 'imoveis-cv': () => { estado.imc = { ...(estado.imc || {}), fin: 'venda' }; return viewImoveisCorretor(); }, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
+const RENDER = { 'im-anuncios': () => viewAnuncios(), atendia: () => viewAtendIA(), portab: () => viewPortab(), testar: () => viewTestar(), laboratorio: () => viewLaboratorio(), investimento: () => viewInvestimento(), terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': () => viewLeadsCorretor() + ptPainelCorretor(), 'crm-c': viewCrmCorretor, 'imoveis-c': () => { estado.imc = { ...(estado.imc || {}), fin: 'locacao' }; return viewImoveisCorretor(); }, 'imoveis-cv': () => { estado.imc = { ...(estado.imc || {}), fin: 'venda' }; return viewImoveisCorretor(); }, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
   agenda: () => viewAgenda(false), 'agenda-c': () => viewAgenda(true), ideias: () => viewIdeias(false), 'ideias-c': () => viewIdeias(true), inicio: viewInicio, carteira: viewCarteira, extrato: viewExtrato, ia: () => cab('Elora AI', 'Lê a sua carteira, o extrato e as pendências.') + painelIA('corretor'), proprietario: viewProprietario, inquilino: viewInquilino };
 // ---------- Elora Casa+: a venda ou a locação abre uma jornada de serviços ----------
 // O cliente escolhe profissionais parceiros no app; a Elora recebe uma comissão do parceiro quando o serviço é feito
@@ -13992,11 +14115,20 @@ Object.assign(ACOES, {
   'at-copiar': d => { (navigator.clipboard ? navigator.clipboard.writeText(d.t) : Promise.reject()).then(() => toast('Resposta copiada.'), () => toast('Selecione e copie com Ctrl+C.')); },
   'at-acomp': async d => { const c = DB.atend[d.id]; if (!c) return; await store.salvar('atend', c.id, { ...c, acomp: new Date(AGORA()).toISOString(), msgs: [...(c.msgs || []), { de: 'ia', t: atAcompMsg(c), em: new Date(AGORA()).toISOString() }].slice(-60) }); toast('Acompanhamento registrado. Não haverá outro.'); },
   'vd-roteiro': d => abrirVideo(d.id),
-  'vd-salvar': async d => { const im = DB.imoveis[d.id]; if (!im) return; const u = (($('vd-link') || {}).value || '').trim(); if (!urlOk(u)) return toast('Cole o link do vídeo (https://).'); await store.salvar('imoveis', im.id, { ...im, video: { ...(im.video || {}), link: u, etapa: 'gravado', gravadoEm: REF } }); registrar('Marketing', `Vídeo gravado: ${im.descricao}.`); abrirVideo(im.id); },
-  'vd-aprov': async d => { const im = DB.imoveis[d.id]; if (!im) return; await store.salvar('imoveis', im.id, { ...im, video: { ...(im.video || {}), etapa: 'aprovado', aprovadoEm: REF } }); registrar('Marketing', `Proprietário aprovou o vídeo: ${im.descricao}.`); abrirVideo(im.id); },
+  'vd-salvar': async d => { const im = DB.imoveis[d.id]; if (!im) return; const u = (($('vd-link') || {}).value || '').trim(); if (!urlOk(u)) return toast('Cole o link do vídeo (https://).'); await store.salvar('imoveis', im.id, { ...im, video: u, videoRot: { ...(im.videoRot || {}), etapa: 'gravado', gravadoEm: REF } }); registrar('Marketing', `Vídeo gravado: ${im.descricao}.`); abrirVideo(im.id); },
+  'vd-aprov': async d => { const im = DB.imoveis[d.id]; if (!im) return; await store.salvar('imoveis', im.id, { ...im, videoRot: { ...(im.videoRot || {}), etapa: 'aprovado', aprovadoEm: REF } }); registrar('Marketing', `Proprietário aprovou o vídeo: ${im.descricao}.`); abrirVideo(im.id); },
   'vd-post': async d => { const im = DB.imoveis[d.id]; if (!im) return; const r = vdRoteiro(im), id = gzId('PO');
-    await store.salvar('posts', id, { id, data: REF, status: 'ideia', canal: 'Instagram', formato: 'Reels', publico: r.compra ? 'Compradores' : 'Locatários', imovelId: im.id, campanhaId: null, tema: `Vídeo · ${im.descricao} · ${r.bairro}`.slice(0, 120), texto: `${im.descricao} · ${r.bairro}, ${r.cidade}\n${r.compra ? brl(cent(r.tot)) : brl(cent(r.tot)) + '/mês com condomínio e IPTU'}\n${r.selos.join(' · ')}\nVídeo sem filtro, gravado pela Elora. Confira o CRECI no site do CRECI-SP.\n${(im.video || {}).link || ''}`.slice(0, 3000), segmento: r.publico, resultado: {}, criadoEm: REF });
-    await store.salvar('imoveis', im.id, { ...im, video: { ...(im.video || {}), etapa: 'publicado', postId: id } }); fecharDlg(); await aqPedirPost(id); }
+    await store.salvar('posts', id, { id, data: REF, status: 'ideia', canal: 'Instagram', formato: 'Reels', publico: r.compra ? 'Compradores' : 'Locatários', imovelId: im.id, campanhaId: null, tema: `Vídeo · ${im.descricao} · ${r.bairro}`.slice(0, 120), texto: `${im.descricao} · ${r.bairro}, ${r.cidade}\n${r.compra ? brl(cent(r.tot)) : brl(cent(r.tot)) + '/mês com condomínio e IPTU'}\n${r.selos.join(' · ')}\nVídeo sem filtro, gravado pela Elora. Confira o CRECI no site do CRECI-SP.\n${urlOk(im.video) ? im.video : ''}`.slice(0, 3000), segmento: r.publico, resultado: {}, criadoEm: REF });
+    await store.salvar('imoveis', im.id, { ...im, videoRot: { ...(im.videoRot || {}), etapa: 'publicado', postId: id } }); fecharDlg(); await aqPedirPost(id); }
+});
+Object.assign(ACOES, {
+  'an-f': d => { estado.anF = d.v; render(); },
+  'an-rev': d => abrirAnRev(d.id),
+  'an-conferir': async d => { const im = DB.imoveis[d.id]; if (!im) return; await anGravar({ ...im, confirmadoEm: REF }, {}, 'disponibilidade e valor confirmados com o proprietário'); toast('Conferência registrada para hoje.'); },
+  'an-publicar': async d => { const im = DB.imoveis[d.id]; if (!im) return; const pe = anPendencias(im); if (pe.length) return toast('Ainda falta: ' + pe.join('; ') + '.'); await anGravar(im, { status: 'publicado', em: new Date(AGORA()).toISOString(), motivo: null }, 'publicado'); toast('Publicado. Baixe a página e suba no site da Elora.'); },
+  'an-despub': d => abrirAnDespub(d.id),
+  'an-html': async d => { const im = DB.imoveis[d.id]; if (!im) return; await entregarBlob(`imovel-${im.id}.html`, new Blob([anPaginaHTML(im)], { type: 'text/html' })); },
+  'an-sitemap': async () => { const x = anSitemap(); if (!x) return toast('Configure o endereço do site primeiro.'); await entregarBlob('sitemap.xml', new Blob([x], { type: 'application/xml' })); }
 });
 Object.assign(ACOES, { 'pre-entregar': d => abrirDistribuicao(d.id), 'pre-abrir': () => { estado.preAberto = !estado.preAberto; render(); }, 'pre-ver': () => { estado.preVer = !estado.preVer; render(); } });
 Object.assign(ACOES, { 'manual-pdf': d => baixarManual(d.t, d.id), manuais: () => abrirManuais() });
@@ -14063,6 +14195,8 @@ document.addEventListener('submit', e => { const f = e.target; if (f.id !== 'frm
 
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && ACOES[b.dataset.act]) ACOES[b.dataset.act](b.dataset); });
 document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest && e.target.closest('[role="link"][data-act]'); if (b && ACOES[b.dataset.act]) { e.preventDefault(); ACOES[b.dataset.act](b.dataset); } });
+document.addEventListener('submit', async e => { const f = e.target; if (!f || f.id !== 'frm-an-despub') return; e.preventDefault(); e.stopImmediatePropagation();
+  const im = DB.imoveis[f.dataset.id]; if (!im) return; const m = $('an-mot').value, o = ($('an-obs').value || '').trim(); await anGravar(im, { status: 'despublicado', motivo: m, despubEm: new Date(AGORA()).toISOString() }, `despublicado (${m}${o ? ': ' + o : ''})`); fecharDlg(); toast('Despublicado. Tire a página do site.'); }, true);
 document.addEventListener('submit', async e => { const f = e.target; if (!f || f.id !== 'frm-at') return; e.preventDefault(); e.stopImmediatePropagation();
   const c = DB.atend[f.dataset.id], t = ($('at-txt').value || '').trim(); if (!c || !t) return; await atGravar(c, t, $('at-aud').checked); render(); setTimeout(() => { const v = $('at-conv'); if (v) v.scrollTop = v.scrollHeight; const i = $('at-txt'); if (i) i.focus(); }, 30); }, true);
 document.addEventListener('submit', e => { const f = e.target, id = f && f.id; if (!['frm-pt', 'frm-pt-cfg', 'frm-pt-perda', 'frm-pt-dores', 'frm-ax-pt', 'frm-ax-ptind'].includes(id)) return; e.preventDefault(); e.stopImmediatePropagation();
@@ -14241,7 +14375,7 @@ const mkTrava = () => '';
 function viewMarketing() {
   const t = ['calendario', 'estudio', 'presenca'].includes(estado.mkTab) ? estado.mkTab : 'painel';
   return cab('Marketing', 'Plano, calendário de conteúdo, peças com a Elora AI e presença digital da Elora.', bt('mk-novo', 'Novo post', {}, '')) +
-    (vdPend().length ? `<section class="panel faca" id="vd-faca"><span class="faca-tag">Faça agora</span>${vdPend().slice(0, 3).map(im => `<div class="faca-row"><div><h2>Vídeo: ${esc(im.descricao)} · ${esc(String(im.local || '').split(',')[0])}</h2><p class="sub">${esc((VD_ETAPA[(im.video || {}).etapa || 'roteiro'] || [])[1] || '')}. O roteiro já está pronto.</p></div>${bt('vd-roteiro', 'Abrir o roteiro', { id: im.id }, 'elora')}</div>`).join('')}</section>` : '') +
+    (vdPend().length ? `<section class="panel faca" id="vd-faca"><span class="faca-tag">Faça agora</span>${vdPend().slice(0, 3).map(im => `<div class="faca-row"><div><h2>Vídeo: ${esc(im.descricao)} · ${esc(String(im.local || '').split(',')[0])}</h2><p class="sub">${esc((VD_ETAPA[(im.videoRot || {}).etapa || 'roteiro'] || [])[1] || '')}. O roteiro já está pronto.</p></div>${bt('vd-roteiro', 'Abrir o roteiro', { id: im.id }, 'elora')}</div>`).join('')}</section>` : '') +
     abas('mk-tab', t, [['painel', 'Visão geral'], ['calendario', 'Calendário'], ['estudio', 'Estúdio Elora AI'], ['presenca', 'Presença e metas']]) +
     ({ painel: mkPainel, calendario: mkCalendario, estudio: mkEstudio, presenca: mkPresenca }[t])();
 }
