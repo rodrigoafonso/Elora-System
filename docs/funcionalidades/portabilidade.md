@@ -44,3 +44,10 @@ Teste: `docs/testes/portab.cjs` (20 verificações).
 - Ficha incompleta: "Pedir os dados pelo WhatsApp" manda os campos ao próprio dono, já com o que se sabe.
 - O nome da imobiliária atual continua só nas telas internas.
 Teste: `docs/testes/ptzap.cjs` (10 verificações).
+
+## Versão 92: o botão de WhatsApp no App Elora
+- Proprietário: na tela da Portabilidade, "Mais rápido: pelo WhatsApp" fica acima do formulário (o formulário continua como alternativa); no cartão do Início, botão "Pelo WhatsApp".
+- Inquilino: "Mande você mesmo, pelo WhatsApp" abre os contatos dele com a mensagem pronta e o botão da Elora dentro; o proprietário preenche se quiser. A indicação feita pela Elora (com o aceite do proprietário) continua. No cartão do Início, "Mandar ao meu proprietário".
+- Corretor: em Clientes (App) e no portal (Meus leads), "Mandar o botão a um proprietário", com nome e CRECI na mensagem.
+- Sem o WhatsApp da Elora cadastrado, nada disso aparece e o App mostra só o formulário. Textos em inglês e espanhol.
+Teste: `docs/testes/ptzapp.cjs` (10 verificações).
