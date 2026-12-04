@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Proposta para incorporadoras</title>
+<meta name="description" content="Monte uma proposta comercial de tour 3D para construtoras e incorporadoras.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f14;--card:#171a23;--line:rgba(255,255,255,.14);--txt:#f4f3f8;--muted:#d0cfd8;--faint:#b3b2bd;--accent:#f7b928;--warn:#ffd27a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:Montserrat,system-ui,sans-serif;font-size:14px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px}
+header{grid-column:1/-1}
+h1{font-family:'Cormorant Garamond',serif;font-size:32px;line-height:1.05}
+header p{color:var(--muted);margin-top:6px;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 4px}
+input,textarea{width:100%;font:inherit;color:var(--txt);background:#0f1118;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+textarea{min-height:70px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:7px 0;color:var(--muted);font-size:13px;cursor:pointer}
+.chk input{width:auto;margin-top:3px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button,a.btn{font:inherit;font-size:13px;font-weight:600;color:#111;background:var(--accent);border:0;border-radius:10px;padding:9px 13px;cursor:pointer;text-decoration:none}
+button.sec{background:rgba(255,255,255,.1);color:var(--txt);border:1px solid var(--line)}
+#msg{white-space:pre-wrap;background:#0f1118;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--txt);font-size:13.5px}
+.falta{color:#111;background:var(--warn);border-radius:4px;padding:0 4px;font-weight:600}
+#doc{background:#fff;color:#1b1d24;border-radius:12px;padding:28px 30px;font-size:13.5px}
+#doc h3{font-family:'Cormorant Garamond',serif;font-size:28px;line-height:1.1;margin-bottom:4px}
+#doc h4{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#6b6f7b;margin:18px 0 6px}
+#doc ul{padding-left:18px}#doc li{margin:3px 0}
+#doc .meta{color:#555a66}
+#doc .falta{background:#ffe8a3;color:#5a4300}
+#doc .nota{margin-top:18px;font-size:12px;color:#555a66;border-top:1px solid #e3e3e8;padding-top:10px}
+#ok{font-size:12px;color:var(--warn);min-height:18px;margin-top:6px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}.row{grid-template-columns:1fr}#doc{padding:20px 16px}h1{font-size:26px}}
+@media print{body{background:#fff}.wrap{display:block;padding:0}header,.form,.msgcard,.noprint{display:none!important}#doc{padding:0;border-radius:0}.prev{border:0;padding:0;background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Proposta para incorporadoras</h1>
+  <p>Preencha os campos e a mensagem e a proposta se montam sozinhas. Nada é preenchido por conta própria: o que ficar vazio aparece marcado em amarelo, para você completar antes de enviar. Os dados ficam só neste aparelho.</p>
+</header>
+
+<section class="card form">
+  <h2>Quem envia</h2>
+  <label for="remetente">Sua empresa (imobiliária)</label><input id="remetente" autocomplete="organization">
+  <div class="row"><div><label for="responsavel">Seu nome</label><input id="responsavel" autocomplete="name"></div><div><label for="contato">Seu contato (WhatsApp ou e-mail)</label><input id="contato"></div></div>
+
+  <h2 style="margin-top:18px">Para quem</h2>
+  <label for="empresa">Construtora ou incorporadora</label><input id="empresa">
+  <label for="destinatario">Nome do contato lá (opcional)</label><input id="destinatario">
+  <label for="imovel">Empreendimento / imóvel</label><input id="imovel" placeholder="ex.: nome do empreendimento e tipologia">
+
+  <h2 style="margin-top:18px">Escopo</h2>
+  <label class="chk"><input type="checkbox" data-e="Tour 3D navegável por dentro do apartamento, montado a partir da planta, com passeio guiado cômodo a cômodo"> Tour 3D por dentro (planta → 3D, tour guiado)</label>
+  <label class="chk"><input type="checkbox" data-e="Visão casa de bonecas e navegação livre, no computador e no celular"> Casa de bonecas e navegação livre</label>
+  <label class="chk"><input type="checkbox" data-e="Opções de decoração (contemporânea, escandinava, alto padrão) e luz de manhã, fim de tarde e noite, sem alterar a planta"> Estilos de decoração e iluminação</label>
+  <label class="chk"><input type="checkbox" data-e="Prédio em 3D com a tabela de vendas: unidades disponíveis, reservadas e vendidas na fachada"> Prédio 3D com tabela de vendas</label>
+  <label class="chk"><input type="checkbox" data-e="Vídeo do passeio em 1920x1080 para redes sociais e apresentações"> Vídeo do passeio</label>
+  <label class="chk"><input type="checkbox" data-e="Página de apresentação para o cliente, com link que abre no celular"> Página de apresentação com link</label>
+  <label for="escopoExtra">Outros itens do escopo (opcional)</label><textarea id="escopoExtra"></textarea>
+
+  <div class="row" style="margin-top:4px"><div><label for="prazo">Prazo</label><input id="prazo" placeholder="ex.: em dias úteis após receber os arquivos"></div><div><label for="preco">Preço</label><input id="preco" placeholder="ex.: valor e forma de pagamento"></div></div>
+  <label for="validade">Validade da proposta (opcional)</label><input id="validade">
+  <label for="obs">Observações (opcional)</label><textarea id="obs"></textarea>
+  <div class="btns"><button class="sec" id="limpar" type="button">Limpar campos</button></div>
+</section>
+
+<div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+  <section class="card msgcard">
+    <h2>Mensagem curta</h2>
+    <div id="msg"></div>
+    <div class="btns">
+      <button id="copiar" type="button">Copiar mensagem</button>
+      <button id="zap" type="button" class="sec">Abrir no WhatsApp</button>
+      <button id="mail" type="button" class="sec">Abrir no e-mail</button>
+    </div>
+    <div id="ok"></div>
+  </section>
+  <section class="card prev">
+    <h2 class="noprint">Proposta completa</h2>
+    <div id="doc"></div>
+    <div class="btns noprint"><button id="imprimir" type="button">Imprimir ou salvar em PDF</button></div>
+  </section>
+</div>
+</div>
+<script>
+const CAMPOS = ['remetente', 'responsavel', 'contato', 'empresa', 'destinatario', 'imovel', 'escopoExtra', 'prazo', 'preco', 'validade', 'obs']
+const $ = id => document.getElementById(id)
+const chks = [...document.querySelectorAll('[data-e]')]
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+function v(id) { return $(id).value.trim() }
+function escopo() { const l = chks.filter(c => c.checked).map(c => c.dataset.e); v('escopoExtra').split('\n').map(s => s.trim()).filter(Boolean).forEach(s => l.push(s)); return l }
+/* texto puro (para copiar) e HTML (com o que falta marcado) */
+function campo(id, rotulo, html) { const x = v(id); return x ? (html ? esc(x) : x) : (html ? `<span class="falta">[${rotulo}]</span>` : `[${rotulo}]`) }
+function mensagem(html) {
+  const c = (id, r) => campo(id, r, html), it = escopo()
+  const saud = v('destinatario') ? `Olá, ${html ? esc(v('destinatario')) : v('destinatario')}!` : 'Olá!'
+  const lista = it.length ? it.map(s => `• ${html ? esc(s) : s}`).join('\n') : (html ? '<span class="falta">[escolha os itens do escopo]</span>' : '[escolha os itens do escopo]')
+  return `${saud} Sou ${c('responsavel', 'seu nome')}, da ${c('remetente', 'sua empresa')}.
+
+Preparamos para a ${c('empresa', 'construtora/incorporadora')} uma proposta de apresentação em 3D do ${c('imovel', 'empreendimento')}:
+${lista}
+
+Prazo: ${c('prazo', 'prazo')}
+Investimento: ${c('preco', 'preço')}
+
+Todo o material é ilustrativo e passa pela validação de vocês antes de ser divulgado. Posso enviar a proposta completa?
+${c('contato', 'seu contato')}`
+}
+function documento() {
+  const c = (id, r) => campo(id, r, true), it = escopo()
+  return `<h3>Proposta de apresentação 3D</h3>
+<div class="meta">${c('imovel', 'empreendimento')} · para ${c('empresa', 'construtora/incorporadora')}${v('destinatario') ? ' · A/C ' + esc(v('destinatario')) : ''}</div>
+<h4>O que será entregue</h4>
+${it.length ? '<ul>' + it.map(s => `<li>${esc(s)}</li>`).join('') + '</ul>' : '<p><span class="falta">[escolha os itens do escopo]</span></p>'}
+<h4>Como trabalhamos</h4>
+<ul><li>Partimos da planta aprovada, das medidas, das fotos e do memorial descritivo enviados por vocês.</li>
+<li>Antes de montar o 3D, enviamos o que lemos na planta e a lista de dúvidas. Medidas que faltarem não são inventadas: ficam marcadas como estimadas até a confirmação.</li>
+<li>Decoração, iluminação e paisagismo aparecem como sugestão ilustrativa, separados do que foi confirmado no memorial.</li>
+<li>Nada é publicado sem a aprovação de vocês.</li></ul>
+<h4>Prazo</h4><p>${c('prazo', 'prazo')}</p>
+<h4>Investimento</h4><p>${c('preco', 'preço')}</p>
+${v('validade') ? `<h4>Validade</h4><p>${esc(v('validade'))}</p>` : ''}
+${v('obs') ? `<h4>Observações</h4><p>${esc(v('obs')).replace(/\n/g, '<br>')}</p>` : ''}
+<h4>Contato</h4><p>${c('responsavel', 'seu nome')} · ${c('remetente', 'sua empresa')} · ${c('contato', 'seu contato')}</p>
+<p class="nota">Representação ilustrativa. Consulte a planta aprovada e o memorial descritivo para confirmar medidas, materiais e acabamentos. O material não substitui o projeto executivo e deve ser validado pelo incorporador ou profissional responsável antes da divulgação.</p>`
+}
+function atualizar() {
+  $('msg').innerHTML = mensagem(true); $('doc').innerHTML = documento()
+  try { const d = Object.fromEntries(CAMPOS.map(k => [k, $(k).value])); d.chk = chks.map(c => c.checked); localStorage.setItem('proposta-3d', JSON.stringify(d)) } catch (e) {}
+}
+try { const d = JSON.parse(localStorage.getItem('proposta-3d') || 'null'); if (d) { CAMPOS.forEach(k => { if (d[k] != null) $(k).value = d[k] }); (d.chk || []).forEach((x, i) => chks[i] && (chks[i].checked = x)) } } catch (e) {}
+document.addEventListener('input', atualizar)
+const falta = () => /\[[^\]]+\]/.test(mensagem(false))
+function aviso(t) { $('ok').textContent = t; clearTimeout(window.__t); window.__t = setTimeout(() => $('ok').textContent = '', 4000) }
+$('copiar').onclick = async () => { try { await navigator.clipboard.writeText(mensagem(false)); aviso(falta() ? 'Copiado. Atenção: ainda há campos em amarelo para completar.' : 'Mensagem copiada.') } catch (e) { aviso('Não deu para copiar automaticamente. Selecione o texto e copie.') } }
+$('zap').onclick = () => { if (falta()) aviso('Ainda há campos em amarelo. Complete antes de enviar.'); open('https://wa.me/?text=' + encodeURIComponent(mensagem(false)), '_blank', 'noopener') }
+$('mail').onclick = () => { if (falta()) aviso('Ainda há campos em amarelo. Complete antes de enviar.'); location.href = 'mailto:?subject=' + encodeURIComponent('Proposta de apresentação 3D' + (v('imovel') ? ' · ' + v('imovel') : '')) + '&body=' + encodeURIComponent(mensagem(false)) }
+$('imprimir').onclick = () => print()
+$('limpar').onclick = () => { CAMPOS.forEach(k => $(k).value = ''); chks.forEach(c => c.checked = false); atualizar() }
+atualizar()
+</script>
+<div id="pe-pw" style="position:fixed;right:10px;top:max(8px,env(safe-area-inset-top));z-index:9;pointer-events:none;font:500 10px/1.2 Montserrat,system-ui,sans-serif;color:#c9ccd8;background:rgba(7,11,24,.55);padding:4px 9px;border-radius:99px">Powered by Elora Core AI</div></body>
+</html>
