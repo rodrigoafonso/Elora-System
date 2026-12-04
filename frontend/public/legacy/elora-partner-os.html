@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 90). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 91). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -7086,7 +7086,7 @@ const PT_ETAPAS = [['recebido', 'Lead recebido'], ['contato', 'Primeiro contato'
 const PT_IDX = k => PT_ETAPAS.findIndex(e => e[0] === k);
 const PT_PERDA = { ficou: 'Ficou na imobiliária atual', multa: 'Multa de saída alta', contrato_longo: 'Contrato longo', preco: 'Preço', sem_resposta: 'Sem resposta', outro: 'Outro' };
 const PT_QUANDO = { agora: 'Agora', d30: 'Em 30 dias', d60: 'Em 60 dias', pesquisando: 'Só pesquisando' };
-const PT_CANAL = { google: 'Google Ads', meta: 'Meta', site: 'Site', app: 'App Elora', artigo: 'Artigo', grupo: 'Grupo de bairro', corretor: 'Indicação de corretor', locatario: 'Indicação de locatário', outro: 'Outro' };
+const PT_CANAL = { google: 'Google Ads', meta: 'Meta', site: 'Site', app: 'App Elora', artigo: 'Artigo', grupo: 'Grupo de bairro', corretor: 'Indicação de corretor', locatario: 'Indicação de locatário', whatsapp: 'Botão de WhatsApp', outro: 'Outro' };
 const ptCfg = () => ({ metaDias: 7, avisoPadrao: 30, mesGratis: true, abaterMulta: false, tetoMulta: 500, garantiaRepasse: false, prazoRepasse: 5, ...((DB.config || {}).portab || {}) });
 const ptPronto = o => !!(o && String(o.nome || '').trim() && String(o.whatsapp || '').replace(/\D/g, '').length >= 10 && String(o.bairro || '').trim() && +o.valorAluguel > 0 && (o.dores || []).length && o.quandoQuerTrocar);
 const ptPrio = o => o.quandoQuerTrocar === 'agora' || (o.dores || []).includes('repasse_atrasado') ? 'alta' : 'normal';
@@ -7146,6 +7146,7 @@ function ptFicha(id) {
       <div class="f"><label>Aviso prévio · multa de saída</label><p>${o.avisoPrevioDias || cf.avisoPadrao} dias · ${o.multaSaida ? reais(o.multaSaida) : '—'}</p></div><div class="f"><label>Quer trocar</label><p>${esc(PT_QUANDO[o.quandoQuerTrocar] || '—')}</p></div>
       <div class="f w"><label>Dores</label><p>${(o.dores || []).map(d => `<b>${esc(ptDor(d).rotulo)}</b> → ${esc(ptDor(d).resposta)}`).join('<br>') || '—'}</p></div></div>
     <h3>Mensagens</h3><div class="list">${ms.map(([d, t, x]) => `<div class="item"><h3>Dia ${d} · ${t}</h3><p>${esc(x)}</p><div class="acts">${zapBt(o.whatsapp, x, 'Enviar no WhatsApp')}${bt('pt-reg', 'Registrar envio', { id, t })}</div></div>`).join('')}</div>
+    ${!ptPronto(o) && String(o.whatsapp || '').replace(/\D/g, '').length >= 10 ? `<div class="banner"><span>Faltam dados. Peça ao proprietário para completar ele mesmo:</span>${zapBt(o.whatsapp, ptzTexto({ nome: o.nome, local: [o.cidade, o.bairro].filter(Boolean).join(', '), valor: o.valorAluguel ? String(o.valorAluguel) : '', quando: PT_QUANDO[o.quandoQuerTrocar] || '' }), 'Pedir os dados pelo WhatsApp')}</div>` : ''}
     <h3>Documentos</h3><div class="acts">${bt('pt-doc', 'Contrato de administração', { id, t: 'pt-contrato' })}${bt('pt-doc', 'Notificação à imobiliária atual', { id, t: 'pt-revogacao' })}${bt('pt-doc', 'Comunicado ao inquilino', { id, t: 'pt-inquilino' })}</div>
     <h3>Histórico</h3><div class="tl">${(o.hist || []).slice(0, 12).map(h => `<div><span>${fmtData(h.em)}</span><span><b>${esc(h.t)}</b>${h.txt ? ' · ' + esc(h.txt) : ''}${h.por ? ' · ' + esc(h.por) : ''}</span></div>`).join('')}</div>
     <div class="acts" style="margin-top:12px">${o.etapa !== 'perdida' && i > 0 ? bt('pt-mover', '← Devolver', { id, para: PT_ETAPAS[i - 1][0] }) : ''}${o.etapa !== 'perdida' && i < PT_ETAPAS.length - 1 ? bt('pt-mover', `Avançar: ${PT_ETAPAS[i + 1][1]} →`, { id, para: PT_ETAPAS[i + 1][0] }, 'elora') : ''}${bt('pt-editar', 'Editar', { id })}${o.etapa !== 'perdida' ? bt('pt-perder', 'Marcar como perdida', { id }, 'danger') : ''}${bt('fechar', 'Fechar')}</div>`, true);
@@ -7173,7 +7174,7 @@ function viewPortab() {
   const taxa = receitaSistema().taxaAdm || 8, pot = ab.reduce((s, o) => s + (+o.valorAluguel || 0) * taxa / 100, 0), conc = xs.filter(o => String(o.concluidoEm || '').startsWith(mes)).length;
   const col = ([e, t]) => { const cs = ab.filter(o => o.etapa === e).sort((a, b) => (b.prioridade === 'alta') - (a.prioridade === 'alta') || String(a.criadoEm).localeCompare(String(b.criadoEm)));
     return `<div class="pt-col"><h3>${esc(t)} <span>${cs.length}</span></h3>${cs.map(o => { const r = ptRelogio(o), k = DB.corretores[o.corretorId]; return `<button type="button" class="pt-card${o.prioridade === 'alta' ? ' alta' : ''}" data-act="pt-ficha" data-id="${esc(o.id)}"><b>${esc(o.nome)}</b><span>${esc(o.bairro || '—')}${o.valorAluguel ? ' · ' + reais(o.valorAluguel) : ''}</span><em>${esc(o.dores && o.dores[0] ? ptDor(o.dores[0]).rotulo : 'dor não informada')}</em><small>${pill('gold', 'Portabilidade')}${o.prioridade === 'alta' ? pill('bad', 'Alta') : ''}${r ? pill(r.atrasado ? 'bad' : '', `${r.d}/${r.meta} dias`) : ''}${!ptPronto(o) ? pill('', 'falta dado') : ''}</small><small>${k ? esc(k.nome) : 'sem corretor'}</small></button>`; }).join('') || '<p class="empty">—</p>'}</div>`; };
-  return cab('Portabilidade Elora', `Proprietários insatisfeitos com a imobiliária atual. A Elora resolve toda a troca em ${cf.metaDias} dias e assume a administração no fim do aviso prévio do contrato atual, sem mexer no contrato do inquilino.`, bt('pt-novo', 'Nova portabilidade', {}, '') + (ehGestor ? bt('pt-cfg', 'Configurar') : '')) +
+  return cab('Portabilidade Elora', `Proprietários insatisfeitos com a imobiliária atual. A Elora resolve toda a troca em ${cf.metaDias} dias e assume a administração no fim do aviso prévio do contrato atual, sem mexer no contrato do inquilino.`, bt('pt-novo', 'Nova portabilidade', {}, '') + (ehGestor ? bt('pt-cfg', 'Configurar') : '')) + ptzPainel() +
   `<div class="kpis six"><div><span>Abertas</span><b>${ab.length}</b><em>${ab.filter(o => o.prioridade === 'alta').length} com prioridade alta</em></div><div><span>Prontas sem corretor</span><b class="${semCor.length ? 'neg' : ''}">${semCor.length}</b><em>sem corretor apto livre</em></div>
     <div><span>Relógio atrasado</span><b class="${atras.length ? 'neg' : ''}">${atras.length}</b><em>meta de ${cf.metaDias} dias após assinar</em></div><div><span>Receita em jogo</span><b>${brl(cent(pot))}</b><em>taxa por mês se todas fecharem</em></div>
     <div><span>Concluídas no mês</span><b>${conc}</b><em>meta: 15 em 90 dias</em></div><div><span>Perdidas</span><b>${xs.filter(o => o.etapa === 'perdida').length}</b><em>com motivo registrado</em></div></div>
@@ -7576,6 +7577,41 @@ function anSitemap() {
   const cfg = DB.config || {}; if (!urlOk(cfg.site)) return null; const b = cfg.site.replace(/\/+$/, '');
   const us = lista('imoveis').filter(im => anPub(im).status === 'publicado' && emOferta(im)).map(im => `<url><loc>${esc(b + '/imovel/' + encodeURIComponent(im.id))}</loc>${anAtualizado(im) ? `<lastmod>${anAtualizado(im)}</lastmod>` : ''}</url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${us.join('')}</urlset>\n`;
+}
+// ---------- Portabilidade pelo WhatsApp: o proprietário preenche, o corretor não coleta ----------
+// Botão (link wa.me) com a mensagem já montada em campos; o proprietário completa e envia para o WhatsApp da Elora.
+// A equipe cola a mensagem recebida e o sistema preenche a portabilidade sozinho (nome, cidade, bairro, aluguel, quando, dores).
+// Pronta, ela vai na hora ao corretor do rodízio, como qualquer outra. O nome da imobiliária atual fica só nas telas internas.
+const PTZ_CAMPOS = [['nome', 'Meu nome'], ['local', 'Cidade e bairro do imóvel'], ['valor', 'Valor do aluguel (R$)'], ['quando', 'Quando quero trocar (agora / 30 dias / 60 dias / só pesquisando)'], ['dores', 'O que está ruim hoje (repasse atrasado, manutenção, não respondem, cobrança indevida, taxa alta, outro)'], ['imob', 'Imobiliária atual (opcional)']];
+const ptzTexto = (pre = {}) => `Olá, Elora! Quero trazer meu imóvel para a Portabilidade Elora.\n${PTZ_CAMPOS.map(([k, r]) => `${r}: ${pre[k] || ''}`).join('\n')}`;
+const ptzLink = () => zap((DB.config || {}).whatsapp, ptzTexto());
+const PTZ_DORES = [['repasse_atrasado', /repasse|atras|nao (cai|pag)|demora.*pag/], ['manutencao', /manuten|conserto|vazament|reparo|infiltr/], ['sem_retorno', /nao respond|sem retorno|nao atend|ninguem responde|sumi/], ['cobranca_indevida', /cobranc|cobram|desconto indevid|taxa extra/], ['taxa_alta', /taxa (alta|cara)|caro|preco da taxa/], ['sem_consulta_dono', /nao consulta|sem me (avisar|consultar)|sem autoriza/], ['multa_unilateral', /multa/]];
+// Lê a mensagem do proprietário: aceita os rótulos do botão ou texto solto.
+function ptzLer(txt) {
+  const linhas = String(txt || '').split(/\n+/), campo = re => { const l = linhas.find(x => re.test(semAcento(x))); return l ? l.split(':').slice(1).join(':').trim() : ''; }, s = semAcento(txt || '');
+  const nome = campo(/^\s*(meu )?nome/) || ((/\bnome( e)?\s*(e|é)?\s*:\s*([^\n,.;]+)/i.exec(txt) || [])[3] || '').trim(), local = campo(/cidade e bairro|bairro|endereco/), val = campo(/valor do aluguel|aluguel|valor/), qd = semAcento(campo(/quando/) || s), dz = semAcento(campo(/o que esta ruim|problema|ruim/) || s), imob = campo(/imobiliaria atual|imobiliaria/);
+  const cidade = (typeof AT_CIDADES !== 'undefined' ? AT_CIDADES : []).find(c => semAcento(local || txt).includes(semAcento(c)) || (c === 'São José dos Campos' && /\b(sjc|sao jose)\b/.test(semAcento(local || txt)))) || '';
+  const bairro = String(local).split(/[,\-–\/]/).map(x => x.trim()).filter(x => x && semAcento(x) !== semAcento(cidade) && !/^(sjc|sao jose|sp)$/i.test(semAcento(x)))[0] || '';
+  const vn = String(val).replace(/\./g, '').match(/(\d{3,6})(?:,\d{1,2})?/), mil = /(\d+(?:,\d)?)\s*mil/.exec(val);
+  const quando = /pesquis|sem pressa|so olhando/.test(qd) ? 'pesquisando' : /60|dois meses|2 meses/.test(qd) ? 'd60' : /30|um mes|1 mes|mes que vem/.test(qd) ? 'd30' : /agora|ja|urgente|hoje|imediat/.test(qd) ? 'agora' : '';
+  const dores = PTZ_DORES.filter(([, re]) => re.test(dz)).map(([k]) => k);
+  return { nome: nome.slice(0, 80), cidade, bairro: bairro.slice(0, 60), valorAluguel: mil ? Math.round(parseFloat(mil[1].replace(',', '.')) * 1000) : vn ? +vn[1] : null, quandoQuerTrocar: quando, dores, imobiliariaAtual: imob.replace(/^\(?opcional\)?$/i, '').slice(0, 80) };
+}
+function ptzPainel() {
+  const c = DB.config || {}, lk = ptzLink();
+  return `<section class="panel faca" id="ptz"><span class="faca-tag">WhatsApp do proprietário</span><div class="faca-row"><div><h2>O proprietário preenche, o sistema organiza</h2><p class="sub">Use este botão no Instagram, no site, nos anúncios e nos grupos. A mensagem já vem com os campos; quando chegar, cole aqui.</p></div>
+    <div class="acts">${lk ? `<a class="btn sm zap" href="${esc(lk)}" target="_blank" rel="noopener">${ZAP_IC}Testar o botão</a>${bt('ptz-copiar', 'Copiar o link', {}, 'elora')}${bt('ptz-qr', 'Baixar o QR Code')}${bt('ptz-html', 'Copiar o botão para o site')}` : ''}${bt('ptz-colar', 'Colar mensagem recebida', {}, lk ? '' : 'elora')}</div></div>
+    ${lk ? '' : `${ehGestor ? `<form id="frm-ptz-zap" class="acts" style="justify-content:flex-start;align-items:flex-end"><div class="f"><label for="ptz-zap">WhatsApp da Elora (com DDD)</label><input id="ptz-zap" type="text" inputmode="tel" maxlength="20" placeholder="(12) 99999-0000"></div><button class="btn sm" type="submit">Salvar e criar o botão</button></form>` : '<p class="sub">Falta o WhatsApp da Elora: peça a um gestor para cadastrar.</p>'}`}</section>`;
+}
+function abrirPtzColar() {
+  abrirDlg(`<h2>Colar mensagem do proprietário</h2><p class="sub">Cole a mensagem inteira que chegou pelo WhatsApp. O sistema preenche a portabilidade; você só confere.</p>
+    <form id="frm-ptz"><div class="fgrid"><div class="f w"><label for="ptz-msg">Mensagem</label><textarea id="ptz-msg" rows="8" maxlength="2000" required></textarea></div>
+    <div class="f"><label for="ptz-tel">WhatsApp de quem mandou</label><input id="ptz-tel" type="text" inputmode="tel" maxlength="20" placeholder="(12) 9...." required></div></div><div id="ptz-prev"></div>
+    <div class="acts" style="margin-top:12px">${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Criar a portabilidade</button></div></form>`, true);
+}
+function ptzPrevia(d) {
+  const f = (r, v) => `<div><span>${esc(r)}</span>${v ? esc(String(v)) : '<i>não veio na mensagem</i>'}</div>`;
+  return `<div class="facts" style="margin-top:10px">${f('Nome', d.nome)}${f('Cidade', d.cidade)}${f('Bairro', d.bairro)}${f('Aluguel', d.valorAluguel && reais(d.valorAluguel))}${f('Quando quer trocar', PT_QUANDO[d.quandoQuerTrocar])}${f('O que está ruim', d.dores.map(k => ptDor(k).rotulo).join(', '))}${f('Imobiliária atual (só interno)', d.imobiliariaAtual)}</div>`;
 }
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
@@ -14130,6 +14166,12 @@ Object.assign(ACOES, {
   'an-html': async d => { const im = DB.imoveis[d.id]; if (!im) return; await entregarBlob(`imovel-${im.id}.html`, new Blob([anPaginaHTML(im)], { type: 'text/html' })); },
   'an-sitemap': async () => { const x = anSitemap(); if (!x) return toast('Configure o endereço do site primeiro.'); await entregarBlob('sitemap.xml', new Blob([x], { type: 'application/xml' })); }
 });
+Object.assign(ACOES, {
+  'ptz-copiar': () => { const u = ptzLink(); if (!u) return; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link copiado. Cole na bio, no site ou no anúncio.'), () => toast('Não deu para copiar: ' + u)); },
+  'ptz-html': () => { const u = ptzLink(); if (!u) return; const h = `<a href="${u}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 18px;border-radius:8px;background:#25D366;color:#0b2e17;font:600 16px system-ui,sans-serif;text-decoration:none">Quero trocar de imobiliária: falar com a Elora no WhatsApp</a>`; (navigator.clipboard ? navigator.clipboard.writeText(h) : Promise.reject()).then(() => toast('Código do botão copiado. Cole no site.'), () => toast('Não deu para copiar agora.')); },
+  'ptz-qr': async () => { const u = ptzLink(); if (!u) return; const svg = qrSVG(u); if (!svg) return toast('QR Code indisponível agora.'); await entregarBlob('portabilidade-elora-whatsapp.svg', new Blob([svg], { type: 'image/svg+xml' })); },
+  'ptz-colar': () => abrirPtzColar()
+});
 Object.assign(ACOES, { 'pre-entregar': d => abrirDistribuicao(d.id), 'pre-abrir': () => { estado.preAberto = !estado.preAberto; render(); }, 'pre-ver': () => { estado.preVer = !estado.preVer; render(); } });
 Object.assign(ACOES, { 'manual-pdf': d => baixarManual(d.t, d.id), manuais: () => abrirManuais() });
 Object.assign(ACOES, {
@@ -14195,6 +14237,12 @@ document.addEventListener('submit', e => { const f = e.target; if (f.id !== 'frm
 
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && ACOES[b.dataset.act]) ACOES[b.dataset.act](b.dataset); });
 document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest && e.target.closest('[role="link"][data-act]'); if (b && ACOES[b.dataset.act]) { e.preventDefault(); ACOES[b.dataset.act](b.dataset); } });
+document.addEventListener('input', e => { if (e.target && e.target.id === 'ptz-msg' && $('ptz-prev')) $('ptz-prev').innerHTML = ptzPrevia(ptzLer(e.target.value)); });
+document.addEventListener('submit', async e => { const f = e.target; if (!f || !['frm-ptz', 'frm-ptz-zap'].includes(f.id)) return; e.preventDefault(); e.stopImmediatePropagation();
+  if (f.id === 'frm-ptz-zap') { const z = ($('ptz-zap').value || '').trim(); if (soDigitos(z).length < 10) return toast('Informe o WhatsApp com DDD.'); await salvarConfig({ whatsapp: z }); toast('Botão criado.'); render(); return; }
+  const d = ptzLer($('ptz-msg').value), tel = ($('ptz-tel').value || '').trim(); if (soDigitos(tel).length < 10) return toast('Informe o WhatsApp de quem mandou, com DDD.');
+  const id = 'PT-' + Date.now().toString(36); await ptSalvar(id, { ...d, nome: d.nome || 'Proprietário (WhatsApp)', whatsapp: tel, canal: 'whatsapp' }, quemOpera() || (DB.corretores[eu()] || {}).nome || 'Equipe');
+  fecharDlg(); const o = DB.portab[id]; toast(o && ptPronto(o) ? 'Portabilidade criada e entregue ao corretor.' : 'Portabilidade criada. Faltam dados: use "Pedir os dados pelo WhatsApp" na ficha.'); render(); }, true);
 document.addEventListener('submit', async e => { const f = e.target; if (!f || f.id !== 'frm-an-despub') return; e.preventDefault(); e.stopImmediatePropagation();
   const im = DB.imoveis[f.dataset.id]; if (!im) return; const m = $('an-mot').value, o = ($('an-obs').value || '').trim(); await anGravar(im, { status: 'despublicado', motivo: m, despubEm: new Date(AGORA()).toISOString() }, `despublicado (${m}${o ? ': ' + o : ''})`); fecharDlg(); toast('Despublicado. Tire a página do site.'); }, true);
 document.addEventListener('submit', async e => { const f = e.target; if (!f || f.id !== 'frm-at') return; e.preventDefault(); e.stopImmediatePropagation();

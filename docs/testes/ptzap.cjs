@@ -1,0 +1,31 @@
+const { chromium } = require('/opt/node-tools/node_modules/playwright'); const fs = require('fs');
+const S = f => '/home/claude/testes/shots/' + f; let ok = 0, falhas = [];
+const chk = (c, m) => { if (c) ok++; else falhas.push(m); console.log(c ? 'OK ' : 'FALHA ', m); };
+(async () => { const seed = fs.readFileSync('/home/claude/elora/seed2.json', 'utf8');
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 1000 } });
+  await ctx.addInitScript(s => { localStorage.clear(); localStorage.setItem('elora-partner-os-v1', s); document.addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = '[hidden]{display:none!important}'; document.head.appendChild(st); }); }, seed);
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto('file:///home/claude/elora/elora-partner-os.html', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(2500);
+  await p.evaluate(() => { souDono = true; DB.config.whatsapp = ''; for (const k of lista('corretores')) DB.corretores[k.id] = { ...k, creciSit: 'ativo', sindicato: true, folga: false }; ir('portab'); }); await p.waitForTimeout(500);
+  chk(await p.locator('#ptz').count() === 1 && await p.locator('#frm-ptz-zap').count() === 1, 'Sem WhatsApp da Elora: pede o número para criar o botão');
+  await p.fill('#ptz-zap', '(12) 99888-7766'); await p.click('#frm-ptz-zap button[type=submit]'); await p.waitForTimeout(500);
+  const href = await p.locator('#ptz a.zap').getAttribute('href'); const txt = decodeURIComponent(href.split('text=')[1] || '');
+  console.log(txt); chk(/wa\.me\/5512998887766/.test(href) && /Meu nome:/.test(txt) && /Valor do aluguel/.test(txt) && /O que está ruim hoje/.test(txt), 'Botão abre o WhatsApp da Elora com os campos para o proprietário preencher');
+  // proprietário preencheu e mandou
+  const msg = `Olá, Elora! Quero trazer meu imóvel para a Portabilidade Elora.\nMeu nome: Marta Ribeiro\nCidade e bairro do imóvel: Jacareí, Jardim Califórnia\nValor do aluguel (R$): 2.300\nQuando quero trocar (agora / 30 dias / 60 dias / só pesquisando): agora\nO que está ruim hoje (repasse atrasado, manutenção, não respondem, cobrança indevida, taxa alta, outro): o repasse sempre atrasa e não respondem\nImobiliária atual (opcional): Imobiliária X`;
+  await p.click('[data-act="ptz-colar"]'); await p.waitForTimeout(200); await p.fill('#ptz-msg', msg); await p.waitForTimeout(200);
+  chk(/Marta Ribeiro/.test(await p.locator('#ptz-prev').innerText()) && /Jardim Califórnia/.test(await p.locator('#ptz-prev').innerText()), 'Prévia mostra o que foi entendido antes de criar');
+  await p.fill('#ptz-tel', '12991234567'); await p.click('#frm-ptz button[type=submit]'); await p.waitForTimeout(700);
+  const o = await p.evaluate(() => lista('portab').find(x => x.nome === 'Marta Ribeiro')); console.log(JSON.stringify(o && { cid: o.cidade, b: o.bairro, v: o.valorAluguel, q: o.quandoQuerTrocar, d: o.dores, c: o.canal, k: o.corretorId, pr: o.prioridade }));
+  chk(o && o.cidade === 'Jacareí' && o.bairro === 'Jardim Califórnia' && o.valorAluguel === 2300 && o.quandoQuerTrocar === 'agora', 'Preencheu nome, cidade, bairro, aluguel e quando');
+  chk(o && o.dores.includes('repasse_atrasado') && o.dores.includes('sem_retorno') && o.canal === 'whatsapp', 'Entendeu as dores e o canal "Botão de WhatsApp"');
+  chk(o && !!o.prontoEm && !!o.corretorId && o.prioridade === 'alta', 'Pronta: entregue ao corretor do rodízio, com prioridade alta, sem o corretor coletar nada');
+  // mensagem incompleta → ficha pede ao próprio dono
+  await p.evaluate(() => abrirPtzColar()); await p.fill('#ptz-msg', 'Oi, quero trocar de imobiliária. Meu nome: João'); await p.fill('#ptz-tel', '12990001111'); await p.click('#frm-ptz button[type=submit]'); await p.waitForTimeout(600);
+  const j = await p.evaluate(() => lista('portab').find(x => x.nome === 'João')); chk(j && !j.prontoEm, 'Mensagem incompleta: cria, mas não está pronta');
+  await p.evaluate(id => ptFicha(id), j.id); await p.waitForTimeout(300); const h2 = await p.locator('#dlg a.zap', { hasText: 'Pedir os dados' }).getAttribute('href');
+  chk(/wa\.me\/5512990001111/.test(h2) && /Meu nome: João/.test(decodeURIComponent(h2)), 'Ficha: "Pedir os dados pelo WhatsApp" manda os campos ao próprio dono, já com o que se sabe');
+  await p.keyboard.press('Escape'); await p.screenshot({ path: S('ptzap.png') });
+  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(400); chk(await p.evaluate('document.documentElement.scrollWidth') <= 390, 'Celular sem rolagem lateral');
+  chk(!errs.length, 'Sem erros: ' + errs.join(' / '));
+  console.log(`\n${ok} ok, ${falhas.length} falha(s)`); await b.close(); })();

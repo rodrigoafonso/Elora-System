@@ -37,3 +37,10 @@ O nome do concorrente fica só nas telas internas.
 - **Repositório Java:** migrações do prompt (`lead_portabilidade`, `dores_catalogo`, `dores_mercado`, `raio_x`, `config_portabilidade`, `repasse_multas`).
 
 Teste: `docs/testes/portab.cjs` (20 verificações).
+
+## Versão 91: o proprietário preenche pelo WhatsApp
+- Painel "WhatsApp do proprietário" no alto de Clientes → Portabilidade: botão (link wa.me para o WhatsApp da Elora) com a mensagem já montada em campos (nome, cidade e bairro, aluguel, quando quer trocar, o que está ruim, imobiliária atual opcional). Copiar o link, baixar o QR Code e copiar o código do botão para o site. Sem o WhatsApp da Elora cadastrado, o painel pede o número (gestores).
+- "Colar mensagem recebida": o sistema lê a mensagem (com os rótulos do botão ou texto solto), mostra a prévia do que entendeu e cria a portabilidade com o canal "Botão de WhatsApp". Pronta, vai na hora ao corretor do rodízio, com a prioridade de sempre.
+- Ficha incompleta: "Pedir os dados pelo WhatsApp" manda os campos ao próprio dono, já com o que se sabe.
+- O nome da imobiliária atual continua só nas telas internas.
+Teste: `docs/testes/ptzap.cjs` (10 verificações).
