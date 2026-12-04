@@ -457,6 +457,7 @@ if (qs.has('p')) setTimeout(() => ir(+qs.get('p')), 50)
 if (qs.has('luz')) setLuz(qs.get('luz'))
 if (qs.has('estilo')) setEstilo(qs.get('estilo'))
 if (qs.has('modo')) setModo(qs.get('modo'))
+if (qs.get('modo') === 'andar') { /*modo360*/ document.body.classList.remove('real'); $('bReal').classList.remove('on') }
 if (qs.has('mais')) $('mais').click()
 window.__ok = true
 </script>
