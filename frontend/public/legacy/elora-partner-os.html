@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 92). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 93). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -1065,6 +1065,7 @@ body.modo-app .fgrid{grid-template-columns:minmax(0,1fr)}
 .fx-p{flex:none;align-self:stretch;border:0;background:rgba(0,0,0,.18);color:#FBF6EC;width:40px;cursor:pointer;font-size:11px}.fx-p:hover{background:rgba(0,0,0,.3)}.fx-p:focus-visible{outline:2px solid #F3DFA9;outline-offset:-3px}
 @keyframes fx-mov{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.fx-t{animation:none;width:auto}.fx-g{white-space:normal;flex-wrap:wrap;padding:8px 0}.fx-g[aria-hidden]{display:none}.fx-v{-webkit-mask-image:none;mask-image:none}}
+.tbl tr.sel td{background:color-mix(in srgb,currentColor 9%,transparent);font-weight:600}
 </style>
 
 <div class="app" id="shell">
@@ -7621,6 +7622,92 @@ function ptzPrevia(d) {
   const f = (r, v) => `<div><span>${esc(r)}</span>${v ? esc(String(v)) : '<i>não veio na mensagem</i>'}</div>`;
   return `<div class="facts" style="margin-top:10px">${f('Nome', d.nome)}${f('Cidade', d.cidade)}${f('Bairro', d.bairro)}${f('Aluguel', d.valorAluguel && reais(d.valorAluguel))}${f('Quando quer trocar', PT_QUANDO[d.quandoQuerTrocar])}${f('O que está ruim', d.dores.map(k => ptDor(k).rotulo).join(', '))}${f('Imobiliária atual (só interno)', d.imobiliariaAtual)}</div>`;
 }
+// ---------- Reforma tributária (CBS e IBS): regras e alíquotas da calculadora oficial da Receita Federal ----------
+// Fonte: github.com/ReceitaFederal/calculadora-rtc-regime-regular (v1.7.3, 26/11/2026, licença MIT), LC 214/2025.
+// A calculadora oficial é um servidor Java; aqui usamos as mesmas regras e alíquotas para estimar, e geramos o pedido no formato dela.
+const RTC_FONTE = 'Calculadora oficial da Receita Federal (CBS/IBS, versão 1.7.3 de 26/11/2026) e Lei Complementar 214/2025';
+// Alíquotas de referência por ano, em %: CBS (União), IBS estadual, IBS municipal. As definitivas de 2027 em diante ainda serão fixadas por resolução do Senado.
+const RTC_ALIQ = { 2026: [0.9, 0.1, 0], 2027: [8.4, 0.05, 0.05], 2028: [8.4, 0.05, 0.05], 2029: [8.5, 1.6, 0.25], 2030: [8.5, 3.2, 0.5], 2031: [8.5, 4.8, 0.75], 2032: [8.5, 6.4, 1], 2033: [8.5, 16, 2.5] };
+const RTC_ANOS = Object.keys(RTC_ALIQ).map(Number);
+// Operações da imobiliária, com a classificação usada pela calculadora oficial (cClassTrib e NBS) e a redução da lei.
+const RTC_OP = {
+  adm: { rot: 'Taxa de administração (receita da Elora)', red: 50, cct: '200046', nbs: '110011100', lei: 'art. 261 (redução de 50% nas operações com bens imóveis, inclusive administração e intermediação)' },
+  interm: { rot: 'Intermediação ou comissão (receita da Elora)', red: 50, cct: '200046', nbs: '110012100', lei: 'art. 261 (redução de 50% nas operações com bens imóveis, inclusive administração e intermediação)' },
+  alugRes: { rot: 'Aluguel residencial (proprietário contribuinte)', red: 70, cct: '200027', nbs: '110021000', redutor: 600, lei: 'art. 261, parágrafo único (redução de 70%) e art. 260 (redutor social de R$ 600 por imóvel residencial por mês)' },
+  alugCom: { rot: 'Aluguel comercial (proprietário contribuinte)', red: 70, cct: '200027', nbs: '110022000', lei: 'art. 261, parágrafo único (redução de 70% na locação)' }
+};
+const RTC_PF_RECEITA = 240000, RTC_PF_IMOVEIS = 3, RTC_TRANSICAO = 3.65;
+const rtcAno = () => { const a = +(estado.rtcAno || 0); return RTC_ANOS.includes(a) ? a : Math.max(2026, Math.min(2033, +REF.slice(0, 4) + 1)); };
+const rtcR2 = n => Math.round(n * 100) / 100;
+// Cálculo igual ao da calculadora oficial: alíquota efetiva = alíquota × (1 − redução); imposto = base × alíquota efetiva.
+function rtcCalc(op, valor, ano, meses = 1) {
+  const o = RTC_OP[op], al = RTC_ALIQ[ano] || RTC_ALIQ[2033], v = Math.max(0, +valor || 0), red = o.red / 100;
+  const ded = o.redutor ? Math.min(v, o.redutor * meses) : 0, base = rtcR2(v - ded);
+  const [cbs, uf, mun] = al.map(a => rtcR2(base * a * (1 - red) / 100)), total = rtcR2(cbs + uf + mun), nominal = al[0] + al[1] + al[2];
+  return { op, ano, valor: v, ded, base, cbs, uf, mun, total, nominal, efet: rtcR2(nominal * (1 - red)), sobreValor: v ? rtcR2(total / v * 100) : 0,
+    memoria: `${o.rot}: base de ${reais(base)}${ded ? ` (valor de ${reais(v)} menos o redutor social de ${reais(ded)})` : ''}, alíquota de ${pct(nominal)} com redução de ${o.red}% (${o.lei}), alíquota efetiva de ${pct(rtcR2(nominal * (1 - red)))}.` };
+}
+const rtcComercial = im => /sala|loja|galp[aã]o|comercial|escrit[oó]rio|ponto comercial|consult[oó]rio|pr[eé]dio comercial/i.test(`${im.descricao || ''} ${im.tipo || ''}`);
+// Carteira atual (contratos ativos), por proprietário: imóveis distintos e aluguel anual. Só enxerga o que a Elora administra.
+function rtcCarteira() {
+  const mr = mesRef(), por = {}; let admAno = 0;
+  for (const c of lista('contratos')) { if (c.status !== 'ativo' || c.inicio > REF) continue; const im = imovelDe(c), al = +aluguelEm(c, mr) || 0; if (!im || !al) continue;
+    admAno += al * 12 * (+c.taxa || 0) / 100;
+    for (const d of donos(im)) { const x = por[d.id] = por[d.id] || { id: d.id, nome: nomeP(d.id), imoveis: new Set(), anual: 0, resid: 0, com: 0 };
+      const parte = al * 12 * (d.pct || 100) / 100; x.imoveis.add(im.id); x.anual += parte; if (rtcComercial(im)) x.com += parte; else x.resid += parte; } }
+  const r = receitaSistema(), intermAno = r.novas * r.aluguelX * r.intermPct / 100, vendaAno = r.vendas * r.ticket * (+(DB.config || {}).vendaPct || 6) / 100;
+  const donosL = Object.values(por).map(x => ({ ...x, n: x.imoveis.size, sit: x.imoveis.size > RTC_PF_IMOVEIS && x.anual > RTC_PF_RECEITA ? 'contrib' : x.anual > RTC_PF_RECEITA * 0.75 || (x.imoveis.size > RTC_PF_IMOVEIS && x.anual > RTC_PF_RECEITA * 0.5) ? 'perto' : 'livre' })).sort((a, b) => b.anual - a.anual);
+  return { admAno: rtcR2(admAno), intermAno: rtcR2(intermAno), vendaAno: rtcR2(vendaAno), donos: donosL };
+}
+const RTC_SIT = { contrib: ['warn', 'Pode ser contribuinte'], perto: ['gold', 'Perto do limite'], livre: ['ok', 'Não paga CBS/IBS no aluguel'] };
+function rtcImpostoDono(x, ano) {
+  const nRes = Math.max(1, Math.round(x.n * (x.resid / (x.anual || 1)))), a = x.resid ? rtcCalc('alugRes', x.resid, ano, 12 * nRes) : null, b = x.com ? rtcCalc('alugCom', x.com, ano) : null;
+  return { total: rtcR2((a ? a.total : 0) + (b ? b.total : 0)), transicao: rtcR2(x.anual * RTC_TRANSICAO / 100) };
+}
+function rtcMsgDono(x) {
+  const n = String(x.nome || '').split(' ')[0];
+  if (x.sit === 'livre') return `Olá, ${n}! Aqui é a Elora. Sobre a reforma tributária (CBS e IBS): pela Lei Complementar 214/2025, a pessoa física só passa a pagar CBS e IBS sobre aluguel quando, no ano anterior, recebeu mais de R$ 240 mil em aluguéis E alugou mais de 3 imóveis diferentes. Pelos imóveis que administramos para você, isso não acontece hoje. O Imposto de Renda do aluguel continua como sempre. Se você tiver imóveis com outras imobiliárias, vale confirmar com seu contador. Qualquer dúvida, estamos aqui.`;
+  return `Olá, ${n}! Aqui é a Elora. Sobre a reforma tributária (CBS e IBS): pela Lei Complementar 214/2025, a pessoa física passa a pagar CBS e IBS sobre aluguel quando, no ano anterior, recebeu mais de R$ 240 mil em aluguéis E alugou mais de 3 imóveis diferentes. Pelos imóveis que administramos para você (${x.n} imóvel(is), cerca de ${reais(Math.round(x.anual))} por ano), você ${x.sit === 'contrib' ? 'pode se enquadrar' : 'está perto desse limite'}. A lei dá redução de 70% no aluguel e, no residencial, um desconto de R$ 600 por imóvel por mês. Sugerimos conversar com seu contador; mandamos os relatórios que ele precisar.`;
+}
+function rtcPedidoOficial(c) {
+  const o = RTC_OP[c.op];
+  return { id: 'elora-' + Date.now().toString(36), versao: '1.0.0', dataHoraEmissao: `${c.ano}-${REF.slice(5, 10) === '02-29' ? '02-28' : REF.slice(5, 10)}T10:00:00-03:00`, municipio: 3549904, uf: 'SP',
+    itens: [{ numero: 1, nbs: o.nbs, cst: '200', cClassTrib: o.cct, baseCalculo: c.base, quantidade: 1, unidade: 'UN' }] };
+}
+function finTributos() {
+  const ano = rtcAno(), cfg = DB.config || {}, reg = cfg.rtcRegime || '', k = rtcCarteira(), rec = k.admAno + k.intermAno + k.vendaAno;
+  const eA = rtcCalc('adm', k.admAno, ano), eI = rtcCalc('interm', k.intermAno + k.vendaAno, ano), eT = rtcR2(eA.total + eI.total);
+  const contrib = k.donos.filter(x => x.sit !== 'livre'), q = estado.rtc || { op: 'adm', valor: '', ano }, qc = q.valor !== '' && +q.valor > 0 ? rtcCalc(q.op, +q.valor, +q.ano || ano, 1) : null;
+  const linhaAno = a => { const x = rtcCalc('adm', k.admAno, a), y = rtcCalc('interm', k.intermAno + k.vendaAno, a); return `<tr${a === ano ? ' class="sel"' : ''}><td>${a}${a === 2026 ? ' <small>(teste)</small>' : a === 2033 ? ' <small>(regra final)</small>' : ''}</td><td class="num">${pct(RTC_ALIQ[a][0])}</td><td class="num">${pct(rtcR2(RTC_ALIQ[a][1] + RTC_ALIQ[a][2]))}</td><td class="num">${pct(x.efet)}</td><td class="num">${reais(Math.round(x.total + y.total))}</td></tr>`; };
+  return `<section class="panel faca" id="rtc"><span class="faca-tag">Reforma tributária</span><div class="faca-row"><div><h2>O que muda com a CBS e o IBS</h2>
+    <p class="sub">Os novos impostos substituem PIS, Cofins, ISS e ICMS aos poucos, de 2026 a 2033. Para a imobiliária, a lei dá desconto: <b>50% na taxa de administração e na intermediação</b> e <b>70% no aluguel</b>. Proprietário pessoa física só paga se tiver mais de 3 imóveis alugados <b>e</b> mais de R$ 240 mil de aluguel no ano.</p></div>
+    <div class="chips" role="group" aria-label="Ano">${[2026, 2027, 2029, 2033].map(a => `<button type="button" data-act="rtc-ano" data-ano="${a}" aria-pressed="${a === ano}">${a}</button>`).join('')}</div></div></section>
+  <div class="chips" role="group" aria-label="Regime da Elora"><span class="sub" style="align-self:center">Regime da Elora:</span>${[['simples', 'Simples Nacional'], ['regular', 'Lucro presumido ou real']].map(([v, t]) => `<button type="button" data-act="rtc-regime" data-v="${v}" aria-pressed="${reg === v}">${t}</button>`).join('')}${reg ? '' : '<span class="sub" style="align-self:center">· confirme com o contador</span>'}</div>
+  ${reg === 'simples' ? `<div class="banner"><span>No Simples Nacional, a CBS e o IBS entram dentro do DAS, como hoje acontece com o ISS. Os números abaixo mostram o regime regular, para comparar com o contador se vale a pena mudar a partir de 2027 (empresa do Simples pode optar por pagar CBS e IBS por fora, o que dá crédito a clientes empresa).</span></div>` : ''}
+  <div class="kpis" id="rtc-kpis">
+    <div><span>Receita da Elora por ano</span><b class="num">${reais(Math.round(rec))}</b><em>administração ${reais(Math.round(k.admAno))} · intermediação e vendas ${reais(Math.round(k.intermAno + k.vendaAno))}</em></div>
+    <div><span>CBS + IBS em ${ano}</span><b class="num" id="rtc-total">${reais(Math.round(eT))}</b><em>alíquota efetiva de ${pct(eA.efet)} (já com a redução de 50%)</em></div>
+    <div><span>Proprietários para avisar</span><b class="num">${contrib.length}</b><em>de ${k.donos.length} na carteira</em></div>
+    <div><span>${ano === 2026 ? 'Em 2026' : 'Ano de teste'}</span><b class="num">${ano === 2026 ? 'R$ 0' : '2026'}</b><em>${ano === 2026 ? 'só destaque na nota; sem pagar, se as obrigações acessórias estiverem em dia' : 'CBS 0,9% e IBS 0,1% só destacados na nota'}</em></div>
+  </div>
+  <div class="grid two">
+    <section class="panel"><h2>Ano a ano · receita atual da Elora</h2><div class="tbl"><table><tr><th>Ano</th><th>CBS</th><th>IBS</th><th>Efetiva</th><th>Estimativa</th></tr>${RTC_ANOS.map(linhaAno).join('')}</table></div>
+      <p class="sub">Mesma receita de hoje em todos os anos, para mostrar só o efeito do imposto. Em 2027, PIS e Cofins acabam; o ISS cai de 2029 a 2032 e acaba em 2033.</p></section>
+    <section class="panel" id="rtc-calc"><h2>Calcular uma operação</h2>
+      <form id="frm-rtc" class="fgrid"><div class="f w"><label for="rtc-op">Operação</label><select id="rtc-op">${Object.entries(RTC_OP).map(([v, o]) => `<option value="${v}"${q.op === v ? ' selected' : ''}>${esc(o.rot)}</option>`).join('')}</select></div>
+        <div class="f"><label for="rtc-val">Valor (R$)</label><input id="rtc-val" type="text" inputmode="decimal" maxlength="14" placeholder="ex.: 2.500" value="${q.valor !== '' ? esc(String(q.valor).replace('.', ',')) : ''}"></div>
+        <div class="f"><label for="rtc-a">Ano</label><select id="rtc-a">${RTC_ANOS.map(a => `<option${+(q.ano || ano) === a ? ' selected' : ''}>${a}</option>`).join('')}</select></div>
+        <div class="f w"><button class="btn" type="submit">Calcular</button></div></form>
+      ${qc ? `<div class="facts" id="rtc-res" style="margin-top:10px"><div><span>CBS (União)</span>${reais(qc.cbs)}</div><div><span>IBS estadual</span>${reais(qc.uf)}</div><div><span>IBS municipal</span>${reais(qc.mun)}</div><div><span>Total</span><b>${reais(qc.total)}</b> · ${pct(qc.sobreValor)} do valor</div></div>
+        <p class="sub" id="rtc-mem">${esc(qc.memoria)}</p><div class="acts">${bt('rtc-json', 'Baixar o pedido para a calculadora oficial')}</div>` : '<p class="sub">Escolha a operação, o valor e o ano. O resultado sai separado em CBS e IBS, com a explicação do cálculo.</p>'}</section>
+  </div>
+  <section class="panel" id="rtc-donos"><h2>Proprietários · quem pode passar a pagar</h2>
+    ${k.donos.length ? `<div class="list">${k.donos.slice(0, 40).map(x => { const s = RTC_SIT[x.sit], im = x.sit === 'livre' ? null : rtcImpostoDono(x, ano), tel = (DB.pessoas[x.id] || {}).telefone, lk = zap(tel, rtcMsgDono(x));
+      return `<div class="item"><h3>${esc(x.nome)}</h3><p>${x.n} imóvel(is) com a Elora · aluguel de ${reais(Math.round(x.anual))} por ano${im ? ` · CBS + IBS estimados em ${ano}: ${reais(Math.round(im.total))} por ano (ou ${reais(Math.round(im.transicao))} na opção de 3,65% para contratos antigos por prazo determinado, art. 487)` : ''}</p>
+        <div class="acts">${lk ? `<a class="btn sm zap" href="${esc(lk)}" target="_blank" rel="noopener">${ZAP_IC}Explicar pelo WhatsApp</a>` : '<span class="sub">sem WhatsApp cadastrado</span>'}</div><div class="side-r">${pill(s[0], s[1])}</div></div>`; }).join('')}</div>` : vazio('Nenhum contrato ativo para analisar.')}
+    <p class="sub">A Elora só enxerga os imóveis que administra: quem tem imóveis com outras imobiliárias pode passar do limite. Proprietário empresa (CNPJ) já é contribuinte. O Imposto de Renda do aluguel não muda.</p></section>
+  <p class="sub law">Estimativa ilustrativa, não substitui o contador. Fonte: ${esc(RTC_FONTE)}. As alíquotas de 2027 em diante são as de referência da calculadora; as definitivas serão fixadas pelo Senado.</p>`;
+}
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
 const chatNome = () => estado.perfil === 'corretor' && DB.corretores[eu()] ? DB.corretores[eu()].nome : (prefLer('chatNome') || '');
@@ -8582,10 +8669,10 @@ function receitaIA() {
 }
 
 function viewFinanceiro() {
-  const t = ['cobranca', 'comissoes', 'caixa', 'etapas', 'dimob', 'app'].includes(estado.finTab) ? estado.finTab : 'cobranca', nApp = pagamentosInformados().length;
+  const t = ['cobranca', 'comissoes', 'caixa', 'etapas', 'dimob', 'tributos', 'app'].includes(estado.finTab) ? estado.finTab : 'cobranca', nApp = pagamentosInformados().length;
   return cab('Financeiro', 'Cobrança, repasse ao proprietário e participação do corretor nascem do mesmo recebimento.') +
-    abas('fin-tab', t, [['cobranca', 'Cobrança e repasses'], ['comissoes', `Comissões · ${comissoes().length}`], ['caixa', 'Fluxo de caixa'], ['etapas', 'Receita por etapa'], ['dimob', 'DIMOB'], ['app', `App e pagamentos${nApp ? ' · ' + nApp : ''}`]]) +
-    ({ cobranca: finCobranca, comissoes: finComissoes, caixa: finCaixa, etapas: finEtapas, dimob: finDimob, app: finApp }[t])();
+    abas('fin-tab', t, [['cobranca', 'Cobrança e repasses'], ['comissoes', `Comissões · ${comissoes().length}`], ['caixa', 'Fluxo de caixa'], ['etapas', 'Receita por etapa'], ['dimob', 'DIMOB'], ['tributos', 'Reforma tributária'], ['app', `App e pagamentos${nApp ? ' · ' + nApp : ''}`]]) +
+    ({ cobranca: finCobranca, comissoes: finComissoes, caixa: finCaixa, etapas: finEtapas, dimob: finDimob, tributos: finTributos, app: finApp }[t])();
 }
 
 // ---------- Pós-venda ----------
@@ -14181,6 +14268,11 @@ Object.assign(ACOES, {
   'ptz-qr': async () => { const u = ptzLink(); if (!u) return; const svg = qrSVG(u); if (!svg) return toast('QR Code indisponível agora.'); await entregarBlob('portabilidade-elora-whatsapp.svg', new Blob([svg], { type: 'image/svg+xml' })); },
   'ptz-colar': () => abrirPtzColar()
 });
+Object.assign(ACOES, { 'rtc-ano': d => { estado.rtcAno = +d.ano; render(); }, 'rtc-regime': async d => { await salvarConfig({ rtcRegime: d.v }); registrar('Financeiro', 'Regime tributário da Elora informado: ' + (d.v === 'simples' ? 'Simples Nacional' : 'lucro presumido ou real') + '.'); render(); },
+  'rtc-json': () => { const q = estado.rtc; if (!q || !(+q.valor > 0)) return; const c = rtcCalc(q.op, +q.valor, +q.ano || rtcAno(), 1); entregarBlob(`pedido-calculadora-cbs-ibs-${c.ano}.json`, new Blob([JSON.stringify(rtcPedidoOficial(c), null, 2)], { type: 'application/json' })); toast('Pedido baixado: envie ao contador ou à calculadora oficial da Receita.'); } });
+document.addEventListener('submit', e => { const f = e.target; if (!f || f.id !== 'frm-rtc') return; e.preventDefault(); e.stopImmediatePropagation();
+  const v = parseFloat(String($('rtc-val').value || '').replace(/\./g, '').replace(',', '.')); if (!(v > 0)) return toast('Informe um valor maior que zero.');
+  estado.rtc = { op: $('rtc-op').value, valor: v, ano: +$('rtc-a').value }; render(); }, true);
 Object.assign(ACOES, { 'pre-entregar': d => abrirDistribuicao(d.id), 'pre-abrir': () => { estado.preAberto = !estado.preAberto; render(); }, 'pre-ver': () => { estado.preVer = !estado.preVer; render(); } });
 Object.assign(ACOES, { 'manual-pdf': d => baixarManual(d.t, d.id), manuais: () => abrirManuais() });
 Object.assign(ACOES, {
