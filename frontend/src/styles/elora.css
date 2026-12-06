@@ -735,3 +735,10 @@ body.modo-app .fgrid{grid-template-columns:minmax(0,1fr)}
 .bx-it{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 10px;align-items:baseline;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px;color:var(--ink)}
 .bx-it:hover,.bx-it:focus-visible{background:var(--sunken)}.bx-it span{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;grid-row:span 2}
 .bx-it b{font-weight:600;font-size:13.5px}.bx-it small{color:var(--muted);font-size:12px;grid-column:2}
+
+/* Blocos "Faça agora" e linha destacada (protótipo v85+). */
+.faca{border:2px solid var(--gold,#C9A55A)}
+.faca-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.faca-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.faca-row h2{margin:0}
+.tbl tr.sel td{background:color-mix(in srgb,currentColor 9%,transparent);font-weight:600}

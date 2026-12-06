@@ -78,7 +78,7 @@ export const MENU: Record<Perfil, readonly AreaMenu[]> = {
       icone: 'operacoes',
       entradas: [
         tela('locacao', 'Locação', { migrada: true }),
-        tela('financeiro', 'Financeiro'),
+        tela('financeiro', 'Financeiro', { migrada: true }),
         tela('posvenda', 'Elora Casa+', { migrada: true }),
       ],
     },

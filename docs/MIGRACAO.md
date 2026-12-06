@@ -40,7 +40,7 @@ Ao migrar uma tela que faz parte de um grupo, a página React precisa mostrar as
 | Imóveis | Imóveis | Recebimento e manutenção | `im-cuidado` | ⏳ protótipo embutido |
 | Imóveis | Captação | — | `prospeccao` | ⏳ protótipo embutido |
 | Operações | Locação | — | `locacao` | ✅ React |
-| Operações | Financeiro | — | `financeiro` | ⏳ protótipo embutido |
+| Operações | Financeiro | — | `financeiro` | ✅ React (Elora AI, cobrança e repasses, comissões, caixa, DIMOB, reforma tributária) |
 | Operações | Elora Casa+ | — | `posvenda` | ✅ React |
 | Equipe | Corretores | Corretores | `rede` | ⏳ protótipo embutido |
 | Equipe | Corretores | Rodízio e funil | `rodizio` | ⏳ protótipo embutido |
