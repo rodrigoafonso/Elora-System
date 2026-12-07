@@ -1,4 +1,5 @@
 import { botaoCompartilhar, caixaAviso, definirTitulo, estadoErro, formatarData, h, icone, seloAlerta } from '../ui.js';
+import { estouNumPosto } from '../abastecer.js';
 
 /** Formulário de busca. Reutilizado na tela de resultados (versão compacta). */
 export function formularioBusca(ctx, valores = new URLSearchParams(), { compacto = false } = {}) {
@@ -93,6 +94,15 @@ export async function paginaBusca(raiz, ctx) {
   if (!st?.disponivel) {
     raiz.append(estadoErro('Os dados não puderam ser carregados no momento.', ctx.links));
     return;
+  }
+  if (st.filtros?.coordenadas) {
+    hero.append(
+      h('button', { type: 'button', class: 'hero__estou', onclick: () => estouNumPosto() },
+        h('span', { class: 'hero__estou-icone', 'aria-hidden': 'true' }, icone('bomba')),
+        h('span', {}, h('strong', {}, 'Estou num posto agora'), h('span', {}, 'Mostra o raio-x do posto onde você está')),
+        icone('seta'),
+      ),
+    );
   }
   hero.append(h('div', { class: 'hero__busca' }, formularioBusca(ctx)));
   if (st.filtros?.coordenadas) {

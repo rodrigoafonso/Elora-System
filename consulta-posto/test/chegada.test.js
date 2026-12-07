@@ -64,3 +64,17 @@ test('não repete o aviso do mesmo posto em 30 minutos, mas avisa depois', () =>
   const { eventos: depois } = rodar([[noA, 0], [noA, t1], [{ ...noA, lat: -25.44 }, t1 + 1], [noA, t1 + REPETIR_APOS_MS], [noA, t1 + REPETIR_APOS_MS + PERMANENCIA_MS]]);
   assert.equal(depois.length, 2);
 });
+
+test('"Estou num posto": acha o posto na hora, com vizinho como alternativa', async () => {
+  const { postoMaisProvavel } = await import('../public/js/chegada.js');
+  const r = postoMaisProvavel({ ...noA, precisao: 30 }, postos);
+  assert.equal(r.posto.id, 'A');
+  assert.deepEqual(r.alternativas.map((x) => x.posto.id), ['B']);
+});
+
+test('"Estou num posto": longe de tudo devolve lista para escolher', async () => {
+  const { postoMaisProvavel } = await import('../public/js/chegada.js');
+  const r = postoMaisProvavel({ lat: -25.4330, lon: -49.2733, precisao: 20 }, postos);
+  assert.equal(r.posto, null);
+  assert.deepEqual(r.perto.map((x) => x.posto.id), ['C', 'A', 'B']);
+});

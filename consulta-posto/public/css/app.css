@@ -610,3 +610,24 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
 .amostra__ensaios { grid-column: 2 / -1; font-size: 0.85rem; color: var(--cor-alerta); font-weight: 600; }
 .texto-alerta { color: var(--cor-alerta); }
 @media (max-width: 420px) { .amostra { grid-template-columns: 1fr auto; } .amostra__data { grid-column: 1 / -1; } .amostra__ensaios { grid-column: 1 / -1; } }
+
+/* ---------- Estou num posto agora ---------- */
+.hero__estou {
+  display: flex; align-items: center; gap: 0.85rem; width: 100%; text-align: left; cursor: pointer;
+  font: inherit; color: #04211f; background: var(--scan); border: 0; border-radius: 16px; padding: 0.95rem 1rem;
+  box-shadow: 0 0 0 4px rgb(63 214 203 / 0.18), 0 10px 30px rgb(63 214 203 / 0.25);
+}
+.hero__estou:hover { background: #6ae3da; }
+.hero__estou > span:nth-child(2) { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.hero__estou strong { font-family: var(--fonte-display); font-size: 1.2rem; }
+.hero__estou > span:nth-child(2) span { font-size: 0.9rem; color: #0b3b38; }
+.hero__estou-icone { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #04211f; color: var(--scan); flex: none; }
+.hero__estou-icone .icone { width: 24px; height: 24px; }
+.chegada--escolha, .chegada--carregando { --cor-nivel: var(--scan); }
+.chegada--carregando .chegada__titulo { color: #fff; font-size: 1.1rem; }
+.chegada__lista { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.45rem; }
+.chegada__opcao { width: 100%; text-align: left; font: inherit; color: var(--tinta-texto); cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; background: rgb(255 255 255 / 0.06); border: 1px solid rgb(159 180 200 / 0.25); border-radius: 12px; padding: 0.65rem 0.8rem; }
+.chegada__opcao:hover { background: rgb(255 255 255 / 0.1); }
+.chegada__opcao strong { color: #fff; }
+.chegada__opcao > span:last-child { font-size: 0.85rem; color: var(--tinta-suave); }
+.chegada__cep { flex: 1 1 8rem; min-height: 46px; border-radius: 12px; border: 0; padding: 0.5rem 0.8rem; font: inherit; }

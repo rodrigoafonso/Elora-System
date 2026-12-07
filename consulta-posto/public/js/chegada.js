@@ -84,3 +84,28 @@ export const DICAS_ABASTECER = [
   'Compare o preço da bomba com o do painel.',
   'Peça a nota fiscal: ela é sua prova se algo der errado.',
 ];
+
+// --- "Estou num posto agora" (consulta imediata, sem esperar) --------------------------------------
+export const LIMIAR_IMEDIATO_M = 120;
+
+/**
+ * Para quem toca em "Estou num posto": escolhe o posto mais provável na hora.
+ * @returns { posto, distanciaM, alternativas, perto } — posto = null quando nenhum está perto o bastante;
+ *          perto = até 6 postos em 1 km para a pessoa escolher.
+ */
+export function postoMaisProvavel(leitura, postos) {
+  const lista = postos
+    .filter((p) => p.coordenadas)
+    .map((p) => ({ posto: p, distanciaM: Math.round(distanciaM(leitura, p.coordenadas)) }))
+    .sort((a, b) => a.distanciaM - b.distanciaM);
+  const perto = lista.filter((x) => x.distanciaM <= 1000).slice(0, 6);
+  const limiar = LIMIAR_IMEDIATO_M + Math.min(Number.isFinite(leitura.precisao) ? leitura.precisao : 0, 80);
+  const [primeiro] = lista;
+  if (!primeiro || primeiro.distanciaM > limiar) return { posto: null, distanciaM: null, alternativas: [], perto };
+  return {
+    posto: primeiro.posto,
+    distanciaM: primeiro.distanciaM,
+    alternativas: lista.slice(1).filter((x) => x.distanciaM - primeiro.distanciaM <= AMBIGUIDADE_M).slice(0, 2),
+    perto,
+  };
+}
