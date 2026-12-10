@@ -1,0 +1,35 @@
+const { chromium } = require('/opt/node-tools/node_modules/playwright'); const fs = require('fs');
+let ok = 0, fal = []; const chk = (c, m) => { c ? ok++ : fal.push(m); console.log(c ? 'OK ' : 'FALHA ', m); };
+(async () => { const seed = fs.readFileSync('/home/claude/elora/seed2.json', 'utf8'); const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 1000 } });
+  await ctx.addInitScript(s => { localStorage.clear(); localStorage.setItem('elora-partner-os-v1', s); }, seed);
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto('file:///home/claude/elora/elora-partner-os.html#sala'); await p.waitForTimeout(2500);
+  await p.evaluate(() => { souDono = true; ir('sala'); }); await p.waitForTimeout(500);
+  chk(await p.locator('.sala-t').count() === 9, 'Sala com 8 agentes e você');
+  await p.click('[data-act="sala-voz"]'); await p.waitForTimeout(200);
+  chk(await p.evaluate(() => SALA.voz === false), 'Liga e desliga a voz');
+  // sem IA: reserva com números
+  await p.fill('#sala-in', 'Como está o financeiro?'); await p.click('#frm-sala button[type=submit]'); await p.waitForTimeout(800);
+  chk(await p.locator('.sala-t.fala').count() === 1, 'Um quadro acende enquanto o agente fala');
+  chk(/Elora AI|Agente/.test(await p.locator('#sala-leg').innerText()), 'Legenda com o nome de quem fala');
+  // com IA simulada
+  await p.evaluate(() => { amostra = { json: async (pr) => { window.__pr = pr; return { falas: [{ agente: 'operacoes', texto: 'Temos atraso no galpão.' }, { agente: 'comercial', texto: 'Dois leads quentes.' }, { agente: 'xx', texto: 'ignorar' }] }; } }; SALA.fila = []; SALA.falando = null; });
+  await p.waitForTimeout(9000);
+  await p.click('[data-act="sala-alvo"][data-id="operacoes"]'); await p.waitForTimeout(200);
+  chk(await p.evaluate(() => SALA.alvo === 'operacoes') && /Agente Financeiro/.test(await p.locator('#sala-in').getAttribute('placeholder')), 'Clicar no quadro direciona a pergunta ao agente');
+  await p.fill('#sala-in', 'E o repasse?'); await p.click('#frm-sala button[type=submit]'); await p.waitForTimeout(600);
+  const pr = await p.evaluate(() => window.__pr || '');
+  chk(/Só ele\(s\) responde/.test(pr) && /"operacoes"/.test(pr), 'Pergunta direcionada leva só os dados do setor');
+  chk(await p.evaluate(() => SALA.log.filter(m => m.quem === 'xx').length === 0), 'Agente desconhecido é descartado');
+  await p.screenshot({ path: '/tmp/claude-0/-home-claude/9d1e72e3-4704-580a-856c-bb9fb706fb1b/scratchpad/sala.png' });
+  await p.waitForTimeout(7000);
+  chk(/Temos atraso no galpão/.test(await p.locator('#sala-tr').innerText()), 'Transcrição registra as falas');
+  await p.evaluate(() => { amostra.json = async () => ({ ata: 'Ata de teste.', acoes: [{ acao: 'Cobrar o galpão', setor: 'Financeiro', prazo: '2026-12-15' }] }); });
+  await p.click('[data-act="sala-ata"]'); await p.waitForTimeout(800);
+  const r = await p.evaluate(() => ({ ...Object.values(DB.reunioes).find(x => x.titulo === 'Sala Elora com os agentes'), v: estado.view }));
+  chk(r && r.ata === 'Ata de teste.' && r.acoes[0].txt === 'Cobrar o galpão' && r.v === 'reunioes', 'Ata salva em Reuniões com as ações');
+  await p.evaluate(() => ir('sala')); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(400);
+  chk(await p.evaluate('document.documentElement.scrollWidth') <= 390, 'Celular sem rolagem lateral');
+  await p.screenshot({ path: '/tmp/claude-0/-home-claude/9d1e72e3-4704-580a-856c-bb9fb706fb1b/scratchpad/sala-cel.png' });
+  chk(!errs.length, 'Sem erros ' + errs.join(' | '));
+  console.log(`${ok} ok, ${fal.length} falhas`); await b.close(); })();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 93). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 94). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -1066,6 +1066,31 @@ body.modo-app .fgrid{grid-template-columns:minmax(0,1fr)}
 @keyframes fx-mov{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.fx-t{animation:none;width:auto}.fx-g{white-space:normal;flex-wrap:wrap;padding:8px 0}.fx-g[aria-hidden]{display:none}.fx-v{-webkit-mask-image:none;mask-image:none}}
 .tbl tr.sel td{background:color-mix(in srgb,currentColor 9%,transparent);font-weight:600}
+
+/* Sala Elora: chamada com os agentes */
+.sala{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:stretch}
+.sala-palco{position:relative;background:#0b111c;border-radius:14px;padding:14px;min-height:460px;display:flex;flex-direction:column;gap:12px}
+.sala-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1}
+.sala-t{--c:#9fb3c8;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:132px;border-radius:12px;border:1px solid #1c2a3d;background:radial-gradient(120% 90% at 50% 30%,color-mix(in srgb,var(--c) 16%,#0f1826),#0b111c);color:#e8eef5;padding:10px;text-align:center;font:inherit;transition:box-shadow .25s,border-color .25s}
+.sala-t svg{width:72px;height:72px}
+.sala-t.alvo{border-color:var(--c)}
+.sala-t.fala{border-color:var(--c);box-shadow:0 0 0 2px var(--c),0 0 28px -4px var(--c)}
+.sala-t .boca rect{transform-origin:center 73px;transform-box:fill-box}
+.sala-t.fala .boca rect{animation:sala-boca .32s ease-in-out infinite alternate}
+@keyframes sala-boca{from{transform:scaleY(.4)}to{transform:scaleY(2.2)}}
+.sala-n{display:flex;flex-direction:column;gap:1px;min-width:0}.sala-n b{font-size:12.5px;font-weight:600}.sala-n small{font-size:10.5px;color:#9aa8b8}
+.sala-mic{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:#3a4a5c}.sala-t.fala .sala-mic{background:var(--c);box-shadow:0 0 8px var(--c)}
+.sala-t.eu{cursor:default}.sala-av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#1c2a3d;font:600 22px/1 var(--ui);color:#e8e4d9}
+.sala-leg{background:rgba(5,9,15,.88);color:#f1f5f9;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.5}.sala-leg b{color:#cbb79c;margin-right:6px}.sala-leg i{color:#9aa8b8}
+.sala-lado{max-height:560px}.sala-tr{display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex:1;min-height:0}
+.sala-m{display:flex;flex-direction:column;gap:2px;font-size:12.5px}.sala-m b{font-size:11.5px}.sala-m.eu b{color:var(--gold)}
+.sala-barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;bottom:0;background:var(--bg);padding:10px 0}
+.sala-barra .inp{flex:1 1 260px}
+.sala-mic-b{width:46px;height:46px;border-radius:50%;border:0;background:var(--green);color:var(--on-green);display:grid;place-items:center}
+.sala-mic-b[hidden]{display:none}
+.sala-mic-b[aria-pressed=true]{background:var(--bad);animation:tm-pis 1.2s infinite}
+@media (max-width:1100px){.sala{grid-template-columns:minmax(0,1fr)}.sala-lado{max-height:300px}}
+@media (max-width:560px){.sala-grade{grid-template-columns:repeat(2,minmax(0,1fr))}.sala-t{min-height:112px}.sala-t svg,.sala-av{width:56px;height:56px}.sala-palco{min-height:0}}
 </style>
 
 <div class="app" id="shell">
@@ -3516,7 +3541,7 @@ const VIEWS = {
     ['#', 'Imóveis'], ['im-locacao', 'Para locação'], ['im-venda', 'Compra e venda'], ['im-cuidado', 'Recebimento e manutenção'], ['im-anuncios', 'Anúncios públicos'], ['prospeccao', 'Captação'], ['investimento', 'Análise de investimento'],
     ['#', 'Imóveis para locação'], ['locacao', 'Contratos de locação'], ['financeiro', 'Financeiro'], ['posvenda', 'Elora Casa+'],
     ['#', 'Marketing'], ['marketing', 'Marketing'], ['campanhas', 'Campanhas'], ['testar', 'Testar antes de gastar'], ['paginas', 'Páginas de bairro'], ['relocacao', 'Parcerias de relocação'],
-    ['#', 'Empresa'], ['mapa', 'Mapa da empresa'], ['reunioes', 'Reuniões'], ['tickets', 'Tickets e Kanban'], ['rede', 'Corretores'], ['rodizio', 'Rodízio e funil'], ['ideias', 'Projeto Boa Ideia'],
+    ['#', 'Empresa'], ['mapa', 'Mapa da empresa'], ['sala', 'Sala Elora'], ['reunioes', 'Reuniões'], ['tickets', 'Tickets e Kanban'], ['rede', 'Corretores'], ['rodizio', 'Rodízio e funil'], ['ideias', 'Projeto Boa Ideia'],
     ['#', 'Análises'], ['central', 'Dashboard'], ['desempenho', 'Comercial'], ['resultados', 'Resultados e OKRs'], ['inteligencia', 'Inteligência'], ['guerra', 'Sala de guerra'], ['terminal', 'Terminal Elora'], ['laboratorio', 'Laboratório de negócios'],
     ['#', 'Configurações'], ['automacoes', 'Robôs'], ['fontes', 'Fontes de captação'], ['integracoes', 'Integrações'], ['juridico', 'Empresa e jurídico'], ['acessos', 'Acessos'], ['dados', 'Dados']],
   corretor: [['#', 'Hoje'], ['inicio', 'Início'], ['agenda-c', 'Agenda'], ['flows-c', 'Mensagens do dia'], ['radar-c', 'Radar'], ['chat-c', 'Chat da equipe'],
@@ -3529,7 +3554,7 @@ const VIEWS = {
 };
 // Telas irmãs: uma entrada no menu e abas no alto da tela.
 const GRUPOS_TELA = [['Hoje', ['meudia', 'aprovacoes', 'agenda']], ['CRM', ['comercial', 'atendia', 'portab', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'im-anuncios', 'prospeccao', 'investimento']],
-  ['Imóveis para locação', ['locacao', 'financeiro', 'posvenda']], ['Marketing', ['marketing', 'campanhas', 'testar', 'paginas', 'relocacao']], ['Empresa', ['mapa', 'reunioes', 'tickets', 'rede', 'rodizio', 'ideias']],
+  ['Imóveis para locação', ['locacao', 'financeiro', 'posvenda']], ['Marketing', ['marketing', 'campanhas', 'testar', 'paginas', 'relocacao']], ['Empresa', ['mapa', 'sala', 'reunioes', 'tickets', 'rede', 'rodizio', 'ideias']],
   ['Análises', ['central', 'desempenho', 'resultados', 'inteligencia', 'guerra', 'terminal', 'laboratorio']], ['Configurações', ['automacoes', 'fontes', 'integracoes', 'juridico', 'acessos', 'dados']],
   ['Hoje', ['inicio', 'agenda-c', 'flows-c', 'radar-c']], ['CRM', ['crm-c', 'leads-c', 'compradores-c']], ['Imóveis', ['imoveis-c', 'imoveis-cv', 'capt-c', 'prosp-c']],
   ['Meus ganhos', ['carteira', 'extrato', 'poschaves-c']], ['Elora', ['treino-c', 'ideias-c', 'ia']]];
@@ -7707,6 +7732,164 @@ function finTributos() {
         <div class="acts">${lk ? `<a class="btn sm zap" href="${esc(lk)}" target="_blank" rel="noopener">${ZAP_IC}Explicar pelo WhatsApp</a>` : '<span class="sub">sem WhatsApp cadastrado</span>'}</div><div class="side-r">${pill(s[0], s[1])}</div></div>`; }).join('')}</div>` : vazio('Nenhum contrato ativo para analisar.')}
     <p class="sub">A Elora só enxerga os imóveis que administra: quem tem imóveis com outras imobiliárias pode passar do limite. Proprietário empresa (CNPJ) já é contribuinte. O Imposto de Renda do aluguel não muda.</p></section>
   <p class="sub law">Estimativa ilustrativa, não substitui o contador. Fonte: ${esc(RTC_FONTE)}. As alíquotas de 2027 em diante são as de referência da calculadora; as definitivas serão fixadas pelo Senado.</p>`;
+}
+// ---------- Sala Elora: chamada com os agentes da empresa (um por setor) ----------
+// Rodrigo fala (microfone) ou escreve; a Elora AI decide quem responde, cada agente fala com a voz dele e com os dados do
+// próprio setor; o quadro de quem fala acende, a legenda aparece embaixo e no fim sai a ata em Reuniões.
+const SALA_AG = [
+  { id: 'diretoria', nome: 'Elora AI', papel: 'Diretoria · conduz a reunião', foco: 'estratégia, prioridades da semana, receita e caixa; resume e decide quem faz o quê', dados: ['mes_atual', 'receita_por_etapa', 'fluxo_de_caixa', 'ocorrencias'], voz: [1.0, 1.02] },
+  { id: 'comercial', nome: 'Agente Comercial', papel: 'Funil, leads e corretores', foco: 'leads, etapas do funil, conversão, motivos de perda, desempenho dos corretores e comissões de venda', dados: ['leads', 'conversao_por_etapa', 'motivos_de_perda', 'desempenho_dos_corretores', 'comissoes_de_intermediacao'], voz: [1.12, 1.06] },
+  { id: 'marketing', nome: 'Agente de Marketing', papel: 'Campanhas e anúncios', foco: 'campanhas, custo por lead, retorno, anúncios e o teste do painel de clientes antes de gastar', dados: ['campanhas', 'boa_ideia'], voz: [1.25, 1.08] },
+  { id: 'imoveis', nome: 'Agente de Imóveis', papel: 'Captação e estoque', foco: 'imóveis disponíveis, estoque por faixa de preço, recebimento e manutenção, imóveis certos para cada lead', dados: ['imoveis_disponiveis_para_locacao', 'imoveis_a_venda', 'recebimento_e_manutencao', 'imoveis_sugeridos_por_lead'], voz: [0.9, 1.0] },
+  { id: 'operacoes', nome: 'Agente Financeiro', papel: 'Locação, cobrança e repasse', foco: 'aluguéis do mês, atraso, repasses aos proprietários, participações e fluxo de caixa', dados: ['mes_atual', 'boletos_do_mes', 'repasses_do_mes', 'fluxo_de_caixa', 'ocorrencias', 'vencimentos_proximos'], voz: [0.82, 0.98] },
+  { id: 'casamais', nome: 'Agente Casa+', papel: 'Pós-venda e serviços', foco: 'solicitações dos clientes, reparos, Plug & Play e serviços do Elora Casa+', dados: ['solicitacoes_pos_venda'], voz: [1.18, 1.04] },
+  { id: 'gestao', nome: 'Agente de Gestão', papel: 'Tickets, prazos e OKRs', foco: 'tickets por setor, prazos estourados, OKRs do trimestre e tarefas atrasadas', dados: ['tickets_por_departamento', 'tickets_com_prazo_estourado', 'okrs_do_trimestre', 'agenda_de_tarefas'], voz: [0.95, 1.03] },
+  { id: 'tecnologia', nome: 'Agente de Tecnologia', papel: 'Integrações e sistema', foco: 'o que está ligado (WhatsApp, site, n8n, Google), o que falta configurar e o que trava a automação', dados: [], voz: [0.75, 1.05] }
+];
+const SALA = { log: [], fila: [], falando: null, legenda: '', alvo: 'todos', ocupado: false, voz: true, rascunho: '', ouvindo: false, inicio: null, dit: null, ditOk: null, ataSalva: null };
+function salaTecnologia() {
+  const c = DB.config || {};
+  return { whatsapp_da_elora: !!c.whatsapp, site_configurado: !!c.site, google_places: !!(c.googleKey || c.placesKey), n8n_24h: false, whatsapp_oficial_api: false, ia_nesta_abertura: !!amostra, banco_da_pagina: store.modo === 'nuvem', robos_ativos: lista('automacoes').filter(a => a.ativo !== false).length };
+}
+function salaContexto(ids) {
+  let base = {}; try { base = contextoIA('equipe'); } catch (e) { base = {}; }
+  const out = { data_de_referencia: REF };
+  for (const a of SALA_AG.filter(x => ids.includes(x.id))) {
+    const d = {}; a.dados.forEach(k => { if (base[k] != null) d[k] = Array.isArray(base[k]) ? base[k].slice(0, 25) : base[k]; });
+    if (a.id === 'tecnologia') Object.assign(d, salaTecnologia());
+    out[a.id] = d;
+  }
+  let s = JSON.stringify(out); if (s.length > 60000) s = s.slice(0, 60000) + '…(cortado)'; return s;
+}
+// Quem responde: o agente chamado pelo nome, o alvo escolhido, ou a Elora AI escolhe (até 3 + ela fecha).
+function salaQuem(txt) {
+  if (SALA.alvo !== 'todos') return [SALA.alvo];
+  const t = semAcento(txt);
+  const cit = SALA_AG.filter(a => t.includes(semAcento(a.nome.replace(/^Agente (de |do )?/, '')).split(' ')[0]) || t.includes(a.id));
+  return cit.length ? cit.map(a => a.id) : null;
+}
+async function salaPerguntar(txt) {
+  txt = String(txt || '').trim().slice(0, 1500); if (!txt || SALA.ocupado) return;
+  if (!SALA.inicio) SALA.inicio = new Date().toISOString();
+  SALA.log.push({ quem: 'voce', texto: txt, em: new Date().toISOString() }); SALA.rascunho = ''; SALA.ocupado = true; render();
+  const fixos = salaQuem(txt), todos = /\b(todos|rodada|cada (um|setor)|status geral|como estamos)\b/i.test(semAcento(txt));
+  const ids = fixos || (todos ? SALA_AG.map(a => a.id) : SALA_AG.map(a => a.id));
+  let falas = [];
+  if (amostra && amostra.json) {
+    const hist = SALA.log.slice(-12).map(m => `${m.quem === 'voce' ? 'Rodrigo' : (SALA_AG.find(a => a.id === m.quem) || {}).nome || m.quem}: ${m.texto}`).join('\n');
+    const prompt = `Você conduz uma chamada de vídeo entre Rodrigo (dono da ${EMPRESA}, imobiliária no Vale do Paraíba, SP) e os agentes de IA de cada setor.
+Agentes na sala: ${SALA_AG.map(a => `${a.id} = ${a.nome} (${a.foco})`).join('; ')}.
+${fixos ? `Rodrigo falou com: ${fixos.join(', ')}. Só ele(s) responde(m).` : todos ? 'Rodrigo pediu uma rodada: cada agente dá o status do setor em uma frase, e a Elora AI (diretoria) fecha com a prioridade do dia.' : 'Escolha de 1 a 3 agentes cujo setor responde melhor; a Elora AI (diretoria) só fala se precisar fechar uma decisão.'}
+Regras: português falado, natural, como numa reunião; cada fala com no máximo 3 frases curtas; use os números dos dados do setor (em reais quando for dinheiro) e diga o próximo passo concreto; se o dado não existir, diga que não tem e o que falta; não invente números; não repita o que outro agente já disse; sem listas, sem markdown.
+Conversa até agora:
+${hist}
+Dados de cada setor (JSON): ${salaContexto(ids)}
+Responda só com JSON: {"falas":[{"agente":"<id>","texto":"..."}]}`;
+    try { const r = await amostra.json(prompt, { modelTier: 'default' }); falas = (r && r.falas || []).filter(f => SALA_AG.some(a => a.id === f.agente) && f.texto).slice(0, 9); }
+    catch (e) { falas = []; if (e && e.code === 'rate_limited') toast('Muitas perguntas seguidas. Espere alguns segundos.'); }
+  }
+  if (!falas.length) falas = salaReserva(fixos || (todos ? SALA_AG.map(a => a.id) : ['diretoria']));
+  SALA.ocupado = false; SALA.fila.push(...falas.map(f => ({ quem: f.agente, texto: String(f.texto).slice(0, 700) }))); render(); salaProxima();
+}
+// Sem IA nesta abertura: cada agente lê o próprio número principal.
+function salaReserva(ids) {
+  let b = {}; try { b = contextoIA('equipe'); } catch (e) {}
+  const m = b.mes_atual || {}, R = v => reais(Math.round(+v || 0));
+  const t = { diretoria: `A IA não está disponível nesta abertura, então leio só os números. Este mês: ${R(m.alugueis_emitidos)} emitidos e ${R(m.em_atraso)} em atraso.`,
+    comercial: `Temos ${(b.leads || []).length} leads no funil.`, marketing: `${(b.campanhas || []).length} campanhas registradas.`,
+    imoveis: `${(b.imoveis_disponiveis_para_locacao || []).length} imóveis disponíveis para locação e ${(b.imoveis_a_venda || []).length} à venda.`,
+    operacoes: `Recebidos ${R(m.recebidos)} de ${R(m.alugueis_emitidos)}; ${R(m.em_atraso)} em atraso.`, casamais: `${(b.solicitacoes_pos_venda || []).length} solicitações de pós-venda.`,
+    gestao: `${(b.tickets_com_prazo_estourado || []).length} tickets com prazo estourado.`, tecnologia: (x => `WhatsApp da Elora ${x.whatsapp_da_elora ? 'cadastrado' : 'ainda não cadastrado'}; site ${x.site_configurado ? 'configurado' : 'não configurado'}.`)(salaTecnologia()) };
+  return ids.map(id => ({ agente: id, texto: t[id] }));
+}
+// Fila de falas: acende o quadro, mostra a legenda e lê em voz alta (se a voz estiver ligada e o navegador tiver voz).
+function salaProxima() {
+  if (SALA.falando || !SALA.fila.length) return;
+  const f = SALA.fila.shift(), a = SALA_AG.find(x => x.id === f.quem);
+  SALA.falando = f.quem; SALA.legenda = f.texto; SALA.log.push({ quem: f.quem, texto: f.texto, em: new Date().toISOString() }); salaAtualizar();
+  const fim = () => { SALA.falando = null; SALA.legenda = ''; salaAtualizar(); setTimeout(salaProxima, 350); };
+  const tempo = Math.min(14000, 1800 + f.texto.length * 55);
+  if (SALA.voz && 'speechSynthesis' in window) {
+    try {
+      const u = new SpeechSynthesisUtterance(f.texto), vs = speechSynthesis.getVoices().filter(v => /^pt/i.test(v.lang));
+      const br = vs.filter(v => /BR/i.test(v.lang)); const lista = br.length ? br : vs;
+      if (lista.length) u.voice = lista[SALA_AG.indexOf(a) % lista.length];
+      u.lang = 'pt-BR'; u.pitch = a.voz[0]; u.rate = a.voz[1];
+      let feito = false; const ok = () => { if (!feito) { feito = true; clearTimeout(seg); fim(); } };
+      const seg = setTimeout(ok, tempo + 6000); u.onend = ok; u.onerror = ok; speechSynthesis.speak(u); return;
+    } catch (e) {}
+  }
+  setTimeout(fim, tempo);
+}
+// Atualiza só o palco (sem redesenhar a tela inteira) para não perder o que está sendo digitado.
+function salaAtualizar() {
+  const st = $('sala-palco'); if (!st) return;
+  SALA_AG.forEach(a => { const el = $('sala-t-' + a.id); if (el) el.classList.toggle('fala', SALA.falando === a.id); });
+  const lg = $('sala-leg'); if (lg) { const a = SALA_AG.find(x => x.id === SALA.falando); lg.innerHTML = a ? `<b>${esc(a.nome)}</b> ${esc(SALA.legenda)}` : SALA.ocupado ? '<i>Os agentes estão consultando os dados…</i>' : ''; lg.hidden = !a && !SALA.ocupado; }
+  const tr = $('sala-tr'); if (tr) { tr.innerHTML = salaTranscricao(); tr.scrollTop = tr.scrollHeight; }
+}
+const salaIniciais = n => n.replace(/^Agente (de |do )?/, '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+function salaRosto(a) {
+  const c = PR_COR[a.id] || '#9fb3c8';
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="sg-${a.id}" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset="1" stop-color="${c}" stop-opacity=".25"/></radialGradient></defs>
+    <circle cx="60" cy="60" r="44" fill="url(#sg-${a.id})"/><circle cx="60" cy="60" r="44" fill="none" stroke="${c}" stroke-opacity=".6"/>
+    <circle cx="46" cy="54" r="4.5" fill="#0b1420"/><circle cx="74" cy="54" r="4.5" fill="#0b1420"/>
+    <g class="boca">${[0, 1, 2, 3, 4].map(i => `<rect x="${44 + i * 7}" y="70" width="4" height="6" rx="2" fill="#0b1420" style="animation-delay:${i * 0.09}s"/>`).join('')}</g></svg>`;
+}
+function salaTranscricao() {
+  if (!SALA.log.length) return '<p class="sub">A conversa aparece aqui, com quem falou o quê.</p>';
+  return SALA.log.map(m => { const a = SALA_AG.find(x => x.id === m.quem); return `<div class="sala-m${m.quem === 'voce' ? ' eu' : ''}"><b style="${a ? `color:${PR_COR[a.id]}` : ''}">${esc(a ? a.nome : 'Você')}</b><span>${esc(m.texto)}</span></div>`; }).join('');
+}
+function viewSala() {
+  const nomeEu = (DB.config || {}).donoNome || 'Rodrigo', a = SALA.alvo;
+  setTimeout(() => { salaAtualizar(); salaDitado(); }, 0);
+  return `<div class="head"><div><h1>Sala Elora</h1><p>Uma chamada com os agentes de cada setor. Fale ou escreva: a Elora AI chama quem tem a resposta, e cada agente responde com os dados do próprio setor.</p></div>
+    <div class="acts"><button class="btn sm ghost" data-act="sala-voz" aria-pressed="${SALA.voz}">${SALA.voz ? 'Voz ligada' : 'Voz desligada'}</button><button class="btn sm elora" data-act="sala-ata"${SALA.log.length ? '' : ' disabled'}>Encerrar e gerar ata</button></div></div>
+  <div class="sala">
+    <section class="sala-palco" id="sala-palco" aria-label="Participantes">
+      <div class="sala-grade">
+        ${SALA_AG.map(x => `<button type="button" class="sala-t${SALA.falando === x.id ? ' fala' : ''}${a === x.id ? ' alvo' : ''}" id="sala-t-${x.id}" data-act="sala-alvo" data-id="${x.id}" style="--c:${PR_COR[x.id] || '#9fb3c8'}" aria-pressed="${a === x.id}" title="Falar só com ${esc(x.nome)}">
+          ${salaRosto(x)}<span class="sala-n"><b>${esc(x.nome)}</b><small>${esc(x.papel)}</small></span><i class="sala-mic" aria-hidden="true"></i></button>`).join('')}
+        <div class="sala-t eu${SALA.ouvindo ? ' fala' : ''}" id="sala-eu" style="--c:#e8e4d9"><div class="sala-av">${esc(salaIniciais(nomeEu))}</div><span class="sala-n"><b>${esc(nomeEu)} (você)</b><small>${SALA.ouvindo ? 'Ouvindo…' : a === 'todos' ? 'Falando com todos' : 'Falando com ' + esc((SALA_AG.find(x => x.id === a) || {}).nome || '')}</small></span></div>
+      </div>
+      <div class="sala-leg" id="sala-leg" hidden></div>
+    </section>
+    <aside class="panel sala-lado"><h2>Conversa</h2><div class="sala-tr" id="sala-tr">${salaTranscricao()}</div></aside>
+  </div>
+  <form class="sala-barra" id="frm-sala">
+    <div class="chips" role="group" aria-label="Com quem falar"><button type="button" data-act="sala-alvo" data-id="todos" aria-pressed="${a === 'todos'}">Todos</button><button type="button" data-act="sala-rodada">Rodada de status</button></div>
+    <button type="button" class="sala-mic-b" id="sala-mic" data-act="sala-mic" aria-pressed="${SALA.ouvindo}" hidden aria-label="Falar pelo microfone"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <input class="inp" id="sala-in" maxlength="1500" autocomplete="off" placeholder="${a === 'todos' ? 'Pergunte à sala, ex.: o que trava a receita este mês?' : 'Pergunte a ' + esc((SALA_AG.find(x => x.id === a) || {}).nome || '')}" value="${esc(SALA.rascunho)}">
+    <button class="btn" type="submit"${SALA.ocupado ? ' disabled' : ''}>Enviar</button>
+  </form>
+  ${amostra ? '' : '<p class="sub">A IA não está disponível nesta abertura: os agentes leem só os números principais de cada setor.</p>'}`;
+}
+// Microfone pelo ditado do Claude (quando a página oferece); sem ele, só o campo de texto.
+async function salaDitado() {
+  const b = $('sala-mic'); if (!b) return;
+  if (SALA.ditOk === false) return;
+  if (!SALA.dit && SALA.ditOk == null) { try { SALA.dit = window.claude && window.claude.use ? await window.claude.use('dictation') : null; } catch (e) { SALA.dit = null; } SALA.ditOk = !!SALA.dit;
+    if (SALA.dit) { const d = SALA.dit;
+      d.onPartial(({ text }) => { const i = $('sala-in'); if (i) i.value = (SALA.rascunho ? SALA.rascunho + ' ' : '') + text; });
+      d.onFinal(({ text }) => { SALA.rascunho = ((SALA.rascunho ? SALA.rascunho + ' ' : '') + text).trim(); const i = $('sala-in'); if (i) i.value = SALA.rascunho; });
+      d.onState(({ state }) => { const ouv = state === 'listening'; if (SALA.ouvindo && !ouv) { SALA.ouvindo = false; const t = SALA.rascunho; if (t) salaPerguntar(t); else render(); } else if (ouv !== SALA.ouvindo) { SALA.ouvindo = ouv; render(); } }); } }
+  if ($('sala-mic')) $('sala-mic').hidden = !SALA.dit;
+}
+async function salaAta() {
+  if (!SALA.log.length) return;
+  const conv = SALA.log.map(m => `${m.quem === 'voce' ? 'Rodrigo' : (SALA_AG.find(a => a.id === m.quem) || {}).nome}: ${m.texto}`).join('\n');
+  let ata = `Reunião na Sala Elora\n\n${conv}`, acoes = [];
+  if (amostra && amostra.json) {
+    try { const r = await amostra.json(`Escreva a ata desta reunião da ${EMPRESA} em português, curta e direta: decisões, números citados e pendências. Depois liste as ações com setor responsável e prazo sugerido (data no formato AAAA-MM-DD a partir de ${REF}). Não invente o que não foi dito.
+Conversa:\n${conv}\nResponda só com JSON: {"ata":"texto corrido","acoes":[{"acao":"...","setor":"...","prazo":"AAAA-MM-DD"}]}`, { modelTier: 'default' });
+      if (r && r.ata) { ata = r.ata; acoes = (r.acoes || []).filter(x => x && x.acao).slice(0, 15).map(x => ({ txt: String(x.acao).slice(0, 200), quem: String(x.setor || '').slice(0, 60), prazo: /^\d{4}-\d{2}-\d{2}$/.test(x.prazo || '') ? x.prazo : somaDias(REF, 7) })); } } catch (e) {}
+  }
+  const id = 'R-SALA-' + Date.now().toString(36);
+  await store.salvar('reunioes', id, { data: REF, titulo: 'Sala Elora com os agentes', pauta: SALA.log.filter(m => m.quem === 'voce').map(m => '- ' + m.texto).join('\n'), participantes: ['Rodrigo', ...SALA_AG.filter(a => SALA.log.some(m => m.quem === a.id)).map(a => a.nome)].join(', '), notas: conv, ata, acoes });
+  registrar('Gestão', 'Ata da Sala Elora salva em Reuniões.');
+  try { speechSynthesis.cancel(); } catch (e) {}
+  Object.assign(SALA, { log: [], fila: [], falando: null, legenda: '', inicio: null, ataSalva: id });
+  toast('Ata salva em Reuniões, com as ações de cada setor.'); estado.view = 'reunioes'; try { history.replaceState(null, '', '#reunioes'); } catch (e) {} render();
 }
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
@@ -12876,7 +13059,7 @@ for (const p of BV_PERFIS) { const ini = AX_VIEWS[p].inicio, mais = AX_VIEWS[p].
   AX_VIEWS[p].inicio = feed => { const h = ini(feed), i = h.indexOf('</section>'); return i < 0 ? bvEntrada() + h : h.slice(0, i + 10) + bvEntrada() + h.slice(i + 10); };
   AX_VIEWS[p].mais = feed => mais(feed).replace('<div class="ax-lista">', `<div class="ax-lista"><button type="button" data-act="app-aba" data-aba="buscar">${ic('busca', 22, 'i')}<b>Buscar imóveis</b><small>Por voz ou por escrito, para comprar ou alugar</small>${ic('seta', 18, 's')}</button>`); }
 
-const RENDER = { 'im-anuncios': () => viewAnuncios(), atendia: () => viewAtendIA(), portab: () => viewPortab(), testar: () => viewTestar(), laboratorio: () => viewLaboratorio(), investimento: () => viewInvestimento(), terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': () => viewLeadsCorretor() + ptPainelCorretor(), 'crm-c': viewCrmCorretor, 'imoveis-c': () => { estado.imc = { ...(estado.imc || {}), fin: 'locacao' }; return viewImoveisCorretor(); }, 'imoveis-cv': () => { estado.imc = { ...(estado.imc || {}), fin: 'venda' }; return viewImoveisCorretor(); }, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
+const RENDER = { 'im-anuncios': () => viewAnuncios(), atendia: () => viewAtendIA(), portab: () => viewPortab(), testar: () => viewTestar(), laboratorio: () => viewLaboratorio(), investimento: () => viewInvestimento(), terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), sala: () => viewSala(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': () => viewLeadsCorretor() + ptPainelCorretor(), 'crm-c': viewCrmCorretor, 'imoveis-c': () => { estado.imc = { ...(estado.imc || {}), fin: 'locacao' }; return viewImoveisCorretor(); }, 'imoveis-cv': () => { estado.imc = { ...(estado.imc || {}), fin: 'venda' }; return viewImoveisCorretor(); }, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
   agenda: () => viewAgenda(false), 'agenda-c': () => viewAgenda(true), ideias: () => viewIdeias(false), 'ideias-c': () => viewIdeias(true), inicio: viewInicio, carteira: viewCarteira, extrato: viewExtrato, ia: () => cab('Elora AI', 'Lê a sua carteira, o extrato e as pendências.') + painelIA('corretor'), proprietario: viewProprietario, inquilino: viewInquilino };
 // ---------- Elora Casa+: a venda ou a locação abre uma jornada de serviços ----------
 // O cliente escolhe profissionais parceiros no app; a Elora recebe uma comissão do parceiro quando o serviço é feito
@@ -14273,6 +14456,13 @@ Object.assign(ACOES, { 'rtc-ano': d => { estado.rtcAno = +d.ano; render(); }, 'r
 document.addEventListener('submit', e => { const f = e.target; if (!f || f.id !== 'frm-rtc') return; e.preventDefault(); e.stopImmediatePropagation();
   const v = parseFloat(String($('rtc-val').value || '').replace(/\./g, '').replace(',', '.')); if (!(v > 0)) return toast('Informe um valor maior que zero.');
   estado.rtc = { op: $('rtc-op').value, valor: v, ano: +$('rtc-a').value }; render(); }, true);
+Object.assign(ACOES, { 'sala-voz': () => { SALA.voz = !SALA.voz; if (!SALA.voz) try { speechSynthesis.cancel(); } catch (e) {} render(); },
+  'sala-alvo': d => { SALA.alvo = SALA.alvo === d.id && d.id !== 'todos' ? 'todos' : d.id; render(); setTimeout(() => { const i = $('sala-in'); if (i) i.focus(); }, 0); },
+  'sala-rodada': () => { SALA.alvo = 'todos'; salaPerguntar('Rodada de status: como está cada setor hoje?'); },
+  'sala-ata': () => salaAta(),
+  'sala-mic': () => { const d = SALA.dit; if (!d) return; if (SALA.ouvindo) { d.stop().catch(() => {}); return; } try { speechSynthesis.cancel(); } catch (e) {} SALA.rascunho = ''; d.start().catch(e => { SALA.ouvindo = false; if (e && e.code === 'not_granted') { SALA.ditOk = false; SALA.dit = null; toast('Microfone não autorizado: use o campo de texto.'); } render(); }); } });
+document.addEventListener('submit', e => { const f = e.target; if (!f || f.id !== 'frm-sala') return; e.preventDefault(); e.stopImmediatePropagation(); const i = $('sala-in'); salaPerguntar(i ? i.value : ''); }, true);
+document.addEventListener('input', e => { if (e.target && e.target.id === 'sala-in') SALA.rascunho = e.target.value; });
 Object.assign(ACOES, { 'pre-entregar': d => abrirDistribuicao(d.id), 'pre-abrir': () => { estado.preAberto = !estado.preAberto; render(); }, 'pre-ver': () => { estado.preVer = !estado.preVer; render(); } });
 Object.assign(ACOES, { 'manual-pdf': d => baixarManual(d.t, d.id), manuais: () => abrirManuais() });
 Object.assign(ACOES, {
