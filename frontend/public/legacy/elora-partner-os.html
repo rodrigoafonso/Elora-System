@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 94). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 95). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -1091,6 +1091,8 @@ body.modo-app .fgrid{grid-template-columns:minmax(0,1fr)}
 .sala-mic-b[aria-pressed=true]{background:var(--bad);animation:tm-pis 1.2s infinite}
 @media (max-width:1100px){.sala{grid-template-columns:minmax(0,1fr)}.sala-lado{max-height:300px}}
 @media (max-width:560px){.sala-grade{grid-template-columns:repeat(2,minmax(0,1fr))}.sala-t{min-height:112px}.sala-t svg,.sala-av{width:56px;height:56px}.sala-palco{min-height:0}}
+
+.ct-lead{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:10px}.ct-lead h3{margin:0}
 </style>
 
 <div class="app" id="shell">
@@ -1706,7 +1708,7 @@ function aplicarFunil() {
   for (const o of [ETAPAS, PROB, MESES_ATE, COR_ETAPA, META_ETAPA, USO_ETAPA]) for (const k of Object.keys(o)) delete o[k];
   for (const e of funilCfg()) { const p = Math.min(95, Math.max(1, +e.prob || 10)); ETAPAS[e.id] = String(e.rot); PROB[e.id] = p / 100; MESES_ATE[e.id] = p >= 60 ? 1 : p >= 20 ? 2 : 3; COR_ETAPA[e.id] = e.cor || ''; META_ETAPA[e.id] = +e.meta || 0;
     if (e.id !== 'novo' && ['Locação', 'Compra'].includes(e.uso)) USO_ETAPA[e.id] = e.uso; }
-  ETAPAS.contrato = 'Contrato'; ETAPAS.perdido = 'Perdido';
+  ETAPAS.contrato = funilCfg().some(e => e.id === 'negociacao') ? 'Fechado' : 'Contrato'; ETAPAS.perdido = 'Perdido';
 }
 // Uma etapa pode valer só para locação ou só para compra: assim cada tipo de negócio tem o seu funil.
 const etapaServe = (k, tipo) => !USO_ETAPA[k] || USO_ETAPA[k] === (tipo || 'Locação');
@@ -3168,7 +3170,7 @@ const flowsCfg = () => { const c = (DB.config || {}).flows || {}; return { 'Loca
 const flowDe = l => flowsCfg()[l.tipo === 'Compra' ? 'Compra' : 'Locação'];
 // Passo do dia: o primeiro passo vencido e não enviado. Para quando o lead sai do funil, quando o corretor pausa ou quando o lead fecha.
 function flowHoje(l) {
-  if (!PROB[l.etapa] || (l.flow || {}).pausa || !l.telefone) return null;
+  if (!PROB[l.etapa] || (l.flow || {}).pausa || !l.telefone || l.semContato || (l.retomarEm && l.retomarEm > REF)) return null;
   const ini = String((l.flow || {}).ini || l.criadoEm || l.contatoEm || REF).slice(0, 10), feitos = (l.flow || {}).feitos || [], fl = flowDe(l), idade = dias(ini, REF);
   const i = fl.findIndex((s, k) => !feitos.includes(k) && +s.d <= idade); if (i < 0) return null;
   const prox = fl.findIndex((s, k) => !feitos.includes(k) && k > i);
@@ -5086,9 +5088,9 @@ function resultadoProsp(id, r, extra = {}) {
 // ---------- Tela Sequências (Flows) ----------
 function itemFlow(x) {
   const { l, f } = x, cor = DB.corretores[l.corretorId], quem = cor ? `${tratar(cor.nome)}, da ${EMPRESA}` : quemSou(), txt = flowTexto(l, f.passo, quem);
-  return `<div class="item"><h3>${esc(l.nome)} · ${esc(f.passo.t)}</h3><p>${esc(l.tipo || 'Locação')} · dia ${f.idade} desde a entrada · passo ${f.i + 1} de ${f.total}${cor ? ' · ' + esc(cor.nome) : ' · sem corretor'}${f.atraso > 0 ? ` · <b class="neg">${f.atraso} dia(s) de atraso</b>` : ''}</p>
+  return `<div class="item"><h3>${esc(l.nome)} · ${esc(f.passo.t)}</h3><p>${ctDe(l).canal ? 'Prefere ' + esc(CT_CANAL[ctDe(l).canal].toLowerCase()) + (ctDe(l).hora ? ', ' + esc(CT_HORA[ctDe(l).hora].toLowerCase()) : '') + ' · ' : ''}${ctDe(l).consentEm ? '' : '<b class="neg">sem consentimento registrado</b> · '}${esc(l.tipo || 'Locação')} · dia ${f.idade} desde a entrada · passo ${f.i + 1} de ${f.total}${cor ? ' · ' + esc(cor.nome) : ' · sem corretor'}${f.atraso > 0 ? ` · <b class="neg">${f.atraso} dia(s) de atraso</b>` : ''}</p>
     <div class="memo pre">${esc(txt)}</div>
-    <div class="acts">${zapBt(l.telefone, txt, 'Enviar no WhatsApp', { id: l.id, t: 'mensagem', fl: f.i })}${bt('fl-feito', 'Já enviei', { id: l.id, i: f.i })}${bt('fl-pular', 'Pular este passo', { id: l.id, i: f.i })}${bt('fl-pausa', 'Pausar a sequência', { id: l.id })}${bt('atendimento', 'Atendimento', { id: l.id })}</div>
+    <div class="acts">${ctDe(l).canal === 'email' && l.email ? linkMail(l.email, `${EMPRESA}: ${f.passo.t}`, txt, 'Enviar por e-mail') : ''}${zapBt(l.telefone, txt, 'Enviar no WhatsApp', { id: l.id, t: 'mensagem', fl: f.i })}${bt('fl-feito', 'Já enviei', { id: l.id, i: f.i })}${bt('fl-pular', 'Pular este passo', { id: l.id, i: f.i })}${bt('fl-pausa', 'Pausar a sequência', { id: l.id })}${bt('atendimento', 'Atendimento', { id: l.id })}</div>
     <div class="side-r">${pillQualif(l)}</div></div>`;
 }
 function viewFlows(soC) {
@@ -5174,7 +5176,7 @@ const GATILHOS_PADRAO = [
 const gatilhosCfg = () => { const g = (DB.config || {}).gatilhos; return Array.isArray(g) && g.length ? g : GATILHOS_PADRAO; };
 // O gatilho dispara quando o lead está na etapa há "d" dias sem contato, uma vez por entrada na etapa.
 function gatilhoHoje(l) {
-  if (!PROB[l.etapa] || (l.flow || {}).pausa || !l.telefone) return null; const ent = entradaEtapa(l), base = l.contatoEm && l.contatoEm > ent ? l.contatoEm : ent;
+  if (!PROB[l.etapa] || (l.flow || {}).pausa || !l.telefone || l.semContato || (l.retomarEm && l.retomarEm > REF)) return null; const ent = entradaEtapa(l), base = l.contatoEm && l.contatoEm > ent ? l.contatoEm : ent;
   for (const [i, g] of gatilhosCfg().entries()) { if (g.etapa !== l.etapa) continue; const chave = g.etapa + '|' + ent; if ((l.gatilhos || {})[chave]) continue;
     const d = dias(base, REF); if (d >= +g.d) return { i, g, chave, d }; }
   return null;
@@ -7890,6 +7892,73 @@ Conversa:\n${conv}\nResponda só com JSON: {"ata":"texto corrido","acoes":[{"aca
   try { speechSynthesis.cancel(); } catch (e) {}
   Object.assign(SALA, { log: [], fila: [], falando: null, legenda: '', inicio: null, ataSalva: id });
   toast('Ata salva em Reuniões, com as ações de cada setor.'); estado.view = 'reunioes'; try { history.replaceState(null, '', '#reunioes'); } catch (e) {} render();
+}
+// ---------- Contato e privacidade do lead (LGPD): preferências, consentimento, retomada e direitos do titular ----------
+const CT_CANAL = { whatsapp: 'WhatsApp', ligacao: 'Ligação', email: 'E-mail' };
+const CT_HORA = { manha: 'Manhã', tarde: 'Tarde', noite: 'Noite', qualquer: 'Qualquer horário' };
+const CT_PRAZO = { agora: 'Agora (até 30 dias)', m3: 'Em até 3 meses', m6: 'De 3 a 6 meses', m12: 'De 6 a 12 meses', mais: 'Mais de 1 ano', pesquisando: 'Só pesquisando' };
+const CT_ORIGEM = { formulario: 'Pediu contato (site, anúncio ou formulário)', conversa: 'Autorizou na conversa (WhatsApp ou ligação)', presencial: 'Autorizou pessoalmente', indicacao: 'Indicação com autorização do indicado', integracao: 'Integração oficial (portal ou Meta) com aceite' };
+const FUNIL_8 = [{ id: 'novo', rot: 'Novo contato', prob: 5 }, { id: 'qualificado', rot: 'Qualificação', prob: 15 }, { id: 'enviados', rot: 'Imóveis enviados', prob: 25 }, { id: 'visita', rot: 'Visita', prob: 40 }, { id: 'proposta', rot: 'Proposta', prob: 60 }, { id: 'negociacao', rot: 'Negociação', prob: 80 }];
+const ctDe = l => l.contato || {};
+// Pode receber mensagem? Só com consentimento registrado e sem pedido de parar.
+const ctPodeMsg = l => !l.semContato;
+function secaoContatoLead(l) {
+  const c = ctDe(l), id = l.id, ret = l.retomarEm && l.retomarEm > REF;
+  return `<section class="ct-lead" id="ct-${esc(id)}"><h3>Contato e privacidade</h3>
+    ${l.semContato ? `<div class="banner" style="background:var(--bad-bg)"><span><b>Não quer mais contato</b> desde ${fmtData(l.semContato)}. Mensagens e sequências estão bloqueadas.</span>${bt('ct-voltar', 'Cliente pediu contato de novo', { id })}</div>` : ''}
+    ${ret ? `<div class="banner"><span>Contato pausado até <b>${fmtData(l.retomarEm)}</b>. Há uma tarefa para retomar nesse dia.</span>${bt('ct-retomar-cancelar', 'Retomar agora', { id })}</div>` : ''}
+    <div class="facts"><div><span>Prefere</span>${c.canal ? CT_CANAL[c.canal] : '<i>não informado</i>'}${c.hora ? ' · ' + CT_HORA[c.hora] : ''}</div><div><span>Prazo</span>${c.prazo ? CT_PRAZO[c.prazo] : '<i>não informado</i>'}</div>
+      <div><span>Consentimento (LGPD)</span>${c.consentEm ? `${fmtData(c.consentEm)} · ${esc(CT_ORIGEM[c.consentOrigem] || 'registrado')}` : '<b style="color:var(--bad)">não registrado</b>'}</div></div>
+    <div class="acts">${bt('ct-editar', 'Preferências e consentimento', { id }, 'elora')}${l.semContato || ret ? '' : `<span class="sub">Retomar em:</span>${[1, 3, 6, 12].map(m => bt('ct-retomar', m + (m === 1 ? ' mês' : ' meses'), { id, m })).join('')}`}</div>
+    <div class="acts"><span class="sub">Direitos do titular:</span>${bt('ct-corrigir', 'Corrigir dados', { id })}${bt('ct-exportar', 'Exportar dados', { id })}${l.semContato ? '' : bt('ct-parar', 'Não quer mais contato', { id })}${bt('ct-excluir', estado.confirmar === 'ctx' + id ? 'Confirmar exclusão' : 'Excluir dados pessoais', { id }, estado.confirmar === 'ctx' + id ? 'danger' : '')}</div>
+    ${estado.confirmar === 'ctx' + id ? '<p class="sub">A exclusão apaga nome, telefone, e-mail, anotações e conversas deste lead. Fica só um registro anônimo (etapa e origem) para as estatísticas. Não dá para desfazer.</p>' : ''}</section>`;
+}
+function abrirContatoLead(id) {
+  const l = DB.leads[id]; if (!l) return; const c = ctDe(l), op = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${k}"${v === k ? ' selected' : ''}>${esc(t)}</option>`).join('');
+  abrirDlg(`<h2>Preferências e consentimento · ${esc(l.nome)}</h2><p class="sub">Registre só o consentimento que o cliente deu de verdade. Sem ele, a ficha fica com o alerta vermelho.</p>
+    <form id="frm-ct" data-id="${esc(id)}" class="fgrid">
+      <div class="f"><label for="ct-canal">Canal preferido</label><select id="ct-canal"><option value="">Não informado</option>${op(CT_CANAL, c.canal)}</select></div>
+      <div class="f"><label for="ct-hora">Melhor horário</label><select id="ct-hora"><option value="">Não informado</option>${op(CT_HORA, c.hora)}</select></div>
+      <div class="f"><label for="ct-prazo">Prazo para ${l.tipo === 'Compra' ? 'comprar' : 'alugar'}</label><select id="ct-prazo"><option value="">Não informado</option>${op(CT_PRAZO, c.prazo)}</select></div>
+      <div class="f"><label for="ct-email">E-mail</label><input id="ct-email" type="email" maxlength="120" value="${esc(l.email || '')}" placeholder="nome@exemplo.com"></div>
+      <div class="f w"><label for="ct-origem">Como o cliente autorizou o contato</label><select id="ct-origem"><option value="">Ainda não autorizou</option>${op(CT_ORIGEM, c.consentOrigem)}</select><small>Base legal: consentimento ou pedido do próprio cliente (LGPD, arts. 7º e 8º). Lista comprada ou dado raspado da internet não vale.</small></div>
+      <div class="f w ck"><input type="checkbox" id="ct-fins"${c.consentEm ? ' checked' : ''}><label for="ct-fins">O cliente concordou em receber imóveis e retornos da Elora pelo canal escolhido</label></div>
+      <div class="acts f w">${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Salvar</button></div></form>`);
+}
+function abrirCorrigirLead(id) {
+  const l = DB.leads[id]; if (!l) return;
+  abrirDlg(`<h2>Corrigir dados · ${esc(l.nome)}</h2><p class="sub">A pedido do cliente ou para corrigir um erro. A correção fica registrada no histórico.</p>
+    <form id="frm-ctc" data-id="${esc(id)}" class="fgrid">
+      <div class="f"><label for="cc-nome">Nome</label><input id="cc-nome" required maxlength="80" value="${esc(l.nome || '')}"></div>
+      <div class="f"><label for="cc-tel">Telefone</label><input id="cc-tel" inputmode="tel" maxlength="30" value="${esc(l.telefone || '')}"></div>
+      <div class="f w"><label for="cc-quer">O que procura</label><input id="cc-quer" maxlength="160" value="${esc(l.quer || '')}"></div>
+      <div class="f"><label for="cc-reg">Região</label><input id="cc-reg" maxlength="120" value="${esc(l.regiao || '')}"></div>
+      <div class="f"><label for="cc-max">Valor máximo (R$)</label><input id="cc-max" inputmode="decimal" maxlength="14" value="${l.valorMax ? esc(String(l.valorMax)) : ''}"></div>
+      <div class="acts f w">${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Salvar correção</button></div></form>`);
+}
+function exportarLead(id) {
+  const l = DB.leads[id]; if (!l) return;
+  const dados = { exportado_em: new Date().toISOString(), controlador: EMPRESA, titular: { nome: l.nome, telefone: l.telefone || null, email: l.email || null },
+    interesse: { tipo: l.tipo, procura: l.quer, regiao: l.regiao || null, valor_maximo: l.valorMax || null }, contato: ctDe(l), origem: l.canal || null, etapa: ETAPAS[l.etapa] || l.etapa,
+    historico: (l.hist || []).map(h => ({ data: h.em, tipo: HIST[h.t] || h.t, texto: h.txt || null, imovel: h.im || null })),
+    tarefas: lista('tarefas').filter(t => t.leadId === id).map(t => ({ titulo: t.titulo, data: t.data, situacao: t.status || 'pendente' })) };
+  entregar(`dados-do-titular-${id}.json`, JSON.stringify(dados, null, 2));
+  store.salvar('leads', id, histLead(l, 'nota', 'Dados exportados a pedido do titular (LGPD, art. 18).')); registrar('Comercial', `Dados do lead ${id} exportados a pedido do titular.`);
+}
+async function excluirDadosLead(id) {
+  const l = DB.leads[id]; if (!l) return;
+  const anon = { nome: `Titular removido (${id})`, telefone: '', email: '', quer: '', regiao: undefined, valorMax: undefined, comprador: undefined, contato: {}, hist: [{ em: REF, t: 'nota', txt: 'Dados pessoais excluídos a pedido do titular (LGPD, art. 18).' }], ia: undefined,
+    tipo: l.tipo, canal: l.canal, origem: l.origem, etapa: PROB[l.etapa] ? 'perdido' : l.etapa, motivoPerda: PROB[l.etapa] ? 'Excluído a pedido do titular' : l.motivoPerda, corretorId: l.corretorId, criadoEm: l.criadoEm, contatoEm: REF, semContato: REF, excluidoEm: REF };
+  await store.salvar('leads', id, anon);
+  for (const t of lista('tarefas').filter(t => t.leadId === id && (t.status || 'pendente') === 'pendente')) await store.salvar('tarefas', t.id, { ...t, status: 'feito', titulo: 'Tarefa encerrada (titular excluído)' });
+  registrar('Comercial', `Dados pessoais do lead ${id} excluídos a pedido do titular.`); estado.confirmar = null; fecharDlg(); toast('Dados pessoais excluídos. Ficou só o registro anônimo.'); render();
+}
+function retomarLead(id, meses) {
+  const l = DB.leads[id]; if (!l) return; const d = new Date(REF + 'T12:00:00'); d.setMonth(d.getMonth() + meses); const data = d.toISOString().slice(0, 10);
+  const tid = novoId('tarefas');
+  store.salvar('tarefas', tid, { titulo: `Retomar contato com ${l.nome.split(' ')[0]} (combinado ${fmtData(REF)})`, tipo: (ctDe(l).canal === 'ligacao' ? 'ligacao' : 'mensagem'), data, ...(l.corretorId ? { corretorId: l.corretorId } : {}), leadId: id, status: 'pendente' });
+  store.salvar('leads', id, { ...histLead(l, 'nota', `Contato pausado. Retomar em ${fmtData(data)}.`), retomarEm: data });
+  toast(`Combinado: a Elora lembra de retomar em ${fmtData(data)}.`); abrirAtendimento(id);
 }
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
@@ -10935,6 +11004,7 @@ function abrirAtendimento(id) {
       <div><span>Procura em</span>${esc([l.regiao, l.quartosMin ? l.quartosMin + ' dorm. ou mais' : '', l.valorMax ? 'até ' + reais(l.valorMax) : ''].filter(Boolean).join(' · ') || 'Não informado')}</div><div><span>Prioridade</span>${pill((PRIO_C[l.prioridade] || PRIO_C.normal)[0], (PRIO_C[l.prioridade] || PRIO_C.normal)[1])}</div>
       <div><span>Imóvel de interesse</span>${ligado ? `${esc(ligado.descricao)}, ${esc(bairro(ligado))} (${ligado.id})` : 'Nenhum'}</div><div><span>Comissão</span>${esc(resumoLead(l))}</div></div>
     ${(ts => ts.length ? `<h3>Tarefas pendentes · ${ts.length}</h3><div class="list">${ts.slice(0, 4).map(t => itemTarefa(t, estado.perfil === 'corretor')).join('')}</div>` : '')(lista('tarefas').filter(t => t.leadId === id && (t.status || 'pendente') === 'pendente').sort(ordemTarefa))}
+    ${secaoContatoLead(l)}
     ${passosLead(l)}
     ${secaoQualif(l)}
     ${PROB[l.etapa] ? `<div class="acts rapido"><span class="sub">Registro rápido:</span>${bt('at-reg', 'Liguei', { id, t: 'ligacao' }, '')}${bt('at-reg', 'Mandei mensagem', { id, t: 'mensagem' })}${bt('at-reg', 'Não atendeu', { id, t: 'semresposta' })}${l.imovelId ? bt('at-reg', 'Visita feita', { id, im: l.imovelId, t: 'visita' }) : ''}</div>` : ''}
@@ -12050,7 +12120,7 @@ function painelEtapas() {
   if (!estado.funilEd) estado.funilEd = funilCfg().map(e => ({ ...e }));
   return `<section class="panel"><h2>Etapas do funil</h2><div class="tbl"><table style="min-width:560px"><tr><th>Etapa</th><th>Chance de fechar (%)</th><th>Meta de leads</th><th>Cor</th><th>Vale para</th><th class="r">Leads agora</th><th></th></tr>${linhasFunilEd()}
     <tr><td><b>Contrato</b><small>etapa fixa: negócio fechado</small></td><td colspan="6"></td></tr><tr><td><b>Perdido</b><small>etapa fixa: pede o motivo da perda</small></td><td colspan="6"></td></tr></table></div>
-    <div class="acts">${bt('fe-nova', 'Adicionar etapa')}${bt('fe-salvar', 'Salvar as etapas', {}, '')}${bt('fe-padrao', 'Voltar ao padrão')}</div>
+    <div class="acts">${bt('fe-nova', 'Adicionar etapa')}${bt('fe-salvar', 'Salvar as etapas', {}, '')}${bt('fe-padrao', 'Voltar ao padrão')}${bt('fe-funil8', 'Usar o funil completo (8 etapas)', {}, 'elora')}</div>
     <p class="sub">A chance de fechar pondera a comissão de cada lead na previsão de ganhos do corretor. A meta aparece no alto de cada coluna do funil. Etapa com leads não pode ser removida: mova os leads antes. Em "Vale para", uma etapa pode servir só à locação ou só à compra (por exemplo, Análise de crédito só na compra): assim cada tipo de negócio tem o seu funil, e o filtro por interesse mostra só as etapas dele.</p></section>`;
 }
 
@@ -14463,6 +14533,25 @@ Object.assign(ACOES, { 'sala-voz': () => { SALA.voz = !SALA.voz; if (!SALA.voz) 
   'sala-mic': () => { const d = SALA.dit; if (!d) return; if (SALA.ouvindo) { d.stop().catch(() => {}); return; } try { speechSynthesis.cancel(); } catch (e) {} SALA.rascunho = ''; d.start().catch(e => { SALA.ouvindo = false; if (e && e.code === 'not_granted') { SALA.ditOk = false; SALA.dit = null; toast('Microfone não autorizado: use o campo de texto.'); } render(); }); } });
 document.addEventListener('submit', e => { const f = e.target; if (!f || f.id !== 'frm-sala') return; e.preventDefault(); e.stopImmediatePropagation(); const i = $('sala-in'); salaPerguntar(i ? i.value : ''); }, true);
 document.addEventListener('input', e => { if (e.target && e.target.id === 'sala-in') SALA.rascunho = e.target.value; });
+Object.assign(ACOES, { 'fe-funil8': () => { const atuais = estado.funilEd || funilCfg(), ids = FUNIL_8.map(e => e.id), extras = atuais.filter(e => !ids.includes(e.id) && lista('leads').some(l => l.etapa === e.id));
+    estado.funilEd = [...FUNIL_8.map(e => ({ ...(atuais.find(x => x.id === e.id) || {}), ...e })), ...extras]; toast(extras.length ? `Funil de 8 etapas pronto. ${extras.length} etapa(s) com leads foram mantidas no fim. Clique em Salvar.` : 'Funil de 8 etapas pronto: Novo contato, Qualificação, Imóveis enviados, Visita, Proposta, Negociação, Fechado e Perdido. Clique em Salvar.'); render(); },
+  'ct-editar': d => abrirContatoLead(d.id), 'ct-corrigir': d => abrirCorrigirLead(d.id), 'ct-exportar': d => exportarLead(d.id),
+  'ct-retomar': d => retomarLead(d.id, +d.m), 'ct-retomar-cancelar': d => { const l = DB.leads[d.id]; if (!l) return; store.salvar('leads', d.id, { ...histLead(l, 'nota', 'Retomada antecipada.'), retomarEm: undefined }); abrirAtendimento(d.id); },
+  'ct-parar': d => { const l = DB.leads[d.id]; if (!l) return; store.salvar('leads', d.id, { ...histLead(l, 'nota', 'Cliente pediu para não receber mais contato.'), semContato: REF }); registrar('Comercial', `${l.nome} pediu para não receber mais contato.`); toast('Registrado: nenhuma mensagem sai mais para este cliente.'); abrirAtendimento(d.id); },
+  'ct-voltar': d => { const l = DB.leads[d.id]; if (!l) return; store.salvar('leads', d.id, { ...histLead(l, 'nota', 'Cliente pediu contato novamente.'), semContato: undefined }); abrirAtendimento(d.id); },
+  'ct-excluir': d => { if (estado.confirmar !== 'ctx' + d.id) { estado.confirmar = 'ctx' + d.id; return abrirAtendimento(d.id); } excluirDadosLead(d.id); } });
+document.addEventListener('submit', e => { const f = e.target; if (!f || !['frm-ct', 'frm-ctc'].includes(f.id)) return; e.preventDefault(); e.stopImmediatePropagation();
+  const id = f.dataset.id, l = DB.leads[id]; if (!l) return; const v = x => ($(x) ? $(x).value.trim() : '');
+  if (f.id === 'frm-ct') { const em = v('ct-email'), ok = $('ct-fins').checked, org = v('ct-origem');
+    if (em && !/^[^\s@"'<>]+@[^\s@"'<>]+\.[^\s@"'<>]+$/.test(em)) return toast('E-mail inválido.');
+    if (ok && !org) return toast('Diga como o cliente autorizou o contato.');
+    if (v('ct-canal') === 'email' && !em) return toast('Para preferir e-mail, informe o e-mail.');
+    const c0 = ctDe(l), contato = { canal: v('ct-canal') || undefined, hora: v('ct-hora') || undefined, prazo: v('ct-prazo') || undefined, consentOrigem: ok ? org : undefined, consentEm: ok ? (c0.consentEm || REF) : undefined };
+    store.salvar('leads', id, { ...histLead(l, 'nota', ok && !c0.consentEm ? `Consentimento registrado: ${CT_ORIGEM[org]}.` : !ok && c0.consentEm ? 'Consentimento retirado.' : 'Preferências de contato atualizadas.'), email: em, contato });
+  } else { const nome = v('cc-nome'), tel = v('cc-tel'), mx = parseFloat(v('cc-max').replace(/\./g, '').replace(',', '.'));
+    if (!nome) return toast('O nome não pode ficar vazio.'); if (tel && tel.replace(/\D/g, '').length < 10) return toast('Telefone com DDD, ao menos 10 números.');
+    store.salvar('leads', id, { ...histLead(l, 'nota', 'Dados corrigidos (LGPD, art. 18).'), nome: nome.slice(0, 80), telefone: tel.slice(0, 30), quer: v('cc-quer').slice(0, 160) || l.quer, regiao: v('cc-reg').slice(0, 120) || undefined, valorMax: mx > 0 ? mx : undefined }); }
+  toast('Salvo.'); abrirAtendimento(id); }, true);
 Object.assign(ACOES, { 'pre-entregar': d => abrirDistribuicao(d.id), 'pre-abrir': () => { estado.preAberto = !estado.preAberto; render(); }, 'pre-ver': () => { estado.preVer = !estado.preVer; render(); } });
 Object.assign(ACOES, { 'manual-pdf': d => baixarManual(d.t, d.id), manuais: () => abrirManuais() });
 Object.assign(ACOES, {

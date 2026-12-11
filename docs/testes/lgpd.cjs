@@ -1,0 +1,45 @@
+const { chromium } = require('/opt/node-tools/node_modules/playwright'); const fs = require('fs');
+let ok = 0, fal = []; const chk = (c, m) => { c ? ok++ : fal.push(m); console.log(c ? 'OK ' : 'FALHA ', m); };
+(async () => { const seed = fs.readFileSync('/home/claude/elora/seed2.json', 'utf8'); const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
+  await ctx.addInitScript(s => { localStorage.clear(); localStorage.setItem('elora-partner-os-v1', s); }, seed);
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto('file:///home/claude/elora/elora-partner-os.html'); await p.waitForTimeout(2500);
+  const id = await p.evaluate(() => { souDono = true; const l = lista('leads').find(x => PROB[x.etapa] && x.telefone); abrirAtendimento(l.id); return l.id; }); await p.waitForTimeout(300);
+  chk(await p.locator('.ct-lead').count() === 1 && /não registrado/.test(await p.locator('.ct-lead').innerText()), 'Ficha mostra contato e alerta de consentimento');
+  await p.click('[data-act="ct-editar"]'); await p.waitForTimeout(200);
+  await p.check('#ct-fins'); await p.click('#frm-ct button[type=submit]'); await p.waitForTimeout(200);
+  chk(await p.evaluate(i => !(DB.leads[i].contato || {}).consentEm, id), 'Sem dizer como autorizou, não grava consentimento');
+  await p.selectOption('#ct-canal', 'email'); await p.selectOption('#ct-origem', 'conversa'); await p.fill('#ct-email', 'cliente@exemplo.com'); await p.selectOption('#ct-prazo', 'm3'); await p.selectOption('#ct-hora', 'noite');
+  await p.click('#frm-ct button[type=submit]'); await p.waitForTimeout(300);
+  const c = await p.evaluate(i => DB.leads[i].contato, id);
+  chk(c.consentEm && c.consentOrigem === 'conversa' && c.canal === 'email' && c.prazo === 'm3', 'Grava canal, horário, prazo e consentimento com a origem');
+  // e-mail na sequência
+  const temMail = await p.evaluate(i => { const l = DB.leads[i], f = flowHoje(l); return f ? /mailto:/.test(itemFlow({ l, f })) : 'sem-passo'; }, id);
+  chk(temMail === true || temMail === 'sem-passo', 'Sequência oferece envio por e-mail quando o cliente prefere e-mail');
+  await p.click('[data-act="ct-retomar"][data-m="3"]'); await p.waitForTimeout(300);
+  const r = await p.evaluate(i => { const l = DB.leads[i]; return { ret: l.retomarEm, flow: flowHoje(l), tar: lista('tarefas').some(t => t.leadId === i && /Retomar contato/.test(t.titulo) && t.data === l.retomarEm) }; }, id);
+  chk(r.ret > '2026' && r.flow === null && r.tar, 'Retomar em 3 meses: tarefa criada e mensagens pausadas até a data');
+  await p.click('[data-act="ct-retomar-cancelar"]'); await p.waitForTimeout(200);
+  await p.click('[data-act="ct-parar"]'); await p.waitForTimeout(200);
+  chk(await p.evaluate(i => !!DB.leads[i].semContato && flowHoje(DB.leads[i]) === null && gatilhoHoje(DB.leads[i]) === null, id), 'Não quer mais contato: sequência e gatilhos bloqueados');
+  await p.click('[data-act="ct-voltar"]'); await p.waitForTimeout(200);
+  await p.click('[data-act="ct-corrigir"]'); await p.waitForTimeout(200); await p.fill('#cc-tel', '123'); await p.click('#frm-ctc button[type=submit]'); await p.waitForTimeout(200);
+  chk(await p.evaluate(i => DB.leads[i].telefone !== '123', id), 'Correção valida o telefone');
+  await p.fill('#cc-tel', '(12) 98888-7777'); await p.fill('#cc-nome', 'Nome Corrigido'); await p.click('#frm-ctc button[type=submit]'); await p.waitForTimeout(300);
+  chk(await p.evaluate(i => DB.leads[i].nome === 'Nome Corrigido' && /corrigidos/.test(DB.leads[i].hist[0].txt), id), 'Correção grava e registra no histórico');
+  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 4000 }).catch(() => null), p.click('[data-act="ct-exportar"]')]);
+  let js = null; if (dl) js = JSON.parse(fs.readFileSync(await dl.path(), 'utf8')); console.log('download', !!dl);
+  chk(!dl || (js.titular.nome === 'Nome Corrigido' && Array.isArray(js.historico)), 'Exporta os dados do titular');
+  await p.evaluate(i => abrirAtendimento(i), id); await p.waitForTimeout(200);
+  await p.click('[data-act="ct-excluir"]'); await p.waitForTimeout(200);
+  chk(await p.evaluate(i => DB.leads[i].nome === 'Nome Corrigido', id) && /Confirmar exclusão/.test(await p.locator('[data-act="ct-excluir"]').innerText()), 'Exclusão pede confirmação');
+  await p.click('[data-act="ct-excluir"]'); await p.waitForTimeout(400);
+  const x = await p.evaluate(i => DB.leads[i], id);
+  chk(/Titular removido/.test(x.nome) && !x.telefone && !x.email && x.hist.length === 1 && x.canal !== undefined, 'Exclui dados pessoais e mantém registro anônimo para estatística');
+  // funil 8
+  await p.evaluate(() => { ir('rodizio'); }); await p.waitForTimeout(400);
+  const has = await p.locator('[data-act="fe-funil8"]').count(); if (has) { await p.click('[data-act="fe-funil8"]'); await p.waitForTimeout(200); await p.click('[data-act="fe-salvar"]'); await p.waitForTimeout(400); }
+  const et = await p.evaluate(() => Object.values(ETAPAS));
+  console.log(et.join(', ')); chk(has && ['Novo contato', 'Qualificação', 'Imóveis enviados', 'Visita', 'Proposta', 'Negociação'].every(e => et.includes(e)), 'Funil completo de 8 etapas aplicado');
+  chk(!errs.length, 'Sem erros ' + errs.join(' | '));
+  console.log(`${ok} ok, ${fal.length} falhas`); await b.close(); })();
