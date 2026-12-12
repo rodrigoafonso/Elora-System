@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 95). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 96). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -1069,6 +1069,15 @@ body.modo-app .fgrid{grid-template-columns:minmax(0,1fr)}
 
 /* Sala Elora: chamada com os agentes */
 .sala{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:stretch}
+.ent-in textarea{width:100%;min-height:140px;resize:vertical;font-size:16px}
+.ent-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.ent-bar .btn.elora{margin-left:auto}
+.ent-fotos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ent-fotos figure{position:relative;margin:0}.ent-fotos img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.ent-fotos button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--surface);cursor:pointer}
+.ent-lista{display:grid;gap:12px;margin-top:12px}.ent-a-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:10px}
+.ent-a.ok{border-color:var(--ok,#2a6542)}.ent-a.fora{opacity:.6}.ent-ok{margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ent-falta{color:var(--warn,#9a5b00);font-size:13px;margin:8px 0 0}.ent-tipo{font:inherit;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:var(--surface);color:var(--ink);max-width:100%}
+.ent-hist{display:grid;gap:10px}.ent-hist>div{border-bottom:1px solid var(--line);padding-bottom:8px}.ent-hist p{margin:2px 0}
+@media(max-width:700px){.ent-bar .btn.elora{margin-left:0;width:100%}}
 .sala-palco{position:relative;background:#0b111c;border-radius:14px;padding:14px;min-height:460px;display:flex;flex-direction:column;gap:12px}
 .sala-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1}
 .sala-t{--c:#9fb3c8;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:132px;border-radius:12px;border:1px solid #1c2a3d;background:radial-gradient(120% 90% at 50% 30%,color-mix(in srgb,var(--c) 16%,#0f1826),#0b111c);color:#e8eef5;padding:10px;text-align:center;font:inherit;transition:box-shadow .25s,border-color .25s}
@@ -1133,7 +1142,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 /*ENGINE-START*/
 const pad = n => String(n).padStart(2, '0');
 const hojeISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
-const COLS = ['corretores', 'pessoas', 'imoveis', 'contratos', 'leads', 'chamados', 'ideias', 'avaliacoes', 'tarefas', 'campanhas', 'lancamentos', 'tickets', 'okrs', 'cobrancas', 'concorrentes', 'prospects', 'reunioes', 'parceiros', 'servicos', 'pacotes', 'empresas', 'envios', 'rascunhos', 'inovacoes', 'apresentacoes', 'lotes', 'posts', 'fontes', 'automacoes', 'autoexec', 'aprovacoes', 'empresas', 'sinais', 'portab', 'atend'];
+const COLS = ['corretores', 'pessoas', 'imoveis', 'contratos', 'leads', 'chamados', 'ideias', 'avaliacoes', 'tarefas', 'campanhas', 'lancamentos', 'tickets', 'okrs', 'cobrancas', 'concorrentes', 'prospects', 'reunioes', 'parceiros', 'servicos', 'pacotes', 'empresas', 'envios', 'rascunhos', 'inovacoes', 'apresentacoes', 'lotes', 'posts', 'fontes', 'automacoes', 'autoexec', 'aprovacoes', 'empresas', 'sinais', 'portab', 'atend', 'entradas'];
 const CONFIG_PADRAO = { custoDiretoPct: 25, participacaoPct: 40, gestaoPct: 5, margemMinPct: 55, vendaDeducaoPct: 0, vendaCaptPct: 40, vendaTetoPct: 50, divisaoCaptPct: 60, indicacaoMaxPct: 25, creciJ: '', responsavel: '', vendaPct: 6, vendaCorretorPct: 40, locCorretorPct: 20, pctLeadElora: 40, pctLeadProprio: 45, diaPagamento: 10, repasseDias: 5, soSeguroFianca: false,
   aceiteMin: 15, rodizioAuto: false, rodizioPausado: false, whatsapp: '', site: '',
   rodizioHorario: false, rodizioDias: [1, 2, 3, 4, 5], rodizioIni: '08:00', rodizioFim: '18:00', cubValor: 0, cubMes: '', funil: [], pixTipo: '', pixChave: '', pixNome: '', pixCidade: '', cartaoLink: '' };
@@ -1173,7 +1182,7 @@ const fmtData = s => /^\d{4}-\d{2}-\d{2}/.test(s || '') ? s.slice(8, 10) + '/' +
 const brl = cent => (cent / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const pct = n => (+n).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%';
 
-const CHAVE_MIN = { atend: 'nome', portab: 'nome', sinais: 'texto', posts: 'tema', corretores: 'nome', pessoas: 'nome', leads: 'nome', imoveis: 'descricao', chamados: 'titulo', contratos: 'inicio', ideias: 'titulo', avaliacoes: 'status', tickets: 'titulo', okrs: 'objetivo', tarefas: 'titulo', campanhas: 'titulo', lancamentos: 'descricao', cobrancas: 'descricao', concorrentes: 'nome', prospects: 'etapa', reunioes: 'data', parceiros: 'nome', servicos: 'status', pacotes: 'tipo', empresas: 'nome', envios: 'imovelId', rascunhos: 'status', inovacoes: 'titulo', apresentacoes: 'leadId', lotes: 'comp', fontes: 'nome', automacoes: 'nome', autoexec: 'regra', aprovacoes: 'tipo', empresas: 'nome' };
+const CHAVE_MIN = { atend: 'nome', portab: 'nome', sinais: 'texto', posts: 'tema', corretores: 'nome', pessoas: 'nome', leads: 'nome', imoveis: 'descricao', chamados: 'titulo', contratos: 'inicio', ideias: 'titulo', avaliacoes: 'status', tickets: 'titulo', okrs: 'objetivo', tarefas: 'titulo', campanhas: 'titulo', lancamentos: 'descricao', cobrancas: 'descricao', concorrentes: 'nome', prospects: 'etapa', reunioes: 'data', parceiros: 'nome', servicos: 'status', pacotes: 'tipo', empresas: 'nome', envios: 'imovelId', rascunhos: 'status', inovacoes: 'titulo', apresentacoes: 'leadId', lotes: 'comp', fontes: 'nome', automacoes: 'nome', autoexec: 'regra', aprovacoes: 'tipo', empresas: 'nome', entradas: 'texto' };
 // Cache por identidade: toda gravação troca o objeto da coleção (DB[col] = {...}), então o cache nunca fica velho.
 const LISTA_CACHE = new Map(), IDX_CACHE = new Map();
 const listaBase = col => { const src = DB[col] || {}, c = LISTA_CACHE.get(col); if (c && c.src === src) return c.arr;
@@ -3538,7 +3547,7 @@ const estado = { simC: { capt: 2, alug: 3000, conv: 60 }, pronto: false, perfil:
 const VIEWS = {
   // Menu enxuto: 7 entradas (cada uma reúne telas irmãs em abas, via GRUPOS_TELA) e Configurações no fim.
   // As pastas de acesso continuam as mesmas: Dinheiro = operacoes, Empresa = equipe (PASTA_ALIAS).
-  equipe: [['#', 'Hoje'], ['meudia', 'Meu dia'], ['aprovacoes', 'Aprovações'], ['agenda', 'Agenda'], ['chat', 'Chat da equipe'],
+  equipe: [['#', 'Hoje'], ['entrada', 'Jogue aqui'], ['meudia', 'Meu dia'], ['aprovacoes', 'Aprovações'], ['agenda', 'Agenda'], ['chat', 'Chat da equipe'],
     ['#', 'CRM'], ['comercial', 'Funil'], ['atendia', 'Atendimento Elora AI'], ['portab', 'Portabilidade'], ['radar', 'Radar'], ['casamento', 'Melhores opções'], ['compradores', 'Compradores'], ['flows', 'Sequências'], ['pessoas', 'Pessoas'],
     ['#', 'Imóveis'], ['im-locacao', 'Para locação'], ['im-venda', 'Compra e venda'], ['im-cuidado', 'Recebimento e manutenção'], ['im-anuncios', 'Anúncios públicos'], ['prospeccao', 'Captação'], ['investimento', 'Análise de investimento'],
     ['#', 'Imóveis para locação'], ['locacao', 'Contratos de locação'], ['financeiro', 'Financeiro'], ['posvenda', 'Elora Casa+'],
@@ -3555,7 +3564,7 @@ const VIEWS = {
   inquilino: [['inquilino', 'Minha locação']],
 };
 // Telas irmãs: uma entrada no menu e abas no alto da tela.
-const GRUPOS_TELA = [['Hoje', ['meudia', 'aprovacoes', 'agenda']], ['CRM', ['comercial', 'atendia', 'portab', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'im-anuncios', 'prospeccao', 'investimento']],
+const GRUPOS_TELA = [['Hoje', ['entrada', 'meudia', 'aprovacoes', 'agenda']], ['CRM', ['comercial', 'atendia', 'portab', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'im-anuncios', 'prospeccao', 'investimento']],
   ['Imóveis para locação', ['locacao', 'financeiro', 'posvenda']], ['Marketing', ['marketing', 'campanhas', 'testar', 'paginas', 'relocacao']], ['Empresa', ['mapa', 'sala', 'reunioes', 'tickets', 'rede', 'rodizio', 'ideias']],
   ['Análises', ['central', 'desempenho', 'resultados', 'inteligencia', 'guerra', 'terminal', 'laboratorio']], ['Configurações', ['automacoes', 'fontes', 'integracoes', 'juridico', 'acessos', 'dados']],
   ['Hoje', ['inicio', 'agenda-c', 'flows-c', 'radar-c']], ['CRM', ['crm-c', 'leads-c', 'compradores-c']], ['Imóveis', ['imoveis-c', 'imoveis-cv', 'capt-c', 'prosp-c']],
@@ -7872,9 +7881,9 @@ async function salaDitado() {
   if (SALA.ditOk === false) return;
   if (!SALA.dit && SALA.ditOk == null) { try { SALA.dit = window.claude && window.claude.use ? await window.claude.use('dictation') : null; } catch (e) { SALA.dit = null; } SALA.ditOk = !!SALA.dit;
     if (SALA.dit) { const d = SALA.dit;
-      d.onPartial(({ text }) => { const i = $('sala-in'); if (i) i.value = (SALA.rascunho ? SALA.rascunho + ' ' : '') + text; });
-      d.onFinal(({ text }) => { SALA.rascunho = ((SALA.rascunho ? SALA.rascunho + ' ' : '') + text).trim(); const i = $('sala-in'); if (i) i.value = SALA.rascunho; });
-      d.onState(({ state }) => { const ouv = state === 'listening'; if (SALA.ouvindo && !ouv) { SALA.ouvindo = false; const t = SALA.rascunho; if (t) salaPerguntar(t); else render(); } else if (ouv !== SALA.ouvindo) { SALA.ouvindo = ouv; render(); } }); } }
+      d.onPartial(({ text }) => { if (window.__ditDono === 'ent') return; const i = $('sala-in'); if (i) i.value = (SALA.rascunho ? SALA.rascunho + ' ' : '') + text; });
+      d.onFinal(({ text }) => { if (window.__ditDono === 'ent') return; SALA.rascunho = ((SALA.rascunho ? SALA.rascunho + ' ' : '') + text).trim(); const i = $('sala-in'); if (i) i.value = SALA.rascunho; });
+      d.onState(({ state }) => { if (window.__ditDono === 'ent') return; const ouv = state === 'listening'; if (SALA.ouvindo && !ouv) { SALA.ouvindo = false; const t = SALA.rascunho; if (t) salaPerguntar(t); else render(); } else if (ouv !== SALA.ouvindo) { SALA.ouvindo = ouv; render(); } }); } }
   if ($('sala-mic')) $('sala-mic').hidden = !SALA.dit;
 }
 async function salaAta() {
@@ -7960,6 +7969,191 @@ function retomarLead(id, meses) {
   store.salvar('leads', id, { ...histLead(l, 'nota', `Contato pausado. Retomar em ${fmtData(data)}.`), retomarEm: data });
   toast(`Combinado: a Elora lembra de retomar em ${fmtData(data)}.`); abrirAtendimento(id);
 }
+// ---------- Jogue aqui: o operador joga a informação e a Elora AI distribui ----------
+// Texto, ditado ou foto (print de conversa, documento, anotação). A Elora AI separa em ações por departamento;
+// cada ação aparece pronta e editável, e só grava quando alguém confirma. Mensagem a cliente vai para Aprovações, nunca sai sozinha.
+const ENT = { texto: '', fotos: [], analise: null, ocupado: false, ouvindo: false, dit: null, ditOk: null, erro: '' };
+const ENT_TIPOS = {
+  lead_novo: ['Comercial', 'Novo lead no CRM'], lead_nota: ['Comercial', 'Anotação no lead'], tarefa: ['Agenda', 'Tarefa na agenda'],
+  manutencao: ['Pós-venda', 'Chamado de manutenção'], captacao: ['Imóveis', 'Imóvel para captação'], ticket: ['Departamento', 'Ticket para o departamento'],
+  mensagem: ['Aprovações', 'Mensagem ao cliente (vai para aprovação)'] };
+const ENT_CAMPOS = {
+  lead_novo: [['nome', 'Nome', 1], ['telefone', 'Telefone', 1], ['email', 'E-mail'], ['quer', 'O que procura', 1], ['negocio', 'Negócio', 0, ['Locação', 'Compra']], ['regiao', 'Região'], ['valorMax', 'Valor máximo (R$)'], ['quartos', 'Quartos (mín.)']],
+  lead_nota: [['lead', 'Lead (nome ou telefone)', 1], ['texto', 'Anotação', 1]],
+  tarefa: [['titulo', 'O que fazer', 1], ['tipo', 'Tipo', 0, Object.keys(TAREFA_TIPO)], ['data', 'Data (AAAA-MM-DD)', 1], ['hora', 'Hora (HH:MM)'], ['corretor', 'Corretor'], ['lead', 'Lead ligado']],
+  manutencao: [['titulo', 'Problema', 1], ['detalhe', 'Detalhe'], ['imovel', 'Imóvel (código EL-…)'], ['urg', 'Urgência', 0, ['alta', 'media', 'baixa']]],
+  captacao: [['descricao', 'Imóvel', 1], ['negocio', 'Negócio', 0, ['locacao', 'venda']], ['bairro', 'Bairro'], ['endereco', 'Endereço'], ['proprietario', 'Proprietário'], ['telefone', 'Telefone'], ['preco', 'Preço pedido (R$)']],
+  ticket: [['titulo', 'Assunto', 1], ['detalhe', 'Detalhe'], ['assunto', 'Departamento', 0, ASSUNTOS.map((a, i) => String(i))], ['sev', 'Gravidade', 0, ['bloqueio', 'atencao', 'pendente']]],
+  mensagem: [['lead', 'Para (lead: nome ou telefone)', 1], ['texto', 'Texto da mensagem', 1]] };
+const ENT_OPC = { negocio: { locacao: 'Locação', venda: 'Venda' }, urg: { alta: 'Alta', media: 'Média', baixa: 'Baixa' }, sev: { bloqueio: 'Bloqueia o trabalho', atencao: 'Atenção', pendente: 'Pode esperar' }, tipo: TAREFA_TIPO, assunto: Object.fromEntries(ASSUNTOS.map((a, i) => [String(i), `${a[1]} · ${a[0]}`])) };
+const entNum = s => { const t = String(s ?? '').replace(/[^\d,.-]/g, ''); if (!t) return null; const v = parseFloat(/,\d{1,2}$/.test(t) ? t.replace(/\./g, '').replace(',', '.') : t.replace(/[.,](?=\d{3}(\D|$))/g, '').replace(',', '.')); return isFinite(v) ? v : null; };
+// Acha registros do sistema pelo que a pessoa escreveu (telefone, nome, código).
+function entAcharLead(q) { q = String(q || '').trim(); if (!q) return null; const k = chaveTel(q); if (k) { const l = lista('leads').find(x => chaveTel(x.telefone) === k); if (l) return l; }
+  const n = semAcento(q).toLowerCase(), ls = lista('leads').filter(x => !String(x.nome).startsWith('Titular removido')), ex = ls.filter(x => semAcento(x.nome).toLowerCase() === n); if (ex.length === 1) return ex[0];
+  const pa = ls.filter(x => n.length >= 3 && semAcento(x.nome).toLowerCase().includes(n)); return pa.length === 1 ? pa[0] : null; }
+function entAcharCorretor(q) { const n = semAcento(String(q || '')).toLowerCase().trim(); if (!n) return null; const ks = lista('corretores').filter(k => semAcento(k.nome).toLowerCase().includes(n)); return ks.length === 1 ? ks[0] : null; }
+function entAcharImovel(q) { const s = String(q || '').trim(); if (!s) return null; const m = s.match(/EL-?\s?(\d{1,6})/i); if (m) { const id = 'EL-' + m[1].padStart(4, '0'); if (DB.imoveis[id]) return DB.imoveis[id]; }
+  const n = semAcento(s).toLowerCase(), xs = lista('imoveis').filter(im => n.length >= 4 && semAcento(`${im.descricao} ${im.local || ''}`).toLowerCase().includes(n)); return xs.length === 1 ? xs[0] : null; }
+// Sem IA: tira telefone, e-mail, valor e data do texto e monta o que dá.
+function entLocal(txt) {
+  const t = String(txt || ''), acoes = [], tel = (t.match(/(?:\+?55\s?)?\(?\d{2}\)?\s?9?\d{4}[-\s]?\d{4}/) || [])[0], mail = (t.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [])[0];
+  const val = (t.match(/R\$\s?[\d.]+(?:,\d{2})?/) || [])[0], dt = (t.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/) || null);
+  const data = dt ? `${dt[3] ? (dt[3].length === 2 ? '20' + dt[3] : dt[3]) : REF.slice(0, 4)}-${dt[2].padStart(2, '0')}-${dt[1].padStart(2, '0')}` : REF;
+  const nome = ((t.match(/(?:nome|cliente|sou o|sou a|me chamo)\s*:?\s*([A-ZÀ-Ý][a-zà-ÿ]+(?:\s[A-ZÀ-Ý][a-zà-ÿ]+)?)/) || [])[1] || '').trim();
+  const existe = tel ? entAcharLead(tel) : null, neg = /\b(compr|venda|vender)/i.test(t) ? 'Compra' : 'Locação';
+  if (/vazament|quebr|goteira|conserto|manuten|entupi|infiltra/i.test(t)) acoes.push({ tipo: 'manutencao', dados: { titulo: t.slice(0, 120), detalhe: t.slice(0, 400), imovel: (t.match(/EL-?\s?\d+/i) || [''])[0], urg: /urgente|alag|sem água|sem luz/i.test(t) ? 'alta' : 'media' }, confianca: .5, motivo: 'Palavras de manutenção no texto.' });
+  else if (tel && existe) acoes.push({ tipo: 'lead_nota', dados: { lead: existe.nome, texto: t.slice(0, 400) }, confianca: .7, motivo: 'O telefone já é de um lead.' });
+  else if (tel || mail) acoes.push({ tipo: 'lead_novo', dados: { nome: nome || '', telefone: tel || '', email: mail || '', quer: t.slice(0, 160), negocio: neg, regiao: '', valorMax: val ? String(entNum(val)) : '', quartos: ((t.match(/(\d)\s*(?:quartos?|dorm)/i) || [])[1]) || '' }, confianca: .5, motivo: 'Há contato no texto.' });
+  if (/ligar|retornar|visita|agendar|lembrar|reuni/i.test(t) || !acoes.length) acoes.push({ tipo: 'tarefa', dados: { titulo: t.slice(0, 160), tipo: /visita/i.test(t) ? 'visita' : /ligar|retornar/i.test(t) ? 'ligacao' : 'outro', data, hora: ((t.match(/\b(\d{1,2})[:h](\d{2})\b/) || []).slice(1).map(x => x.padStart(2, '0')).join(':')) || '', corretor: '', lead: existe ? existe.nome : '' }, confianca: .4, motivo: 'Separei sem a IA: confira.' });
+  return { resumo: 'Leitura simples, sem a Elora AI. Confira os campos antes de confirmar.', acoes, semIA: true };
+}
+async function entAnalisar() {
+  const txt = String(ENT.texto || '').trim().slice(0, 6000); if (!txt && !ENT.fotos.length) return toast('Escreva, dite ou anexe algo primeiro.');
+  ENT.ocupado = true; ENT.erro = ''; render();
+  if (amostra && amostra.json) {
+    try {
+      const lim = amostra.limits ? await amostra.limits().catch(() => ({})) : {}, imgs = lim && lim.images ? ENT.fotos.map(f => f.file) : [];
+      const ks = lista('corretores').map(k => k.nome).slice(0, 60).join(', '), ims = lista('imoveis').slice(0, 250).map(im => `${im.id}: ${im.descricao}, ${bairro(im)}`).join('; ');
+      const r = await amostra.json(`Você é a Elora AI, a central de entrada da ${EMPRESA}, imobiliária no Vale do Paraíba (SP). Hoje é ${REF}.
+O operador jogou a informação abaixo (texto, ditado${imgs.length ? ' e imagens: prints de conversa, documentos ou anotações' : ''}). Separe em ações para os departamentos. Use só o que está escrito ou visível; nunca invente telefone, valor, data ou nome. Campo que não aparece: deixe "".
+Tipos de ação e campos (todos texto):
+- lead_novo (pessoa quer alugar ou comprar): nome, telefone, email, quer (o que procura, curto), negocio ("Locação" ou "Compra"), regiao, valorMax (número), quartos (número)
+- lead_nota (informação sobre um cliente que já parece estar no CRM, ou retorno de conversa): lead (nome ou telefone), texto
+- tarefa (ligar, visitar, reunião, documento, lembrete): titulo, tipo (${Object.keys(TAREFA_TIPO).join('|')}), data (AAAA-MM-DD; "amanhã" = dia seguinte a ${REF}), hora (HH:MM), corretor (nome), lead (nome ou telefone)
+- manutencao (problema num imóvel alugado): titulo, detalhe, imovel (código EL-0000 ou descrição), urg (alta|media|baixa)
+- captacao (proprietário quer anunciar/alugar/vender o imóvel dele): descricao, negocio (locacao|venda), bairro, endereco, proprietario, telefone, preco (número)
+- ticket (assunto interno de um departamento: cobrança, contrato, jurídico, corretor, sistema): titulo, detalhe, assunto (número do departamento: ${ASSUNTOS.map((a, i) => `${i}=${a[1]}: ${a[0]}`).join('; ')}), sev (bloqueio|atencao|pendente)
+- mensagem (resposta a enviar a um cliente; vai para aprovação, não é enviada sozinha): lead (nome ou telefone), texto (mensagem curta, cordial, em português, sem prometer resultado)
+Corretores da equipe: ${ks || 'nenhum'}.
+Imóveis da carteira: ${ims || 'nenhum'}.
+Para cada ação dê confianca (0 a 1) e motivo (uma frase com o trecho que sustenta). No máximo 8 ações. "resumo": uma frase dizendo o que entendeu.
+Informação do operador:
+"""${txt || '(só imagens)'}"""
+Responda só com JSON: {"resumo":"...","acoes":[{"tipo":"...","dados":{...},"confianca":0.0,"motivo":"..."}]}`, { ...(imgs.length ? { images: imgs } : {}), modelTier: 'default' });
+      const acoes = (Array.isArray(r && r.acoes) ? r.acoes : []).filter(a => a && ENT_CAMPOS[a.tipo]).slice(0, 8).map(a => ({ tipo: a.tipo, confianca: Math.max(0, Math.min(1, +a.confianca || 0)), motivo: String(a.motivo || '').slice(0, 240),
+        dados: Object.fromEntries(ENT_CAMPOS[a.tipo].map(([k]) => [k, String((a.dados || {})[k] ?? '').slice(0, k === 'texto' || k === 'detalhe' ? 800 : 200)])) }));
+      ENT.analise = acoes.length ? { resumo: String(r.resumo || '').slice(0, 300), acoes } : { ...entLocal(txt), resumo: 'A Elora AI não achou ação clara. Fiz uma leitura simples: confira.' };
+    } catch (e) { ENT.analise = entLocal(txt); ENT.erro = e && e.code === 'rate_limited' ? 'A Elora AI está ocupada: usei a leitura simples.' : e && e.code === 'not_granted' ? 'A Elora AI não foi autorizada nesta página: usei a leitura simples.' : 'A Elora AI não respondeu: usei a leitura simples.'; }
+  } else ENT.analise = entLocal(txt);
+  for (const a of ENT.analise.acoes) { if (a.tipo === 'lead_novo' && a.dados.telefone) { const ex = entAcharLead(a.dados.telefone); if (ex) { a.tipo = 'lead_nota'; a.dados = { lead: ex.nome, texto: [a.dados.quer, a.dados.regiao, a.dados.valorMax && 'até R$ ' + a.dados.valorMax].filter(Boolean).join(' · ') || ENT.texto.slice(0, 400) }; a.motivo = 'O telefone já é do lead ' + ex.nome + ': virou anotação.'; } } }
+  ENT.ocupado = false; render();
+}
+// O que falta para gravar a ação (vazio = pode confirmar).
+function entFalta(a) {
+  const d = a.dados || {}, f = [];
+  for (const [k, r, req] of ENT_CAMPOS[a.tipo]) if (req && !String(d[k] || '').trim()) f.push(r);
+  if (a.tipo === 'lead_novo' && d.telefone && !chaveTel(d.telefone)) f.push('telefone válido');
+  if (a.tipo === 'lead_novo' && d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) f.push('e-mail válido');
+  if ((a.tipo === 'lead_nota' || a.tipo === 'mensagem') && d.lead && !entAcharLead(d.lead)) f.push('lead que exista no CRM (nome completo ou telefone)');
+  if (a.tipo === 'tarefa') { if (d.data && !/^\d{4}-\d{2}-\d{2}$/.test(d.data)) f.push('data no formato AAAA-MM-DD'); if (d.hora && !/^([01]\d|2[0-3]):[0-5]\d$/.test(d.hora)) f.push('hora HH:MM'); if (d.corretor && !entAcharCorretor(d.corretor)) f.push('corretor da equipe'); if (d.lead && !entAcharLead(d.lead)) f.push('lead que exista no CRM'); }
+  if (a.tipo === 'manutencao' && d.imovel && !entAcharImovel(d.imovel)) f.push('imóvel da carteira (código EL-…)');
+  for (const k of ['valorMax', 'quartos', 'preco']) if (d[k] && !(entNum(d[k]) > 0)) f.push(k === 'quartos' ? 'quartos em número' : 'valor em número');
+  return [...new Set(f)];
+}
+async function entExecutar(i) {
+  const a = ENT.analise && ENT.analise.acoes[i]; if (!a || a.feito) return false;
+  if (!podeGravar) { toast('Esta abertura é só de leitura.'); return false; }
+  const falta = entFalta(a); if (falta.length) { toast('Falta: ' + falta.join(', ') + '.'); return false; }
+  const d = a.dados, q = new Date(AGORA()).toISOString(), quem = quemOpera() || 'Operador', base36 = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  let ref = null, txt = '';
+  if (a.tipo === 'lead_novo') { const id = novoId('leads'), max = entNum(d.valorMax), qt = entNum(d.quartos);
+    await store.salvar('leads', id, { nome: d.nome.slice(0, 80), telefone: d.telefone.slice(0, 30), ...(d.email ? { email: d.email.slice(0, 120) } : {}), tipo: d.negocio === 'Compra' ? 'Compra' : 'Locação', quer: d.quer.slice(0, 160), ...(d.regiao ? { regiao: d.regiao.slice(0, 120) } : {}), ...(max > 0 ? { valorMax: max } : {}), ...(qt > 0 ? { quartosMin: Math.round(qt) } : {}),
+      canal: 'Jogue aqui', origem: 'equipe', etapa: 'novo', prioridade: 'normal', contatoEm: REF, criadoEm: REF, criadoQ: q, hist: [{ em: REF, t: 'origem', txt: `Cadastrado pela central Jogue aqui (${quem})` }] });
+    ref = { lead: id }; txt = `Lead ${d.nome} no CRM, na fila do rodízio.`; registrar('Comercial', `Lead pela central Jogue aqui: ${d.nome.slice(0, 60)}.`); }
+  else if (a.tipo === 'lead_nota') { const l = entAcharLead(d.lead); await store.salvar('leads', l.id, histLead(l, 'nota', d.texto.slice(0, 400))); ref = { lead: l.id }; txt = `Anotado no lead ${l.nome}.`; }
+  else if (a.tipo === 'tarefa') { const id = novoId('tarefas'), k = entAcharCorretor(d.corretor), l = entAcharLead(d.lead);
+    await store.salvar('tarefas', id, { titulo: d.titulo.slice(0, 240), tipo: TAREFA_TIPO[d.tipo] ? d.tipo : 'outro', data: d.data, ...(d.hora ? { hora: d.hora } : {}), ...(k ? { corretorId: k.id } : {}), ...(l ? { leadId: l.id } : {}), status: 'pendente', auto: 'jogue-aqui' });
+    ref = { view: estado.perfil === 'corretor' ? 'agenda-c' : 'agenda' }; txt = `Tarefa para ${fmtData(d.data)}${d.hora ? ' às ' + d.hora : ''}${k ? ', com ' + k.nome : ''}.`; registrar('Gestão', `Tarefa pela central Jogue aqui: ${d.titulo.slice(0, 80)}.`); }
+  else if (a.tipo === 'manutencao') { const id = novoId('chamados'), im = entAcharImovel(d.imovel), c = im ? contratoAtivoDo(im.id) : null;
+    await store.salvar('chamados', id, { titulo: d.titulo.slice(0, 160), ...(d.detalhe ? { detalhe: d.detalhe.slice(0, 800) } : {}), tipo: 'manutencao', aberto: REF, urg: URG[d.urg] && d.urg !== 'a_classificar' ? d.urg : 'a_classificar', resp: 'a_apurar', status: 'aberto', origem: 'jogue-aqui', autor: quem.slice(0, 80), ...(im ? { imovelId: im.id } : {}), ...(c ? { contratoId: c.id } : {}) });
+    ref = { view: 'posvenda' }; txt = `Chamado aberto${im ? ' para ' + nomeIm(im) : ''}. Quem paga fica a apurar.`; registrar('Pós-venda', `Chamado pela central Jogue aqui: ${d.titulo.slice(0, 80)}.`); }
+  else if (a.tipo === 'captacao') { const id = 'PR-E-' + base36, pr = entNum(d.preco);
+    await store.salvar('prospects', id, { descricao: d.descricao.slice(0, 100), negocio: d.negocio === 'venda' ? 'venda' : 'locacao', bairro: (d.bairro || '').slice(0, 80), endereco: (d.endereco || '').slice(0, 160), fonte: 'jogue-aqui', link: '', proprietario: (d.proprietario || '').slice(0, 80), telefone: (d.telefone || '').slice(0, 30), ...(pr > 0 ? { preco: pr } : {}), obs: 'Recebido pela central Jogue aqui.', etapa: 'mapeado', criadoEm: q, mapeadoPor: quem, tentativas: [], resp: '' });
+    ref = { view: 'prospeccao' }; txt = 'Imóvel na fila de captação.'; registrar('Imóveis', `Captação pela central Jogue aqui: ${d.descricao.slice(0, 80)}.`); }
+  else if (a.tipo === 'ticket') { const as = ASSUNTOS[+d.assunto] || ASSUNTOS[ASSUNTOS.length - 1], sev = ['bloqueio', 'atencao', 'pendente'].includes(d.sev) ? d.sev : 'atencao', id = 'TK-E-' + base36, ag = AGORA();
+    await store.salvar('tickets', id, { titulo: d.titulo.slice(0, 120), detalhe: (d.detalhe || d.titulo).slice(0, 800), setor: as[1], depto: as[1], assunto: as[0], sev, origem: 'manual', abertoPor: quem, abertoEm: q, prazoEm: isoMs(ag + slaH(sev) * 3600000), status: 'a_fazer', reaberto: 0, sessoes: [], hist: [{ q, txt: 'Aberto pela central Jogue aqui.' }] });
+    ref = { view: 'tickets' }; txt = `Ticket aberto para ${as[1]}, prazo de ${slaH(sev)} h.`; registrar(as[1], `Ticket pela central Jogue aqui: ${d.titulo.slice(0, 80)}.`); }
+  else if (a.tipo === 'mensagem') { const l = entAcharLead(d.lead), id = 'AP-E-' + base36;
+    await aqPedir(id, { tipo: 'mensagem', titulo: `Mensagem para ${l.nome}`, conteudo: d.texto.slice(0, 1200), canal: 'whatsapp', origem: 'Central Jogue aqui', pedidoPor: quem, ref: { col: 'leads', id: l.id, k: id } });
+    ref = { view: 'aprovacoes' }; txt = 'Mensagem em Aprovações: sai só depois de aprovada e enviada por quem atende.'; }
+  a.feito = { em: q, txt, ref }; return true;
+}
+async function entExecutarTudo() {
+  if (!ENT.analise) return; let n = 0, pend = 0;
+  for (let i = 0; i < ENT.analise.acoes.length; i++) { const a = ENT.analise.acoes[i]; if (a.feito || a.descartada) continue; if (entFalta(a).length) { pend++; continue; } try { if (await entExecutar(i)) n++; } catch (e) { pend++; } }
+  await entGuardar(); render(); toast(n ? `${n} ação(ões) feita(s)${pend ? `; ${pend} precisam de ajuste` : ''}.` : pend ? `${pend} ação(ões) precisam de ajuste antes.` : 'Nada a fazer.');
+}
+// Histórico da central (o texto fica para consulta; as fotos vão para o armazenamento da página quando ele existe).
+async function entGuardar() {
+  const an = ENT.analise; if (!an || !an.acoes.some(a => a.feito)) return;
+  if (!an.id) an.id = 'EN-' + Date.now().toString(36);
+  if (fotosCap && ENT.fotos.length && !an.fotos) { an.fotos = []; for (const f of ENT.fotos) { try { const up = await fotosCap.upload(f.file, { type: f.file.type }); an.fotos.push(up.id); } catch (e) {} } }
+  await store.salvar('entradas', an.id, { texto: (ENT.texto || '(só imagens)').slice(0, 4000), resumo: an.resumo || '', em: new Date(AGORA()).toISOString(), por: quemOpera() || 'Operador', ...(an.fotos && an.fotos.length ? { fotos: an.fotos } : {}),
+    acoes: an.acoes.map(a => ({ tipo: a.tipo, titulo: entTitulo(a), feito: a.feito ? a.feito.txt : a.descartada ? 'descartada' : 'pendente' })) });
+}
+const entTitulo = a => { const d = a.dados || {}; return String(d.nome || d.titulo || d.descricao || (d.lead ? `${d.lead}: ${d.texto || ''}` : '') || ENT_TIPOS[a.tipo][1]).slice(0, 120); };
+function entCampo(i, a, [k, r, req, opc]) {
+  const v = (a.dados || {})[k] ?? '', id = `ent-${i}-${k}`, dis = a.feito || a.descartada ? ' disabled' : '';
+  if (opc) return `<div class="f"><label for="${id}">${r}</label><select id="${id}" data-ent="${i}|${k}"${dis}>${opc.map(o => `<option value="${esc(o)}"${String(v) === o ? ' selected' : ''}>${esc((ENT_OPC[k] || {})[o] || o)}</option>`).join('')}</select></div>`;
+  const longo = k === 'texto' || k === 'detalhe';
+  return `<div class="f${longo ? ' w' : ''}"><label for="${id}">${r}${req ? ' *' : ''}</label>${longo ? `<textarea id="${id}" rows="${k === 'texto' ? 4 : 2}" data-ent="${i}|${k}"${dis}>${esc(v)}</textarea>` : `<input id="${id}" class="inp" data-ent="${i}|${k}" value="${esc(v)}"${dis}>`}</div>`;
+}
+function entCartao(a, i) {
+  const [dep, nome] = ENT_TIPOS[a.tipo], falta = a.feito || a.descartada ? [] : entFalta(a), conf = Math.round((a.confianca || 0) * 100);
+  const depTk = a.tipo === 'ticket' ? (ASSUNTOS[+a.dados.assunto] || [])[1] || dep : dep;
+  const tipoSel = a.feito || a.descartada ? `<b>${esc(nome)}</b>` : `<select class="ent-tipo" data-ent-tipo="${i}" aria-label="Tipo da ação">${Object.entries(ENT_TIPOS).map(([k, v]) => `<option value="${k}"${k === a.tipo ? ' selected' : ''}>${esc(v[1])}</option>`).join('')}</select>`;
+  return `<section class="panel ent-a${a.feito ? ' ok' : ''}${a.descartada ? ' fora' : ''}" id="ent-a-${i}"><div class="ent-a-h"><div><span class="pill">${esc(depTk)}</span> ${tipoSel}${a.motivo ? `<p class="sub">${esc(a.motivo)}</p>` : ''}</div>
+    <span class="sub" title="Confiança da leitura">${conf ? conf + '% de confiança' : ''}</span></div>
+    ${a.feito ? `<p class="ent-ok">✓ ${esc(a.feito.txt)} ${a.feito.ref && a.feito.ref.lead ? bt('ent-ver', 'Abrir lead', { lead: a.feito.ref.lead }) : a.feito.ref && a.feito.ref.view ? bt('ent-ver', 'Ver', { view: a.feito.ref.view }) : ''}</p>` : a.descartada ? `<p class="sub">Descartada. ${bt('ent-volta', 'Desfazer', { i })}</p>`
+    : `<div class="fgrid">${ENT_CAMPOS[a.tipo].map(c => entCampo(i, a, c)).join('')}</div>
+      <p class="ent-falta" id="ent-f-${i}"${falta.length ? '' : ' hidden'}>Falta: ${esc(falta.join(', '))}.</p>
+      <div class="acts">${bt('ent-fazer', 'Confirmar', { i }, falta.length ? 'ghost' : '')}${bt('ent-fora', 'Descartar', { i })}</div>`}</section>`;
+}
+function viewEntrada() {
+  setTimeout(entDitado, 0);
+  const an = ENT.analise, hist = lista('entradas').sort((a, b) => String(b.em).localeCompare(String(a.em))).slice(0, 8);
+  const pend = an ? an.acoes.filter(a => !a.feito && !a.descartada).length : 0;
+  return `<div class="head"><div><h1>Jogue aqui</h1><p>Cole a conversa, dite o recado ou anexe o print. A Elora AI separa o que é lead, visita, manutenção, captação, cobrança ou mensagem, e deixa cada ação pronta no departamento certo. Você confere e confirma.</p></div></div>
+  <section class="panel ent-in"><form id="frm-ent">
+    <textarea id="ent-txt" class="inp" rows="6" maxlength="6000" placeholder="Ex.: Ligou a Mariana (12) 99123-4567, quer alugar casa de 3 quartos no Jardim Paraíba até R$ 2.800. Pediu visita sábado às 10h com o Lucas. Também avisou que no EL-0012 a pia está vazando.">${esc(ENT.texto)}</textarea>
+    <div class="ent-bar"><label class="btn sm ghost" for="ent-foto">Anexar foto ou print</label><input id="ent-foto" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+      <button type="button" class="btn sm ghost" id="ent-mic" data-act="ent-mic" aria-pressed="${ENT.ouvindo}" hidden>${ENT.ouvindo ? 'Parar de ouvir' : 'Ditar'}</button>
+      ${ENT.texto || ENT.fotos.length || an ? bt('ent-limpar', 'Limpar') : ''}
+      <button class="btn elora" type="submit"${ENT.ocupado ? ' disabled' : ''}>${ENT.ocupado ? 'Entendendo…' : 'Entender e distribuir'}</button></div>
+    ${ENT.fotos.length ? `<div class="ent-fotos">${ENT.fotos.map((f, i) => `<figure><img src="${esc(f.url)}" alt="Anexo ${i + 1}"><button type="button" data-act="ent-tirafoto" data-i="${i}" aria-label="Tirar anexo">×</button></figure>`).join('')}</div>` : ''}
+    ${amostra ? '' : '<p class="sub">A Elora AI não está disponível nesta abertura: a central faz uma leitura simples (telefone, e-mail, valor, data) e você completa.</p>'}
+  </form></section>
+  ${an ? `<section class="panel ia-c"><div class="ia-c-h"><span class="ia-ic">${icc('ia', 22)}</span><div><h2>O que entendi</h2><p>${esc(an.resumo || '')}${ENT.erro ? ' ' + esc(ENT.erro) : ''}</p></div></div>
+      <div class="acts">${pend ? `<button type="button" class="btn" data-act="ent-tudo">Confirmar tudo o que está completo (${pend})</button>` : '<span class="sub">Tudo resolvido.</span>'}${bt('ent-add', 'Adicionar ação')}</div></section>
+    <div class="ent-lista">${an.acoes.map(entCartao).join('') || '<p class="sub">Nenhuma ação. Use "Adicionar ação".</p>'}</div>` : ''}
+  ${hist.length ? `<section class="panel"><h2>Últimas entradas</h2><div class="ent-hist">${hist.map(h => `<div><b>${fmtDataHora(h.em)}</b> · ${esc(h.por || '')}<p>${esc(String(h.texto).slice(0, 160))}${String(h.texto).length > 160 ? '…' : ''}</p><small class="sub">${(h.acoes || []).map(x => `${esc(ENT_TIPOS[x.tipo] ? ENT_TIPOS[x.tipo][1] : x.tipo)}: ${esc(x.feito)}`).join(' · ')}</small></div>`).join('')}</div></section>` : ''}`;
+}
+// Ditado: o mesmo microfone do Claude usado na Sala Elora; quem chamou por último é o dono do texto.
+async function entDitado() {
+  const b = $('ent-mic'); if (!b || ENT.ditOk === false) return;
+  if (!ENT.dit && ENT.ditOk == null) { try { ENT.dit = window.claude && window.claude.use ? await window.claude.use('dictation') : null; } catch (e) { ENT.dit = null; } ENT.ditOk = !!ENT.dit;
+    if (ENT.dit) { const d = ENT.dit; let base = '';
+      d.onState(({ state }) => { if (window.__ditDono !== 'ent') return; const ouv = state === 'listening'; if (ouv && !ENT.ouvindo) base = ENT.texto ? ENT.texto + ' ' : ''; if (ouv !== ENT.ouvindo) { ENT.ouvindo = ouv; const m = $('ent-mic'); if (m) { m.textContent = ouv ? 'Parar de ouvir' : 'Ditar'; m.setAttribute('aria-pressed', String(ouv)); } } });
+      d.onPartial(({ text }) => { if (window.__ditDono !== 'ent') return; const i = $('ent-txt'); if (i) i.value = base + text; });
+      d.onFinal(({ text }) => { if (window.__ditDono !== 'ent') return; base = (base + text).trim() + ' '; ENT.texto = base.trim(); const i = $('ent-txt'); if (i) i.value = ENT.texto; }); } }
+  if ($('ent-mic')) $('ent-mic').hidden = !ENT.dit;
+}
+
+// Troca o tipo de uma ação aproveitando o que já foi preenchido.
+function entMudarTipo(i, tipo) {
+  const a = ENT.analise && ENT.analise.acoes[i]; if (!a || !ENT_CAMPOS[tipo] || a.tipo === tipo) return; const o = a.dados || {};
+  const pega = k => o[k] || ({ titulo: o.titulo || o.descricao || o.quer || o.texto, texto: o.texto || o.detalhe || o.titulo || o.quer, detalhe: o.detalhe || o.texto, descricao: o.descricao || o.titulo || o.quer, quer: o.quer || o.titulo || o.texto, lead: o.lead || o.nome || o.telefone, nome: o.nome || o.proprietario, proprietario: o.proprietario || o.nome, data: REF, tipo: 'outro', negocio: tipo === 'captacao' ? 'locacao' : 'Locação', assunto: String(ASSUNTOS.length - 1), sev: 'atencao', urg: 'media' }[k]) || '';
+  a.dados = Object.fromEntries(ENT_CAMPOS[tipo].map(([k, , , opc]) => { let v = String(pega(k)).slice(0, 800); if (opc && !opc.includes(v)) v = opc[0]; return [k, v]; })); a.tipo = tipo; a.motivo = 'Tipo trocado por você.'; render();
+}
+function entRefazFalta(i) { const a = ENT.analise && ENT.analise.acoes[i], p = $('ent-f-' + i); if (!a || !p) return; const f = entFalta(a); p.hidden = !f.length; p.textContent = f.length ? 'Falta: ' + f.join(', ') + '.' : '';
+  const b = document.querySelector(`#ent-a-${i} [data-act="ent-fazer"]`); if (b) b.className = 'btn sm' + (f.length ? ' ghost' : ''); }
+document.addEventListener('submit', e => { const f = e.target; if (!f || f.id !== 'frm-ent') return; e.preventDefault(); e.stopImmediatePropagation(); const i = $('ent-txt'); ENT.texto = i ? i.value : ENT.texto; entAnalisar(); }, true);
+document.addEventListener('input', e => { const t = e.target; if (!t) return; if (t.id === 'ent-txt') { ENT.texto = t.value; return; } const k = t.dataset && t.dataset.ent; if (!k) return; const [i, c] = k.split('|'), a = ENT.analise && ENT.analise.acoes[+i]; if (a && !a.feito) { a.dados[c] = t.value; } });
+document.addEventListener('change', e => { const t = e.target; if (!t) return;
+  if (t.dataset && t.dataset.ent) { const [i, c] = t.dataset.ent.split('|'), a = ENT.analise && ENT.analise.acoes[+i]; if (a && !a.feito) { a.dados[c] = t.value; entRefazFalta(+i); if (c === 'assunto') render(); } return; }
+  if (t.dataset && t.dataset.entTipo != null) return entMudarTipo(+t.dataset.entTipo, t.value);
+  if (t.id === 'ent-foto') { const fs = [...(t.files || [])]; let rec = 0; for (const f of fs) { if (ENT.fotos.length >= 4) { rec++; continue; } if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size > 10 * 1024 * 1024) { rec++; continue; } ENT.fotos.push({ file: f, url: URL.createObjectURL(f) }); } const i = $('ent-txt'); if (i) ENT.texto = i.value; if (rec) toast('Até 4 imagens JPG, PNG ou WEBP de até 10 MB.'); render(); } });
+
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
 const chatNome = () => estado.perfil === 'corretor' && DB.corretores[eu()] ? DB.corretores[eu()].nome : (prefLer('chatNome') || '');
@@ -13129,7 +13323,7 @@ for (const p of BV_PERFIS) { const ini = AX_VIEWS[p].inicio, mais = AX_VIEWS[p].
   AX_VIEWS[p].inicio = feed => { const h = ini(feed), i = h.indexOf('</section>'); return i < 0 ? bvEntrada() + h : h.slice(0, i + 10) + bvEntrada() + h.slice(i + 10); };
   AX_VIEWS[p].mais = feed => mais(feed).replace('<div class="ax-lista">', `<div class="ax-lista"><button type="button" data-act="app-aba" data-aba="buscar">${ic('busca', 22, 'i')}<b>Buscar imóveis</b><small>Por voz ou por escrito, para comprar ou alugar</small>${ic('seta', 18, 's')}</button>`); }
 
-const RENDER = { 'im-anuncios': () => viewAnuncios(), atendia: () => viewAtendIA(), portab: () => viewPortab(), testar: () => viewTestar(), laboratorio: () => viewLaboratorio(), investimento: () => viewInvestimento(), terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), sala: () => viewSala(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': () => viewLeadsCorretor() + ptPainelCorretor(), 'crm-c': viewCrmCorretor, 'imoveis-c': () => { estado.imc = { ...(estado.imc || {}), fin: 'locacao' }; return viewImoveisCorretor(); }, 'imoveis-cv': () => { estado.imc = { ...(estado.imc || {}), fin: 'venda' }; return viewImoveisCorretor(); }, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
+const RENDER = { 'im-anuncios': () => viewAnuncios(), atendia: () => viewAtendIA(), portab: () => viewPortab(), testar: () => viewTestar(), laboratorio: () => viewLaboratorio(), investimento: () => viewInvestimento(), terminal: () => viewTerminal(), paginas: () => viewPaginas(), relocacao: () => viewRelocacao(), casamento: () => viewCasamento(), mapa: () => viewMapa(), sala: () => viewSala(), entrada: () => viewEntrada(), meudia: () => viewMeuDia(), aprovacoes: () => viewAprovacoes(), integracoes: () => viewIntegracoes(), quem: () => viewQuem(), acessos: () => viewAcessos(), guerra: () => viewGuerra(), prospeccao: () => viewProsp(false), 'prosp-c': () => viewProsp(true), flows: () => viewFlows(false), 'flows-c': () => viewFlows(true), radar: () => viewRadar(false), 'radar-c': () => viewRadar(true), fontes: () => viewFontes(), automacoes: () => viewAutomacoes(), chat: () => viewChat(), 'chat-c': () => viewChat(), reunioes: () => viewReunioes(), 'treino-c': () => viewTreinoCorretor(), compradores: () => viewCompradores(false), 'compradores-c': () => viewCompradores(true), inteligencia: () => viewInteligencia(), 'capt-c': () => viewCaptacoesCorretor(), 'im-venda': () => { estado.imTab = 'venda'; return viewImoveis(); }, 'im-locacao': () => { estado.imTab = 'locacao'; return viewImoveis(); }, 'im-cuidado': () => { estado.imTab = 'cuidado'; return viewImoveis(); }, 'leads-c': () => viewLeadsCorretor() + ptPainelCorretor(), 'crm-c': viewCrmCorretor, 'imoveis-c': () => { estado.imc = { ...(estado.imc || {}), fin: 'locacao' }; return viewImoveisCorretor(); }, 'imoveis-cv': () => { estado.imc = { ...(estado.imc || {}), fin: 'venda' }; return viewImoveisCorretor(); }, campanhas: viewComercial, desempenho: viewComercial, rodizio: viewComercial, tickets: viewTickets, resultados: viewResultados, central: viewCentral, comercial: viewComercial, imoveis: viewImoveis, locacao: viewLocacao, financeiro: viewFinanceiro, posvenda: viewPosvenda, pessoas: viewPessoas, rede: viewRede, juridico: viewJuridico, dados: viewDados,
   agenda: () => viewAgenda(false), 'agenda-c': () => viewAgenda(true), ideias: () => viewIdeias(false), 'ideias-c': () => viewIdeias(true), inicio: viewInicio, carteira: viewCarteira, extrato: viewExtrato, ia: () => cab('Elora AI', 'Lê a sua carteira, o extrato e as pendências.') + painelIA('corretor'), proprietario: viewProprietario, inquilino: viewInquilino };
 // ---------- Elora Casa+: a venda ou a locação abre uma jornada de serviços ----------
 // O cliente escolhe profissionais parceiros no app; a Elora recebe uma comissão do parceiro quando o serviço é feito
@@ -14530,7 +14724,7 @@ Object.assign(ACOES, { 'sala-voz': () => { SALA.voz = !SALA.voz; if (!SALA.voz) 
   'sala-alvo': d => { SALA.alvo = SALA.alvo === d.id && d.id !== 'todos' ? 'todos' : d.id; render(); setTimeout(() => { const i = $('sala-in'); if (i) i.focus(); }, 0); },
   'sala-rodada': () => { SALA.alvo = 'todos'; salaPerguntar('Rodada de status: como está cada setor hoje?'); },
   'sala-ata': () => salaAta(),
-  'sala-mic': () => { const d = SALA.dit; if (!d) return; if (SALA.ouvindo) { d.stop().catch(() => {}); return; } try { speechSynthesis.cancel(); } catch (e) {} SALA.rascunho = ''; d.start().catch(e => { SALA.ouvindo = false; if (e && e.code === 'not_granted') { SALA.ditOk = false; SALA.dit = null; toast('Microfone não autorizado: use o campo de texto.'); } render(); }); } });
+  'sala-mic': () => { const d = SALA.dit; if (!d) return; if (SALA.ouvindo) { d.stop().catch(() => {}); return; } try { speechSynthesis.cancel(); } catch (e) {} window.__ditDono = 'sala'; SALA.rascunho = ''; d.start().catch(e => { SALA.ouvindo = false; if (e && e.code === 'not_granted') { SALA.ditOk = false; SALA.dit = null; toast('Microfone não autorizado: use o campo de texto.'); } render(); }); } });
 document.addEventListener('submit', e => { const f = e.target; if (!f || f.id !== 'frm-sala') return; e.preventDefault(); e.stopImmediatePropagation(); const i = $('sala-in'); salaPerguntar(i ? i.value : ''); }, true);
 document.addEventListener('input', e => { if (e.target && e.target.id === 'sala-in') SALA.rascunho = e.target.value; });
 Object.assign(ACOES, { 'fe-funil8': () => { const atuais = estado.funilEd || funilCfg(), ids = FUNIL_8.map(e => e.id), extras = atuais.filter(e => !ids.includes(e.id) && lista('leads').some(l => l.etapa === e.id));
@@ -14552,6 +14746,16 @@ document.addEventListener('submit', e => { const f = e.target; if (!f || !['frm-
     if (!nome) return toast('O nome não pode ficar vazio.'); if (tel && tel.replace(/\D/g, '').length < 10) return toast('Telefone com DDD, ao menos 10 números.');
     store.salvar('leads', id, { ...histLead(l, 'nota', 'Dados corrigidos (LGPD, art. 18).'), nome: nome.slice(0, 80), telefone: tel.slice(0, 30), quer: v('cc-quer').slice(0, 160) || l.quer, regiao: v('cc-reg').slice(0, 120) || undefined, valorMax: mx > 0 ? mx : undefined }); }
   toast('Salvo.'); abrirAtendimento(id); }, true);
+Object.assign(ACOES, {
+  'ent-mic': () => { const d = ENT.dit; if (!d) return; if (ENT.ouvindo) { d.stop().catch(() => {}); return; } window.__ditDono = 'ent'; const i = $('ent-txt'); if (i) ENT.texto = i.value; d.start().catch(e => { ENT.ouvindo = false; if (e && e.code === 'not_granted') { ENT.ditOk = false; ENT.dit = null; toast('Microfone não autorizado: escreva no campo.'); } render(); }); },
+  'ent-limpar': () => { ENT.fotos.forEach(f => { try { URL.revokeObjectURL(f.url); } catch (e) {} }); Object.assign(ENT, { texto: '', fotos: [], analise: null, erro: '' }); render(); },
+  'ent-tirafoto': d => { const f = ENT.fotos[+d.i]; if (f) { try { URL.revokeObjectURL(f.url); } catch (e) {} ENT.fotos.splice(+d.i, 1); render(); } },
+  'ent-tudo': () => entExecutarTudo(),
+  'ent-fazer': async d => { try { if (await entExecutar(+d.i)) { await entGuardar(); toast('Feito.'); } } catch (e) { toast('Não foi possível gravar. Tente de novo.'); } render(); },
+  'ent-fora': d => { const a = ENT.analise && ENT.analise.acoes[+d.i]; if (a) { a.descartada = true; render(); } },
+  'ent-volta': d => { const a = ENT.analise && ENT.analise.acoes[+d.i]; if (a) { a.descartada = false; render(); } },
+  'ent-add': () => { if (!ENT.analise) ENT.analise = { resumo: 'Ações criadas por você.', acoes: [] }; ENT.analise.acoes.push({ tipo: 'tarefa', dados: { titulo: '', tipo: 'outro', data: REF, hora: '', corretor: '', lead: '' }, confianca: 0, motivo: 'Criada por você.' }); render(); },
+  'ent-ver': d => { if (d.lead) abrirAtendimento(d.lead); else if (d.view) ir(d.view); } });
 Object.assign(ACOES, { 'pre-entregar': d => abrirDistribuicao(d.id), 'pre-abrir': () => { estado.preAberto = !estado.preAberto; render(); }, 'pre-ver': () => { estado.preVer = !estado.preVer; render(); } });
 Object.assign(ACOES, { 'manual-pdf': d => baixarManual(d.t, d.id), manuais: () => abrirManuais() });
 Object.assign(ACOES, {
