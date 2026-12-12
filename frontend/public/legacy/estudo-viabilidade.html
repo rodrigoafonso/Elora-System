@@ -1,0 +1,502 @@
+<title>Estudo de Viabilidade do Terreno</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: ferramenta técnica para o dono e o arquiteto
+   IDEA a prancha de implantação do arquiteto: lote, recuos e mancha da construção desenhados em escala
+   PICTURE implantação do lote em escala com recuos hachurados, projeção máxima e a construção pedida
+   COLOUR branco, tinta #14161a, verde-petróleo #0b5d63, âmbar #b7791f para alertas, cinza de régua
+   TYPE Libre Caslon Text (títulos) + Inter (texto)
+   LAYOUT lista de projetos à esquerda; à direita, etapas em abas com a prancha ao lado dos números; no celular empilha */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--surf:light-dark(#f6f7f6,#141d20);--ink:light-dark(#14161a,#e7ecec);--mut:light-dark(#5b6268,#9aa6aa);--line:light-dark(#dfe2e1,#26343a);--acc:light-dark(#0b5d63,#5fb8be);--acc2:light-dark(#e3f0f0,#12302f);--warn:light-dark(#9a5b00,#e6b45c);--warnb:light-dark(#fdf3e1,#33270f);--bad:light-dark(#a3332a,#f0968b);--badb:light-dark(#fbe7e4,#3a1d1a);--ok:light-dark(#2a6542,#84c99d);--okb:light-dark(#e1f0e6,#183024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:700}
+h1{font:700 clamp(26px,3.4vw,38px)/1.1 'Libre Caslon Text',Georgia,serif;letter-spacing:-.01em}
+h2{font:700 21px/1.2 'Libre Caslon Text',Georgia,serif}
+h3{font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{padding-block:22px 60px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:18px}
+.top p{margin:4px 0 0;color:var(--mut);max-width:72ch;font-size:14px}
+.aviso{background:var(--warnb);color:var(--ink);border-left:3px solid var(--warn);padding:9px 12px;font-size:13.5px;margin-bottom:14px}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}
+.lado{display:flex;flex-direction:column;gap:10px;position:sticky;top:12px}
+.lado h3{font-size:12px;letter-spacing:.06em;color:var(--mut);font-weight:600}
+.pj{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 11px;width:100%}
+.pj[aria-current=true]{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.pj small{color:var(--mut);font-size:12.5px}
+.pj .ck{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--mut)}
+.btn{border:1px solid var(--acc);background:var(--acc);color:light-dark(#fff,#0d1416);border-radius:7px;padding:9px 14px;font-weight:600;font-size:14px}
+.btn.g{background:none;color:var(--acc)}
+.btn.s{padding:5px 10px;font-size:13px}
+.btn.x{border-color:var(--bad);background:none;color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tabs button{border:0;background:none;padding:9px 12px;font-weight:600;font-size:14px;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-current=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.tabs button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--surf);font-size:11.5px;margin-right:6px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 14px}
+.f{display:flex;flex-direction:column;gap:4px}
+.f label{font-size:13px;font-weight:600}
+.f input,.f select,.f textarea{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:8px 10px;font-size:16px;width:100%}
+.f small{color:var(--mut);font-size:12.5px}
+.f.w{grid-column:1/-1}
+.err{color:var(--bad);font-size:13px}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:1px 8px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.t-documento{background:var(--acc2);color:var(--acc)}.t-confirmado{background:var(--okb);color:var(--ok)}.t-usuario{background:light-dark(#ecebf6,#24223a);color:light-dark(#4a3f9a,#b3a8f0)}.t-oficial{background:var(--okb);color:var(--ok)}.t-estimativa{background:var(--warnb);color:var(--warn)}.t-pendente{background:var(--badb);color:var(--bad)}.t-ficticio{background:var(--warnb);color:var(--warn)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--ink)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{display:block;color:var(--mut);font-size:12.5px}.mut{color:var(--mut);font-size:12.5px}
+td .fx{min-width:150px}
+.fx{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:2px 6px;display:inline-block}
+.cen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.ce{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.ce .v{font:700 26px/1.1 Inter;font-variant-numeric:tabular-nums}
+.ce.okk{border-color:var(--ok)}.ce.nok{border-color:var(--bad)}
+.ce ul{margin:4px 0 0;padding-left:18px;font-size:13px}
+.fig{position:relative;min-height:340px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font:12px Inter;fill:var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mut)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-2px}
+.ext{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);display:grid;gap:8px}
+.ext .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px;align-items:center}
+.conf{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.conf i{display:block;height:100%;background:var(--acc)}
+.vazio{border:1px dashed var(--line);border-radius:10px;padding:18px;color:var(--mut);text-align:center}
+.lista{display:grid;gap:8px}.lista>div{border-bottom:1px solid var(--line);padding-bottom:8px}
+.lista a{color:var(--acc);overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:13.5px;z-index:9;max-width:calc(100vw - 32px)}
+.status{font-size:13px;color:var(--mut)}
+.rel section{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.lado{position:static}.grid2{grid-template-columns:minmax(0,1fr)}.ext .row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:12.5px}th,td{padding:6px 4px}.fig{min-height:280px}}
+</style>
+
+<div class="wrap">
+  <div class="top"><div><h1>Estudo de Viabilidade do Terreno</h1><p>Informe o lugar, envie os documentos do lote e descreva o que quer construir. O estudo mostra o que as regras permitem, com as contas, as fontes e o que ainda falta confirmar.</p></div>
+    <div id="conta" class="status">Conectando…</div></div>
+  <div class="aviso">Análise preliminar para decisão inicial. Não é aprovação de projeto, laudo técnico nem substitui arquiteto, engenheiro ou a consulta à prefeitura (certidão de uso do solo).</div>
+  <div class="app">
+    <aside class="lado">
+      <button class="btn" id="b-novo" type="button">Novo projeto</button>
+      <button class="btn g" id="b-demo" type="button">Abrir demonstração (fictícia)</button>
+      <h3>PROJETOS SALVOS</h3><div id="lista-pj"><div class="vazio">Carregando…</div></div>
+      <button class="btn g s" id="b-comparar" type="button" disabled>Comparar marcados</button>
+    </aside>
+    <main id="main"></main>
+  </div>
+</div>
+<div id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+{
+// ================= Utilidades =================
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const n2 = v => v == null || v === '' || !isFinite(+v) ? '—' : (+v).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+const m2 = v => v == null || !isFinite(+v) ? '—' : n2(v) + ' m²';
+const pctT = v => v == null || !isFinite(+v) ? '—' : n2(+v * 100) + '%';
+const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const dataBR = s => s ? String(s).slice(0, 10).split('-').reverse().join('/') : '—';
+const num = s => { if (s == null) return null; const t = String(s).trim().replace(/\s/g, ''); if (!t) return null; const v = parseFloat(/,\d{1,3}$/.test(t) || /\.\d{3}(,|$)/.test(t) ? t.replace(/\./g, '').replace(',', '.') : t.replace(',', '.')); return isFinite(v) ? v : null; };
+const linkOk = u => /^https:\/\//i.test(String(u || '')) ? u : null;
+let tt; const toast = m => { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 3200); };
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+const ORIG = { documento: 'Extraído do documento', confirmado: 'Extraído e confirmado', usuario: 'Informado por você', oficial: 'Regra oficial', estimativa: 'Estimativa', pendente: 'Pendente', ficticio: 'Fictício (demonstração)' };
+const tag = o => `<span class="tag t-${esc(o || 'pendente')}">${esc(ORIG[o] || ORIG.pendente)}</span>`;
+
+// ================= Parâmetros (o que cada número é) =================
+const PARAMS = [
+  ['ca_basico', 'Coeficiente de aproveitamento básico', 'x'], ['ca_max', 'Coeficiente de aproveitamento máximo (com outorga)', 'x'],
+  ['to', 'Taxa de ocupação máxima', '%'], ['tp', 'Taxa de permeabilidade mínima', '%'],
+  ['recuo_frontal', 'Recuo frontal', 'm'], ['recuo_lateral', 'Recuo lateral (cada lado)', 'm'], ['recuo_fundos', 'Recuo de fundos', 'm'],
+  ['altura_max', 'Altura máxima', 'm'], ['lote_min', 'Lote mínimo', 'm²'], ['usos', 'Usos permitidos', 'txt']];
+const PARAM = Object.fromEntries(PARAMS.map(p => [p[0], p]));
+const vPar = (p, k) => { const x = (p.regras || {})[k]; return x && x.v != null && x.v !== '' ? x.v : null; };
+
+// ================= Cálculo (puro: mesmas entradas, mesmo resultado) =================
+const ALT_PAV = 3.0; // estimativa de altura por pavimento (piso a piso), editável no projeto
+function calcular(p) {
+  const T = p.terreno || {}, E = p.empreendimento || {}, val = k => { const x = T[k]; return x && x.v != null && x.v !== '' ? +x.v : null; };
+  const A = val('area'), ts = val('testada'), pr = val('profundidade'), r = k => { const v = vPar(p, k); return v == null ? null : +v; };
+  const CAB = r('ca_basico'), CAM = r('ca_max'), TO = r('to'), TP = r('tp'), rf = r('recuo_frontal'), rl = r('recuo_lateral'), rfu = r('recuo_fundos'), H = r('altura_max'), LM = r('lote_min');
+  const altPav = +(E.altPav || ALT_PAV), D = E.area != null && E.area !== '' ? +E.area : null, N = E.pavimentos ? Math.max(1, Math.round(+E.pavimentos)) : null;
+  const falta = []; const f = (cond, txt) => { if (!cond) falta.push(txt); };
+  f(A, 'Área do terreno'); f(CAB != null, 'Coeficiente de aproveitamento básico'); f(TO != null, 'Taxa de ocupação'); f(TP != null, 'Taxa de permeabilidade');
+  const out = { A, CAB, CAM, TO, TP, rf, rl, rfu, H, LM, ts, pr, D, N, altPav, falta, linhas: [], cenarios: [], alertas: [] };
+  if (!A) return out;
+  const L = (nome, formula, v, un, dep) => out.linhas.push({ nome, formula, v, un, dep });
+  const projTO = TO != null ? A * TO : null; if (projTO != null) L('Projeção máxima pela taxa de ocupação', `${n2(A)} m² × ${n2(TO * 100)}%`, projTO, 'm²');
+  let env = null;
+  if (ts && pr && rf != null && rl != null && rfu != null) { const w = ts - 2 * rl, d = pr - rf - rfu; env = w > 0 && d > 0 ? w * d : 0; L('Área dentro dos recuos (lote retangular)', `(${n2(ts)} − 2 × ${n2(rl)}) × (${n2(pr)} − ${n2(rf)} − ${n2(rfu)})`, env, 'm²', 'Vale só se o lote for retangular; lote irregular pede o desenho.'); }
+  else if (ts && pr) falta.push('Recuos frontal, lateral e de fundos (para a área dentro dos recuos)');
+  else falta.push('Testada e profundidade (para desenhar os recuos)');
+  const proj = projTO != null && env != null ? Math.min(projTO, env) : projTO != null ? projTO : env;
+  if (proj != null && projTO != null && env != null) L('Projeção máxima possível', `menor entre ${n2(projTO)} e ${n2(env)}`, proj, 'm²');
+  const comp = CAB != null ? A * CAB : null; if (comp != null) L('Área computável no coeficiente básico', `${n2(A)} m² × ${n2(CAB)}`, comp, 'm²', 'Cada lei define o que conta como área computável (garagem, varanda, áreas técnicas).');
+  const compMax = CAM != null ? A * CAM : null; if (compMax != null) L('Área computável no coeficiente máximo', `${n2(A)} m² × ${n2(CAM)}`, compMax, 'm²', 'Acima do básico exige outorga onerosa (pagamento à prefeitura).');
+  const perm = TP != null ? A * TP : null; if (perm != null) L('Área permeável mínima', `${n2(A)} m² × ${n2(TP * 100)}%`, perm, 'm²');
+  const pavH = H != null ? Math.floor(H / altPav) : null; if (pavH != null) L('Pavimentos pela altura máxima', `⌊${n2(H)} m ÷ ${n2(altPav)} m⌋`, pavH, 'pav.', `Altura por pavimento de ${n2(altPav)} m é estimativa.`);
+  if (LM != null && A < LM) out.alertas.push(`O terreno (${m2(A)}) é menor que o lote mínimo da zona (${m2(LM)}). Lote existente costuma ser aceito, mas confirme na prefeitura.`);
+  if (perm != null && proj != null && A - proj < perm) out.alertas.push('Com a projeção máxima, a área livre fica menor que a permeável exigida: a construção precisará ocupar menos.');
+  const projUsa = proj != null && perm != null ? Math.min(proj, A - perm) : proj;
+  const chk = (area, pav) => { const pe = area / pav, ok = [], nok = [], dep = []; let outorga = false;
+    if (projUsa != null) (pe <= projUsa + 1e-9 ? ok : nok).push(`Projeção de ${m2(pe)} ${pe <= projUsa + 1e-9 ? '≤' : '>'} ${m2(projUsa)} permitida`); else dep.push('Projeção permitida');
+    if (comp != null) { if (area <= comp + 1e-9) ok.push(`Área de ${m2(area)} ≤ ${m2(comp)} do coeficiente básico`); else if (compMax != null && area <= compMax + 1e-9) { outorga = true; ok.push(`Passa do básico (${m2(comp)}) e cabe até ${m2(compMax)} pagando outorga onerosa`); } else nok.push(`Passa do potencial construtivo (${m2(compMax ?? comp)})`); } else dep.push('Coeficiente de aproveitamento');
+    if (pavH != null) (pav <= pavH ? ok : nok).push(`${pav} pavimento(s) ${pav <= pavH ? '≤' : '>'} ${pavH} pela altura`);
+    if (pav > 2 && (p.cidadeRegra || '').startsWith('Jacareí')) dep.push('Acima de 2 pavimentos, recuo de H/6 (mín. 2 m) a partir do 3º pavimento (Lei 6.848/2026, art. 50)');
+    return { projecao: pe, ok, nok, dep, outorga, viavel: !nok.length }; };
+  if (projUsa != null) { const a1 = comp != null ? Math.min(projUsa, comp) : projUsa; out.cenarios.push({ id: 'terreo', nome: 'Térreo no máximo', area: a1, pav: 1, formula: `menor entre projeção permitida ${n2(projUsa)} e área computável ${n2(comp)}`, ...chk(a1, 1) }); }
+  if (D) { const pav = N || 1; out.cenarios.push({ id: 'pedido', nome: 'O que você pediu', area: D, pav, formula: `${n2(D)} m² em ${pav} pavimento(s)`, ...chk(D, pav) }); }
+  if (comp != null && projUsa) { let pav = Math.max(1, Math.ceil(comp / projUsa - 1e-9)); if (pavH != null) pav = Math.min(pav, Math.max(1, pavH)); const area = Math.min(comp, projUsa * pav); out.cenarios.push({ id: 'basico', nome: 'Potencial no coeficiente básico', area, pav, formula: `${n2(comp)} m² ÷ ${n2(projUsa)} m² por pavimento = ${pav} pav.`, ...chk(area, pav) }); }
+  if (compMax != null && CAM > (CAB || 0) && projUsa) { let pav = Math.max(1, Math.ceil(compMax / projUsa - 1e-9)); if (pavH != null) pav = Math.min(pav, Math.max(1, pavH)); const area = Math.min(compMax, projUsa * pav); const c = chk(area, pav); c.dep.push('Valor da outorga onerosa (fórmula da lei municipal)'); out.cenarios.push({ id: 'max', nome: 'Com outorga onerosa', area, pav, formula: `${n2(compMax)} m² ÷ ${n2(projUsa)} m² por pavimento = ${pav} pav.`, ...c }); }
+  out.proj = projUsa; out.env = env; out.projTO = projTO; out.comp = comp; out.compMax = compMax; out.perm = perm;
+  return out;
+}
+window.__calcular = calcular; // usado pelos testes
+
+// ================= Estado e serviços =================
+const S = { db: null, uid: null, assets: null, sample: null, dl: null, lista: [], atual: null, aba: 'local', cmp: new Set(), regras: [], extr: null, sujo: false, salvando: false, modo: 'carregando' };
+const colPj = () => S.db.collection(`data/users/${S.uid}`);
+function novoProjeto(extra = {}) { return { id: uid(), nome: 'Novo projeto', endereco: '', coord: '', cidade: '', uf: 'SP', zona: '', terreno: {}, regras: {}, empreendimento: { uso: 'Residencial unifamiliar', padrao: 'normal' }, documentos: [], criadoEm: new Date().toISOString(), ...extra }; }
+function demo() {
+  const F = v => ({ v, origem: 'ficticio' });
+  return novoProjeto({ id: 'demo', demo: true, nome: 'Demonstração fictícia · casa térrea 142 m²', endereco: 'Endereço fictício (exemplo)', cidade: 'Cidade Exemplo (fictícia)', uf: '—', zona: 'ZX (fictícia)',
+    terreno: { area: F(360), testada: F(12), profundidade: F(30), confrontacoes: F('Frente: rua fictícia · Laterais: lotes fictícios · Fundos: lote fictício'), formato: 'retangular' },
+    regras: { ca_basico: F(1), ca_max: F(2), to: F(0.6), tp: F(0.15), recuo_frontal: F(4), recuo_lateral: F(1.5), recuo_fundos: F(2), altura_max: F(9), lote_min: F(250), usos: F('Residencial unifamiliar (fictício)') },
+    empreendimento: { uso: 'Residencial unifamiliar', area: 142, pavimentos: 1, ambientes: '3 quartos (1 suíte), sala, cozinha, varanda gourmet, 2 banheiros, área de serviço', padrao: 'normal' } });
+}
+
+// ================= Conexão com o claude.ai (banco, arquivos, conta, IA) =================
+async function conectar() {
+  const c = window.claude && window.claude.use ? window.claude : null;
+  if (!c) { S.modo = 'offline'; render(); return; }
+  const [db, user, assets, sample, dl] = await Promise.all(['db', 'user', 'assets', 'sample', 'downloads'].map(n => c.use(n).catch(() => null)));
+  S.db = db; S.assets = assets; S.sample = sample; S.dl = dl;
+  S.uid = user ? await user.id().catch(() => null) : null;
+  S.modo = db && S.uid ? 'online' : 'semconta';
+  if (S.modo === 'online') {
+    colPj().onSnapshot(s => { S.lista = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => String(b.atualizadoEm || '').localeCompare(String(a.atualizadoEm || ''))); renderLista(); }, () => toast('Não foi possível ler os projetos salvos.'));
+    db.collection('regras').onSnapshot(s => { S.regras = s.docs.map(d => ({ ...d.data(), id: d.id })); if (S.aba === 'regras') render(); });
+  }
+  render();
+}
+
+// ================= Salvar =================
+async function salvar() {
+  const p = S.atual; if (!p) return;
+  if (p.demo) return toast('A demonstração é fictícia e não é salva. Crie um projeto novo para salvar.');
+  if (S.modo !== 'online') return toast('Entre no claude.ai para salvar os projetos.');
+  S.salvando = true; renderStatus();
+  try { const { id, ...dados } = JSON.parse(JSON.stringify(p)); dados.atualizadoEm = new Date().toISOString(); await colPj().doc(id).set(dados); p.atualizadoEm = dados.atualizadoEm; S.sujo = false; toast('Projeto salvo.'); }
+  catch (e) { toast('Não foi possível salvar: ' + (e && e.message || 'erro')); }
+  S.salvando = false; renderStatus();
+}
+async function excluir() {
+  const p = S.atual; if (!p || p.demo) return;
+  if (S.confirmarExcluir !== p.id) { S.confirmarExcluir = p.id; return render(); }
+  try { for (const d of p.documentos || []) if (S.assets && d.assetId) await S.assets.delete(d.assetId).catch(() => {}); await colPj().doc(p.id).delete(); S.atual = null; S.confirmarExcluir = null; toast('Projeto e documentos excluídos.'); render(); }
+  catch (e) { toast('Não foi possível excluir.'); }
+}
+
+// ================= Documentos: envio e leitura =================
+async function enviarArquivo(file) {
+  const p = S.atual; if (!p || !file) return;
+  const ok = /^(application\/pdf|image\/(png|jpe?g|webp))$/i.test(file.type);
+  if (!ok) return toast('Envie PDF, PNG, JPG ou WEBP.');
+  if (file.size > 20 * 1024 * 1024) return toast('Arquivo acima de 20 MB.');
+  if (p.demo) return toast('Na demonstração não há envio. Crie um projeto novo.');
+  if (!S.assets) return toast(S.modo === 'online' ? 'Só quem pode editar esta página envia arquivos.' : 'Entre no claude.ai para enviar arquivos.');
+  S.enviando = file.name; render();
+  try {
+    const up = await S.assets.upload(file, { type: file.type });
+    const doc = { id: uid(), assetId: up.id, url: up.url, nome: file.name.slice(0, 120), tipo: file.type, tamanho: up.sizeBytes, enviadoEm: new Date().toISOString() };
+    p.documentos = [...(p.documentos || []), doc]; S.sujo = true; await salvar(); S.enviando = null; render();
+    lerDocumento(doc, file);
+  } catch (e) { S.enviando = null; render(); toast(e && e.code === 'unsupported_type' ? e.message : 'Não foi possível enviar o arquivo.'); }
+}
+async function pdfPaginas(file) {
+  if (!window.pdfjsLib) throw new Error('Leitor de PDF não carregou.');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise, n = Math.min(pdf.numPages, 4); let texto = ''; const imgs = [];
+  for (let i = 1; i <= n; i++) { const pg = await pdf.getPage(i); const tc = await pg.getTextContent(); texto += `\n[página ${i}]\n` + tc.items.map(x => x.str).join(' ');
+    if (imgs.length < 3) { const vp = pg.getViewport({ scale: 1.6 }), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height; await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise; imgs.push(await new Promise(r => cv.toBlob(r, 'image/png'))); } }
+  return { texto: texto.slice(0, 30000), imgs, paginas: pdf.numPages };
+}
+const PROMPT_EXTR = `Você lê documentos de terreno no Brasil (matrícula, escritura, planta, levantamento topográfico, certidão de uso do solo, IPTU).
+Extraia SÓ o que está escrito ou desenhado de forma legível. Nunca estime nem complete. Para cada campo, dê a confiança de 0 a 1 e o trecho exato do documento que sustenta (até 200 caracteres). Campo ilegível ou ausente: null.
+Responda só com JSON neste formato:
+{"tipo_documento":"...","campos":{"area":{"valor":número em m²,"confianca":0-1,"trecho":"..."},"testada":{...m},"profundidade":{...m},"confrontacoes":{"valor":"texto","confianca":..,"trecho":".."},"matricula":{...texto},"endereco":{...texto},"zona":{...sigla da zona se o documento citar},"ca_basico":{...número},"ca_max":{...},"to":{...fração 0-1},"tp":{...fração 0-1},"recuo_frontal":{...m},"recuo_lateral":{...m},"recuo_fundos":{...m},"altura_max":{...m},"usos":{...texto}},"observacoes":"o que ficou ilegível ou merece conferência"}`;
+async function lerDocumento(doc, file) {
+  if (!S.sample) { toast('A leitura automática usa o Claude desta página; sem ele, preencha os dados à mão.'); return; }
+  S.extr = { docId: doc.id, estado: 'lendo' }; render();
+  try {
+    let imgs = [], texto = '';
+    if (doc.tipo === 'application/pdf') { const r = await pdfPaginas(file); texto = r.texto; imgs = r.imgs; } else imgs = [file];
+    const lim = await S.sample.limits().catch(() => ({}));
+    const usarImg = lim && lim.images !== false && imgs.length;
+    const r = await S.sample.json(`${PROMPT_EXTR}\n\nNome do arquivo: ${doc.nome}\n${texto.trim().length > 80 ? 'Texto extraído do PDF:\n' + texto : 'O texto vem só das imagens anexadas.'}`, { ...(usarImg ? { images: imgs } : {}), modelTier: 'complex' });
+    const campos = Object.entries((r && r.campos) || {}).filter(([, x]) => x && x.valor != null && x.valor !== '').map(([k, x]) => ({ k, valor: x.valor, conf: Math.max(0, Math.min(1, +x.confianca || 0)), trecho: String(x.trecho || '').slice(0, 300) }));
+    doc.extracao = { em: new Date().toISOString(), tipo: String(r && r.tipo_documento || '').slice(0, 80), campos, obs: String(r && r.observacoes || '').slice(0, 600) };
+    S.extr = { docId: doc.id, estado: 'pronto' }; S.sujo = true; await salvar(); S.aba = 'terreno'; render();
+  } catch (e) { S.extr = { docId: doc.id, estado: 'erro', msg: e && e.code === 'rate_limited' ? 'Muitas leituras seguidas. Tente em alguns minutos.' : 'Não consegui ler o documento. Preencha os dados à mão.' }; render(); }
+}
+const ROT_CAMPO = { area: 'Área do terreno (m²)', testada: 'Testada (m)', profundidade: 'Profundidade (m)', confrontacoes: 'Confrontações', matricula: 'Matrícula', endereco: 'Endereço no documento', zona: 'Zona citada', ...Object.fromEntries(PARAMS.map(p => [p[0], p[1]])) };
+function confirmarCampo(docId, k, valorEditado) {
+  const p = S.atual, d = (p.documentos || []).find(x => x.id === docId); if (!d || !d.extracao) return; const c = d.extracao.campos.find(x => x.k === k); if (!c) return;
+  const ehNum = !['confrontacoes', 'matricula', 'endereco', 'zona', 'usos'].includes(k); const v = ehNum ? num(valorEditado) : String(valorEditado || '').trim();
+  if (ehNum && (v == null || v < 0)) return toast('Valor inválido.');
+  if (['to', 'tp'].includes(k) && v > 1) return toast('Informe a taxa como fração (ex.: 0,6 para 60%).');
+  const reg = { v, origem: 'confirmado', conf: c.conf, trecho: c.trecho, fonteDoc: d.nome, em: hoje() };
+  if (k === 'zona') p.zona = v; else if (k === 'endereco') { if (!p.endereco) p.endereco = v; } else if (PARAM[k]) p.regras = { ...p.regras, [k]: { ...reg, fonte: `Documento enviado: ${d.nome}` } }; else p.terreno = { ...p.terreno, [k]: reg };
+  c.confirmado = true; S.sujo = true; render(); toast('Confirmado. Lembre de salvar.');
+}
+
+// ================= Regras oficiais =================
+const regrasDaCidade = p => S.regras.filter(r => r.cidade && p.cidade && norm(r.cidade) === norm(p.cidade));
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+function aplicarRegra(id) {
+  const r = S.regras.find(x => x.id === id), p = S.atual; if (!r || !p) return;
+  const novo = { ...p.regras };
+  for (const [k, x] of Object.entries(r.parametros || {})) if (x && x.v != null && !(novo[k] && novo[k].origem === 'usuario')) novo[k] = { v: x.v, origem: 'oficial', fonte: r.lei, link: r.link, data: r.data_consulta, trecho: x.trecho, nota: x.nota || '' };
+  p.regras = novo; p.zona = r.zona; p.cidadeRegra = r.cidade; p.regraId = r.id; S.sujo = true; render(); toast(`Parâmetros da ${r.zona} aplicados, com a fonte de cada um.`);
+}
+
+// ================= Render =================
+function renderStatus() {
+  const c = $('#conta'); if (!c) return;
+  c.innerHTML = S.modo === 'online' ? `Conta conectada · projetos salvos no claude.ai${S.salvando ? ' · salvando…' : S.sujo ? ' · <b style="color:var(--warn)">alterações não salvas</b>' : ''}` : S.modo === 'semconta' ? 'Sem conta conectada: abra pelo claude.ai para salvar' : S.modo === 'offline' ? 'Modo local: nada é salvo' : 'Conectando…';
+}
+function renderLista() {
+  const el = $('#lista-pj'); if (!el) return;
+  if (S.modo !== 'online') { el.innerHTML = `<div class="vazio">${S.modo === 'carregando' ? 'Carregando…' : 'Para salvar e reabrir projetos, abra esta página pelo claude.ai com a sua conta.'}</div>`; return; }
+  el.innerHTML = S.lista.length ? S.lista.map(p => `<div class="pj" ${S.atual && S.atual.id === p.id ? 'aria-current="true"' : ''}><button type="button" data-abrir="${esc(p.id)}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px"><b>${esc(p.nome)}</b><small>${esc([p.cidade, p.uf].filter(Boolean).join('/') || 'Sem cidade')} · ${dataBR(p.atualizadoEm)}</small></button>
+    <label class="ck"><input type="checkbox" data-cmp="${esc(p.id)}" ${S.cmp.has(p.id) ? 'checked' : ''}> comparar</label></div>`).join('') : '<div class="vazio">Nenhum projeto salvo ainda. Comece por "Novo projeto".</div>';
+  $('#b-comparar').disabled = S.cmp.size < 2;
+}
+const ABAS = [['local', 'Local'], ['terreno', 'Terreno e documentos'], ['regras', 'Regras urbanísticas'], ['emp', 'O que construir'], ['rel', 'Relatório']];
+function render() {
+  renderStatus(); renderLista();
+  const m = $('#main'), p = S.atual;
+  if (S.aba === 'comparar') { m.innerHTML = viewComparar(); return; }
+  if (!p) { m.innerHTML = `<div class="card"><h2>Comece um estudo</h2><p>Crie um projeto com a localização do terreno, ou abra a demonstração fictícia para ver como o estudo fica pronto.</p><div><button class="btn" type="button" data-acao="novo">Novo projeto</button> <button class="btn g" type="button" data-acao="demo">Abrir demonstração (fictícia)</button></div></div>`; return; }
+  m.innerHTML = `${p.demo ? '<div class="aviso"><b>Demonstração fictícia.</b> Terreno, zona e parâmetros inventados só para mostrar o funcionamento. Não corresponde a nenhum endereço nem lei real.</div>' : ''}
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px"><h2>${esc(p.nome)}</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${p.demo ? '' : `<button class="btn s" type="button" data-acao="salvar">Salvar</button>${S.confirmarExcluir === p.id ? '<button class="btn s x" type="button" data-acao="excluir">Confirmar exclusão (apaga documentos)</button>' : '<button class="btn s g" type="button" data-acao="excluir">Excluir</button>'}`}</div></div>
+    <nav class="tabs" aria-label="Etapas">${ABAS.map(([k, t], i) => `<button type="button" data-aba="${k}" aria-current="${S.aba === k}"><b>${i + 1}</b>${t}</button>`).join('')}</nav>
+    ${({ local: viewLocal, terreno: viewTerreno, regras: viewRegras, emp: viewEmp, rel: viewRel }[S.aba] || viewLocal)(p)}`;
+  const fig = $('#fig-impl'); if (fig) desenhar(fig, p);
+}
+const campo = (id, rot, val, extra = '') => `<div class="f${extra.includes('w') ? ' w' : ''}"><label for="${id}">${rot}</label><input id="${id}" value="${esc(val ?? '')}" ${extra.replace('w', '')}></div>`;
+function viewLocal(p) {
+  return `<div class="card"><h3>Onde fica o terreno</h3><form id="frm-local" class="fg" novalidate>
+    ${campo('l-nome', 'Nome do estudo', p.nome, 'maxlength="80" required w')}
+    ${campo('l-end', 'Endereço', p.endereco, 'maxlength="200" placeholder="Rua, número, bairro" w')}
+    ${campo('l-coord', 'Coordenadas (opcional)', p.coord, 'maxlength="60" placeholder="-23.3050, -45.9660"')}
+    ${campo('l-cid', 'Cidade', p.cidade, 'maxlength="80" required')}
+    <div class="f"><label for="l-uf">Estado</label><select id="l-uf">${['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO','—'].map(u => `<option${p.uf === u ? ' selected' : ''}>${u}</option>`).join('')}</select></div>
+    <div class="f w"><div class="err" id="l-err"></div><button class="btn" type="submit">Continuar</button></div></form>
+    <p class="mut">A zona do lote não é deduzida do endereço: ela vem da certidão de uso do solo ou do mapa oficial da prefeitura, e você confirma na etapa de regras.</p></div>`;
+}
+function linhaCampo(k, rot, x, un) {
+  return `<tr><td>${esc(rot)}${x && x.trecho ? `<small>“${esc(x.trecho)}”${x.fonteDoc ? ' · ' + esc(x.fonteDoc) : ''}</small>` : ''}</td><td class="n"><input data-ter="${k}" inputmode="decimal" value="${x && x.v != null ? esc(String(x.v).replace('.', ',')) : ''}" style="width:110px;text-align:right;border:1px solid var(--line);border-radius:5px;padding:4px 6px;background:var(--bg)"> ${un}</td><td>${tag(x && x.v != null ? x.origem : 'pendente')}${x && x.conf != null ? ` <span class="mut">confiança ${Math.round(x.conf * 100)}%</span>` : ''}</td></tr>`;
+}
+function viewTerreno(p) {
+  const T = p.terreno || {}, docs = p.documentos || [];
+  return `<div class="grid2"><div class="card"><h3>Medidas do lote</h3><div class="tbl"><table><tr><th>Dado</th><th>Valor</th><th>Origem</th></tr>
+      ${linhaCampo('area', 'Área do terreno', T.area, 'm²')}${linhaCampo('testada', 'Testada (frente)', T.testada, 'm')}${linhaCampo('profundidade', 'Profundidade', T.profundidade, 'm')}</table></div>
+      <div class="f"><label for="t-conf">Confrontações</label><textarea id="t-conf" rows="2" maxlength="600">${esc(T.confrontacoes ? T.confrontacoes.v : '')}</textarea><small>${T.confrontacoes ? tag(T.confrontacoes.origem) : tag('pendente')}</small></div>
+      <div class="f"><label for="t-fmt">Formato do lote</label><select id="t-fmt"><option value="retangular"${T.formato !== 'irregular' ? ' selected' : ''}>Retangular ou quase</option><option value="irregular"${T.formato === 'irregular' ? ' selected' : ''}>Irregular (o desenho é só aproximado)</option></select></div>
+      <p class="mut">Ao digitar um valor, ele passa a "informado por você". Valores lidos do documento só valem depois de você confirmar.</p></div>
+    <div class="card"><h3>Documentos do terreno · ${docs.length}</h3>
+      <label class="vazio" style="cursor:pointer;display:block" for="t-arq">${S.enviando ? 'Enviando ' + esc(S.enviando) + '…' : 'Clique ou arraste aqui: matrícula, planta, levantamento, IPTU ou certidão de uso do solo (PDF ou imagem, até 20 MB)'}</label>
+      <input id="t-arq" type="file" accept="application/pdf,image/png,image/jpeg,image/webp" hidden>
+      ${docs.length ? `<div class="lista">${docs.map(d => `<div><b>${esc(d.nome)}</b> <span class="mut">· ${dataBR(d.enviadoEm)}${d.extracao && d.extracao.tipo ? ' · ' + esc(d.extracao.tipo) : ''}</span> · <a href="${esc('/_blob/' + d.assetId)}" target="_blank" rel="noopener">abrir</a>
+        ${S.extr && S.extr.docId === d.id && S.extr.estado === 'lendo' ? '<p class="status">Lendo o documento…</p>' : S.extr && S.extr.docId === d.id && S.extr.estado === 'erro' ? `<p class="err">${esc(S.extr.msg)}</p>` : ''}
+        ${d.extracao ? viewExtr(d) : `<div><button class="btn s g" type="button" data-reler="${esc(d.id)}">Ler este documento</button></div>`}</div>`).join('')}</div>` : '<p class="mut">Nenhum documento ainda. Sem documento, preencha as medidas à mão.</p>'}</div></div>`;
+}
+function viewExtr(d) {
+  const cs = d.extracao.campos || [];
+  if (!cs.length) return `<p class="mut">Nada legível foi encontrado neste documento.${d.extracao.obs ? ' ' + esc(d.extracao.obs) : ''}</p>`;
+  return `<div class="ext"><b style="font-size:13px">Lido do documento: confira e confirme</b>${cs.map(c => `<div class="row"><div><b style="font-size:13px">${esc(ROT_CAMPO[c.k] || c.k)}</b><div class="conf" title="confiança ${Math.round(c.conf * 100)}%"><i style="width:${Math.round(c.conf * 100)}%"></i></div><small class="mut">confiança ${Math.round(c.conf * 100)}%${c.trecho ? ' · “' + esc(c.trecho) + '”' : ''}</small></div>
+    <input data-ext="${esc(d.id)}|${esc(c.k)}" value="${esc(String(c.valor))}" style="border:1px solid var(--line);border-radius:5px;padding:5px 7px;background:var(--surf)">
+    ${c.confirmado ? tag('confirmado') : `<button class="btn s" type="button" data-conf="${esc(d.id)}|${esc(c.k)}">Confirmar</button>`}</div>`).join('')}${d.extracao.obs ? `<small class="mut">Observação da leitura: ${esc(d.extracao.obs)}</small>` : ''}</div>`;
+}
+function viewRegras(p) {
+  const rs = regrasDaCidade(p);
+  return `<div class="card"><h3>Base de regras oficiais para ${esc(p.cidade || 'a cidade')}</h3>
+    ${rs.length ? `<p class="mut">Escolha a zona do lote (ela consta na certidão de uso do solo ou no mapa de zoneamento da prefeitura). Cada parâmetro vem com a lei, o link e a data da consulta.</p><div class="lista">${rs.sort((a, b) => a.zona.localeCompare(b.zona)).map(r => `<div><b>${esc(r.zona)}</b> · ${esc(r.nome_zona || '')} <span class="mut">· ${esc(r.lei)} · consultado em ${dataBR(r.data_consulta)}</span> ${p.regraId === r.id ? tag('oficial') : `<button class="btn s g" type="button" data-regra="${esc(r.id)}">Usar esta zona</button>`}${r.alerta ? `<br><small style="color:var(--warn)">${esc(r.alerta)}</small>` : ''}</div>`).join('')}</div>`
+      : `<p>${S.regras.length ? 'Ainda não há regras oficiais cadastradas para esta cidade.' : 'A base de regras oficiais não carregou.'} Envie a <b>certidão de uso do solo</b> ou a tabela de parâmetros da zona na etapa 2, ou digite os parâmetros abaixo indicando a fonte.</p>`}</div>
+  <div class="card"><h3>Parâmetros usados no estudo${p.zona ? ' · zona ' + esc(p.zona) : ''}</h3><div class="tbl"><table><tr><th>Parâmetro</th><th>Valor</th><th>Origem e fonte</th></tr>
+    ${PARAMS.map(([k, rot, un]) => { const x = (p.regras || {})[k] || {}, tem = x.v != null && x.v !== '', vv = tem ? (un === '%' ? String(+x.v * 100).replace('.', ',') : String(x.v).replace('.', ',')) : '';
+      return `<tr><td>${esc(rot)}</td><td class="n"><input data-par="${k}" ${un === 'txt' ? '' : 'inputmode="decimal"'} value="${esc(vv)}" style="width:${un === 'txt' ? 180 : 90}px;text-align:right;border:1px solid var(--line);border-radius:5px;padding:4px 6px;background:var(--bg)"> ${un === 'txt' ? '' : un}</td>
+        <td>${tag(tem ? x.origem : 'pendente')}${x.fonte ? `<small>${esc(x.fonte)}${linkOk(x.link) ? ` · <a href="${esc(x.link)}" target="_blank" rel="noopener">abrir a fonte</a>` : ''}${x.data ? ' · consulta ' + dataBR(x.data) : ''}</small>` : ''}${x.trecho ? `<small>${esc(x.trecho)}</small>` : ''}${x.nota ? `<small style="color:var(--warn)">${esc(x.nota)}</small>` : ''}${!tem ? '<small>Sem dado oficial: envie a certidão ou digite com a fonte.</small>' : ''}</td></tr>`; }).join('')}</table></div>
+    ${(() => { const u = Object.values(p.regras || {}).some(x => x && x.origem === 'usuario'); return u ? `<div class="f"><label for="r-fonte">Fonte dos valores que você digitou</label><input id="r-fonte" maxlength="200" value="${esc(p.fonteUsuario || '')}" placeholder="Ex.: certidão de uso do solo nº ..., de ../../...."></div>` : ''; })()}</div>
+  <div class="card"><h3>Restrições ambientais, patrimoniais e de vizinhança</h3>${restricoes(p)}</div>`;
+}
+function restricoes(p) {
+  const R = p.restricoes || {}, q = (k, txt) => `<div class="f"><label for="q-${k}">${txt}</label><select id="q-${k}" data-rest="${k}"><option value="">Não sei</option><option value="nao"${R[k] === 'nao' ? ' selected' : ''}>Não</option><option value="sim"${R[k] === 'sim' ? ' selected' : ''}>Sim</option></select></div>`;
+  const reg = S.regras.filter(r => r.geral);
+  return `<div class="fg">${q('agua', 'Há rio, córrego, nascente ou lago no lote ou a menos de 50 m?')}${q('tomb', 'O imóvel ou o entorno é tombado ou fica em área de proteção do patrimônio?')}${q('mata', 'Há mata nativa, árvores de grande porte ou área de proteção ambiental?')}${q('decl', 'Declividade acima de 30% em parte do lote?')}</div>
+    <div class="lista">${reg.map(r => `<div><b>${esc(r.zona)}</b> · <span class="mut">${esc(r.lei)}${linkOk(r.link) ? ` · <a href="${esc(r.link)}" target="_blank" rel="noopener">fonte</a>` : ''} · consulta ${dataBR(r.data_consulta)}</span><br><small>${esc(r.texto || '')}</small></div>`).join('') || '<p class="mut">Base geral não carregada.</p>'}</div>`;
+}
+function viewEmp(p) {
+  const E = p.empreendimento || {};
+  return `<div class="card"><h3>O que você quer construir</h3><form id="frm-emp" class="fg" novalidate>
+    <div class="f"><label for="e-uso">Uso</label><select id="e-uso">${['Residencial unifamiliar', 'Residencial multifamiliar (condomínio)', 'Comercial', 'Misto (comércio e moradia)', 'Galpão / serviço', 'Outro'].map(u => `<option${E.uso === u ? ' selected' : ''}>${u}</option>`).join('')}</select></div>
+    ${campo('e-area', 'Área construída aproximada (m²)', E.area, 'inputmode="decimal"')}
+    ${campo('e-pav', 'Número de pavimentos', E.pavimentos, 'inputmode="numeric"')}
+    <div class="f"><label for="e-pad">Padrão de acabamento</label><select id="e-pad">${[['baixo', 'Baixo'], ['normal', 'Normal'], ['alto', 'Alto']].map(([k, t]) => `<option value="${k}"${E.padrao === k ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+    ${campo('e-alt', 'Altura por pavimento (m)', E.altPav || ALT_PAV, 'inputmode="decimal"')}
+    <div class="f w"><label for="e-amb">Ambientes</label><textarea id="e-amb" rows="2" maxlength="600">${esc(E.ambientes || '')}</textarea></div>
+    <div class="f w"><div class="err" id="e-err"></div><button class="btn" type="submit">Atualizar o estudo</button></div></form>
+    <p class="mut">A altura por pavimento de ${n2(ALT_PAV)} m é uma estimativa comum; ajuste conforme o projeto. O padrão de acabamento não entra nas regras urbanísticas: serve para o orçamento.</p></div>`;
+}
+function viewRel(p) {
+  const c = calcular(p), T = p.terreno || {}, pend = pendencias(p, c);
+  const cen = c.cenarios.map(x => `<div class="ce ${x.viavel ? 'okk' : 'nok'}"><b>${esc(x.nome)}</b><div class="v">${m2(x.area)}</div><span class="mut">${x.pav} pavimento(s) · projeção ${m2(x.projecao)}</span><span class="fx">${esc(x.formula)}</span>
+    <ul>${x.ok.map(o => `<li>${esc(o)}</li>`).join('')}${x.nok.map(o => `<li style="color:var(--bad)">${esc(o)}</li>`).join('')}${x.dep.map(o => `<li style="color:var(--warn)">Depende de: ${esc(o)}</li>`).join('')}</ul>
+    <span class="tag ${x.viavel ? (x.outorga ? 't-estimativa' : 't-confirmado') : 't-pendente'}">${x.viavel ? (x.outorga ? 'Cabe com outorga onerosa' : 'Cabe nas regras usadas') : 'Não cabe sem ajuste'}</span></div>`).join('');
+  const resumo = !c.A ? 'Falta a área do terreno para calcular.' : c.cenarios.length ? (() => { const ped = c.cenarios.find(x => x.id === 'pedido'), bas = c.cenarios.find(x => x.id === 'basico');
+      return `${ped ? (ped.viavel ? `O que você pediu (${m2(ped.area)} em ${ped.pav} pavimento) cabe nas regras usadas${ped.outorga ? ', pagando outorga onerosa' : ''}.` : `O que você pediu (${m2(ped.area)}) não cabe sem ajuste: ${ped.nok.join('; ')}.`) : ''} ${bas ? `No coeficiente básico, o terreno comporta até ${m2(bas.area)} em ${bas.pav} pavimento(s).` : ''}`; })() : 'Faltam parâmetros urbanísticos para montar os cenários.';
+  return `<div class="rel"><div class="card"><h3>Resumo</h3><p style="font-size:17px;margin:0">${esc(resumo)}</p>
+      ${pend.length ? `<p class="mut">${pend.length} ponto(s) sem confirmação: o resultado pode mudar quando forem resolvidos.</p>` : ''}
+      ${p.demo ? '<p><span class="tag t-ficticio">Todos os dados desta demonstração são fictícios</span></p>' : ''}
+      <div><button class="btn s g" type="button" data-acao="baixar">Baixar relatório (.md)</button></div></div>
+    <div class="grid2" style="margin-top:14px"><div class="card"><h3>Implantação no lote</h3><div class="fig" id="fig-impl" role="img" aria-label="Desenho do lote com recuos e construção"></div>
+        <div class="leg"><span><i style="background:color-mix(in srgb,var(--acc) 14%,transparent);border:1px solid var(--acc)"></i>Área dentro dos recuos</span><span><i style="background:repeating-linear-gradient(45deg,var(--mut) 0 2px,transparent 2px 5px)"></i>Recuos</span><span><i style="background:var(--acc)"></i>Projeção do que você pediu</span></div>
+        ${T.formato === 'irregular' ? '<p class="mut">Lote irregular: o desenho é um retângulo aproximado.</p>' : ''}</div>
+      <div class="card"><h3>Contas</h3><div class="tbl"><table><tr><th>Cálculo</th><th>Fórmula</th><th>Resultado</th></tr>${c.linhas.map(l => `<tr><td>${esc(l.nome)}${l.dep ? `<small>${esc(l.dep)}</small>` : ''}</td><td><span class="fx">${esc(l.formula)}</span></td><td class="n">${l.un === 'pav.' ? n2(l.v) + ' pav.' : m2(l.v)}</td></tr>`).join('') || '<tr><td colspan="3" class="mut">Sem dados suficientes.</td></tr>'}</table></div></div></div>
+    <section><h3>Alternativas de construção</h3>${cen ? `<div class="cen" style="margin-top:10px">${cen}</div>` : '<p class="mut">Sem cenários: faltam dados.</p>'}</section>
+    <section><h3>Parâmetros do terreno</h3><div class="tbl"><table><tr><th>Dado</th><th>Valor</th><th>Origem</th></tr>${[['area', 'Área', 'm²'], ['testada', 'Testada', 'm'], ['profundidade', 'Profundidade', 'm']].map(([k, r, u]) => `<tr><td>${r}</td><td class="n">${T[k] && T[k].v != null ? n2(T[k].v) + ' ' + u : '—'}</td><td>${tag(T[k] && T[k].v != null ? T[k].origem : 'pendente')}</td></tr>`).join('')}
+      ${PARAMS.map(([k, r, u]) => { const x = (p.regras || {})[k]; return `<tr><td>${esc(r)}</td><td class="n">${x && x.v != null && x.v !== '' ? (u === '%' ? pctT(x.v) : u === 'txt' ? esc(x.v) : n2(x.v) + (u === 'x' ? '' : ' ' + u)) : '—'}</td><td>${tag(x && x.v != null && x.v !== '' ? x.origem : 'pendente')}</td></tr>`; }).join('')}</table></div></section>
+    ${c.alertas.length ? `<section><h3>Alertas</h3><ul>${c.alertas.map(a => `<li>${esc(a)}</li>`).join('')}</ul></section>` : ''}
+    <section><h3>Perguntas e pendências</h3>${pend.length ? `<ol>${pend.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '<p class="mut">Nenhuma pendência nos dados usados.</p>'}</section>
+    <section><h3>Fontes consultadas</h3>${fontes(p).map(f => `<p style="margin:4px 0">${esc(f.t)}${linkOk(f.link) ? ` · <a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.link)}</a>` : ''}${f.data ? ' · consulta em ' + dataBR(f.data) : ''}</p>`).join('') || '<p class="mut">Nenhuma fonte oficial usada ainda.</p>'}</section>
+    <section><p class="mut">Estudo preliminar. As regras mudam e cada prefeitura interpreta casos especiais (lote de esquina, área computável, garagem, beiral). Confirme com a certidão de uso do solo e com o arquiteto ou engenheiro responsável antes de comprar o terreno ou contratar o projeto.</p></section></div>`;
+}
+function pendencias(p, c) {
+  const out = [...c.falta.map(x => `Informar ou confirmar: ${x}.`)], T = p.terreno || {};
+  for (const [k, x] of Object.entries(T)) if (x && x.origem === 'documento') out.push(`Confirmar ${ROT_CAMPO[k] || k} lido do documento.`);
+  for (const [k] of PARAMS) { const x = (p.regras || {})[k]; if (!x || x.v == null || x.v === '') out.push(`Sem dado oficial para "${PARAM[k][1]}": envie a certidão de uso do solo ou a tabela da zona.`); else if (x.nota) out.push(`${PARAM[k][1]}: ${x.nota}`); }
+  if (!p.zona) out.push('Qual é a zona do lote? (consta na certidão de uso do solo ou no mapa oficial da prefeitura)');
+  if (Object.values(p.regras || {}).some(x => x && x.origem === 'usuario') && !p.fonteUsuario) out.push('Indicar a fonte dos parâmetros digitados à mão.');
+  const R = p.restricoes || {};
+  if (!R.agua) out.push('Há curso d’água ou nascente perto? A faixa de proteção (APP) pode tirar área construível.'); else if (R.agua === 'sim') out.push('Há água perto: medir a distância e confirmar a faixa de APP definida pela lei municipal (Lei 12.651/2012, art. 4º, § 10).');
+  if (!R.tomb) out.push('Confirmar se há tombamento ou área envoltória de bem tombado (IPHAN, CONDEPHAAT ou conselho municipal).'); else if (R.tomb === 'sim') out.push('Área com proteção do patrimônio: o projeto precisa de aprovação do órgão de patrimônio.');
+  if (R.mata === 'sim') out.push('Vegetação nativa ou árvores de grande porte: supressão depende de autorização ambiental.');
+  if (R.decl === 'sim') out.push('Declividade acima de 30%: pode haver restrição ao parcelamento e exigir estudo geotécnico.');
+  out.push('Validar com arquiteto ou engenheiro o que conta como área computável e as exigências de vagas, acessibilidade e Código de Obras.');
+  return [...new Set(out)];
+}
+function fontes(p) {
+  const m = new Map();
+  for (const x of Object.values(p.regras || {})) if (x && x.origem === 'oficial' && x.fonte) m.set(x.fonte, { t: x.fonte, link: x.link, data: x.data });
+  for (const x of Object.values(p.regras || {})) if (x && x.origem === 'confirmado' && x.fonte) m.set(x.fonte, { t: x.fonte });
+  if (p.fonteUsuario) m.set('u', { t: 'Informado por você: ' + p.fonteUsuario });
+  for (const r of S.regras.filter(r => r.geral)) m.set(r.id, { t: `${r.zona}: ${r.lei}`, link: r.link, data: r.data_consulta });
+  for (const d of p.documentos || []) m.set(d.id, { t: `Documento enviado: ${d.nome}` });
+  return [...m.values()];
+}
+function viewComparar() {
+  const ps = S.lista.filter(p => S.cmp.has(p.id)); if (ps.length < 2) return '<div class="vazio">Marque pelo menos dois projetos salvos para comparar.</div>';
+  const cs = ps.map(p => ({ p, c: calcular(p) })), lin = (rot, f) => `<tr><td>${rot}</td>${cs.map(x => `<td class="n">${f(x)}</td>`).join('')}</tr>`;
+  return `<div class="card"><h2>Comparar projetos</h2><div class="tbl"><table><tr><th></th>${cs.map(x => `<th>${esc(x.p.nome)}</th>`).join('')}</tr>
+    ${lin('Cidade', x => esc(x.p.cidade || '—'))}${lin('Zona', x => esc(x.p.zona || '—'))}${lin('Área do terreno', x => m2(x.c.A))}${lin('Coef. básico', x => n2(x.c.CAB))}${lin('Taxa de ocupação', x => pctT(x.c.TO))}
+    ${lin('Projeção permitida', x => m2(x.c.proj))}${lin('Área no coef. básico', x => m2(x.c.comp))}${lin('Área com outorga', x => m2(x.c.compMax))}
+    ${lin('O que você pediu', x => { const c = x.c.cenarios.find(y => y.id === 'pedido'); return c ? `${m2(c.area)} · ${c.viavel ? 'cabe' : 'não cabe'}` : '—'; })}${lin('Pendências', x => String(pendencias(x.p, x.c).length))}</table></div>
+    <div><button class="btn s g" type="button" data-acao="voltar">Voltar</button></div></div>`;
+}
+// Prancha: lote em escala com recuos e a projeção pedida
+function desenhar(el, p) {
+  const c = calcular(p); el.innerHTML = '';
+  const W = el.clientWidth, H = el.clientHeight; if (!W || !H) return;
+  if (!c.ts || !c.pr) { el.innerHTML = `<div class="vazio" style="position:absolute;inset:16px;display:grid;place-items:center">Informe testada e profundidade para desenhar o lote.</div>`; return; }
+  const pad = 46, k = Math.min((W - 2 * pad) / c.ts, (H - 2 * pad) / c.pr), w = c.ts * k, h = c.pr * k, x0 = (W - w) / 2, y0 = (H - h) / 2;
+  const rf = (c.rf || 0) * k, rl = (c.rl || 0) * k, rb = (c.rfu || 0) * k, iw = Math.max(0, w - 2 * rl), ih = Math.max(0, h - rf - rb);
+  let ped = ''; const cp = c.cenarios.find(x => x.id === 'pedido');
+  if (cp && iw > 0 && ih > 0) { const area = cp.projecao * k * k; let pw = Math.min(iw, Math.sqrt(area * iw / ih)), ph = area / pw; if (ph > ih) { ph = ih; pw = area / ph; } const ok = cp.viavel; ped = `<rect x="${x0 + rl}" y="${y0 + h - rf - Math.min(ph, ih)}" width="${Math.min(pw, w)}" height="${Math.min(ph, ih)}" fill="var(--acc)" fill-opacity="${ok ? .85 : .5}" stroke="${ok ? 'var(--acc)' : 'var(--bad)'}" stroke-width="2"/><text x="${x0 + rl + 6}" y="${y0 + h - rf - Math.min(ph, ih) + 16}" style="fill:#fff;stroke:none">${esc(m2(cp.projecao))}</text>`; }
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><defs><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="6" fill="var(--mut)" fill-opacity=".45"/></pattern></defs>
+    <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="url(#hx)" stroke="var(--ink)" stroke-width="2"/>
+    <rect x="${x0 + rl}" y="${y0 + rb}" width="${iw}" height="${ih}" fill="var(--bg)"/><rect x="${x0 + rl}" y="${y0 + rb}" width="${iw}" height="${ih}" fill="var(--acc)" fill-opacity=".1" stroke="var(--acc)" stroke-dasharray="5 4"/>
+    ${ped}
+    <text x="${x0 + w / 2}" y="${y0 + h + 30}" text-anchor="middle">Frente · testada ${n2(c.ts)} m</text>
+    <text x="${x0 - 10}" y="${y0 + h / 2}" text-anchor="middle" transform="rotate(-90 ${x0 - 10} ${y0 + h / 2})">profundidade ${n2(c.pr)} m</text>
+    ${c.rf != null ? `<text x="${x0 + w / 2}" y="${y0 + h - rf / 2 + 4}" text-anchor="middle">recuo ${n2(c.rf)} m</text>` : ''}
+    ${c.rfu != null ? `<text x="${x0 + w / 2}" y="${y0 + rb / 2 + 4}" text-anchor="middle">fundos ${n2(c.rfu)} m</text>` : ''}
+    <text x="${x0 + w + 8}" y="${y0 + h / 2}">${c.env != null ? 'dentro dos recuos' : ''}</text><text x="${x0 + w + 8}" y="${y0 + h / 2 + 16}">${c.env != null ? esc(m2(c.env)) : ''}</text></svg>`;
+}
+function relatorioMd(p) {
+  const c = calcular(p), pend = pendencias(p, c);
+  return [`# Estudo de viabilidade do terreno: ${p.nome}`, p.demo ? '\n**DEMONSTRAÇÃO FICTÍCIA: todos os dados são inventados.**' : '', `\nGerado em ${dataBR(hoje())}. Estudo preliminar: não é aprovação de projeto, laudo técnico nem substitui arquiteto, engenheiro ou a consulta à prefeitura.`,
+    `\n## Local\n${p.endereco || '—'} · ${p.cidade || '—'}/${p.uf || '—'}${p.coord ? ' · ' + p.coord : ''} · zona ${p.zona || 'pendente'}`,
+    `\n## Contas\n| Cálculo | Fórmula | Resultado |\n|---|---|---|\n${c.linhas.map(l => `| ${l.nome} | ${l.formula} | ${l.un === 'pav.' ? n2(l.v) + ' pav.' : m2(l.v)} |`).join('\n')}`,
+    `\n## Alternativas\n${c.cenarios.map(x => `- **${x.nome}**: ${m2(x.area)} em ${x.pav} pav. (${x.viavel ? 'cabe' : 'não cabe sem ajuste'}). ${[...x.nok, ...x.dep.map(d => 'depende de ' + d)].join('; ')}`).join('\n') || 'Sem dados suficientes.'}`,
+    `\n## Parâmetros\n${PARAMS.map(([k, r, u]) => { const x = (p.regras || {})[k]; return `- ${r}: ${x && x.v != null && x.v !== '' ? (u === '%' ? pctT(x.v) : u === 'txt' ? x.v : n2(x.v) + (u === 'x' ? '' : ' ' + u)) : 'pendente'} (${ORIG[x && x.v != null && x.v !== '' ? x.origem : 'pendente']}${x && x.fonte ? '; ' + x.fonte : ''}${x && x.link ? '; ' + x.link : ''}${x && x.data ? '; consulta ' + dataBR(x.data) : ''})`; }).join('\n')}`,
+    c.alertas.length ? `\n## Alertas\n${c.alertas.map(a => '- ' + a).join('\n')}` : '', `\n## Pendências\n${pend.map((x, i) => `${i + 1}. ${x}`).join('\n')}`,
+    `\n## Fontes\n${fontes(p).map(f => `- ${f.t}${f.link ? ' · ' + f.link : ''}${f.data ? ' · consulta em ' + dataBR(f.data) : ''}`).join('\n')}`].join('\n');
+}
+
+// ================= Eventos =================
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button,[data-abrir]'); if (!b) return;
+  const d = b.dataset;
+  if (b.id === 'b-novo' || d.acao === 'novo') { S.atual = novoProjeto(); S.aba = 'local'; S.sujo = true; return render(); }
+  if (b.id === 'b-demo' || d.acao === 'demo') { S.atual = demo(); S.aba = 'rel'; S.sujo = false; return render(); }
+  if (b.id === 'b-comparar') { S.aba = 'comparar'; return render(); }
+  if (d.acao === 'voltar') { S.aba = S.atual ? 'rel' : 'local'; return render(); }
+  if (d.abrir) { const p = S.lista.find(x => x.id === d.abrir); if (p) { S.atual = JSON.parse(JSON.stringify(p)); S.aba = 'rel'; S.sujo = false; S.confirmarExcluir = null; render(); } return; }
+  if (d.aba) { S.aba = d.aba; return render(); }
+  if (d.acao === 'salvar') return salvar();
+  if (d.acao === 'excluir') return excluir();
+  if (d.regra) return aplicarRegra(d.regra);
+  if (d.conf) { const [doc, k] = d.conf.split('|'), inp = document.querySelector(`[data-ext="${CSS.escape(d.conf)}"]`); return confirmarCampo(doc, k, inp ? inp.value : ''); }
+  if (d.reler) { toast('Para ler de novo, envie o arquivo outra vez (o leitor precisa do arquivo no navegador).'); return; }
+  if (d.acao === 'baixar') { const md = relatorioMd(S.atual), nome = `estudo-viabilidade-${(S.atual.nome || 'terreno').toLowerCase().replace(/[^a-z0-9]+/gi, '-').slice(0, 40)}.md`;
+    if (S.dl) { try { await S.dl.save({ filename: nome, data: md }); } catch (er) { if (!er || er.code !== 'declined') toast('Não foi possível baixar.'); } } else toast('Download disponível ao abrir pelo claude.ai.'); }
+});
+document.addEventListener('change', e => {
+  const t = e.target, p = S.atual;
+  if (t.dataset.cmp) { t.checked ? S.cmp.add(t.dataset.cmp) : S.cmp.delete(t.dataset.cmp); $('#b-comparar').disabled = S.cmp.size < 2; return; }
+  if (!p) return;
+  if (t.id === 't-arq' && t.files[0]) return enviarArquivo(t.files[0]);
+  if (t.dataset.ter) { const v = num(t.value); if (t.value.trim() && (v == null || v <= 0)) { toast('Valor inválido: use número maior que zero.'); return render(); }
+    p.terreno = { ...p.terreno, [t.dataset.ter]: v == null ? undefined : { v, origem: 'usuario', em: hoje() } }; S.sujo = true; return render(); }
+  if (t.id === 't-conf') { p.terreno = { ...p.terreno, confrontacoes: t.value.trim() ? { v: t.value.trim().slice(0, 600), origem: 'usuario' } : undefined }; S.sujo = true; return renderStatus(); }
+  if (t.id === 't-fmt') { p.terreno = { ...p.terreno, formato: t.value }; S.sujo = true; return renderStatus(); }
+  if (t.dataset.par) { const k = t.dataset.par, un = PARAM[k][2]; let v = un === 'txt' ? t.value.trim() : num(t.value);
+    if (un !== 'txt' && t.value.trim() && (v == null || v < 0)) { toast('Valor inválido.'); return render(); }
+    if (un === '%' && v != null) { if (v > 100) { toast('Taxa acima de 100%.'); return render(); } v = v / 100; }
+    if (['ca_basico', 'ca_max'].includes(k) && v != null && v > 20) { toast('Coeficiente fora do comum: confira.'); }
+    p.regras = { ...p.regras, [k]: v == null || v === '' ? undefined : { v, origem: 'usuario', em: hoje() } }; S.sujo = true; return render(); }
+  if (t.id === 'r-fonte') { p.fonteUsuario = t.value.trim().slice(0, 200); S.sujo = true; return renderStatus(); }
+  if (t.dataset.rest) { p.restricoes = { ...p.restricoes, [t.dataset.rest]: t.value || undefined }; S.sujo = true; return renderStatus(); }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, p = S.atual; if (!p) return;
+  if (f.id === 'frm-local') { const nome = $('#l-nome').value.trim(), cid = $('#l-cid').value.trim(), co = $('#l-coord').value.trim();
+    const err = !nome ? 'Dê um nome ao estudo.' : !cid ? 'Informe a cidade.' : co && !/^-?\d{1,2}([.,]\d+)?\s*[,;]\s*-?\d{1,3}([.,]\d+)?$/.test(co) ? 'Coordenadas no formato -23.30, -45.96.' : '';
+    $('#l-err').textContent = err; if (err) return;
+    Object.assign(p, { nome: nome.slice(0, 80), endereco: $('#l-end').value.trim().slice(0, 200), coord: co, cidade: cid.slice(0, 80), uf: $('#l-uf').value }); S.sujo = true; S.aba = 'terreno'; render(); }
+  if (f.id === 'frm-emp') { const a = num($('#e-area').value), pv = num($('#e-pav').value), al = num($('#e-alt').value);
+    const err = $('#e-area').value.trim() && !(a > 0) ? 'Área inválida.' : $('#e-pav').value.trim() && !(pv >= 1 && pv <= 60 && Number.isInteger(pv)) ? 'Pavimentos: número inteiro de 1 a 60.' : !(al >= 2.4 && al <= 6) ? 'Altura por pavimento entre 2,4 e 6 m.' : '';
+    $('#e-err').textContent = err; if (err) return;
+    p.empreendimento = { uso: $('#e-uso').value, area: a, pavimentos: pv, padrao: $('#e-pad').value, altPav: al, ambientes: $('#e-amb').value.trim().slice(0, 600) }; S.sujo = true; S.aba = 'rel'; render(); }
+});
+document.addEventListener('dragover', e => { if (e.target.closest && e.target.closest('label[for=t-arq]')) e.preventDefault(); });
+document.addEventListener('drop', e => { const l = e.target.closest && e.target.closest('label[for=t-arq]'); if (!l) return; e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) enviarArquivo(f); });
+new ResizeObserver(() => { const f = $('#fig-impl'); if (f && S.atual) desenhar(f, S.atual); }).observe(document.body);
+window.__S = S; window.__render = render;
+render(); conectar();
+}
+</script>
