@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 97). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 98). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -3560,7 +3560,7 @@ const VIEWS = {
   equipe: [['#', 'Hoje'], ['meudia', 'Meu dia'], ['entrada', 'Jogue aqui'], ['aprovacoes', 'Aprovações'], ['agenda', 'Agenda'], ['chat', 'Chat da equipe'],
     ['#', 'CRM'], ['comercial', 'Funil de clientes'], ['atendia', 'Atendimento Elora AI'], ['portab', 'Portabilidade'], ['radar', 'Radar'], ['casamento', 'Melhores opções'], ['compradores', 'Compradores'], ['flows', 'Sequências'], ['pessoas', 'Pessoas'],
     ['#', 'Imóveis'], ['im-locacao', 'Imóveis para alugar'], ['im-venda', 'Compra e venda'], ['im-cuidado', 'Vistoria e manutenção'], ['im-anuncios', 'Anúncios públicos'], ['prospeccao', 'Prospecção'], ['investimento', 'Análise de investimento'],
-    ['#', 'Aluguéis'], ['locacao', 'Contratos de locação'], ['financeiro', 'Financeiro'], ['posvenda', 'Chamados e Casa+'],
+    ['#', 'Aluguéis'], ['locacao', 'Contratos de locação'], ['financeiro', 'Financeiro'], ['posvenda', 'Elora Casa+'],
     ['#', 'Marketing'], ['marketing', 'Marketing'], ['campanhas', 'Campanhas'], ['testar', 'Testar antes de gastar'], ['paginas', 'Páginas de bairro'], ['relocacao', 'Parcerias de relocação'],
     ['#', 'Empresa'], ['mapa', 'Mapa da empresa'], ['sala', 'Sala Elora'], ['reunioes', 'Reuniões'], ['tickets', 'Tarefas internas (tickets)'], ['rede', 'Corretores'], ['rodizio', 'Rodízio e funil'], ['ideias', 'Projeto Boa Ideia'],
     ['#', 'Análises'], ['central', 'Dashboard'], ['desempenho', 'Desempenho comercial'], ['resultados', 'Resultados e OKRs'], ['inteligencia', 'Inteligência'], ['guerra', 'Sala de guerra'], ['terminal', 'Terminal Elora'], ['laboratorio', 'Laboratório de negócios'],
@@ -14030,7 +14030,7 @@ const BUSCA_ATALHOS = [
   [['dimob', 'imposto', 'cbs', 'ibs', 'tributo'], 'Impostos e DIMOB', 'Aluguéis › Financeiro', 'ir-fechar', { view: 'financeiro' }, ['equipe']],
   [['inquilino', 'locatario', 'contrato', 'reajuste', 'renovac', 'rescis', 'fiador', 'garantia', 'caucao'], 'Contratos de locação', 'Aluguéis', 'ir-fechar', { view: 'locacao' }, ['equipe']],
   [['visita', 'agendar', 'marcar'], 'Marcar visita', 'Nova tarefa do tipo visita', 'novo', { col: 'tarefas', tipo: 'visita' }],
-  [['chamado', 'manutenc', 'conserto', 'reparo', 'vazament', 'vazando', 'quebr', 'goteira', 'encanador', 'eletricista', 'chuveiro', 'torneira', 'queimou', 'infiltra', 'entupi'], 'Abrir chamado de manutenção', 'Aluguéis › Chamados e Casa+', 'novo', { col: 'chamados' }, ['equipe']],
+  [['chamado', 'manutenc', 'conserto', 'reparo', 'vazament', 'vazando', 'quebr', 'goteira', 'encanador', 'eletricista', 'chuveiro', 'torneira', 'queimou', 'infiltra', 'entupi'], 'Abrir chamado de manutenção', 'Aluguéis › Elora Casa+', 'novo', { col: 'chamados' }, ['equipe']],
   [['vistoria', 'chaves', 'laudo'], 'Vistoria e manutenção do imóvel', 'Imóveis', 'ir-fechar', { view: 'im-cuidado' }, ['equipe']],
   [['cliente novo', 'cadastrar cliente', 'novo cliente', 'novo lead', 'cadastrar lead'], 'Cadastrar cliente', 'Novo lead no CRM', 'novo', { col: 'leads' }],
   [['recado', 'colar', 'jogue'], 'Colar recado (Jogue aqui)', 'Hoje', 'ir-fechar', { view: 'entrada' }, ['equipe']],

@@ -37,7 +37,7 @@ const SP = '/tmp/claude-0/-home-claude/9d1e72e3-4704-580a-856c-bb9fb706fb1b/scra
   chk(/Mais \(4\)/.test(nav) && !/Terminal/.test(nav), 'Análises: telas avançadas atrás de Mais');
   await p.click('.subnav [data-act="sub-mais"]'); await p.waitForTimeout(150);
   chk(/Terminal/.test(await p.locator('.subnav').innerText()), 'Mais mostra as telas');
-  chk(await p.evaluate(() => tituloTela('posvenda') === 'Chamados e Casa+' && GRUPOS_TELA.some(g => g[0] === 'Aluguéis')), 'Nomes novos');
+  chk(await p.evaluate(() => tituloTela('posvenda') === 'Elora Casa+' && GRUPOS_TELA.some(g => g[0] === 'Aluguéis')), 'Nomes novos');
   chk(await p.evaluate(() => PASTAS_EQ.operacoes && PASTAS_EQ.operacoes.includes('locacao') && PASTAS_EQ.clientes && PASTAS_EQ.clientes.includes('comercial')), 'Pastas de acesso mantidas (operacoes/clientes)');
   // Busca
   const bx = await p.evaluate(() => resultadosBusca('boleto') + resultadosBusca('inquilino') + resultadosBusca('visita') + resultadosBusca('chuveiro'));

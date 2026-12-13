@@ -60,6 +60,7 @@ Registros sem o campo `id` (contratos, pessoas e prospects dos dados de exemplo,
   - Coleção `empresas` duplicada.
   - "opção(ões)" vira "uma opção" ou "N opções".
   - Os grupos CRM e Aluguéis ganharam ícones.
+  - "Elora Casa+" mantém o nome (decisão do Rodrigo, v98).
 
 ## Simplificado sem perder nada
 - **Nomes:**
@@ -67,7 +68,6 @@ Registros sem o campo `id` (contratos, pessoas e prospects dos dados de exemplo,
   - "Para locação" → Imóveis para alugar
   - "Recebimento e manutenção" → Vistoria e manutenção
   - "Captação" → Prospecção
-  - "Elora Casa+" → Chamados e Casa+
   - "Funil" → Funil de clientes
   - "Comercial" (Análises) → Desempenho comercial
   - "Robôs" → Automações
