@@ -7,7 +7,7 @@ const SP = '/tmp/claude-0/-home-claude/9d1e72e3-4704-580a-856c-bb9fb706fb1b/scra
   await p.goto('file:///home/claude/elora/elora-partner-os.html#entrada'); await p.waitForTimeout(2500);
   await p.evaluate(() => { souDono = true; amostra = null; ir('entrada'); }); await p.waitForTimeout(300);
   chk(await p.locator('#ent-txt').count() === 1 && /Jogue aqui/.test(await p.locator('h1').first().innerText()), 'Aba Jogue aqui abre');
-  chk(await p.evaluate(() => GRUPOS_TELA[0][1][0] === 'entrada'), 'Primeira aba do grupo Hoje');
+  chk(await p.evaluate(() => GRUPOS_TELA[0][1].includes('entrada')), 'No grupo Hoje');
   // Sem IA
   await p.fill('#ent-txt', 'Ligou pedindo casa de 3 quartos para alugar até R$ 2.800, telefone (12) 98877-6655. Quer visita dia 15/12 às 10:00.');
   await p.click('#frm-ent button[type=submit]'); await p.waitForTimeout(300);

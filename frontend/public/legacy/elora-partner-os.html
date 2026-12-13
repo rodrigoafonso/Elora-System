@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 96). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 97). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -1069,6 +1069,10 @@ body.modo-app .fgrid{grid-template-columns:minmax(0,1fr)}
 
 /* Sala Elora: chamada com os agentes */
 .sala{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:stretch}
+/* v97: no celular, alvo de toque de 44px e texto mínimo de 13px nos botões (dedo, não mouse). */
+@media (max-width:700px){.btn,.btn.sm,.subnav button,.chips button{min-height:44px;font-size:13px}.btn.sm{padding:8px 12px}}
+.md-rapido{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.md-rapido .btn{min-height:44px}
+.md-din{margin-bottom:14px}.md-din .kpis{margin:0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .ent-in textarea{width:100%;min-height:140px;resize:vertical;font-size:16px}
 .ent-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.ent-bar .btn.elora{margin-left:auto}
 .ent-fotos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ent-fotos figure{position:relative;margin:0}.ent-fotos img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
@@ -1142,7 +1146,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 /*ENGINE-START*/
 const pad = n => String(n).padStart(2, '0');
 const hojeISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
-const COLS = ['corretores', 'pessoas', 'imoveis', 'contratos', 'leads', 'chamados', 'ideias', 'avaliacoes', 'tarefas', 'campanhas', 'lancamentos', 'tickets', 'okrs', 'cobrancas', 'concorrentes', 'prospects', 'reunioes', 'parceiros', 'servicos', 'pacotes', 'empresas', 'envios', 'rascunhos', 'inovacoes', 'apresentacoes', 'lotes', 'posts', 'fontes', 'automacoes', 'autoexec', 'aprovacoes', 'empresas', 'sinais', 'portab', 'atend', 'entradas'];
+const COLS = ['corretores', 'pessoas', 'imoveis', 'contratos', 'leads', 'chamados', 'ideias', 'avaliacoes', 'tarefas', 'campanhas', 'lancamentos', 'tickets', 'okrs', 'cobrancas', 'concorrentes', 'prospects', 'reunioes', 'parceiros', 'servicos', 'pacotes', 'empresas', 'envios', 'rascunhos', 'inovacoes', 'apresentacoes', 'lotes', 'posts', 'fontes', 'automacoes', 'autoexec', 'aprovacoes', 'sinais', 'portab', 'atend', 'entradas'];
 const CONFIG_PADRAO = { custoDiretoPct: 25, participacaoPct: 40, gestaoPct: 5, margemMinPct: 55, vendaDeducaoPct: 0, vendaCaptPct: 40, vendaTetoPct: 50, divisaoCaptPct: 60, indicacaoMaxPct: 25, creciJ: '', responsavel: '', vendaPct: 6, vendaCorretorPct: 40, locCorretorPct: 20, pctLeadElora: 40, pctLeadProprio: 45, diaPagamento: 10, repasseDias: 5, soSeguroFianca: false,
   aceiteMin: 15, rodizioAuto: false, rodizioPausado: false, whatsapp: '', site: '',
   rodizioHorario: false, rodizioDias: [1, 2, 3, 4, 5], rodizioIni: '08:00', rodizioFim: '18:00', cubValor: 0, cubMes: '', funil: [], pixTipo: '', pixChave: '', pixNome: '', pixCidade: '', cartaoLink: '' };
@@ -1186,6 +1190,8 @@ const CHAVE_MIN = { atend: 'nome', portab: 'nome', sinais: 'texto', posts: 'tema
 // Cache por identidade: toda gravação troca o objeto da coleção (DB[col] = {...}), então o cache nunca fica velho.
 const LISTA_CACHE = new Map(), IDX_CACHE = new Map();
 const listaBase = col => { const src = DB[col] || {}, c = LISTA_CACHE.get(col); if (c && c.src === src) return c.arr;
+  // Registro importado ou antigo sem o campo id: a chave do registro é o id (senão botões, portais e selects quebram).
+  for (const [k, x] of Object.entries(src)) if (x && typeof x === 'object' && !x.id) { try { x.id = k; } catch (e) {} }
   const arr = Object.values(src).filter(x => x && typeof x[CHAVE_MIN[col]] === 'string' && (col !== 'contratos' || (typeof x.fim === 'string' && x.aluguel > 0))).sort((a, b) => a.id < b.id ? -1 : 1);
   LISTA_CACHE.set(col, { src, arr }); return arr; };
 const lista = col => listaBase(col).slice();
@@ -1239,6 +1245,8 @@ const vigente = (c, comp) => comp >= c.inicio.slice(0, 7) && (c.status === 'ativ
 
 // Uma linha por contrato e competência. Sem recebimento não existe lançamento.
 // O recebimento guarda a regra do dia em que entrou: mudar a regra depois não altera o passado.
+// Participação só é "paga" quando alguém registra o pagamento ao corretor; virar o mês não paga ninguém.
+const partPaga = (kid, comp) => !!kid && !!((DB.config || {}).partPagas || {})[kid + '|' + comp];
 function linhas(ms = meses()) {
   const out = [], cfg = DB.config;
   for (const c of lista('contratos')) {
@@ -1252,7 +1260,7 @@ function linhas(ms = meses()) {
       const venc = comp + '-' + pad(Math.min(c.venc || 5, ultimoDia(comp)));
       if ((venc < c.inicio || (venc === c.inicio && !c.antecipada)) && !p) continue;   // o primeiro aluguel vence depois da entrada: no dia da assinatura seria cobrança antecipada (Lei 8.245/91, art. 20)
       const susp = cor ? suspensaoRec(c, venc) : null, ind = cor ? (p ? (p.ind && DB.corretores[p.ind.id] ? p.ind : null) : indDe(im)) : null, indC = ind ? fracao(k.valorC, ind.pct) : 0;
-      const status = p ? (!cor ? 'sem_origem' : susp ? 'suspenso' : !apto(cor) ? 'retido' : comp < mesRef() ? 'pago' : 'a_pagar') : (venc < REF ? 'atraso' : 'a_vencer');
+      const status = p ? (!cor ? 'sem_origem' : susp ? 'suspenso' : !apto(cor) ? 'retido' : partPaga(cor.id, comp) ? 'pago' : 'a_pagar') : (venc < REF ? 'atraso' : 'a_vencer');
       out.push({ id: c.id, cod: c.imovelId, corretor: im.corretorId || null, locador: im.proprietarioId, locatario: c.locatarioId, comp, venc, motivo: susp, gestaoPct: p ? +p.gestaoPct || 0 : gestaoPctDe(im), indicador: ind ? ind.id : null, indPct: ind ? ind.pct : 0, indC,
                  repasseEm: p ? p.repasseEm || null : null, repasseAte: p && p.em ? prazoRepasse(c, p.em) : null, donos: donos(im), rep: (p && p.rep) || {},
                  recebidoEm: p ? p.em : null, status, ...regra, ...k, lancadoC: p && !susp ? k.valorC : 0, previstoC: k.valorC, intermC: p && p.interm ? cent(p.interm.valor) : 0,
@@ -1266,7 +1274,7 @@ function linhasDe(kid, ms) {
   const out = [];
   for (const l of linhas(ms)) {
     if (l.corretor === kid) out.push({ ...l, papel: 'origem', valorC: l.valorC - l.indC, previstoC: l.previstoC - l.indC, lancadoC: l.lancadoC ? l.lancadoC - l.indC : 0 });
-    if (l.indicador === kid) { const k = DB.corretores[kid], st = l.recebidoEm ? (l.status === 'suspenso' ? 'suspenso' : !apto(k) ? 'retido' : l.comp < mesRef() ? 'pago' : 'a_pagar') : l.status;
+    if (l.indicador === kid) { const k = DB.corretores[kid], st = l.recebidoEm ? (l.status === 'suspenso' ? 'suspenso' : !apto(k) ? 'retido' : partPaga(kid, l.comp) ? 'pago' : 'a_pagar') : l.status;
       out.push({ ...l, corretor: kid, papel: 'indicacao', status: st, valorC: l.indC, previstoC: l.indC, lancadoC: l.lancadoC ? l.indC : 0 }); }
   }
   return out;
@@ -1413,7 +1421,7 @@ function partesVenda(im, condId, especialPct) {
 const PAPEL_V = { captacao: 'captação', conducao: 'condução até o fechamento', completa: 'captação e condução', indicacao: 'indicação' };
 // Comissões de intermediação (venda e locação). Como a participação, só nascem quando a Elora recebe.
 function comissoes() {
-  const out = [], st = (cor, em) => !em ? 'aguarda' : !cor ? 'sem_origem' : !apto(cor) ? 'retido' : em.slice(0, 7) < mesRef() ? 'pago' : 'a_pagar';
+  const out = [], st = (cor, em) => !em ? 'aguarda' : !cor ? 'sem_origem' : !apto(cor) ? 'retido' : partPaga(cor.id, em.slice(0, 7)) ? 'pago' : 'a_pagar';
   for (const im of lista('imoveis')) {
     const v = im.venda; if (!v || !(v.valor > 0) || !v.em) continue;
     const baseC = cent(v.valor), eloraC = fracao(baseC, v.comissaoPct), cor = DB.corretores[v.corretorId], rotV = `Venda: ${im.descricao}, ${bairro(im)} (${im.id})`;
@@ -1942,6 +1950,8 @@ function alertasCalc() {
       add('atencao', 'Imóveis', 'imoveis', 'Imóvel parado', `${nome}: disponível para locação há ${dias(disponivelDesde(im), REF)} dias${im.anunciado ? '' : ' e sem anúncio publicado'}.`, '', extra);
     if (vendendo && alugado && !im.preferenciaEm)
       add('atencao', 'Imóveis', 'imoveis', 'Imóvel alugado à venda: avisar o locatário', `${nome}: o locatário tem preferência na compra, em igualdade de condições, e trinta dias para responder depois de comunicado. Registre a data do aviso no cadastro do imóvel.`, 'Lei 8.245/91, arts. 27 e 28', extra);
+    if (im.exclusivo && !im.exclusivoAte && emOferta(im))
+      add('atencao', 'Imóveis', 'imoveis', 'Exclusividade sem prazo', `${nome}: a exclusividade está marcada sem data final. Registre o prazo da autorização assinada; exclusividade sem prazo não se sustenta.`, 'Lei 6.530/78, art. 20, III; Código Civil, art. 726', extra);
     if (im.exclusivo && im.exclusivoAte && emOferta(im) && dias(REF, im.exclusivoAte) <= 15)
       add(im.exclusivoAte < REF ? 'atencao' : 'pendente', 'Imóveis', 'imoveis', im.exclusivoAte < REF ? 'Exclusividade vencida' : 'Exclusividade perto do fim', `${nome}: a exclusividade ${im.exclusivoAte < REF ? 'terminou' : 'termina'} em ${fmtData(im.exclusivoAte)}. Renove com o proprietário.`, '', extra);
     if (emOferta(im) && im.autorizacaoEm && dias(baseConfirmacao(im), REF) > 30)
@@ -3189,7 +3199,7 @@ function flowTexto(l, passo, quem) {
   if (passo.x === '{qualif}') return msgQualif(l, quem);
   const op = imoveisQualificados(l, 3), nome = String(l.nome || '').trim().split(/\s+/)[0];
   const ops = op.length ? ': ' + op.map(x => `${x.im.descricao} em ${String(x.im.local || '').split(',')[0]} (${l.tipo === 'Compra' ? brl(cent(x.im.precoVenda)) : brl(cent(x.im.pedido)) + '/mês'}, código ${x.im.id})`).join('; ') : '';
-  return String(passo.x).replace(/\{nome\}/g, nome).replace(/\{quem\}/g, quem).replace(/\{n\}/g, op.length || 'algumas').replace(/\{opcoes\}/g, ops).replace(/\{imovel\}/g, DB.imoveis[l.imovelId] ? DB.imoveis[l.imovelId].descricao : 'o imóvel');
+  return String(passo.x).replace(/\{nome\}/g, nome).replace(/\{quem\}/g, quem).replace(/\{n\} opção\(ões\)/g, op.length === 1 ? 'uma opção' : `${op.length || 'algumas'} opções`).replace(/\{n\}/g, op.length || 'algumas').replace(/\{opcoes\}/g, ops).replace(/\{imovel\}/g, DB.imoveis[l.imovelId] ? DB.imoveis[l.imovelId].descricao : 'o imóvel');
 }
 const flowFila = quem => lista('leads').filter(l => !quem || l.corretorId === quem).map(l => ({ l, f: flowHoje(l) })).filter(x => x.f).sort((a, b) => b.f.atraso - a.f.atraso);
 
@@ -3547,14 +3557,14 @@ const estado = { simC: { capt: 2, alug: 3000, conv: 60 }, pronto: false, perfil:
 const VIEWS = {
   // Menu enxuto: 7 entradas (cada uma reúne telas irmãs em abas, via GRUPOS_TELA) e Configurações no fim.
   // As pastas de acesso continuam as mesmas: Dinheiro = operacoes, Empresa = equipe (PASTA_ALIAS).
-  equipe: [['#', 'Hoje'], ['entrada', 'Jogue aqui'], ['meudia', 'Meu dia'], ['aprovacoes', 'Aprovações'], ['agenda', 'Agenda'], ['chat', 'Chat da equipe'],
-    ['#', 'CRM'], ['comercial', 'Funil'], ['atendia', 'Atendimento Elora AI'], ['portab', 'Portabilidade'], ['radar', 'Radar'], ['casamento', 'Melhores opções'], ['compradores', 'Compradores'], ['flows', 'Sequências'], ['pessoas', 'Pessoas'],
-    ['#', 'Imóveis'], ['im-locacao', 'Para locação'], ['im-venda', 'Compra e venda'], ['im-cuidado', 'Recebimento e manutenção'], ['im-anuncios', 'Anúncios públicos'], ['prospeccao', 'Captação'], ['investimento', 'Análise de investimento'],
-    ['#', 'Imóveis para locação'], ['locacao', 'Contratos de locação'], ['financeiro', 'Financeiro'], ['posvenda', 'Elora Casa+'],
+  equipe: [['#', 'Hoje'], ['meudia', 'Meu dia'], ['entrada', 'Jogue aqui'], ['aprovacoes', 'Aprovações'], ['agenda', 'Agenda'], ['chat', 'Chat da equipe'],
+    ['#', 'CRM'], ['comercial', 'Funil de clientes'], ['atendia', 'Atendimento Elora AI'], ['portab', 'Portabilidade'], ['radar', 'Radar'], ['casamento', 'Melhores opções'], ['compradores', 'Compradores'], ['flows', 'Sequências'], ['pessoas', 'Pessoas'],
+    ['#', 'Imóveis'], ['im-locacao', 'Imóveis para alugar'], ['im-venda', 'Compra e venda'], ['im-cuidado', 'Vistoria e manutenção'], ['im-anuncios', 'Anúncios públicos'], ['prospeccao', 'Prospecção'], ['investimento', 'Análise de investimento'],
+    ['#', 'Aluguéis'], ['locacao', 'Contratos de locação'], ['financeiro', 'Financeiro'], ['posvenda', 'Chamados e Casa+'],
     ['#', 'Marketing'], ['marketing', 'Marketing'], ['campanhas', 'Campanhas'], ['testar', 'Testar antes de gastar'], ['paginas', 'Páginas de bairro'], ['relocacao', 'Parcerias de relocação'],
-    ['#', 'Empresa'], ['mapa', 'Mapa da empresa'], ['sala', 'Sala Elora'], ['reunioes', 'Reuniões'], ['tickets', 'Tickets e Kanban'], ['rede', 'Corretores'], ['rodizio', 'Rodízio e funil'], ['ideias', 'Projeto Boa Ideia'],
-    ['#', 'Análises'], ['central', 'Dashboard'], ['desempenho', 'Comercial'], ['resultados', 'Resultados e OKRs'], ['inteligencia', 'Inteligência'], ['guerra', 'Sala de guerra'], ['terminal', 'Terminal Elora'], ['laboratorio', 'Laboratório de negócios'],
-    ['#', 'Configurações'], ['automacoes', 'Robôs'], ['fontes', 'Fontes de captação'], ['integracoes', 'Integrações'], ['juridico', 'Empresa e jurídico'], ['acessos', 'Acessos'], ['dados', 'Dados']],
+    ['#', 'Empresa'], ['mapa', 'Mapa da empresa'], ['sala', 'Sala Elora'], ['reunioes', 'Reuniões'], ['tickets', 'Tarefas internas (tickets)'], ['rede', 'Corretores'], ['rodizio', 'Rodízio e funil'], ['ideias', 'Projeto Boa Ideia'],
+    ['#', 'Análises'], ['central', 'Dashboard'], ['desempenho', 'Desempenho comercial'], ['resultados', 'Resultados e OKRs'], ['inteligencia', 'Inteligência'], ['guerra', 'Sala de guerra'], ['terminal', 'Terminal Elora'], ['laboratorio', 'Laboratório de negócios'],
+    ['#', 'Configurações'], ['automacoes', 'Automações'], ['fontes', 'Origens de leads'], ['integracoes', 'Integrações'], ['juridico', 'Empresa e jurídico'], ['acessos', 'Acessos'], ['dados', 'Dados']],
   corretor: [['#', 'Hoje'], ['inicio', 'Início'], ['agenda-c', 'Agenda'], ['flows-c', 'Mensagens do dia'], ['radar-c', 'Radar'], ['chat-c', 'Chat da equipe'],
     ['#', 'CRM'], ['crm-c', 'Funil'], ['leads-c', 'Meus leads'], ['compradores-c', 'Compradores'],
     ['#', 'Imóveis'], ['imoveis-c', 'Para locação'], ['imoveis-cv', 'Compra e venda'], ['capt-c', 'Minhas captações'], ['prosp-c', 'Prospecção'],
@@ -3564,8 +3574,8 @@ const VIEWS = {
   inquilino: [['inquilino', 'Minha locação']],
 };
 // Telas irmãs: uma entrada no menu e abas no alto da tela.
-const GRUPOS_TELA = [['Hoje', ['entrada', 'meudia', 'aprovacoes', 'agenda']], ['CRM', ['comercial', 'atendia', 'portab', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'im-anuncios', 'prospeccao', 'investimento']],
-  ['Imóveis para locação', ['locacao', 'financeiro', 'posvenda']], ['Marketing', ['marketing', 'campanhas', 'testar', 'paginas', 'relocacao']], ['Empresa', ['mapa', 'sala', 'reunioes', 'tickets', 'rede', 'rodizio', 'ideias']],
+const GRUPOS_TELA = [['Hoje', ['meudia', 'entrada', 'aprovacoes', 'agenda']], ['CRM', ['comercial', 'atendia', 'portab', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'im-anuncios', 'prospeccao', 'investimento']],
+  ['Aluguéis', ['locacao', 'financeiro', 'posvenda']], ['Marketing', ['marketing', 'campanhas', 'testar', 'paginas', 'relocacao']], ['Empresa', ['mapa', 'sala', 'reunioes', 'tickets', 'rede', 'rodizio', 'ideias']],
   ['Análises', ['central', 'desempenho', 'resultados', 'inteligencia', 'guerra', 'terminal', 'laboratorio']], ['Configurações', ['automacoes', 'fontes', 'integracoes', 'juridico', 'acessos', 'dados']],
   ['Hoje', ['inicio', 'agenda-c', 'flows-c', 'radar-c']], ['CRM', ['crm-c', 'leads-c', 'compradores-c']], ['Imóveis', ['imoveis-c', 'imoveis-cv', 'capt-c', 'prosp-c']],
   ['Meus ganhos', ['carteira', 'extrato', 'poschaves-c']], ['Elora', ['treino-c', 'ideias-c', 'ia']]];
@@ -3582,7 +3592,7 @@ const MENU_IC = { hoje: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19
   elora: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
   busca: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>' };
 const mic = (n, s = 15) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MENU_IC[n] || ''}</svg>`;
-const PASTA_ALIAS = { dinheiro: 'operacoes', empresa: 'equipe' };
+const PASTA_ALIAS = { dinheiro: 'operacoes', empresa: 'equipe', alugueis: 'operacoes', imoveisparalocacao: 'operacoes', crm: 'clientes' };
 const slugPasta = t => { const x = semAcento(t).replace(/[^a-z]/g, ''); return PASTA_ALIAS[x] || x; };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const $ = id => document.getElementById(id);
@@ -3707,7 +3717,8 @@ const store = {
     setTimeout(() => { if (!estado.pronto) { estado.pronto = true; render(); } }, 7000);
   },
   lerLocal() { try { const v = JSON.parse(localStorage.getItem(CHAVE) || 'null'); if (v) DB = { ...novoDB(), ...v, config: { ...CONFIG_PADRAO, ...(v.config || {}) } }; } catch (e) {} },
-  gravarLocal() { try { localStorage.setItem(CHAVE, JSON.stringify(DB)); } catch (e) {} },
+  // Gravação no navegador: se passar do limite, avisa na tela em vez de perder o dado calado.
+  gravarLocal() { try { localStorage.setItem(CHAVE, JSON.stringify(DB)); if (window.__falhaGravar) { window.__falhaGravar = false; avisoGravacao(false); } } catch (e) { window.__falhaGravar = true; avisoGravacao(true); } },
   async salvar(col, id, obj) {
     if (!podeGravar) return erroDb({ code: 'invalid_argument' });
     let novoPronto = false; if (col === 'leads' && obj && !obj.prontoEm && !(DB.leads[id] && qualificacao(DB.leads[id]).pronto)) { const o2 = marcarPronto(obj); novoPronto = o2 !== obj; obj = o2; }
@@ -3814,7 +3825,7 @@ function viewCentral() {
 
   <div class="kpis six">
     <button type="button" data-act="drill" data-k="taxa" title="Ver os registros"><span>Taxa de administração recebida</span><b class="num">${brl(r.brutaC)}</b><em>${fmtMes(mesRef())}</em></button>
-    <button type="button" data-act="drill" data-k="atraso" title="Ver os registros"><span>Aluguéis em atraso</span><b class="num">${brl(r.aluguelAtrasoC)}</b><em>${r.aluguelEmitidoC ? (r.aluguelAtrasoC / r.aluguelEmitidoC * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) : 0}% do emitido</em></button>
+    <button type="button" data-act="drill" data-k="atraso" title="Ver os registros"><span>Aluguéis em atraso (todos os meses)</span><b class="num">${brl(dinheiroHoje().atrasoC)}</b><em>${dinheiroHoje().atrasoN} boleto(s) · ${brl(r.aluguelAtrasoC)} deste mês</em></button>
     <button type="button" data-act="drill" data-k="ocupacao" title="Ver os registros"><span>Ocupação</span><b class="num">${ativos} de ${total}</b><em>alugados · ${nVenda} à venda</em></button>
     <button type="button" data-act="drill" data-k="leads" title="Ver os registros"><span>Leads em andamento</span><b class="num">${leads}</b><em>comercial</em></button>
     <button type="button" data-act="drill" data-k="cham" title="Ver os registros"><span>Solicitações abertas</span><b class="num">${cham}</b><em>Elora Casa+</em></button>
@@ -5140,13 +5151,15 @@ const fmtHoras = h => h == null ? '—' : h < 1 ? `${Math.max(1, Math.round(h * 
 function radarDe(l) {
   if (!PROB[l.etapa]) return null; const s = radarSla();
   if (!l.respostaEm && l.etapa === 'novo') { const h = horasDesde(l.criadoQ || (l.criadoEm ? l.criadoEm + 'T12:00:00' : null)); if (h != null && h >= +s.novoH) return { tipo: 'primeiro', grav: h >= 2 * s.novoH ? 2 : 1, h, txt: `Sem primeiro contato há ${fmtHoras(h)} (prazo: ${s.novoH} h).` }; }
-  if (l.distEm && !l.aceiteEm && l.corretorId) { const h = horasDesde(l.distEm); if (h != null && h >= 1) return { tipo: 'aceite', grav: h >= 4 ? 2 : 1, h, txt: `Distribuído há ${fmtHoras(h)} e o corretor ainda não aceitou.` }; }
-  const prazoD = +s[l.etapa]; if (prazoD > 0) { const base = l.contatoEm || l.criadoEm, d = base ? dias(base, REF) : null; if (d != null && d >= prazoD) return { tipo: 'parado', grav: d >= 2 * prazoD ? 2 : 1, h: d * 24, txt: `${d} dia(s) sem contato na etapa ${(ETAPAS[l.etapa] || l.etapa).toLowerCase()} (prazo: ${prazoD} dia${prazoD > 1 ? 's' : ''}).` }; }
+  // Sem corretor: lead aberto não pode ficar sem dono, mesmo depois do primeiro contato.
+  if (!l.corretorId) { const h = horasDesde(l.contatoEm && l.respostaEm ? l.contatoEm + 'T12:00:00' : (l.criadoQ || (l.criadoEm ? l.criadoEm + 'T12:00:00' : null))); if (h != null && h >= +s.novoH) return { tipo: 'semcorretor', grav: h >= 24 ? 2 : 1, h, txt: `Sem corretor há ${fmtHoras(h)}: distribua.` }; }
+  if (l.distEm && !l.aceiteEm && l.corretorId) { const h = horasDesde(l.distEm); if (h != null && h >= Math.max(1, +DB.config.aceiteMin || 15) / 60) return { tipo: 'aceite', grav: h >= 4 ? 2 : 1, h, txt: `Distribuído há ${fmtHoras(h)} e o corretor ainda não aceitou.` }; }
+  const prazoD = +(s[l.etapa] || (l.etapa === 'novo' ? 2 : 0)); if (prazoD > 0) { const base = l.contatoEm || l.criadoEm, d = base ? dias(base, REF) : null; if (d != null && d >= prazoD) return { tipo: 'parado', grav: d >= 2 * prazoD ? 2 : 1, h: d * 24, txt: `${d} dia(s) sem contato na etapa ${(ETAPAS[l.etapa] || l.etapa).toLowerCase()} (prazo: ${prazoD} dia${prazoD > 1 ? 's' : ''}).` }; }
   if (l.prazo && l.prazo < REF) { const d = dias(l.prazo, REF); return { tipo: 'prazo', grav: d >= 3 ? 2 : 1, h: d * 24, txt: `Próximo passo vencido há ${d} dia(s)${l.ia ? ': ' + String(l.ia).slice(0, 80) : ''}.` }; }
-  if (!l.ia && l.etapa !== 'novo') return { tipo: 'sempasso', grav: 1, h: 0, txt: 'Sem próximo passo combinado.' };
+  if (!l.ia && (l.etapa !== 'novo' || l.respostaEm)) return { tipo: 'sempasso', grav: 1, h: 0, txt: 'Sem próximo passo combinado.' };
   return null;
 }
-const RADAR_TIPO = { primeiro: 'Sem primeiro contato', aceite: 'Aguarda aceite', parado: 'Parado na etapa', prazo: 'Próximo passo vencido', sempasso: 'Sem próximo passo' };
+const RADAR_TIPO = { semcorretor: 'Sem corretor', primeiro: 'Sem primeiro contato', aceite: 'Aguarda aceite', parado: 'Parado na etapa', prazo: 'Próximo passo vencido', sempasso: 'Sem próximo passo' };
 const radarLista = kid => lista('leads').filter(l => !kid || l.corretorId === kid).map(l => ({ l, r: radarDe(l) })).filter(x => x.r).sort((a, b) => b.r.grav - a.r.grav || b.r.h - a.r.h);
 function msgRetomada(l) {
   const cor = DB.corretores[l.corretorId], quem = cor ? `${tratar(cor.nome)}, da ${EMPRESA}` : `a equipe da ${EMPRESA}`, nome = tratar(l.nome);
@@ -5586,17 +5599,29 @@ async function aqPedirPost(id) {
   registrar('Comercial', `Marketing: "${p.tema}" enviado para aprovação.`); taPost(id, nova).catch(() => {}); toast('Enviado para a Central de aprovações. O painel de clientes está testando o texto; depois de aprovado, marque como publicado.');
 }
 // ---------- Meu dia: resumo pessoal ----------
+// Dinheiro da casa em uma conta só (Meu dia, Dashboard e Terminal usam esta mesma função).
+function dinheiroHoje() {
+  const ls = linhas(), at = ls.filter(l => l.status === 'atraso'), atrasoC = at.reduce((s, l) => s + (l.aluguelC || 0), 0);
+  const mais = at.reduce((m, l) => (!m || l.comp < m ? l.comp : m), ''), repV = ls.filter(l => l.recebidoEm && !l.repasseEm && l.repasseAte && l.repasseAte < REF);
+  const ativos = lista('contratos').filter(c => c.status === 'ativo'), vencem = ativos.filter(c => c.fim && c.fim > REF && c.fim <= somaDias(REF, 60));
+  return { atrasoN: at.length, atrasoC, maisAntigo: mais, repVencN: repV.length, vencemN: vencem.length, mesAtrasoC: at.filter(l => l.comp === mesRef()).reduce((s, l) => s + (l.aluguelC || 0), 0) };
+}
 function viewMeuDia() {
   const g = gestorAtual(), nome = g ? g.nome : souDono ? 'Rodrigo' : '', ts = lista('tarefas').filter(t => t.status === 'pendente');
   const hoje = ts.filter(t => t.data === REF).sort((a, b) => String(a.hora || '').localeCompare(String(b.hora || ''))), atras = ts.filter(t => t.data && t.data < REF);
   const reun = lista('reunioes').filter(r => r.data === REF), rad = radarLista(null), urg = rad.filter(x => x.r.grav >= 2), pend = aqPendentes(), lotes = lista('lotes').filter(x => x.status === 'aguarda');
   const msgs = gatilhoFila(null).length + autoMsgFila(null).length;
   const linhaT = t => `<div class="item"><h3>${t.hora ? esc(t.hora) + ' · ' : ''}${esc(t.titulo)}</h3><p>${fmtData(t.data)}${t.corretorId && DB.corretores[t.corretorId] ? ' · ' + esc(DB.corretores[t.corretorId].nome) : ''}</p>${t.leadId && DB.leads[t.leadId] ? `<div class="acts">${bt('atendimento', 'Atendimento', { id: t.leadId })}</div>` : ''}</div>`;
-  return cab(nome ? `Meu dia · ${esc(nome)}` : 'Meu dia', `Resumo de ${fmtData(REF)}: compromissos, leads que pedem ação, tarefas e o que espera aprovação.`, ehGestor ? bt('ir', 'Testar antes de gastar', { view: 'testar' }) + bt('ir', 'Central de aprovações', { view: 'aprovacoes' }, pend.length + lotes.length ? 'elora' : '') : '') +
-    `<div class="kpis" id="md-kpis"><button data-act="ir" data-view="agenda"><span>Compromissos hoje</span><b>${hoje.length + reun.length}</b><em>${reun.length} reunião(ões)</em></button>
+  return cab(nome ? `Meu dia · ${esc(nome)}` : 'Meu dia', `Resumo de ${fmtData(REF)}: compromissos, leads que pedem ação, tarefas e o que espera aprovação.`, ehGestor ? bt('ir', 'Central de aprovações', { view: 'aprovacoes' }, pend.length + lotes.length ? 'elora' : '') : '') +
+    `<div class="md-rapido" aria-label="Atalhos do dia">${bt('novo', '+ Novo cliente', { col: 'leads' }, '')}${bt('novo', '+ Marcar visita', { col: 'tarefas', tipo: 'visita' }, '')}${ehGestor ? bt('ir', 'Dar baixa em aluguel', { view: 'financeiro' }, '') : ''}${bt('novo', 'Abrir chamado de manutenção', { col: 'chamados' }, '')}${bt('ir', 'Colar recado (Jogue aqui)', { view: 'entrada' }, 'elora')}</div>
+    ${ehGestor ? (() => { const d = dinheiroHoje(); return `<section class="panel md-din"><h2>Dinheiro hoje</h2><div class="kpis">
+      <button data-act="drill" data-k="atraso"><span>Aluguel em atraso (todos os meses)</span><b class="num">${brl(d.atrasoC)}</b><em>${d.atrasoN} boleto(s)${d.maisAntigo ? ' · mais antigo de ' + fmtMes(d.maisAntigo) : ''}</em></button>
+      <button data-act="ir" data-view="financeiro"><span>Repasses vencidos</span><b>${d.repVencN}</b><em>${d.repVencN ? 'pagar ao proprietário' : 'em dia'}</em></button>
+      <button data-act="ir" data-view="locacao"><span>Contratos vencendo em 60 dias</span><b>${d.vencemN}</b><em>renovar ou preparar a saída</em></button></div></section>`; })() : ''}
+    <div class="kpis" id="md-kpis"><button data-act="ir" data-view="agenda"><span>Compromissos hoje</span><b>${hoje.length + reun.length}</b><em>${reun.length} reunião(ões)</em></button>
       <button data-act="ir" data-view="radar"><span>Leads que pedem ação</span><b>${rad.length}</b><em>${urg.length} muito atrasado(s)</em></button>
       <button data-act="ir" data-view="agenda"><span>Tarefas atrasadas</span><b>${atras.length}</b><em>pendentes antes de hoje</em></button>
-      <button data-act="ir" data-view="aprovacoes"><span>Aguardando aprovação</span><b>${pend.length + lotes.length}</b><em>${msgs} mensagem(ns) para enviar hoje</em></button></div>
+      <button data-act="ir" data-view="aprovacoes"><span>Aguardando aprovação</span><b>${pend.length + lotes.length}</b><em>${pend.length} pedido(s) · ${lotes.length} lote(s)</em></button></div>
     <div class="grid two"><section class="panel"><h2>Compromissos de hoje</h2>${reun.length || hoje.length ? `<div class="list">${reun.map(r => `<div class="item"><h3>${r.hora ? esc(r.hora) + ' · ' : ''}${esc(r.titulo || 'Reunião')}</h3><p>${esc(r.local || 'Local a definir')}</p><div class="acts">${bt('re-abrir', 'Abrir', { id: r.id })}</div></div>`).join('')}${hoje.map(linhaT).join('')}</div>` : vazio('Nada marcado para hoje.')}</section>
       <section class="panel"><h2>Leads que pedem ação</h2>${rad.length ? `<div class="list">${rad.slice(0, 6).map(({ l, r }) => `<div class="item"><h3>${esc(l.nome)}</h3><p>${esc(r.txt)}${DB.corretores[l.corretorId] ? ' · ' + esc(DB.corretores[l.corretorId].nome) : ' · sem corretor'}</p><div class="acts">${bt('atendimento', 'Atendimento', { id: l.id })}</div><div class="side-r">${r.grav >= 2 ? pill('bad', 'Muito atrasado') : pill('warn', 'Atrasado')}</div></div>`).join('')}</div>${rad.length > 6 ? `<div class="acts">${bt('ir', `Ver os ${rad.length} no Radar`, { view: 'radar' })}</div>` : ''}` : vazio('Nenhum lead atrasado.')}</section></div>
     <div class="grid two"><section class="panel"><h2>Tarefas atrasadas · ${atras.length}</h2>${atras.length ? `<div class="list">${atras.sort((a, b) => a.data < b.data ? -1 : 1).slice(0, 8).map(linhaT).join('')}</div>` : vazio('Nenhuma tarefa atrasada.')}</section>
@@ -7690,9 +7715,10 @@ function rtcCarteira() {
   for (const c of lista('contratos')) { if (c.status !== 'ativo' || c.inicio > REF) continue; const im = imovelDe(c), al = +aluguelEm(c, mr) || 0; if (!im || !al) continue;
     admAno += al * 12 * (+c.taxa || 0) / 100;
     for (const d of donos(im)) { const x = por[d.id] = por[d.id] || { id: d.id, nome: nomeP(d.id), imoveis: new Set(), anual: 0, resid: 0, com: 0 };
-      const parte = al * 12 * (d.pct || 100) / 100; x.imoveis.add(im.id); x.anual += parte; if (rtcComercial(im)) x.com += parte; else x.resid += parte; } }
+      const parte = al * 12 * (d.pct || 100) / 100; x.imoveis.add(im.id); x.anual += parte; if (c.tipo === 'nao_residencial' || (c.tipo !== 'residencial' && rtcComercial(im))) x.com += parte; else x.resid += parte; } }
   const r = receitaSistema(), intermAno = r.novas * r.aluguelX * r.intermPct / 100, vendaAno = r.vendas * r.ticket * (+(DB.config || {}).vendaPct || 6) / 100;
-  const donosL = Object.values(por).map(x => ({ ...x, n: x.imoveis.size, sit: x.imoveis.size > RTC_PF_IMOVEIS && x.anual > RTC_PF_RECEITA ? 'contrib' : x.anual > RTC_PF_RECEITA * 0.75 || (x.imoveis.size > RTC_PF_IMOVEIS && x.anual > RTC_PF_RECEITA * 0.5) ? 'perto' : 'livre' })).sort((a, b) => b.anual - a.anual);
+  const ehPJ = id => { const p = DB.pessoas[id] || {}; return !!p.cnpj || p.tipo === 'pj' || /\b(ltda|s\.?\s?a\.?|eireli|me|epp|participa[cç][oõ]es|holding)\b\.?$/i.test(String(p.nome || '').trim()) || /\b(ltda|eireli|participa[cç][oõ]es)\b/i.test(String(p.nome || '')); };
+  const donosL = Object.values(por).map(x => ({ ...x, n: x.imoveis.size, sit: ehPJ(x.id) ? 'contrib' : x.imoveis.size > RTC_PF_IMOVEIS && x.anual > RTC_PF_RECEITA ? 'contrib' : x.anual > RTC_PF_RECEITA * 0.75 || (x.imoveis.size > RTC_PF_IMOVEIS && x.anual > RTC_PF_RECEITA * 0.5) ? 'perto' : 'livre' })).sort((a, b) => b.anual - a.anual);
   return { admAno: rtcR2(admAno), intermAno: rtcR2(intermAno), vendaAno: rtcR2(vendaAno), donos: donosL };
 }
 const RTC_SIT = { contrib: ['warn', 'Pode ser contribuinte'], perto: ['gold', 'Perto do limite'], livre: ['ok', 'Não paga CBS/IBS no aluguel'] };
@@ -7960,6 +7986,9 @@ async function excluirDadosLead(id) {
     tipo: l.tipo, canal: l.canal, origem: l.origem, etapa: PROB[l.etapa] ? 'perdido' : l.etapa, motivoPerda: PROB[l.etapa] ? 'Excluído a pedido do titular' : l.motivoPerda, corretorId: l.corretorId, criadoEm: l.criadoEm, contatoEm: REF, semContato: REF, excluidoEm: REF };
   await store.salvar('leads', id, anon);
   for (const t of lista('tarefas').filter(t => t.leadId === id && (t.status || 'pendente') === 'pendente')) await store.salvar('tarefas', t.id, { ...t, status: 'feito', titulo: 'Tarefa encerrada (titular excluído)' });
+  // Conversas do Atendimento Elora AI do mesmo titular (pelo lead ou pelo telefone) também perdem os dados pessoais.
+  const kt = chaveTel(l.telefone);
+  for (const c of lista('atend').filter(c => c.leadId === id || (kt && chaveTel(c.tel || c.telefone) === kt))) await store.salvar('atend', c.id, { ...c, nome: `Titular removido (${id})`, tel: '', telefone: '', dados: {}, msgs: [{ de: 'ia', t: 'Conversa apagada a pedido do titular (LGPD, art. 18).', em: new Date(AGORA()).toISOString() }], status: 'encerrada' });
   registrar('Comercial', `Dados pessoais do lead ${id} excluídos a pedido do titular.`); estado.confirmar = null; fecharDlg(); toast('Dados pessoais excluídos. Ficou só o registro anônimo.'); render();
 }
 function retomarLead(id, meses) {
@@ -7998,13 +8027,18 @@ function entAcharImovel(q) { const s = String(q || '').trim(); if (!s) return nu
 function entLocal(txt) {
   const t = String(txt || ''), acoes = [], tel = (t.match(/(?:\+?55\s?)?\(?\d{2}\)?\s?9?\d{4}[-\s]?\d{4}/) || [])[0], mail = (t.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [])[0];
   const val = (t.match(/R\$\s?[\d.]+(?:,\d{2})?/) || [])[0], dt = (t.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/) || null);
-  const data = dt ? `${dt[3] ? (dt[3].length === 2 ? '20' + dt[3] : dt[3]) : REF.slice(0, 4)}-${dt[2].padStart(2, '0')}-${dt[1].padStart(2, '0')}` : REF;
-  const nome = ((t.match(/(?:nome|cliente|sou o|sou a|me chamo)\s*:?\s*([A-ZÀ-Ý][a-zà-ÿ]+(?:\s[A-ZÀ-Ý][a-zà-ÿ]+)?)/) || [])[1] || '').trim();
+  // Dia da semana e "amanhã" viram data; senão vale a data escrita ou hoje.
+  const DS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'], tl = t.toLowerCase(), dsI = DS.findIndex(d => new RegExp('\\b' + d.replace('ç', '[cç]').replace('á', '[aá]')).test(tl));
+  const hojeDS = new Date(REF + 'T12:00:00').getDay(), rel = /depois de amanh[aã]/.test(tl) ? 2 : /amanh[aã]/.test(tl) ? 1 : dsI >= 0 ? ((dsI - hojeDS + 7) % 7 || 7) : null;
+  const data = dt ? `${dt[3] ? (dt[3].length === 2 ? '20' + dt[3] : dt[3]) : REF.slice(0, 4)}-${dt[2].padStart(2, '0')}-${dt[1].padStart(2, '0')}` : rel != null ? somaDias(REF, rel) : REF;
+  const nome = ((t.match(/(?:[Nn]ome|[Cc]liente|[Ss]ou o|[Ss]ou a|[Mm]e chamo|[Aa]qui [eé] o|[Aa]qui [eé] a|[Ff]alou com|[Ll]igou o|[Ll]igou a|[Ll]igou)\s*:?\s*([A-ZÀ-Ý][a-zà-ÿ]+(?:\s(?:d[aeo]s?\s)?[A-ZÀ-Ý][a-zà-ÿ]+)?)/) || [])[1] || '').trim();
+  const bairroTxt = (lista('imoveis').map(im => bairro(im)).filter(b => b && b.length > 3).find(b => semAcento(t).includes(semAcento(b))) || ((t.match(/(?:no|na|em|bairro)\s+((?:Jardim|Vila|Parque|Residencial|Jd\.?|Vl\.?)\s[A-ZÀ-Ý][\wà-ÿ]+(?:\s[A-ZÀ-Ý][\wà-ÿ]+)?)/) || [])[1]) || '');
+  const quer = (t.match(/(?:quer|procura|procurando|busca)\s+((?:[^.;!?\n]|\.(?=\d))+?)(?=[.;!?](?:\s|$)|\n|$)/i) || [])[1] || t.replace(/(?:\+?55\s?)?\(?\d{2}\)?\s?9?\d{4}[-\s]?\d{4}/g, '').slice(0, 140);
   const existe = tel ? entAcharLead(tel) : null, neg = /\b(compr|venda|vender)/i.test(t) ? 'Compra' : 'Locação';
-  if (/vazament|quebr|goteira|conserto|manuten|entupi|infiltra/i.test(t)) acoes.push({ tipo: 'manutencao', dados: { titulo: t.slice(0, 120), detalhe: t.slice(0, 400), imovel: (t.match(/EL-?\s?\d+/i) || [''])[0], urg: /urgente|alag|sem água|sem luz/i.test(t) ? 'alta' : 'media' }, confianca: .5, motivo: 'Palavras de manutenção no texto.' });
+  if (/vazament|vazando|quebr|goteira|conserto|manuten|entupi|infiltra|queimou|queimad|chuveiro|torneira|disjuntor|sem [aá]gua|sem luz|mofo|port[aã]o|fechadura|descarga/i.test(t)) acoes.push({ tipo: 'manutencao', dados: { titulo: t.slice(0, 120), detalhe: t.slice(0, 400), imovel: (t.match(/EL-?\s?\d+/i) || [''])[0], urg: /urgente|alag|sem água|sem luz/i.test(t) ? 'alta' : 'media' }, confianca: .5, motivo: 'Palavras de manutenção no texto.' });
   else if (tel && existe) acoes.push({ tipo: 'lead_nota', dados: { lead: existe.nome, texto: t.slice(0, 400) }, confianca: .7, motivo: 'O telefone já é de um lead.' });
-  else if (tel || mail) acoes.push({ tipo: 'lead_novo', dados: { nome: nome || '', telefone: tel || '', email: mail || '', quer: t.slice(0, 160), negocio: neg, regiao: '', valorMax: val ? String(entNum(val)) : '', quartos: ((t.match(/(\d)\s*(?:quartos?|dorm)/i) || [])[1]) || '' }, confianca: .5, motivo: 'Há contato no texto.' });
-  if (/ligar|retornar|visita|agendar|lembrar|reuni/i.test(t) || !acoes.length) acoes.push({ tipo: 'tarefa', dados: { titulo: t.slice(0, 160), tipo: /visita/i.test(t) ? 'visita' : /ligar|retornar/i.test(t) ? 'ligacao' : 'outro', data, hora: ((t.match(/\b(\d{1,2})[:h](\d{2})\b/) || []).slice(1).map(x => x.padStart(2, '0')).join(':')) || '', corretor: '', lead: existe ? existe.nome : '' }, confianca: .4, motivo: 'Separei sem a IA: confira.' });
+  else if (tel || mail) acoes.push({ tipo: 'lead_novo', dados: { nome: nome || '', telefone: tel || '', email: mail || '', quer: quer.trim().slice(0, 160), negocio: neg, regiao: bairroTxt, valorMax: val ? String(entNum(val)) : '', quartos: ((t.match(/(\d)\s*(?:quartos?|dorm)/i) || [])[1]) || '' }, confianca: .5, motivo: 'Há contato no texto.' });
+  if (/ligar|retornar|visita|visitar|agendar|lembrar|reuni/i.test(t) || !acoes.length) acoes.push({ tipo: 'tarefa', dados: { titulo: (/visit/i.test(t) ? `Visita${nome ? ' com ' + nome : ''}${bairroTxt ? ' · ' + bairroTxt : ''}` : /ligar|retornar/i.test(t) ? `Retornar ligação${nome ? ' para ' + nome : ''}` : t.slice(0, 160)), tipo: /visita/i.test(t) ? 'visita' : /ligar|retornar/i.test(t) ? 'ligacao' : 'outro', data, hora: ((t.match(/\b(\d{1,2})[:h](\d{2})\b/) || []).slice(1).map(x => x.padStart(2, '0')).join(':')) || '', corretor: (lista('corretores').find(k => k.nome && new RegExp('\\b' + semAcento(k.nome.split(' ')[0]) + '\\b').test(semAcento(t))) || {}).nome || '', lead: existe ? existe.nome : (nome || tel || '') }, confianca: .4, motivo: 'Separei sem a IA: confira.' });
   return { resumo: 'Leitura simples, sem a Elora AI. Confira os campos antes de confirmar.', acoes, semIA: true };
 }
 async function entAnalisar() {
@@ -8059,7 +8093,7 @@ async function entExecutar(i) {
   if (a.tipo === 'lead_novo') { const id = novoId('leads'), max = entNum(d.valorMax), qt = entNum(d.quartos);
     await store.salvar('leads', id, { nome: d.nome.slice(0, 80), telefone: d.telefone.slice(0, 30), ...(d.email ? { email: d.email.slice(0, 120) } : {}), tipo: d.negocio === 'Compra' ? 'Compra' : 'Locação', quer: d.quer.slice(0, 160), ...(d.regiao ? { regiao: d.regiao.slice(0, 120) } : {}), ...(max > 0 ? { valorMax: max } : {}), ...(qt > 0 ? { quartosMin: Math.round(qt) } : {}),
       canal: 'Jogue aqui', origem: 'equipe', etapa: 'novo', prioridade: 'normal', contatoEm: REF, criadoEm: REF, criadoQ: q, hist: [{ em: REF, t: 'origem', txt: `Cadastrado pela central Jogue aqui (${quem})` }] });
-    ref = { lead: id }; txt = `Lead ${d.nome} no CRM, na fila do rodízio.`; registrar('Comercial', `Lead pela central Jogue aqui: ${d.nome.slice(0, 60)}.`); }
+    ref = { lead: id }; txt = `Lead ${d.nome} no CRM${(DB.config || {}).rodizioAuto && !(DB.config || {}).rodizioPausado ? ', na fila do rodízio' : ': falta distribuir a um corretor (Funil › Distribuir)'}.`; registrar('Comercial', `Lead pela central Jogue aqui: ${d.nome.slice(0, 60)}.`); }
   else if (a.tipo === 'lead_nota') { const l = entAcharLead(d.lead); await store.salvar('leads', l.id, histLead(l, 'nota', d.texto.slice(0, 400))); ref = { lead: l.id }; txt = `Anotado no lead ${l.nome}.`; }
   else if (a.tipo === 'tarefa') { const id = novoId('tarefas'), k = entAcharCorretor(d.corretor), l = entAcharLead(d.lead);
     await store.salvar('tarefas', id, { titulo: d.titulo.slice(0, 240), tipo: TAREFA_TIPO[d.tipo] ? d.tipo : 'outro', data: d.data, ...(d.hora ? { hora: d.hora } : {}), ...(k ? { corretorId: k.id } : {}), ...(l ? { leadId: l.id } : {}), status: 'pendente', auto: 'jogue-aqui' });
@@ -8112,7 +8146,7 @@ function entCartao(a, i) {
 function viewEntrada() {
   setTimeout(entDitado, 0);
   const an = ENT.analise, hist = lista('entradas').sort((a, b) => String(b.em).localeCompare(String(a.em))).slice(0, 8);
-  const pend = an ? an.acoes.filter(a => !a.feito && !a.descartada).length : 0;
+  const abertas = an ? an.acoes.filter(a => !a.feito && !a.descartada) : [], pend = abertas.filter(a => !entFalta(a).length || (a.tipo === 'tarefa' && entFalta(a).every(x => x.startsWith('lead')))).length;
   return `<div class="head"><div><h1>Jogue aqui</h1><p>Cole a conversa, dite o recado ou anexe o print. A Elora AI separa o que é lead, visita, manutenção, captação, cobrança ou mensagem, e deixa cada ação pronta no departamento certo. Você confere e confirma.</p></div></div>
   <section class="panel ent-in"><form id="frm-ent">
     <textarea id="ent-txt" class="inp" rows="6" maxlength="6000" placeholder="Ex.: Ligou a Mariana (12) 99123-4567, quer alugar casa de 3 quartos no Jardim Paraíba até R$ 2.800. Pediu visita sábado às 10h com o Lucas. Também avisou que no EL-0012 a pia está vazando.">${esc(ENT.texto)}</textarea>
@@ -8124,7 +8158,7 @@ function viewEntrada() {
     ${amostra ? '' : '<p class="sub">A Elora AI não está disponível nesta abertura: a central faz uma leitura simples (telefone, e-mail, valor, data) e você completa.</p>'}
   </form></section>
   ${an ? `<section class="panel ia-c"><div class="ia-c-h"><span class="ia-ic">${icc('ia', 22)}</span><div><h2>O que entendi</h2><p>${esc(an.resumo || '')}${ENT.erro ? ' ' + esc(ENT.erro) : ''}</p></div></div>
-      <div class="acts">${pend ? `<button type="button" class="btn" data-act="ent-tudo">Confirmar tudo o que está completo (${pend})</button>` : '<span class="sub">Tudo resolvido.</span>'}${bt('ent-add', 'Adicionar ação')}</div></section>
+      <div class="acts">${pend ? `<button type="button" class="btn" data-act="ent-tudo">Confirmar tudo o que está completo (${pend})</button>` : abertas.length ? '<span class="sub">Complete os campos marcados em "Falta" e confirme.</span>' : '<span class="sub">Tudo resolvido.</span>'}${bt('ent-add', 'Adicionar ação')}</div></section>
     <div class="ent-lista">${an.acoes.map(entCartao).join('') || '<p class="sub">Nenhuma ação. Use "Adicionar ação".</p>'}</div>` : ''}
   ${hist.length ? `<section class="panel"><h2>Últimas entradas</h2><div class="ent-hist">${hist.map(h => `<div><b>${fmtDataHora(h.em)}</b> · ${esc(h.por || '')}<p>${esc(String(h.texto).slice(0, 160))}${String(h.texto).length > 160 ? '…' : ''}</p><small class="sub">${(h.acoes || []).map(x => `${esc(ENT_TIPOS[x.tipo] ? ENT_TIPOS[x.tipo][1] : x.tipo)}: ${esc(x.feito)}`).join(' · ')}</small></div>`).join('')}</div></section>` : ''}`;
 }
@@ -8154,6 +8188,11 @@ document.addEventListener('change', e => { const t = e.target; if (!t) return;
   if (t.dataset && t.dataset.entTipo != null) return entMudarTipo(+t.dataset.entTipo, t.value);
   if (t.id === 'ent-foto') { const fs = [...(t.files || [])]; let rec = 0; for (const f of fs) { if (ENT.fotos.length >= 4) { rec++; continue; } if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size > 10 * 1024 * 1024) { rec++; continue; } ENT.fotos.push({ file: f, url: URL.createObjectURL(f) }); } const i = $('ent-txt'); if (i) ENT.texto = i.value; if (rec) toast('Até 4 imagens JPG, PNG ou WEBP de até 10 MB.'); render(); } });
 
+// Faixa fixa quando o navegador recusa gravar (limite de espaço): o operador exporta um backup e passa para o banco da página.
+function avisoGravacao(on) { let el = document.getElementById('aviso-gravar');
+  if (!on) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'aviso-gravar'; el.setAttribute('role', 'alert'); el.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99;background:#8a1f11;color:#fff;padding:12px 16px;font:600 14px Montserrat,sans-serif;text-align:center'; document.body.appendChild(el); }
+  el.textContent = 'Atenção: a última alteração NÃO foi gravada (o espaço do navegador acabou). Exporte um backup em Configurações › Dados e use o sistema pelo claude.ai para gravar no banco.'; }
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
 const chatNome = () => estado.perfil === 'corretor' && DB.corretores[eu()] ? DB.corretores[eu()].nome : (prefLer('chatNome') || '');
@@ -8965,7 +9004,7 @@ function finCobranca() {
     <div><span>Aluguéis emitidos</span><b class="num">${brl(r.aluguelEmitidoC)}</b><em>${m.length} boletos</em></div>
     <div><span>Recebido</span><b class="num">${brl(r.aluguelRecebidoC)}</b><em>taxa de administração ${brl(r.brutaC)}</em></div>
     <div><span>A vencer</span><b class="num">${brl(r.aluguelAVencerC)}</b><em>até o fim do mês</em></div>
-    <div><span>Em atraso</span><b class="num">${brl(r.aluguelAtrasoC)}</b><em>${m.filter(l => l.status === 'atraso').length} boletos</em></div>
+    <div><span>Em atraso neste mês</span><b class="num">${brl(r.aluguelAtrasoC)}</b><em>${m.filter(l => l.status === 'atraso').length} boletos</em></div>
   </div>
   <section class="panel"><h2>Boletos de ${fmtMes(mes)}</h2>${m.length ? `<div class="tbl"><table>
     <tr><th>Contrato</th><th>Locatário</th><th>Vencimento</th><th class="r">Aluguel</th><th>Situação</th><th></th></tr>
@@ -9116,8 +9155,13 @@ function receitaIA() {
 
 function viewFinanceiro() {
   const t = ['cobranca', 'comissoes', 'caixa', 'etapas', 'dimob', 'tributos', 'app'].includes(estado.finTab) ? estado.finTab : 'cobranca', nApp = pagamentosInformados().length;
+  // Pendências de outros meses não podem ficar escondidas atrás da competência aberta.
+  const lsF = linhas(), mesV = estado.mesFin || mesRef(), velhos = c => [...new Set(c.map(l => l.comp))].filter(m => m !== mesV).sort();
+  const repV = lsF.filter(l => l.recebidoEm && !l.repasseEm && l.repasseAte && l.repasseAte < REF), atrV = lsF.filter(l => l.status === 'atraso');
+  const alerta = (lista, txt) => velhos(lista).length ? `<div class="banner warn"><span>${txt}</span><span class="chips">${velhos(lista).map(m => `<button type="button" data-act="mes-fin" data-mes="${m}">${fmtMes(m)} · ${lista.filter(l => l.comp === m).length}</button>`).join('')}</span></div>` : '';
   return cab('Financeiro', 'Cobrança, repasse ao proprietário e participação do corretor nascem do mesmo recebimento.') +
-    abas('fin-tab', t, [['cobranca', 'Cobrança e repasses'], ['comissoes', `Comissões · ${comissoes().length}`], ['caixa', 'Fluxo de caixa'], ['etapas', 'Receita por etapa'], ['dimob', 'DIMOB'], ['tributos', 'Reforma tributária'], ['app', `App e pagamentos${nApp ? ' · ' + nApp : ''}`]]) +
+    (t === 'cobranca' ? alerta(repV, `<b>${repV.length} repasse(s) vencido(s)</b> em outros meses. Abra a competência:`) + alerta(atrV, `<b>${atrV.length} aluguel(éis) em atraso</b> no total (${brl(atrV.reduce((x, l) => x + (l.aluguelC || 0), 0))}). Outras competências:`) : '') +
+    abas('fin-tab', t, [['cobranca', 'Cobrança e repasses'], ['comissoes', `Comissões · ${comissoes().length}`], ['caixa', 'Fluxo de caixa'], ['etapas', 'Receita por etapa'], ['dimob', 'DIMOB'], ['tributos', 'Impostos (reforma)'], ['app', `App e pagamentos${nApp ? ' · ' + nApp : ''}`]]) +
     ({ cobranca: finCobranca, comissoes: finComissoes, caixa: finCaixa, etapas: finEtapas, dimob: finDimob, tributos: finTributos, app: finApp }[t])();
 }
 
@@ -10362,6 +10406,9 @@ function viewInicio() {
       <div class="acts">${venc ? '' : bt('lead-aceitar', 'Aceitar o lead', { id: l.id }, '') + bt('lead-recusar', 'Recusar', { id: l.id })}</div><div class="side-r">${pillAceite(l)}${venc ? '<span class="sub">O prazo venceu. A gestão vai passar o lead ao próximo corretor.</span>' : ''}</div></div>`; }).join('')}</div>
     <p class="sub">Você tem ${Math.max(1, +cfg.aceiteMin || 15)} minutos para aceitar cada lead. Depois disso ele segue para o próximo corretor da fila.</p></section>` : ''}
   ${DB.config.treinoExige && !treinoStatus(k).trilhaOk ? `<div class="banner"><span>Treinamento obrigatório pendente: ${esc(treinoStatus(k).pendentes.join(', '))}. Sem ele, você não recebe leads do rodízio.</span>${bt('ir', 'Ir ao treinamento', { view: 'treino-c' }, '')}</div>` : ''}
+  ${hojeT.length ? `<section class="panel"><h2>Sua agenda de hoje · ${hojeT.length}</h2><div class="list">${hojeT.slice(0, 6).map(t => itemTarefa(t, true)).join('')}</div><div class="acts">${bt('ir', 'Abrir a Agenda', { view: 'agenda-c' })}</div></section>` : ''}
+  <section class="panel"><h2>Precisa de você · ${ts.length} itens</h2>
+    <div class="list">${ts.length ? ts.map(t => `<div class="item"><h3>${esc(t.titulo)}</h3><p>${esc(t.detalhe)}</p><div class="side-r">${pill(SEV[t.sev][0], SEV[t.sev][1])}${t.lei ? `<span class="law">${esc(t.lei)}</span>` : ''}</div></div>`).join('') : vazio('Nada pendente na sua carteira.')}</div></section>
   ${painelDicas(k.id)}
   <section class="panel"><h2>Seus ganhos em ${fmtMes(mesRef())}</h2>
     <div class="grid two" style="align-items:end">
@@ -10389,9 +10436,7 @@ function viewInicio() {
         <div class="side-r">${pill('', ETAPAS[l.etapa])}<span class="sub">${c.tipo ? 'vale ' + brl(Math.round(c.valorC * PROB[l.etapa])) + ' na previsão' : 'sem imóvel ligado'}</span></div></div>`).join('') : vazio('Nenhum lead em andamento com você.')}</div></section>
   </div>
   ${painelSimulador(k.id, false)}
-  ${hojeT.length ? `<section class="panel"><h2>Sua agenda de hoje · ${hojeT.length}</h2><div class="list">${hojeT.slice(0, 6).map(t => itemTarefa(t, true)).join('')}</div><div class="acts">${bt('ir', 'Abrir a Agenda', { view: 'agenda-c' })}</div></section>` : ''}
-  <section class="panel"><h2>Precisa de você · ${ts.length} itens</h2>
-    <div class="list">${ts.length ? ts.map(t => `<div class="item"><h3>${esc(t.titulo)}</h3><p>${esc(t.detalhe)}</p><div class="side-r">${pill(SEV[t.sev][0], SEV[t.sev][1])}${t.lei ? `<span class="law">${esc(t.lei)}</span>` : ''}</div></div>`).join('') : vazio('Nada pendente na sua carteira.')}</div></section>`;
+`;
 }
 function viewCarteira() {
   const k = DB.corretores[eu()]; if (!k) return cab('Carteira', 'Cadastre um corretor para ver este painel.');
@@ -10399,7 +10444,7 @@ function viewCarteira() {
   const mensal = ativos.reduce((s, c) => s + recorrenciaC(c, k.id), 0);
   const livres = lista('imoveis').filter(i => i.corretorId === k.id && paraLocacao(i) && !contratoAtivoDo(i.id)), vendas = lista('imoveis').filter(i => i.corretorId === k.id && aVenda(i) && i.vendaStatus !== 'vendido');
   return cab('Carteira', `${ativos.length} contratos ativos com participação sua, como origem ou indicação · ${brl(mensal)} por mês se todos pagarem em dia`) + `
-  <section class="panel">${meus.length ? meus.map(c => { const im = imovelDe(c), v = calcular(c.aluguel, c.taxa, cfg.custoDiretoPct, partLocPct(im)), minha = recorrenciaC(c, k.id), ind = indDe(im), souInd = ind && ind.id === k.id, l = ls.find(x => x.id === c.id && x.comp === mesRef()), sus = c.status === 'ativo' ? suspensaoRec(c, (l || {}).venc || REF) : null;
+  <section class="panel">${meus.length ? meus.map(c => { const im = imovelDe(c), v = calcular(c.aluguel, c.taxa, cfg.custoDiretoPct, partLocPct(im)), minha = recorrenciaC(c, k.id), ind = indDe(im), souInd = ind && ind.id === k.id, l0 = ls.find(x => x.id === c.id && x.comp === mesRef()), velho = ls.filter(x => x.id === c.id && x.status === 'atraso').sort((p, q) => p.venc < q.venc ? -1 : 1)[0], l = velho || l0, sus = c.status === 'ativo' ? suspensaoRec(c, (l0 || {}).venc || REF) : null;
     const sit = c.status !== 'ativo' ? ['', `Encerrado em ${fmtData(c.encerradoEm)}`] : l && l.status === 'atraso' ? ['bad', `Em atraso há ${dias(l.venc, REF)} dias`] : l && l.status === 'a_vencer' ? ['', `Vence em ${fmtData(l.venc)}`] : ['ok', 'Em dia'];
     let aniv = c.inicio; while (aniv < REF) aniv = somaMeses(aniv, 12);
     return `<details class="row"><summary><div><h3>${esc(im.descricao)}</h3><small>${esc(im.local)} · ${esc(c.imovelId)}</small></div>
@@ -10444,7 +10489,9 @@ function viewExtrato() {
   const k = DB.corretores[eu()]; if (!k) return cab('Extrato', 'Cadastre um corretor para ver este painel.');
   const ms = meses(), mes = ms.includes(estado.mesExt) ? estado.mesExt : mesRef(), all = linhasDe(k.id), ls = all.filter(l => l.comp === mes), r = resumoMes(all, mes);
   const cms = comissoes().filter(c => c.corretor === k.id && (c.comp === mes || (c.status === 'aguarda' && mes === mesRef()))), rcx = resumoComissoes(mes, c => c.corretor === k.id);
-  return cab('Extrato', 'Recorrência e comissões. Cada linha nasce de um recebimento registrado. Abra para ver a conta.') + `
+  const aPag = [...ls, ...cms].filter(x => x.status === 'a_pagar').reduce((t, x) => t + (x.valorC || 0), 0), jaPago = partPaga(k.id, mes);
+  const pgBt = ehGestor && aPag && mes < mesRef() ? bt('part-pagar', estado.confirmar === 'pp' + k.id + mes ? `Confirmar: ${brl(aPag)} pagos a ${k.nome}` : `Registrar pagamento de ${fmtMes(mes)} (${brl(aPag)})`, { k: k.id, comp: mes }, estado.confirmar === 'pp' + k.id + mes ? 'elora' : '') : jaPago ? pill('ok', `Pago em ${fmtData(((DB.config || {}).partPagas || {})[k.id + '|' + mes])}`) : '';
+  return cab('Extrato', 'Recorrência e comissões. Cada linha nasce de um recebimento registrado. Abra para ver a conta.', pgBt) + `
   <div class="chips" role="group" aria-label="Competência">${ms.map(m => `<button type="button" data-act="mes-ext" data-mes="${m}" aria-pressed="${m === mes}">${fmtMes(m)}</button>`).join('')}</div>
   <section class="panel">${ls.length ? ls.map(l => { const im = DB.imoveis[l.cod] || {}; return `<details class="row"><summary>
       <div><h3>${esc(im.descricao)}</h3><small>${esc(bairro(im))} · ${esc(l.cod)}${l.papel === 'indicacao' ? ' · sua indicação' : ''}</small></div>
@@ -10640,7 +10687,7 @@ const CAMPOS = {
 // Toda janela tem o botão de fechar fixo no alto (continua visível ao rolar), fecha com Esc e, se não tiver formulário, com um clique fora dela.
 const X_DLG = '<button type="button" class="dlg-x" data-act="dlg-x" aria-label="Fechar a janela" title="Fechar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
 const abrirDlg = (html, largo) => { const d = $('dlg'); d.className = largo === true ? 'wide' : (largo || ''); d.innerHTML = `<div class="dlg">${X_DLG}${html}</div>`; d.scrollTop = 0; if (!d.open) { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } } d.scrollTop = 0; };
-const fecharDlg = () => { const d = $('dlg'); try { d.close(); } catch (e) { d.removeAttribute('open'); } d.innerHTML = ''; };
+const fecharDlg = () => { if (typeof estado !== 'undefined') estado.prospCapt = null; const d = $('dlg'); try { d.close(); } catch (e) { d.removeAttribute('open'); } d.innerHTML = ''; };
 
 function abrirForm(col, id, extra) {
   const def = CAMPOS[col], edit = !!id, o = edit ? DB[col][id] : { ...def.padrao, ...({ chamados: { aberto: REF }, leads: { contatoEm: REF }, tarefas: { data: REF }, campanhas: { inicio: REF }, lancamentos: { data: REF } }[col] || {}), ...(extra || {}) };
@@ -10707,6 +10754,9 @@ function salvarForm(f) {
   if ((col === 'leads' || col === 'pessoas') && f.dataset.dup !== '1') { const dp = duplicados(col, o, id); if (dp.length) { f.dataset.dup = '1'; const e = $('frm-erros'); e.hidden = false;
     e.innerHTML = `<div><b>Possível cadastro repetido.</b> Já existe ${col === 'leads' ? 'lead' : 'pessoa'} com o mesmo ${col === 'pessoas' && !chaveTel(o.telefone) && !chaveEmail(o.email) ? 'nome' : 'telefone ou e-mail'}: ${dp.slice(0, 3).map(x => esc(x.nome) + (col === 'leads' ? ` (${esc(ETAPAS[x.etapa] || x.etapa)}${(DB.corretores[x.corretorId] || {}).nome ? ', ' + esc(DB.corretores[x.corretorId].nome) : ''})` : '')).join('; ')}. Clique em Salvar de novo para gravar mesmo assim.</div>${col === 'leads' ? `<div class="acts">${bt('atendimento', 'Abrir o lead que já existe', { id: dp[0].id })}</div>` : ''}`; e.scrollIntoView({ block: 'nearest' }); return; } }
   for (const n of novos) { store.salvar('pessoas', n.id, { nome: n.nome, tipo: 'PF', papel: n.papel }); registrar('Pessoas', `Cadastro de pessoa: ${n.nome} (${n.papel === 'locatario' ? 'locatário' : 'proprietário'}), feito a partir do cadastro de ${def.titulo}.`); }
+  if (col === 'imoveis' && !id && estado.prospCapt && DB.prospects[estado.prospCapt]) { const p = DB.prospects[estado.prospCapt];
+    if (!o.proprietarioId && p.proprietario) { const pid = novoId('pessoas'); store.salvar('pessoas', pid, { nome: String(p.proprietario).slice(0, 80), tipo: 'PF', papel: 'proprietario', ...(p.telefone ? { telefone: p.telefone } : {}) }); o.proprietarioId = pid; }
+    store.salvar('prospects', p.id, { ...p, etapa: 'captado', captadoEm: REF, imovelId: nid }); registrar('Imóveis', `Captação pela prospecção: ${p.descricao}${p.bairro ? ', ' + p.bairro : ''}.`); estado.prospCapt = null; }
   store.salvar(col, nid, o);
   if (col === 'imoveis' && !id && f.dataset.rascunho) concluirRascunho(f.dataset.rascunho, nid);
   if (col === 'imoveis' && estado.fe && $('f-galeria')) { limparFotosOrfas(antes, o, estado.fe.novos); estado.fe.salvo = true; }
@@ -13884,7 +13934,7 @@ const DONO_SO = ['guerra', 'terminal', 'laboratorio', 'inteligencia', 'juridico'
 // Acessos gravados com as pastas antigas continuam valendo (cada pasta antiga vira as áreas novas onde as telas dela estão).
 const PASTAS_ANTIGAS = { comercial: ['clientes', 'marketing', 'equipe', 'analises', 'imoveis'], gestao: ['equipe', 'analises'], tecnologia: ['configuracoes'], diretoria: [] };
 const normPastas = ps => [...new Set((ps || []).flatMap(k => PASTAS_ANTIGAS[k] || [k]))];
-const PASTAS_NOME = { clientes: 'CRM', marketing: 'Marketing', imoveis: 'Imóveis', operacoes: 'Imóveis para locação', equipe: 'Empresa', analises: 'Análises', configuracoes: 'Configurações' };
+const PASTAS_NOME = { clientes: 'CRM', marketing: 'Marketing', imoveis: 'Imóveis', operacoes: 'Aluguéis', equipe: 'Empresa', analises: 'Análises', configuracoes: 'Configurações' };
 const ACESSOS_PADRAO = [
   { id: 'rodrigo', nome: 'Rodrigo', papel: 'Dono', pastas: '*' },
   { id: 'pedro', nome: 'Pedro', papel: 'Operações', pastas: ['imoveis', 'operacoes', 'equipe', 'analises'] },
@@ -13965,12 +14015,28 @@ function menuSecoes(p) {
   return secoes.filter(sc => sc.itens.length);
 }
 // Abas no alto das telas agrupadas (ex.: Atendimentos: Funil, Compradores, Sequências).
+// Telas de uso eventual ficam atrás de "Mais" na barra de abas: nada some, só sai da frente.
+const MAIS_TELAS = ['portab', 'investimento', 'testar', 'relocacao', 'mapa', 'sala', 'ideias', 'resultados', 'guerra', 'terminal', 'laboratorio'];
 function abasDoGrupo(p) {
   const g = grupoDe(estado.view); if (!g) return; const ok = new Set(itensMenu(p).map(x => x[0])), ms = g[1].filter(v => ok.has(v)); if (ms.length < 2) return;
-  const html = `<nav class="subnav" aria-label="${esc(g[0])}">${ms.map(v => `<button type="button" data-act="ir" data-view="${v}"${v === estado.view ? ' aria-current="page"' : ''}>${esc(tituloTela(v))}</button>`).join('')}</nav>`;
+  const extra = ms.filter(v => MAIS_TELAS.includes(v)), abre = estado.subMais === g[0] || extra.includes(estado.view), vis = abre ? ms : ms.filter(v => !extra.includes(v));
+  const html = `<nav class="subnav" aria-label="${esc(g[0])}">${vis.map(v => `<button type="button" data-act="ir" data-view="${v}"${v === estado.view ? ' aria-current="page"' : ''}>${esc(tituloTela(v))}</button>`).join('')}${extra.length && !extra.includes(estado.view) ? `<button type="button" data-act="sub-mais" data-g="${esc(g[0])}" aria-expanded="${abre}">${abre ? 'Menos' : `Mais (${extra.length})`}</button>` : ''}</nav>`;
   const h = $('main').querySelector('.head'); if (h) h.insertAdjacentHTML('afterend', html); else $('main').insertAdjacentHTML('afterbegin', html);
 }
 // ---------- Buscar ou ir para (Ctrl+K): telas, imóveis, clientes e pessoas ----------
+const BUSCA_ATALHOS = [
+  [['boleto', 'cobranca', 'aluguel', 'baixa', 'pagamento', 'pagou', 'recebimento', 'recibo', 'iptu', 'inadimpl', 'atraso'], 'Cobrança e baixa de aluguel', 'Aluguéis › Financeiro', 'ir-fechar', { view: 'financeiro' }, ['equipe']],
+  [['repasse', 'proprietario pagar'], 'Repasses ao proprietário', 'Aluguéis › Financeiro', 'ir-fechar', { view: 'financeiro' }, ['equipe']],
+  [['dimob', 'imposto', 'cbs', 'ibs', 'tributo'], 'Impostos e DIMOB', 'Aluguéis › Financeiro', 'ir-fechar', { view: 'financeiro' }, ['equipe']],
+  [['inquilino', 'locatario', 'contrato', 'reajuste', 'renovac', 'rescis', 'fiador', 'garantia', 'caucao'], 'Contratos de locação', 'Aluguéis', 'ir-fechar', { view: 'locacao' }, ['equipe']],
+  [['visita', 'agendar', 'marcar'], 'Marcar visita', 'Nova tarefa do tipo visita', 'novo', { col: 'tarefas', tipo: 'visita' }],
+  [['chamado', 'manutenc', 'conserto', 'reparo', 'vazament', 'vazando', 'quebr', 'goteira', 'encanador', 'eletricista', 'chuveiro', 'torneira', 'queimou', 'infiltra', 'entupi'], 'Abrir chamado de manutenção', 'Aluguéis › Chamados e Casa+', 'novo', { col: 'chamados' }, ['equipe']],
+  [['vistoria', 'chaves', 'laudo'], 'Vistoria e manutenção do imóvel', 'Imóveis', 'ir-fechar', { view: 'im-cuidado' }, ['equipe']],
+  [['cliente novo', 'cadastrar cliente', 'novo cliente', 'novo lead', 'cadastrar lead'], 'Cadastrar cliente', 'Novo lead no CRM', 'novo', { col: 'leads' }],
+  [['recado', 'colar', 'jogue'], 'Colar recado (Jogue aqui)', 'Hoje', 'ir-fechar', { view: 'entrada' }, ['equipe']],
+  [['anunciar', 'anuncio', 'portal', 'zap', 'olx', 'vivareal'], 'Anúncios públicos', 'Imóveis', 'ir-fechar', { view: 'im-anuncios' }, ['equipe']],
+  [['captar', 'captacao', 'proprietario quer'], 'Prospecção de imóveis', 'Imóveis', 'ir-fechar', { view: 'prospeccao' }, ['equipe']],
+  [['comissao', 'ganho', 'quanto recebo'], 'Meus ganhos', 'Carteira', 'ir-fechar', { view: 'carteira' }, ['corretor']]];
 function abrirBusca() {
   if (!['equipe', 'corretor'].includes(estado.perfil) || estado.app) return;
   abrirDlg(`<h2>Buscar ou ir para</h2><input id="bx-q" class="inp" type="search" autocomplete="off" spellcheck="false" placeholder="Tela, imóvel (código, rua, chave), cliente, pessoa ou contrato" aria-label="Buscar" aria-controls="bx-res">
@@ -13983,6 +14049,8 @@ function resultadosBusca(q) {
   let area = '';
   for (const [v, t] of itensMenu(p)) { if (v === '#') { area = t; continue; } const g = grupoDe(v), nome = g && g[0] !== t ? `${g[0]} · ${t}` : t;
     if (!n || tem(nome) || tem(area)) r.push(linha('Tela', nome, area, 'ir-fechar', { view: v })); }
+  // Palavras do dia a dia levam à tela ou ação certa (boleto, inquilino, visita, chamado...).
+  if (n.length >= 3) for (const [ws, titulo, sub, act, d, perfis] of BUSCA_ATALHOS) if ((!perfis || perfis.includes(p)) && ws.some(w => w.startsWith(n) || n.includes(w)) && (act !== 'ir-fechar' || viewPermitida(d.view))) r.unshift(linha('Atalho', titulo, sub, act, d));
   if (n.length >= 2) {
     lista('imoveis').filter(i => tem((soC ? [i.id, i.descricao, i.local, i.caracteristicas] : [i.id, i.descricao, i.local, i.endereco, i.cep, i.construtora, i.chave, i.placa, i.caracteristicas, i.referencia, i.matricula, i.inscricaoIptu, i.codLuz, i.codAgua, nomesDonos(i)]).join(' '))).slice(0, 6).forEach(i => r.push(linha('Imóvel', `${i.id} · ${i.descricao}`, i.local, soC ? 'imc-ficha' : 'im-resumo', { id: i.id })));
     lista('leads').filter(l => (!soC || l.corretorId === eu()) && (tem([l.nome, l.email, l.quer].join(' ')) || (dig.length >= 4 && soDigitos(l.telefone).includes(dig)))).slice(0, 6).forEach(l => r.push(linha('Cliente', l.nome, `${l.tipo || ''} · ${(ETAPAS[l.etapa] || l.etapa || '').toLowerCase()}`, 'atendimento', { id: l.id })));
@@ -14169,7 +14237,7 @@ CAMPOS.cobrancas = { titulo: 'cobrança', setor: 'Financeiro', nome: o => o.desc
     return e; } };
 
 Object.assign(ACOES, {
-  'app-abrir': d => { fecharDlg(); abrirApp(d.p); },
+  'app-abrir': d => { fecharDlg(); abrirApp(d.p || (estado.perfil === 'corretor' && AX_PERFIS.corretor ? 'corretor' : undefined)); },
   'app-sair': () => { fecharDlg(); ir('central'); },
   'app-aba': d => { estado.appAba = d.aba; render(); window.scrollTo(0, 0); },
   'app-mes': d => { estado.appMes = d.mes; render(); },
@@ -14639,8 +14707,10 @@ Object.assign(ACOES, {
     if (d.r === 'retornar') return abrirDlg(`<h2>Retorno combinado</h2><form id="frm-pr-ret" data-id="${esc(d.id)}"><div class="fgrid"><div class="f"><label for="prr-d">Data</label><input id="prr-d" type="date" required value="${somaDias(REF, 2)}"></div><div class="f"><label for="prr-c">Canal</label><select id="prr-c"><option value="ligacao">Ligação</option><option value="whatsapp">WhatsApp</option><option value="visita">Visita</option></select></div></div><div class="acts" style="margin-top:12px">${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Marcar</button></div></form>`);
     if (d.r === 'recusou') return abrirDlg(`<h2>Por que não?</h2><form id="frm-pr-perda" data-id="${esc(d.id)}"><div class="f"><label for="prp-m">Motivo</label><select id="prp-m">${Object.entries(PR_PERDA).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></div><div class="acts" style="margin-top:12px">${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Registrar</button></div></form>`);
     resultadoProsp(d.id, d.r); },
-  'pr-captar': d => { const p = DB.prospects[d.id]; if (!p) return; store.salvar('prospects', p.id, { ...p, etapa: 'captado', captadoEm: REF }); registrar('Imóveis', `Captação pela prospecção: ${p.descricao}${p.bairro ? ', ' + p.bairro : ''}.`);
-    toast('Captado! Cadastre o imóvel e faça o recebimento.'); abrirForm('imoveis', null, { descricao: p.descricao, local: p.bairro || '', ...(p.endereco ? { endereco: p.endereco } : {}), ...(p.resp ? { corretorId: p.resp } : {}), finalidade: p.negocio === 'venda' ? 'venda' : 'locacao' }); },
+  // O prospect só vira "captado" quando o imóvel é salvo; o proprietário da prospecção entra junto, sem redigitar.
+  'pr-captar': d => { const p = DB.prospects[d.id]; if (!p) return; estado.prospCapt = p.id;
+    const kt = chaveTel(p.telefone), dono = kt ? lista('pessoas').find(x => chaveTel(x.telefone) === kt) : null;
+    toast(p.proprietario && !dono ? `Cadastre o imóvel: ${p.proprietario} entra como proprietário ao salvar.` : 'Cadastre o imóvel e faça o recebimento.'); abrirForm('imoveis', null, { descricao: p.descricao, local: p.bairro || '', ...(p.endereco ? { endereco: p.endereco } : {}), ...(p.resp ? { corretorId: p.resp } : {}), finalidade: p.negocio === 'venda' ? 'venda' : 'locacao', ...(dono ? { proprietarioId: dono.id } : {}) }); },
   'pr-del': d => { if (estado.confirmar !== 'pr' + d.id) { estado.confirmar = 'pr' + d.id; return abrirProsp(d.id); } estado.confirmar = null; store.apagar('prospects', d.id); fecharDlg(); toast('Apagado.'); },
   'fl-feito': d => { marcarFlow(d.id, d.i); registrarAtendimento(d.id, 'mensagem', null, 'sequência'); toast('Passo marcado como enviado.'); }, 'fl-pular': d => { marcarFlow(d.id, d.i); toast('Passo pulado.'); },
   'fl-pausa': d => { marcarFlow(d.id, null, true); toast('Sequência pausada para este lead.'); if ($('dlg').open) abrirAtendimento(d.id); }, 'fl-retomar': d => { marcarFlow(d.id, null, false); abrirAtendimento(d.id); },
@@ -14756,6 +14826,9 @@ Object.assign(ACOES, {
   'ent-volta': d => { const a = ENT.analise && ENT.analise.acoes[+d.i]; if (a) { a.descartada = false; render(); } },
   'ent-add': () => { if (!ENT.analise) ENT.analise = { resumo: 'Ações criadas por você.', acoes: [] }; ENT.analise.acoes.push({ tipo: 'tarefa', dados: { titulo: '', tipo: 'outro', data: REF, hora: '', corretor: '', lead: '' }, confianca: 0, motivo: 'Criada por você.' }); render(); },
   'ent-ver': d => { if (d.lead) abrirAtendimento(d.lead); else if (d.view) ir(d.view); } });
+Object.assign(ACOES, { 'part-pagar': d => { if (!ehGestor || !DB.corretores[d.k]) return; const ch = 'pp' + d.k + d.comp; if (estado.confirmar !== ch) { estado.confirmar = ch; return render(); } estado.confirmar = null;
+  salvarConfig({ partPagas: { ...((DB.config || {}).partPagas || {}), [d.k + '|' + d.comp]: REF } }); registrar('Financeiro', `Participação de ${fmtMes(d.comp)} paga a ${DB.corretores[d.k].nome} (registrado por ${quemOpera() || 'gestor'}).`); toast('Pagamento registrado.'); render(); } });
+Object.assign(ACOES, { 'sub-mais': d => { estado.subMais = estado.subMais === d.g ? '' : d.g; render(); } });
 Object.assign(ACOES, { 'pre-entregar': d => abrirDistribuicao(d.id), 'pre-abrir': () => { estado.preAberto = !estado.preAberto; render(); }, 'pre-ver': () => { estado.preVer = !estado.preVer; render(); } });
 Object.assign(ACOES, { 'manual-pdf': d => baixarManual(d.t, d.id), manuais: () => abrirManuais() });
 Object.assign(ACOES, {
