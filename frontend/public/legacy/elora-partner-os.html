@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 98). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 102). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -19,6 +19,7 @@ history.replaceState=function(a,b,u){rs(a,b,u);avisar();};})();
 </script>
 </head>
 <body>
+
 
 
 
@@ -667,7 +668,7 @@ button.ax-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inhe
 .ax-pend .btn{grid-column:2;grid-row:1/span 2}
 .ax-pend time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;grid-column:2;grid-row:1;white-space:nowrap}
 
-.ax-atalhos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ax-atalhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:8px}
 .ax-atalhos button{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;font:600 11px/1.25 var(--ui);color:var(--ink);text-align:center;min-width:0}
 .ax-atalhos button svg{color:var(--gold)}
 .ax-atalhos button:hover{border-color:var(--gold)}
@@ -1071,6 +1072,7 @@ body.modo-app .fgrid{grid-template-columns:minmax(0,1fr)}
 .sala{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:stretch}
 /* v97: no celular, alvo de toque de 44px e texto mínimo de 13px nos botões (dedo, não mouse). */
 @media (max-width:700px){.btn,.btn.sm,.subnav button,.chips button{min-height:44px;font-size:13px}.btn.sm{padding:8px 12px}}
+.conc .conc-h{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.conc details{margin-top:10px}.conc summary{cursor:pointer;font-weight:600}
 .md-rapido{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.md-rapido .btn{min-height:44px}
 .md-din{margin-bottom:14px}.md-din .kpis{margin:0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .ent-in textarea{width:100%;min-height:140px;resize:vertical;font-size:16px}
@@ -1106,6 +1108,68 @@ body.modo-app .fgrid{grid-template-columns:minmax(0,1fr)}
 @media (max-width:560px){.sala-grade{grid-template-columns:repeat(2,minmax(0,1fr))}.sala-t{min-height:112px}.sala-t svg,.sala-av{width:56px;height:56px}.sala-palco{min-height:0}}
 
 .ct-lead{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:10px}.ct-lead h3{margin:0}
+/* Quanto vale: formulário curto à esquerda, placa verde-musgo com o valor e a régua dos bairros à direita.
+   A régua é a peça própria desta tela: um risco por bairro, do m² mais barato ao mais caro, como uma escala de arquiteto. */
+.vl-crm{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;max-width:1080px}
+@media (max-width:860px){.vl-crm{grid-template-columns:minmax(0,1fr)}}
+.vl-form{display:grid;gap:16px}
+.vl-f{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
+.vl-f>span{font-weight:600} .vl-f b{font-weight:600;color:var(--gold)}
+.vl-f select,.vl-f input:not([type=range]):not([type=checkbox]),.vl-area input{width:100%;min-height:46px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:0 12px;font:500 15px var(--ui);color:var(--ink)}
+.vl-area{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+.vl-area input{border:0!important;font:600 22px var(--ui)!important;min-height:52px;border-radius:0}
+.vl-area span{padding:0 14px;color:var(--muted);font-weight:600}
+.vl-area:focus-within{outline:2px solid var(--gold);outline-offset:1px}
+.vl-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.vl-chips button{border:1px solid var(--line);background:none;border-radius:6px;min-height:38px;padding:0 4px;white-space:nowrap;font:500 12.5px var(--ui);color:var(--muted)}
+.vl-chips button[aria-pressed="true"]{border-color:var(--green);color:var(--ink);background:var(--green-soft)}
+.vl-seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.vl-seg button{border:0;background:var(--surface);min-height:48px;font:600 14px var(--ui);color:var(--muted)}
+.vl-seg button+button{border-left:1px solid var(--line)}
+.vl-seg button[aria-pressed="true"]{background:var(--green);color:var(--on-green)}
+.vl-seg.peq button{min-height:40px;font-size:13px}
+.vl-mais{border-top:1px solid var(--line);padding-top:12px}
+.vl-mais>summary{cursor:pointer;font:600 13px var(--ui);color:var(--gold);list-style:none;display:flex;align-items:center;gap:6px;min-height:32px}
+.vl-mais>summary::-webkit-details-marker{display:none}
+.vl-mais>summary::before{content:"+";font:400 18px/1 var(--ui);width:14px}
+.vl-mais[open]>summary::before{content:"−"}
+.vl-mais[open]{display:grid;gap:14px}
+.vl-mais input[type=range]{width:100%;accent-color:var(--green);min-height:32px}
+.vl-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.vl-placa{background:var(--side);color:var(--side-ink);border:1px solid var(--side-line);border-radius:4px 4px 18px 4px;padding:clamp(20px,3vw,32px);display:grid;gap:22px}
+.vl-rot{display:block;font:500 13px var(--ui);color:var(--side-muted)}
+.vl-val{display:block;font:400 clamp(44px,7vw,76px)/1 var(--display);color:var(--side-gold);letter-spacing:.01em;margin-top:6px;white-space:nowrap}
+.vl-faixa{margin-top:8px;font-size:14px;color:var(--side-ink)}
+.vl-regua{padding:28px 0 0}
+.vl-trilho{position:relative;height:34px;border-bottom:1px solid var(--side-muted);margin:0 6px}
+.vl-risco{position:absolute;bottom:0;width:14px;height:22px;margin-left:-7px;border:0;padding:0;background:none;cursor:pointer}
+.vl-risco::after{content:"";position:absolute;left:6px;bottom:0;width:2px;height:12px;background:var(--side-muted);border-radius:1px}
+.vl-risco:hover::after,.vl-risco:focus-visible::after{background:var(--side-ink);height:16px}
+.vl-risco.on::after{background:var(--side-gold);height:34px;width:3px;left:5.5px}
+.vl-media{position:absolute;bottom:-8px;width:0;height:0;margin-left:-6px;border:6px solid transparent;border-bottom-color:var(--side-gold);transform:translateY(100%) rotate(180deg)}
+.vl-marca{position:absolute;bottom:36px;transform:translateX(-50%);white-space:nowrap;font:600 12px var(--ui);color:var(--side-gold);pointer-events:none}
+.vl-marca b{font-weight:600}
+.vl-marca.ini{transform:translateX(-6px)}.vl-marca.fim{transform:translateX(calc(-100% + 6px))}
+.vl-pontas{position:relative;display:flex;justify-content:space-between;margin-top:14px;font-size:11.5px;color:var(--side-muted);min-height:16px}
+.vl-pm{position:absolute;top:0;transform:translateX(-50%);color:var(--side-gold);white-space:nowrap}
+@media (max-width:520px){.vl-pontas>span:not(.vl-pm){display:none}.vl-pm{position:static;transform:none;margin:0 auto}}
+.vl-lin{margin:0;display:grid}
+.vl-lin div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--side-line);font-size:13.5px}
+.vl-lin dt{color:var(--side-muted)} .vl-lin dd{margin:0;font-weight:600;text-align:right}
+.vl-avisos{margin:0;padding:12px 14px 12px 30px;background:var(--side-on);border-radius:6px;display:grid;gap:6px;font-size:13px;line-height:1.45}
+.vl-avisos li::marker{color:var(--side-gold)}
+.vl-fonte{font-size:12px;color:var(--side-muted)} .vl-fonte a{color:var(--side-gold)}
+
+.vl-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.vl-acts .btn{display:inline-flex;align-items:center;gap:7px;min-height:44px}
+.vl-lead{display:grid;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);max-width:480px}
+.vl-ck{display:flex;gap:9px;align-items:flex-start;font-size:13px}
+.vl-ck input{width:20px;height:20px;margin-top:1px;accent-color:var(--green);flex:none}
+.vl-msg{font-size:13px;color:var(--gold);font-weight:600;min-height:1em}
+.vl-app{display:grid;gap:18px}
+.vl-app .vl-placa{border-radius:4px 4px 18px 4px}
+.vl-app .vl-acts .btn{flex:1 1 140px;justify-content:center}
 </style>
 
 <div class="app" id="shell">
@@ -1124,6 +1188,7 @@ body.modo-app .fgrid{grid-template-columns:minmax(0,1fr)}
       <select id="sel-perfil"><option value="equipe">Equipe Elora</option><option value="corretor">Corretor</option><option value="proprietario">Proprietário</option><option value="inquilino">Locatário</option></select>
       <select id="sel-quem" aria-label="Quem" hidden></select>
     </div>
+    <button type="button" class="btn-app" data-act="sim-m2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/></svg>Quanto vale (m²)</button>
     <button type="button" class="btn-app" data-act="app-abrir"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>App Elora</button>
     <div class="ctl ref"><label for="in-ref">Data de referência</label><input type="date" id="in-ref"></div>
     <small id="modo"></small>
@@ -1253,6 +1318,7 @@ function linhas(ms = meses()) {
     const im = imovelDe(c), cor = DB.corretores[im.corretorId];
     for (const comp of ms) {
       if (!vigente(c, comp)) continue;
+      if (c.inicioGestao && comp < c.inicioGestao) continue;   // contrato migrado: antes disso quem cobrava era outro sistema
       const p = (c.pag || {})[comp];
       const regra = p ? { taxa: p.taxa, custoPct: p.custoPct, partPct: p.partPct } : { taxa: c.taxa, custoPct: cfg.custoDiretoPct, partPct: partLocPct(im) };
       const k = calcular(p ? p.valor : aluguelEm(c, comp), regra.taxa, regra.custoPct, regra.partPct);
@@ -2199,7 +2265,14 @@ function lerCSV(txt) {
 const numPlan = s => { let v = String(s == null ? '' : s).replace(/[R$\s]/g, '').replace(/m²|m2$/i, ''); if (!v) return null; if (v.includes(',')) v = v.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, ''); const x = parseFloat(v); return isFinite(x) ? x : null; };
 const IMP_CAMPOS = {
   pessoas: [['nome', 'Nome ou razão social', 1, 'nome razao social cliente proprietario locatario'], ['telefone', 'Telefone', 0, 'telefone celular whatsapp fone'], ['email', 'E-mail', 0, 'email e-mail correio'],
-    ['papel', 'Papel (proprietário ou locatário)', 0, 'papel perfil funcao'], ['tipo', 'Pessoa física ou jurídica', 0, 'pf pj pessoa natureza tipo']],
+    ['papel', 'Papel (proprietário, locatário ou fiador)', 0, 'papel perfil funcao'], ['tipo', 'Pessoa física ou jurídica', 0, 'pf pj pessoa natureza tipo'], ['cpfCnpj', 'CPF ou CNPJ', 0, 'cpf cnpj documento doc'],
+    ['rg', 'RG', 0, 'rg identidade'], ['enderecoP', 'Endereço', 0, 'endereco residencia logradouro'], ['pix', 'Chave PIX', 0, 'pix chave'], ['banco', 'Banco', 0, 'banco'], ['agencia', 'Agência', 0, 'agencia ag'], ['conta', 'Conta', 0, 'conta cc']],
+  contratos: [['imovel', 'Imóvel (código EL-…, código antigo ou endereço)', 0, 'imovel codigo cod referencia ref'], ['endereco', 'Endereço do imóvel (cria o imóvel se não existir)', 0, 'endereco rua logradouro'], ['local', 'Bairro e cidade', 0, 'bairro cidade'],
+    ['locatario', 'Locatário (nome)', 1, 'locatario inquilino'], ['locatarioDoc', 'CPF/CNPJ do locatário', 0, 'cpf locatario cpf inquilino documento locatario'], ['locatarioTel', 'Telefone do locatário', 0, 'telefone celular whatsapp'], ['locatarioEmail', 'E-mail do locatário', 0, 'email'],
+    ['proprietario', 'Proprietário (nome)', 0, 'proprietario locador dono'], ['proprietarioDoc', 'CPF/CNPJ do proprietário', 0, 'cpf proprietario documento proprietario'], ['proprietarioTel', 'Telefone do proprietário', 0, 'telefone proprietario'],
+    ['inicio', 'Início do contrato', 1, 'inicio inicio contrato data inicio'], ['fim', 'Fim do prazo', 1, 'fim termino vencimento contrato'], ['aluguel', 'Aluguel atual (R$)', 1, 'aluguel valor locacao'], ['taxa', 'Taxa de administração (%)', 0, 'taxa administracao adm'],
+    ['venc', 'Dia de vencimento', 0, 'dia vencimento vencto'], ['indice', 'Índice de reajuste', 0, 'indice reajuste igpm ipca'], ['ultimoReajuste', 'Data do último reajuste', 0, 'ultimo reajuste'], ['garantia', 'Garantia', 0, 'garantia fiador seguro caucao'],
+    ['caucao', 'Valor da caução (R$)', 0, 'caucao deposito'], ['cond', 'Condomínio no boleto (R$)', 0, 'condominio'], ['iptu', 'IPTU no boleto (R$)', 0, 'iptu'], ['primeiraComp', 'Primeira competência pela Elora (MM/AAAA)', 0, 'competencia inicial primeira cobranca']],
   imoveis: [['descricao', 'Descrição', 1, 'descricao titulo imovel'], ['endereco', 'Rua e número', 0, 'endereco rua logradouro'], ['local', 'Bairro e cidade', 0, 'bairro cidade local localizacao'], ['cep', 'CEP', 0, 'cep'],
     ['tipo', 'Uso (residencial, comercial, industrial ou terreno)', 0, 'uso tipo categoria'], ['finalidade', 'Finalidade (locação, venda ou ambos)', 0, 'finalidade negocio transacao'], ['pedido', 'Aluguel pedido (R$)', 0, 'aluguel locacao'],
     ['precoVenda', 'Preço de venda (R$)', 0, 'venda preco'], ['area', 'Área (m²)', 0, 'area m2 metragem'], ['quartos', 'Dormitórios', 0, 'dormitorios quartos dorm'], ['vagas', 'Vagas', 0, 'vagas garagem'],
@@ -2218,7 +2291,9 @@ function prepararImportacao(tipo, linhas, mapa) {
   linhas.forEach((r, i) => {
     const d = {}, erros = [], avisos = [];
     for (const [k, rot, req] of campos) { const x = val(r, k).slice(0, 300); if (x) d[k] = x; else if (req) erros.push(`falta ${rot.toLowerCase()}`); }
-    if (tipo === 'pessoas') { d.papel = /locat|inquil/.test(semAcento(d.papel)) ? 'locatario' : 'proprietario'; d.tipo = /\bpj\b|juridic|cnpj/.test(semAcento(d.tipo)) || (!d.tipo && /\b(ltda|s\.?\s?a\.?|eireli|me|epp)$/.test(semAcento(d.nome).trim())) ? 'PJ' : 'PF'; }
+    if (tipo === 'contratos') prepararContrato(d, erros, avisos);
+    if (tipo === 'pessoas' && d.cpfCnpj && !docValido(d.cpfCnpj)) { avisos.push('CPF/CNPJ inválido: não gravado'); delete d.cpfCnpj; } else if (tipo === 'pessoas' && d.cpfCnpj) d.cpfCnpj = fmtDoc(d.cpfCnpj);
+    if (tipo === 'pessoas') { d.papel = /fiador/.test(semAcento(d.papel)) ? 'fiador' : /locat|inquil/.test(semAcento(d.papel)) ? 'locatario' : 'proprietario'; d.tipo = /\bpj\b|juridic|cnpj/.test(semAcento(d.tipo)) || (!d.tipo && /\b(ltda|s\.?\s?a\.?|eireli|me|epp)$/.test(semAcento(d.nome).trim())) ? 'PJ' : 'PF'; }
     if (tipo === 'imoveis') {
       const u = semAcento(d.tipo); d.tipo = /galp|indust|logist/.test(u) ? 'industrial' : /comerc|sala|loja|escrit|ponto/.test(u) ? 'comercial' : /terren|lote/.test(u) ? 'terreno' : 'residencial';
       for (const k of ['pedido', 'precoVenda', 'area']) if (d[k] != null) { const x = numPlan(d[k]); if (x == null || x < 0) { erros.push(`valor inválido em ${k === 'pedido' ? 'aluguel' : k === 'precoVenda' ? 'venda' : 'área'}`); delete d[k]; } else d[k] = x; }
@@ -2229,11 +2304,11 @@ function prepararImportacao(tipo, linhas, mapa) {
     }
     if (tipo === 'leads') { d.tipo = /compr|venda/.test(semAcento(d.tipo)) ? 'Compra' : 'Locação'; if (d.valorMax != null) { const x = numPlan(d.valorMax); if (x == null) delete d.valorMax; else d.valorMax = x; } if (!d.quer) d.quer = 'A definir no primeiro contato'; }
     if (d.email && !chaveEmail(d.email)) { avisos.push('e-mail inválido'); delete d.email; }
-    const ch = tipo === 'imoveis' ? (d.endereco ? 'e:' + chaveNome(d.endereco + ' ' + (d.cep || '')) : d.descricao ? 'd:' + chaveNome(d.descricao + ' ' + (d.local || '')) : '')
+    const ch = tipo === 'contratos' ? (d._im ? 'c:' + d._im : d.endereco ? 'ce:' + chaveNome(d.endereco) : '') : tipo === 'pessoas' && d.cpfCnpj ? 'doc:' + soDig(d.cpfCnpj) : tipo === 'imoveis' ? (d.endereco ? 'e:' + chaveNome(d.endereco + ' ' + (d.cep || '')) : d.descricao ? 'd:' + chaveNome(d.descricao + ' ' + (d.local || '')) : '')
       : [chaveTel(d.telefone), chaveEmail(d.email), tipo === 'pessoas' && !chaveTel(d.telefone) && !chaveEmail(d.email) ? chaveNome(d.nome) : ''].filter(Boolean).join('|');
     let dup = null, dupCom = '';
     if (ch && !erros.length) { if (vistos.has(ch)) { dup = 'arquivo'; dupCom = `igual à linha ${vistos.get(ch)}`; } else vistos.set(ch, i + 2); }
-    if (!dup && !erros.length) { const ex = tipo === 'imoveis' ? lista('imoveis').find(x => d.endereco ? x.endereco && chaveNome(x.endereco + ' ' + (x.cep || '')) === chaveNome(d.endereco + ' ' + (d.cep || '')) : chaveNome(x.descricao + ' ' + (x.local || '')) === chaveNome(d.descricao + ' ' + (d.local || ''))) : duplicados(tipo, d, null)[0];
+    if (!dup && !erros.length && tipo !== 'contratos') { const ex = tipo === 'pessoas' && d.cpfCnpj && lista('pessoas').find(x => soDig(x.cpfCnpj) === soDig(d.cpfCnpj)) ? lista('pessoas').find(x => soDig(x.cpfCnpj) === soDig(d.cpfCnpj)) : tipo === 'imoveis' ? lista('imoveis').find(x => d.endereco ? x.endereco && chaveNome(x.endereco + ' ' + (x.cep || '')) === chaveNome(d.endereco + ' ' + (d.cep || '')) : chaveNome(x.descricao + ' ' + (x.local || '')) === chaveNome(d.descricao + ' ' + (d.local || ''))) : duplicados(tipo, d, null)[0];
       if (ex) { dup = 'cadastro'; dupCom = `já cadastrado: ${ex.nome || ex.descricao} (${ex.id})`; } }
     out.push({ n: i + 2, doc: d, erros, avisos, dup, dupCom });
   });
@@ -3559,7 +3634,7 @@ const VIEWS = {
   // As pastas de acesso continuam as mesmas: Dinheiro = operacoes, Empresa = equipe (PASTA_ALIAS).
   equipe: [['#', 'Hoje'], ['meudia', 'Meu dia'], ['entrada', 'Jogue aqui'], ['aprovacoes', 'Aprovações'], ['agenda', 'Agenda'], ['chat', 'Chat da equipe'],
     ['#', 'CRM'], ['comercial', 'Funil de clientes'], ['atendia', 'Atendimento Elora AI'], ['portab', 'Portabilidade'], ['radar', 'Radar'], ['casamento', 'Melhores opções'], ['compradores', 'Compradores'], ['flows', 'Sequências'], ['pessoas', 'Pessoas'],
-    ['#', 'Imóveis'], ['im-locacao', 'Imóveis para alugar'], ['im-venda', 'Compra e venda'], ['im-cuidado', 'Vistoria e manutenção'], ['im-anuncios', 'Anúncios públicos'], ['prospeccao', 'Prospecção'], ['investimento', 'Análise de investimento'],
+    ['#', 'Imóveis'], ['im-locacao', 'Imóveis para alugar'], ['im-venda', 'Compra e venda'], ['im-cuidado', 'Vistoria e manutenção'], ['im-anuncios', 'Anúncios públicos'], ['prospeccao', 'Prospecção'], ['investimento', 'Análise de investimento'], ['valor', 'Quanto vale'],
     ['#', 'Aluguéis'], ['locacao', 'Contratos de locação'], ['financeiro', 'Financeiro'], ['posvenda', 'Elora Casa+'],
     ['#', 'Marketing'], ['marketing', 'Marketing'], ['campanhas', 'Campanhas'], ['testar', 'Testar antes de gastar'], ['paginas', 'Páginas de bairro'], ['relocacao', 'Parcerias de relocação'],
     ['#', 'Empresa'], ['mapa', 'Mapa da empresa'], ['sala', 'Sala Elora'], ['reunioes', 'Reuniões'], ['tickets', 'Tarefas internas (tickets)'], ['rede', 'Corretores'], ['rodizio', 'Rodízio e funil'], ['ideias', 'Projeto Boa Ideia'],
@@ -3567,17 +3642,17 @@ const VIEWS = {
     ['#', 'Configurações'], ['automacoes', 'Automações'], ['fontes', 'Origens de leads'], ['integracoes', 'Integrações'], ['juridico', 'Empresa e jurídico'], ['acessos', 'Acessos'], ['dados', 'Dados']],
   corretor: [['#', 'Hoje'], ['inicio', 'Início'], ['agenda-c', 'Agenda'], ['flows-c', 'Mensagens do dia'], ['radar-c', 'Radar'], ['chat-c', 'Chat da equipe'],
     ['#', 'CRM'], ['crm-c', 'Funil'], ['leads-c', 'Meus leads'], ['compradores-c', 'Compradores'],
-    ['#', 'Imóveis'], ['imoveis-c', 'Para locação'], ['imoveis-cv', 'Compra e venda'], ['capt-c', 'Minhas captações'], ['prosp-c', 'Prospecção'],
+    ['#', 'Imóveis'], ['imoveis-c', 'Para locação'], ['imoveis-cv', 'Compra e venda'], ['capt-c', 'Minhas captações'], ['prosp-c', 'Prospecção'], ['valor-c', 'Quanto vale'],
     ['#', 'Meus ganhos'], ['carteira', 'Carteira'], ['extrato', 'Extrato'], ['poschaves-c', 'Elora Casa+'],
     ['#', 'Elora'], ['treino-c', 'Treinamento'], ['ideias-c', 'Projeto Boa Ideia'], ['ia', 'Elora AI']],
   proprietario: [['proprietario', 'Meus imóveis']],
   inquilino: [['inquilino', 'Minha locação']],
 };
 // Telas irmãs: uma entrada no menu e abas no alto da tela.
-const GRUPOS_TELA = [['Hoje', ['meudia', 'entrada', 'aprovacoes', 'agenda']], ['CRM', ['comercial', 'atendia', 'portab', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'im-anuncios', 'prospeccao', 'investimento']],
+const GRUPOS_TELA = [['Hoje', ['meudia', 'entrada', 'aprovacoes', 'agenda']], ['CRM', ['comercial', 'atendia', 'portab', 'radar', 'casamento', 'compradores', 'flows', 'pessoas']], ['Imóveis', ['im-locacao', 'im-venda', 'im-cuidado', 'im-anuncios', 'prospeccao', 'investimento', 'valor']],
   ['Aluguéis', ['locacao', 'financeiro', 'posvenda']], ['Marketing', ['marketing', 'campanhas', 'testar', 'paginas', 'relocacao']], ['Empresa', ['mapa', 'sala', 'reunioes', 'tickets', 'rede', 'rodizio', 'ideias']],
   ['Análises', ['central', 'desempenho', 'resultados', 'inteligencia', 'guerra', 'terminal', 'laboratorio']], ['Configurações', ['automacoes', 'fontes', 'integracoes', 'juridico', 'acessos', 'dados']],
-  ['Hoje', ['inicio', 'agenda-c', 'flows-c', 'radar-c']], ['CRM', ['crm-c', 'leads-c', 'compradores-c']], ['Imóveis', ['imoveis-c', 'imoveis-cv', 'capt-c', 'prosp-c']],
+  ['Hoje', ['inicio', 'agenda-c', 'flows-c', 'radar-c']], ['CRM', ['crm-c', 'leads-c', 'compradores-c']], ['Imóveis', ['imoveis-c', 'imoveis-cv', 'capt-c', 'prosp-c', 'valor-c']],
   ['Meus ganhos', ['carteira', 'extrato', 'poschaves-c']], ['Elora', ['treino-c', 'ideias-c', 'ia']]];
 const grupoDe = v => GRUPOS_TELA.find(g => g[1].includes(v)) || null;
 const OCULTAS_MENU = ['chat', 'chat-c'];   // o chat fica no alto de cada tela, ao lado do sino
@@ -8193,6 +8268,128 @@ function avisoGravacao(on) { let el = document.getElementById('aviso-gravar');
   if (!on) { if (el) el.remove(); return; }
   if (!el) { el = document.createElement('div'); el.id = 'aviso-gravar'; el.setAttribute('role', 'alert'); el.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99;background:#8a1f11;color:#fff;padding:12px 16px;font:600 14px Montserrat,sans-serif;text-align:center'; document.body.appendChild(el); }
   el.textContent = 'Atenção: a última alteração NÃO foi gravada (o espaço do navegador acabou). Exporte um backup em Configurações › Dados e use o sistema pelo claude.ai para gravar no banco.'; }
+// ---------- v99: máquina trabalhando no lugar da pessoa ----------
+// Cadastro das partes com CPF/CNPJ conferido, migração de contratos por planilha, conciliação automática pelo extrato (OFX)
+// e régua de cobrança que roda sozinha. Mensagem a cliente continua indo para Aprovações: nada sai sem alguém aprovar.
+const soDig = s => String(s == null ? '' : s).replace(/\D/g, '');
+function docValido(s) { const d = soDig(s); return d.length === 11 ? dvCpf(d) : d.length === 14 ? dvCnpj(d) : false; }
+const fmtDoc = s => { const d = soDig(s); return d.length === 11 ? d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4') : d.length === 14 ? d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, '$1.$2.$3/$4-$5') : String(s || ''); };
+function validarPessoa(p, id) {
+  const e = [];
+  if (p.cpfCnpj && !docValido(p.cpfCnpj)) e.push({ art: '', titulo: 'CPF/CNPJ inválido', msg: 'Os dígitos verificadores não conferem. Confira o número no documento.' });
+  if (p.cpfCnpj && docValido(p.cpfCnpj)) { const d = soDig(p.cpfCnpj), o = lista('pessoas').find(x => x.id !== id && soDig(x.cpfCnpj) === d); if (o) e.push({ art: '', titulo: 'CPF/CNPJ já cadastrado', msg: `Este documento já é de ${o.nome} (${o.id}).` }); }
+  if (p.cpfCnpj && soDig(p.cpfCnpj).length === 14 && p.tipo === 'PF') p.tipo = 'PJ';
+  if (p.cpfCnpj) p.cpfCnpj = fmtDoc(p.cpfCnpj);
+  return e;
+}
+const dataPlan = s => { const t = String(s || '').trim(); let m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/); if (m) { const a = m[3].length === 2 ? '20' + m[3] : m[3]; return `${a}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`; } m = t.match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[1]}-${m[2]}-${m[3]}` : null; };
+const pessoaPorDocNome = (doc, nome) => { const d = soDig(doc); return (d && lista('pessoas').find(x => soDig(x.cpfCnpj) === d)) || (nome && lista('pessoas').find(x => chaveNome(x.nome) === chaveNome(nome))) || null; };
+const imovelPorRef = s => { const t = String(s || '').trim(); if (!t) return null; const m = t.match(/EL-?\s?(\d{1,6})/i); if (m && DB.imoveis['EL-' + m[1].padStart(4, '0')]) return DB.imoveis['EL-' + m[1].padStart(4, '0')];
+  return lista('imoveis').find(x => x.codExterno && String(x.codExterno).trim() === t) || lista('imoveis').find(x => x.endereco && chaveNome(x.endereco) === chaveNome(t)) || null; };
+// Linha da planilha de contratos → contrato pronto (e as pessoas/imóvel que faltarem).
+function prepararContrato(d, erros, avisos) {
+  const im = imovelPorRef(d.imovel); d._im = im ? im.id : null;
+  if (!im) { if (d.endereco && !(d.imovel && /EL-?\s?\d/i.test(d.imovel))) avisos.push('imóvel novo será cadastrado'); else erros.push('imóvel não encontrado (use o código EL-…, o código antigo ou o endereço)'); }
+  for (const k of ['inicio', 'fim', 'ultimoReajuste']) if (d[k]) { const x = dataPlan(d[k]); if (!x) { (k === 'ultimoReajuste' ? avisos : erros).push(`data inválida em ${k === 'inicio' ? 'início' : k === 'fim' ? 'fim' : 'último reajuste'}`); delete d[k]; } else d[k] = x; }
+  if (d.inicio && d.fim && d.fim <= d.inicio) erros.push('fim antes do início');
+  for (const k of ['aluguel', 'taxa', 'venc', 'cond', 'iptu', 'caucao']) if (d[k] != null) { const x = numPlan(d[k]); if (x == null || x < 0) { erros.push(`valor inválido em ${k}`); delete d[k]; } else d[k] = x; }
+  if (!(d.aluguel > 0)) erros.push('falta o aluguel'); if (d.taxa == null) { d.taxa = +(DB.config.taxaPadrao || 10); avisos.push(`taxa ${d.taxa}% (padrão)`); }
+  if (d.venc != null && !(d.venc >= 1 && d.venc <= 31)) { avisos.push('dia de vencimento fora de 1-31: usado 5'); d.venc = 5; }
+  const ix = semAcento(d.indice || '').toUpperCase().replace(/[^A-Z]/g, ''); d.indice = INDICES[ix] ? ix : ix === 'IGPM' ? 'IGPM' : 'IGPM'; if (!INDICES[ix]) avisos.push('índice não informado: IGP-M');
+  const g = semAcento(d.garantia || ''); d.garantia = /seguro/.test(g) ? 'seguro_fianca' : /fiador|fianca/.test(g) ? 'fianca' : /caucao.*(din|r\$)|deposito|caucao$/.test(g) ? 'caucao_dinheiro' : /bens|imovel/.test(g) ? 'caucao_bens' : /fundo|quota/.test(g) ? 'cessao_quotas_fundo' : 'nenhuma';
+  if (d.locatarioDoc && !docValido(d.locatarioDoc)) { avisos.push('CPF/CNPJ do locatário inválido: não gravado'); delete d.locatarioDoc; }
+  const loc = pessoaPorDocNome(d.locatarioDoc, d.locatario); d._loc = loc ? loc.id : null; if (!loc) avisos.push('locatário novo será cadastrado');
+  if (im && contratoAtivoDo(im.id)) erros.push(`imóvel já tem contrato ativo (${contratoAtivoDo(im.id).id})`);
+  if (!d.primeiraComp) d.primeiraComp = mesRef(); else { const x = dataPlan('01/' + d.primeiraComp) || (/^\d{4}-\d{2}$/.test(d.primeiraComp) ? d.primeiraComp + '-01' : null); d.primeiraComp = x ? x.slice(0, 7) : mesRef(); }
+}
+function gravarContratoImportado(d, impId) {
+  let imId = d._im;
+  if (!imId) { imId = novoId('imoveis'); store.salvar('imoveis', imId, { descricao: (d.descricaoImovel || `Imóvel ${d.endereco}`).slice(0, 120), endereco: d.endereco, local: d.local || '', finalidade: 'locacao', pedido: d.aluguel, tipo: 'residencial', vendaStatus: 'disponivel', obra: 'pronto', origemEm: REF, importacao: impId, recebimentoMigrado: true }); }
+  let prop = pessoaPorDocNome(d.proprietarioDoc, d.proprietario);
+  if (!prop && d.proprietario) { const pid = novoId('pessoas'); store.salvar('pessoas', pid, { nome: d.proprietario.slice(0, 120), papel: 'proprietario', tipo: soDig(d.proprietarioDoc).length === 14 ? 'PJ' : 'PF', ...(docValido(d.proprietarioDoc) ? { cpfCnpj: fmtDoc(d.proprietarioDoc) } : {}), ...(d.proprietarioTel ? { telefone: d.proprietarioTel } : {}), importacao: impId }); prop = DB.pessoas[pid]; }
+  if (prop && !DB.imoveis[imId].proprietarioId) store.salvar('imoveis', imId, { ...DB.imoveis[imId], proprietarioId: prop.id });
+  let locId = d._loc;
+  if (!locId) { locId = novoId('pessoas'); store.salvar('pessoas', locId, { nome: (d.locatario || 'Locatário').slice(0, 120), papel: 'locatario', tipo: soDig(d.locatarioDoc).length === 14 ? 'PJ' : 'PF', ...(d.locatarioDoc ? { cpfCnpj: fmtDoc(d.locatarioDoc) } : {}), ...(d.locatarioTel ? { telefone: d.locatarioTel } : {}), ...(d.locatarioEmail ? { email: d.locatarioEmail } : {}), importacao: impId }); }
+  const id = novoId('contratos');
+  store.salvar('contratos', id, { imovelId: imId, locatarioId: locId, tipo: 'residencial', inicio: d.inicio, fim: d.fim, aluguel: d.aluguel, taxa: d.taxa, venc: d.venc || 5, indice: d.indice, garantia: d.garantia,
+    ...(d.caucao ? { caucao: d.caucao } : {}), ...(d.cond ? { cond: d.cond } : {}), ...(d.iptu ? { iptu: d.iptu } : {}), ...(d.ultimoReajuste ? { ultimoReajuste: d.ultimoReajuste } : {}),
+    status: 'ativo', venia: 'na', inicioGestao: d.primeiraComp, importacao: impId });
+  return id;
+}
+
+// ---- Conciliação automática pelo extrato do banco (OFX) ----
+function lerOFX(txt) {
+  const t = String(txt || ''), out = [], tag = (b, n) => { const m = b.match(new RegExp('<' + n + '>([^<\\r\\n]*)', 'i')); return m ? m[1].trim() : ''; };
+  for (const b of t.split(/<STMTTRN>/i).slice(1)) { const blk = b.split(/<\/STMTTRN>/i)[0], v = parseFloat(tag(blk, 'TRNAMT').replace(',', '.')), dt = tag(blk, 'DTPOSTED');
+    if (!isFinite(v) || !/^\d{8}/.test(dt)) continue; out.push({ fitid: tag(blk, 'FITID') || `${dt}|${v}|${tag(blk, 'MEMO')}`, valorC: Math.round(v * 100), em: `${dt.slice(0, 4)}-${dt.slice(4, 6)}-${dt.slice(6, 8)}`, memo: (tag(blk, 'MEMO') || tag(blk, 'NAME')).slice(0, 140) }); }
+  return out;
+}
+// Casa cada crédito com um boleto em aberto: valor exato (boleto inteiro ou só o aluguel), competência dos 12 meses anteriores (atraso também é pago); se empatar, o nome do locatário no histórico decide.
+function casarCredito(tr, abertos, usados) {
+  const cands = abertos.filter(l => !usados.has(l.id + '|' + l.comp) && l.comp <= tr.em.slice(0, 7) && l.comp >= somaMeses(tr.em.slice(0, 7), -12) && (totalBoletoC(DB.contratos[l.id], l.comp) === tr.valorC || l.aluguelC === tr.valorC));
+  if (cands.length <= 1) return cands[0] || null;
+  const m = semAcento(tr.memo).toLowerCase(), porNome = cands.filter(l => { const n = semAcento(nomeP(l.locatario) || '').toLowerCase().split(/\s+/).filter(w => w.length > 2); return n.length && n.every(w => m.includes(w)); });
+  if (porNome.length === 1) return porNome[0];
+  // Mesmo contrato com dois meses em aberto do mesmo valor: baixa o mais antigo. Contratos diferentes empatados: fica para a pessoa decidir.
+  return new Set(cands.map(l => l.id)).size === 1 ? cands.sort((x, y) => x.comp < y.comp ? -1 : 1)[0] : null;
+}
+function conciliarOFX(txt, nomeArq) {
+  if (!ehGestor || !podeGravar) return toast('Só a gestão concilia o extrato.');
+  const trs = lerOFX(txt); if (!trs.length) return toast('Não achei lançamentos neste arquivo. Use o extrato em OFX do internet banking.');
+  const vistos = new Set((DB.config || {}).ofxVistos || []), novos = trs.filter(t => t.valorC > 0 && !vistos.has(t.fitid)), lote = 'CONC-' + Date.now().toString(36);
+  const abertos = linhas(meses(14)).filter(l => !l.recebidoEm && (l.status === 'atraso' || l.status === 'a_vencer')), usados = new Set(), feitos = [], sem = [];
+  for (const tr of novos) { const l = casarCredito(tr, abertos, usados);
+    if (!l) { sem.push(tr); continue; } usados.add(l.id + '|' + l.comp);
+    const c = DB.contratos[l.id], aluguel = Math.min(tr.valorC, l.aluguelC) / 100;
+    receber(l.id, l.comp, tr.em, aluguel); const c2 = DB.contratos[l.id]; store.salvar('contratos', l.id, { ...c2, pag: { ...c2.pag, [l.comp]: { ...c2.pag[l.comp], conc: lote, fitid: tr.fitid } } });
+    feitos.push({ id: l.id, comp: l.comp, em: tr.em, valorC: tr.valorC, memo: tr.memo, loc: nomeP(c.locatarioId) }); }
+  salvarConfig({ ofxVistos: [...vistos, ...novos.filter(t => !sem.includes(t)).map(t => t.fitid)].slice(-3000), ofxPend: [...((DB.config || {}).ofxPend || []).filter(p => !sem.some(s => s.fitid === p.fitid)), ...sem].slice(-300) });
+  estado.conc = { lote, nome: String(nomeArq || '').slice(0, 60), total: trs.length, creditos: novos.length, feitos, sem, repetidos: trs.filter(t => t.valorC > 0).length - novos.length };
+  registrar('Financeiro', `Conciliação automática do extrato "${estado.conc.nome}": ${feitos.length} baixa(s) automática(s), ${sem.length} crédito(s) sem boleto correspondente (lote ${lote}).`);
+  render();
+}
+function desfazerConciliacao(lote) {
+  let n = 0, bloq = 0; const fit = new Set();
+  for (const c of lista('contratos')) { const pag = { ...(c.pag || {}) }; let mudou = false;
+    for (const [comp, p] of Object.entries(pag)) if (p && p.conc === lote) { if (p.repasseEm) { bloq++; continue; } fit.add(p.fitid); delete pag[comp]; mudou = true; n++; }
+    if (mudou) store.salvar('contratos', c.id, { ...c, pag }); }
+  registrar('Financeiro', `Conciliação ${lote} desfeita: ${n} baixa(s) removida(s)${bloq ? `, ${bloq} mantida(s) porque o repasse já foi feito` : ''}.`);
+  salvarConfig({ ofxVistos: ((DB.config || {}).ofxVistos || []).filter(f => !fit.has(f)) });
+  estado.conc = null; toast(`${n} baixa(s) desfeita(s).${bloq ? ` ${bloq} ficaram porque o repasse já saiu.` : ''}`); render();
+}
+function painelConciliacao() {
+  if (!ehGestor) return ''; const r = estado.conc, pend = (DB.config || {}).ofxPend || [];
+  return `<section class="panel conc"><div class="conc-h"><div><h2>Conciliação automática do extrato</h2><p class="sub">Envie o extrato do banco em OFX. A máquina dá baixa sozinha em cada crédito que bate exato com um boleto em aberto e separa o que não bateu. Nada é enviado ao cliente.</p></div>
+    <label class="btn elora" for="conc-arq">Enviar extrato OFX</label><input id="conc-arq" type="file" accept=".ofx,.OFX,application/x-ofx,text/plain" hidden></div>
+    <p class="sub"><b>Régua de cobrança automática: ${(DB.config || {}).reguaOff ? 'pausada' : 'ligada'}.</b> D+1 lembrete e D+5 cobrança (mensagens em Aprovações e ligação na Agenda), D+15 notificação extrajudicial (ticket no Financeiro), D+30 acionar garantia (ticket no Jurídico). ${bt('regua-toggle', (DB.config || {}).reguaOff ? 'Ligar a régua' : 'Pausar a régua')}</p>
+    ${r ? `<p><b>${r.feitos.length}</b> baixa(s) automática(s) · <b>${r.sem.length}</b> sem boleto correspondente${r.repetidos ? ` · ${r.repetidos} já conciliado(s) antes` : ''} <span class="sub">(${esc(r.nome)})</span> ${r.feitos.length ? bt('conc-desfazer', 'Desfazer esta conciliação', { lote: r.lote }) : ''}</p>
+      ${r.feitos.length ? `<div class="tbl"><table><tr><th>Contrato</th><th>Locatário</th><th>Competência</th><th>Pago em</th><th class="num">Valor</th></tr>${r.feitos.map(f => `<tr><td>${esc(rot(f.id))}</td><td>${esc(f.loc || '')}</td><td>${fmtMes(f.comp)}</td><td>${fmtData(f.em)}</td><td class="num">${brl(f.valorC)}</td></tr>`).join('')}</table></div>` : ''}` : ''}
+    ${pend.length ? `<details${r && r.sem.length ? ' open' : ''}><summary>${pend.length} crédito(s) do banco sem boleto correspondente</summary><div class="tbl"><table><tr><th>Data</th><th>Histórico do banco</th><th class="num">Valor</th><th></th></tr>${pend.slice(-50).reverse().map(p => `<tr><td>${fmtData(p.em)}</td><td>${esc(p.memo)}</td><td class="num">${brl(p.valorC)}</td><td>${bt('conc-ignorar', 'Não é aluguel', { f: p.fitid })}</td></tr>`).join('')}</table></div><p class="sub">Para um destes, registre o recebimento no boleto certo (pagamento parcial, valor diferente ou acordo) e marque "Não é aluguel" aqui.</p></details>` : ''}
+  </section>`;
+}
+
+// ---- Régua de cobrança automática (D+1, D+5, D+15, D+30) ----
+const REGUA = [[1, 'lembrete'], [5, 'cobranca'], [15, 'notificacao'], [30, 'garantia']];
+let REGUA_RODANDO = false;
+async function reguaVarredura() {
+  if (REGUA_RODANDO || pausaGeral() || !podeGravar || !ehGestor || estado.perfil !== 'equipe' || (DB.config || {}).reguaOff) return; REGUA_RODANDO = true;
+  try { let n = 0;
+    for (const l of linhas(meses(14)).filter(x => x.status === 'atraso')) { const c = DB.contratos[l.id]; if (!c) continue; const d = dias(l.venc, REF), feitos = ((c.regua || {})[l.comp]) || [];
+      const passo = [...REGUA].reverse().find(([dd]) => d >= dd); if (!passo || feitos.includes(passo[0])) continue;
+      const loc = DB.pessoas[c.locatarioId] || {}, im = imovelDe(c), tot = brl(totalBoletoC(c, l.comp)), qm = quemOpera() || 'Régua de cobrança', base = `${l.id}-${l.comp}-${passo[0]}`;
+      const nome1 = String(loc.nome || '').split(' ')[0] || 'tudo bem';
+      if (passo[1] === 'lembrete') await aqPedir('AP-RG-' + base, { tipo: 'mensagem', titulo: `Lembrete de aluguel: ${loc.nome || l.id}`, conteudo: `Olá, ${nome1}! Aqui é da ${EMPRESA}. O aluguel de ${fmtMes(l.comp)} (${tot}, vencido em ${fmtData(l.venc)}) ainda não apareceu para nós. Se já pagou, pode desconsiderar e, se puder, nos mande o comprovante. Qualquer dificuldade, fale com a gente.`, canal: 'whatsapp', origem: 'Régua de cobrança (D+1)', pedidoPor: qm, ref: { col: 'pessoas', id: c.locatarioId, k: base } });
+      if (passo[1] === 'cobranca') { await aqPedir('AP-RG-' + base, { tipo: 'mensagem', titulo: `Cobrança de aluguel: ${loc.nome || l.id}`, conteudo: `Olá, ${nome1}. O aluguel de ${fmtMes(l.comp)} (${tot}) está em aberto desde ${fmtData(l.venc)}. Podemos acertar ainda esta semana? Se precisar, conversamos sobre um acordo.`, canal: 'whatsapp', origem: 'Régua de cobrança (D+5)', pedidoPor: qm, ref: { col: 'pessoas', id: c.locatarioId, k: base } });
+        await store.salvar('tarefas', 'TF-RG-' + base, { titulo: `Ligar para ${loc.nome || 'o locatário'}: aluguel de ${fmtMes(l.comp)} em atraso (${tot})`, tipo: 'ligacao', data: REF, status: 'pendente', auto: 'regua' }); }
+      if (passo[1] === 'notificacao') await store.salvar('tickets', 'TK-RG-' + base, { titulo: `Notificação extrajudicial: ${rot(l.id)}, ${fmtMes(l.comp)} (${tot}, ${d} dias)`, detalhe: `Atraso de ${d} dias. Preparar notificação extrajudicial ao locatário ${loc.nome || ''} e, se houver, ao fiador. Avisar o proprietário (${nomeP(im.proprietarioId) || '—'}).`, setor: 'Financeiro', depto: 'Financeiro', assunto: ASSUNTOS[0][0], sev: 'atencao', origem: 'regua', abertoPor: 'Régua de cobrança', abertoEm: new Date(AGORA()).toISOString(), prazoEm: isoMs(AGORA() + slaH('atencao') * 3600000), status: 'a_fazer', reaberto: 0, sessoes: [], hist: [{ q: new Date(AGORA()).toISOString(), txt: 'Aberto pela régua de cobrança (D+15).' }] });
+      if (passo[1] === 'garantia') await store.salvar('tickets', 'TK-RG-' + base, { titulo: `Acionar garantia: ${rot(l.id)}, ${d} dias de atraso`, detalhe: `Garantia do contrato: ${GARANTIA[c.garantia] || '—'}${c.seguradora ? ` (${c.seguradora}${c.apolice ? ', apólice ' + c.apolice : ''})` : ''}. Comunicar o sinistro ou acionar o fiador/caução e decidir com o proprietário sobre a ação de despejo por falta de pagamento (Lei 8.245/91, art. 59, § 1º, IX).`, setor: 'Jurídico', depto: 'Jurídico', assunto: (ASSUNTOS.find(a => /jur/i.test(a[1])) || ASSUNTOS[0])[0], sev: 'bloqueio', origem: 'regua', abertoPor: 'Régua de cobrança', abertoEm: new Date(AGORA()).toISOString(), prazoEm: isoMs(AGORA() + slaH('bloqueio') * 3600000), status: 'a_fazer', reaberto: 0, sessoes: [], hist: [{ q: new Date(AGORA()).toISOString(), txt: 'Aberto pela régua de cobrança (D+30).' }] });
+      const c2 = DB.contratos[l.id]; await store.salvar('contratos', l.id, { ...c2, regua: { ...(c2.regua || {}), [l.comp]: [...feitos, ...REGUA.filter(([dd]) => dd <= passo[0]).map(x => x[0]).filter(x => !feitos.includes(x))] } }); n++; }
+    if (n) registrar('Financeiro', `Régua de cobrança: ${n} passo(s) executado(s) (mensagens em Aprovações, ligações na Agenda, tickets no Financeiro e Jurídico).`);
+  } finally { REGUA_RODANDO = false; }
+}
+setInterval(() => { reguaVarredura().catch(() => {}); }, 300000);
+setTimeout(() => { reguaVarredura().catch(() => {}); }, 8000);
+
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
 const chatNome = () => estado.perfil === 'corretor' && DB.corretores[eu()] ? DB.corretores[eu()].nome : (prefLer('chatNome') || '');
@@ -9160,7 +9357,7 @@ function viewFinanceiro() {
   const repV = lsF.filter(l => l.recebidoEm && !l.repasseEm && l.repasseAte && l.repasseAte < REF), atrV = lsF.filter(l => l.status === 'atraso');
   const alerta = (lista, txt) => velhos(lista).length ? `<div class="banner warn"><span>${txt}</span><span class="chips">${velhos(lista).map(m => `<button type="button" data-act="mes-fin" data-mes="${m}">${fmtMes(m)} · ${lista.filter(l => l.comp === m).length}</button>`).join('')}</span></div>` : '';
   return cab('Financeiro', 'Cobrança, repasse ao proprietário e participação do corretor nascem do mesmo recebimento.') +
-    (t === 'cobranca' ? alerta(repV, `<b>${repV.length} repasse(s) vencido(s)</b> em outros meses. Abra a competência:`) + alerta(atrV, `<b>${atrV.length} aluguel(éis) em atraso</b> no total (${brl(atrV.reduce((x, l) => x + (l.aluguelC || 0), 0))}). Outras competências:`) : '') +
+    (t === 'cobranca' ? painelConciliacao() + alerta(repV, `<b>${repV.length} repasse(s) vencido(s)</b> em outros meses. Abra a competência:`) + alerta(atrV, `<b>${atrV.length} aluguel(éis) em atraso</b> no total (${brl(atrV.reduce((x, l) => x + (l.aluguelC || 0), 0))}). Outras competências:`) : '') +
     abas('fin-tab', t, [['cobranca', 'Cobrança e repasses'], ['comissoes', `Comissões · ${comissoes().length}`], ['caixa', 'Fluxo de caixa'], ['etapas', 'Receita por etapa'], ['dimob', 'DIMOB'], ['tributos', 'Impostos (reforma)'], ['app', `App e pagamentos${nApp ? ' · ' + nApp : ''}`]]) +
     ({ cobranca: finCobranca, comissoes: finComissoes, caixa: finCaixa, etapas: finEtapas, dimob: finDimob, tributos: finTributos, app: finApp }[t])();
 }
@@ -9270,7 +9467,7 @@ function viewPessoas() {
   <section class="panel">${ps.length ? `<div class="tbl"><table>
     <tr><th>Nome</th><th>Papel</th><th>Contato</th><th>Documentação</th><th>Vínculos</th><th></th></tr>
     ${ps.map(p => { const ni = lista('imoveis').filter(i => ehDono(i, p.id)).length, nc = lista('contratos').filter(c => c.locatarioId === p.id && c.status === 'ativo').length;
-      return `<tr><td><b>${esc(p.nome)}</b><small>${p.tipo === 'PJ' ? 'Pessoa jurídica' : 'Pessoa física'}</small></td><td>${p.papel === 'locatario' ? 'Locatário' : 'Proprietário'}</td>
+      return `<tr><td><b>${esc(p.nome)}</b><small>${p.tipo === 'PJ' ? 'Pessoa jurídica' : 'Pessoa física'}</small></td><td>${p.papel === 'locatario' ? 'Locatário' : p.papel === 'fiador' ? 'Fiador' : 'Proprietário'}${p.cpfCnpj ? '' : ' <small class="warn">sem CPF/CNPJ</small>'}</td>
       <td>${esc(p.telefone || '—')}<small>${esc(p.email || '')}</small></td><td>${pill((DOC_SIT[p.docSit] || DOC_SIT[''])[0], (DOC_SIT[p.docSit] || DOC_SIT[''])[1])}${p.docObs ? `<small>${esc(p.docObs)}</small>` : ''}</td><td>${ni ? ni + ' imóvel(is)' : ''}${ni && nc ? ' · ' : ''}${nc ? nc + ' contrato(s) ativo(s)' : ''}${!ni && !nc ? '—' : ''}</td>
       <td><div class="acts">${zapBt(p.telefone, `Olá, ${tratar(p.nome)}! Aqui é a equipe da ${EMPRESA}.`)}${bt('editar', 'Editar', { col: 'pessoas', id: p.id })}${ni || nc ? bt('ver-portal', 'Extrato e portal', { id: p.id }) : ''}</div></td></tr>`; }).join('')}
   </table></div>` : vazio('Nenhuma pessoa cadastrada.')}</section>`;
@@ -9941,7 +10138,7 @@ function painelConversao(f) {
     <p class="sub">Conversão = leads que chegaram a Contrato ÷ leads que entraram no grupo. Colunas das etapas: quantos chegaram a cada uma. 1º contato: mediana do grupo.</p></section>`;
 }
 // Importação de planilha (CSV)
-const IMP_TIPOS = [['imoveis', 'Imóveis'], ['pessoas', 'Pessoas (proprietários e locatários)'], ['leads', 'Leads']];
+const IMP_TIPOS = [['contratos', 'Contratos de locação (migração da carteira)'], ['imoveis', 'Imóveis'], ['pessoas', 'Pessoas (proprietários, locatários e fiadores)'], ['leads', 'Leads']];
 function importacoes() {
   const g = new Map(); for (const c of ['pessoas', 'imoveis', 'leads']) for (const x of lista(c)) if (x.importacao) { const r = g.get(x.importacao) || { id: x.importacao, n: 0, cols: {} }; r.n++; r.cols[c] = (r.cols[c] || 0) + 1; g.set(x.importacao, r); }
   return [...g.values()].sort((a, b) => a.id < b.id ? 1 : -1);
@@ -9979,11 +10176,12 @@ function executarImportacao() {
   const im = estado.imp; if (!im) return; const pr = prepararImportacao(im.tipo, im.linhas, im.mapa), ok = pr.filter(r => !r.erros.length && !(r.dup && im.pular));
   if (!ok.length) return toast('Nenhuma linha pronta para importar.');
   const d0 = new Date(AGORA()), id = `IMP-${d0.getFullYear()}${pad(d0.getMonth() + 1)}${pad(d0.getDate())}-${pad(d0.getHours())}${pad(d0.getMinutes())}${pad(d0.getSeconds())}`;
-  for (const r of ok) { const d = { ...r.doc }; const nid = novoId(im.tipo);
+  for (const r of ok) { const d = { ...r.doc }; const nid = im.tipo === 'contratos' ? null : novoId(im.tipo);
     if (im.tipo === 'imoveis') { const nomeP2 = d.proprietario; delete d.proprietario; store.salvar('imoveis', nid, { ...d, ...(nomeP2 && !d.proprietarioId ? { proprietarioInformado: nomeP2 } : {}), vendaStatus: 'disponivel', obra: 'pronto', origemEm: REF, importacao: id }); }
+    else if (im.tipo === 'contratos') gravarContratoImportado(d, id);
     else if (im.tipo === 'leads') store.salvar('leads', nid, { ...d, etapa: 'novo', prioridade: 'normal', contatoEm: REF, criadoEm: REF, importacao: id, hist: [{ em: REF, t: 'origem', txt: 'Importado de planilha' }] });
     else store.salvar('pessoas', nid, { ...d, importacao: id }); }
-  const nomeT = { pessoas: 'pessoa(s)', imoveis: 'imóvel(is)', leads: 'lead(s)' }[im.tipo], pul = pr.filter(r => r.dup && im.pular && !r.erros.length).length, err = pr.filter(r => r.erros.length).length;
+  const nomeT = { pessoas: 'pessoa(s)', imoveis: 'imóvel(is)', leads: 'lead(s)', contratos: 'contrato(s)' }[im.tipo], pul = pr.filter(r => r.dup && im.pular && !r.erros.length).length, err = pr.filter(r => r.erros.length).length;
   registrar('Dados', `Importação ${id}: ${ok.length} ${nomeT} da planilha "${String(im.nome).slice(0, 60)}"${pul ? `, ${pul} repetida(s) pulada(s)` : ''}${err ? `, ${err} com erro` : ''}.`);
   estado.imp = null; toast(`${ok.length} ${nomeT} importado(s).${im.tipo === 'imoveis' ? ' Cada imóvel ainda precisa do recebimento antes de ir para a oferta.' : ''}`); render();
 }
@@ -10336,7 +10534,7 @@ const EXPORTS = {
   tickets: ['Tickets', () => lista('tickets').map(t => { const r = relogioTk(t); return { ticket: t.id, titulo: t.titulo, departamento: t.depto, head: headDe(t.depto), origem: t.origem === 'monitor' ? 'monitoramento' : 'aberto por ' + (t.abertoPor || 'equipe'), prioridade: (GRAV_T[t.sev] || ['', ''])[1], situacao: COLUNAS_TK[t.status] || t.status,
     aberto_em: t.abertoEm, prazo: t.prazoEm, concluido_em: t.concluidoEm || '', no_prazo: t.status === 'feito' ? (r.noPrazo ? 'sim' : 'não') : (r.estourado ? 'estourado' : 'em dia'), horas_de_trabalho: Math.round(trabalhoMs(t) / 360000) / 10, reaberto: +t.reaberto || 0, solucao: t.solucao || '', melhoria: t.melhoria || '' }; })],
   ideias: ['Projeto Boa Ideia', () => ideias().map(i => ({ titulo: i.titulo, autor: i.autor, setor: i.area, enviada_em: i.em, situacao: (IDST[i.status] || ['', i.status])[1], validacao_do_sistema: (v => `${v.ok} de ${v.total}`)(validarIdeia(i)), recomendacao_da_elora_ai: i.analise && REC_T[i.analise.rec] || '', indicador_sugerido: i.analise && i.analise.indicador || '', meta: i.meta || '', prazo: i.prazo || '', pontos: +i.pontos || 0, pontos_creditados: PONTUA.includes(i.status) ? (+i.pontos || 0) : 0, recompensa: i.recompensa || '', resultado: i.resultado || '' }))],
-  pessoas: ['Pessoas', () => lista('pessoas').map(p => ({ nome: p.nome, tipo: p.tipo, papel: p.papel, telefone: p.telefone || '', email: p.email || '' }))],
+  pessoas: ['Pessoas', () => lista('pessoas').map(p => ({ nome: p.nome, tipo: p.tipo, papel: p.papel, cpf_cnpj: p.cpfCnpj || '', telefone: p.telefone || '', email: p.email || '' }))],
   comissoes: ['Comissões de intermediação', () => comissoes().map(k => ({ negocio: k.rot, tipo: k.tipo === 'venda' ? 'Venda' : 'Locação', data_do_negocio: k.negocioEm, corretor: (DB.corretores[k.corretor] || {}).nome || '', base: k.baseC / 100, comissao_da_elora: k.eloraC / 100, parte_do_corretor_pct: k.pct, parte_do_corretor: k.valorC / 100, recebida_em: k.em || '', situacao: STATUS[k.status][1] }))],
   tarefas: ['Agenda de tarefas', () => lista('tarefas').map(t => ({ titulo: t.titulo, tipo: TAREFA_TIPO[t.tipo] || '', data: t.data || '', hora: t.hora || '', responsavel: (DB.corretores[t.corretorId] || {}).nome || 'Equipe Elora', lead: (DB.leads[t.leadId] || {}).nome || '', imovel: t.imovelId || '', situacao: (TAREFA_ST[t.status] || TAREFA_ST.pendente)[1], anotacoes: t.nota || '' }))],
   campanhas: ['Campanhas', () => campanhasResumo().map(c => ({ campanha: c.titulo, canal: c.canal || '', imovel: c.imovelId || '', inicio: c.inicio || '', fim: c.fim || '', investimento: c.investC / 100, leads: c.leads, custo_por_lead: c.cplC == null ? '' : c.cplC / 100, fechados: c.fechados, receita_recebida: c.receitaC / 100, retorno_pct: c.roi == null ? '' : Math.round(c.roi * 100) }))],
@@ -10568,9 +10766,13 @@ const CAMPOS = {
     { k: 'folgaAte', r: 'Em folga até', t: 'date', dica: 'Até esta data o corretor não recebe leads do rodízio.' },
     { k: 'sindicato', r: 'Contrato de associação registrado no sindicato (Lei 6.530/78, art. 6º, § 2º)', t: 'ck', w: 1 } ],
     padrao: { creciSit: 'em_verificacao', nivel: 'Partner' } },
-  pessoas: { titulo: 'pessoa', setor: 'Pessoas', nome: o => o.nome, campos: [
+  pessoas: { titulo: 'pessoa', setor: 'Pessoas', nome: o => o.nome, validar: validarPessoa, campos: [
     { k: 'nome', r: 'Nome ou razão social', req: 1, w: 1 }, { k: 'tipo', r: 'Tipo', t: 'sel', op: { PF: 'Pessoa física', PJ: 'Pessoa jurídica' } },
-    { k: 'papel', r: 'Papel', t: 'sel', op: { proprietario: 'Proprietário', locatario: 'Locatário' } }, { k: 'telefone', r: 'Telefone' }, { k: 'email', r: 'E-mail' },
+    { k: 'papel', r: 'Papel', t: 'sel', op: { proprietario: 'Proprietário', locatario: 'Locatário', fiador: 'Fiador' } }, { k: 'telefone', r: 'Telefone' }, { k: 'email', r: 'E-mail' },
+    { k: 'cpfCnpj', r: 'CPF ou CNPJ', dica: 'Conferido pelos dígitos verificadores. Necessário para contrato, recibo e DIMOB.' }, { k: 'rg', r: 'RG (pessoa física)' },
+    { k: 'estadoCivil', r: 'Estado civil', t: 'sel', op: { '': 'Não informado', solteiro: 'Solteiro(a)', casado: 'Casado(a)', uniao: 'União estável', divorciado: 'Divorciado(a)', viuvo: 'Viúvo(a)' } }, { k: 'profissao', r: 'Profissão' },
+    { k: 'enderecoP', r: 'Endereço para contrato e correspondência', w: 1 }, { k: 'cepP', r: 'CEP' },
+    { k: 'banco', r: 'Banco (repasse)' }, { k: 'agencia', r: 'Agência' }, { k: 'conta', r: 'Conta' }, { k: 'pix', r: 'Chave PIX (repasse)' },
     { k: 'docSit', r: 'Análise da documentação', t: 'sel', op: { '': 'Não analisada', aguardando: 'Aguardando análise', aprovada: 'Aprovada', reprovada: 'Reprovada' } }, { k: 'docObs', r: 'Observação da análise' } ],
     padrao: { tipo: 'PF', papel: 'proprietario' } },
   imoveis: { titulo: 'imóvel', setor: 'Imóveis', nome: o => o.descricao, validar: validarImovel, campos: [
@@ -10632,6 +10834,8 @@ const CAMPOS = {
     { k: 'aluguel', r: 'Aluguel (R$)', t: 'num', req: 1 }, { k: 'taxa', r: 'Taxa de administração (%)', t: 'num', req: 1 },
     { k: 'venc', r: 'Dia de vencimento', t: 'num' }, { k: 'formaPagamento', r: 'Forma de pagamento', t: 'sel', op: FORMA_PAG }, { k: 'indice', r: 'Índice de reajuste anual', t: 'sel', op: INDICES },
     { k: 'garantia', r: 'Garantia (uma só, art. 37)', t: 'sel', op: GARANTIA }, { k: 'caucao', r: 'Valor da caução (R$)', t: 'num' },
+    ref('pessoas', 'Fiador (se a garantia for fiança)', { k: 'fiadorId', vazio: 'Sem fiador', f: p => p.papel === 'fiador' }),
+    { k: 'inicioGestao', r: 'Primeira competência cobrada pela Elora (AAAA-MM)', dica: 'Para contratos migrados: meses antes desta data não aparecem como atraso.' },
     { k: 'seguradora', r: 'Seguro-fiança: seguradora' }, { k: 'apolice', r: 'Seguro-fiança: número da apólice' },
     { k: 'apoliceFim', r: 'Seguro-fiança: fim da vigência', t: 'date' }, { k: 'premio', r: 'Seguro-fiança: prêmio mensal (R$)', t: 'num' },
     { k: 'antecipada', r: 'Aluguel cobrado antecipadamente', t: 'ck' }, { k: 'venia', r: 'Vênia conjugal (prazo de 10 anos ou mais)', t: 'sel', op: { na: 'Não se aplica', pendente: 'Pendente', obtida: 'Obtida' } },
@@ -12572,7 +12776,7 @@ function abrirApp(perfil) {
 function axGuardar() { prefGravar('appPerfil', estado.perfil); prefGravar('appQuem', JSON.stringify(Object.fromEntries(Object.keys(AX_PERFIS).map(k => [k, estado.quem[k] || ''])))); }
 
 function viewApp() {
-  const p = estado.perfil, nome = axNome(), abas = AX_ABAS[p], aba = abas.some(a => a[0] === estado.appAba) || (['buscar', 'servicos', 'portab', 'ptind'].includes(estado.appAba) && AX_VIEWS[p][estado.appAba]) ? estado.appAba : 'inicio';
+  const p = estado.perfil, nome = axNome(), abas = AX_ABAS[p], aba = abas.some(a => a[0] === estado.appAba) || (['buscar', 'servicos', 'portab', 'ptind', 'valor'].includes(estado.appAba) && AX_VIEWS[p][estado.appAba]) ? estado.appAba : 'inicio';
   const feed = nome ? feedApp(p, axQuem()) : { pend: [], ev: [] }, visto = axVisto(), n = feed.pend.length + feed.ev.filter(e => e.q > visto).length;
   return `<div class="ax"><header class="ax-top">${AX_LOGO}<div class="ax-top-r">${axIdiomas()}
       <button type="button" class="ax-ib" data-act="app-avisos" aria-label="Avisos: ${n}">${ic('sino', 20)}${n ? `<b>${n > 99 ? '99+' : n}</b>` : ''}</button>
@@ -12659,7 +12863,7 @@ function axPropInicio(feed) {
       ${tot > 0 ? `<div class="ax-meter" role="img" aria-label="Pago ${brl(pagoC)}, a repassar ${brl(aRepC)}, previsto ${brl(prevC)}"><i class="p" style="width:${w(pagoC)}%"></i><i class="r" style="width:${w(aRepC)}%"></i></div>
       <div class="ax-leg"><div class="p"><span>Na sua conta</span><b>${brl(pagoC)}</b></div><div class="r"><span>A repassar</span><b>${brl(aRepC)}</b></div><div><span>Previsto</span><b>${brl(prevC)}</b></div></div>` : ''}</section>
     ${axPendencias(feed)}
-    ${axAtalhos([['app-aba', 'Extrato', 'extrato', { aba: 'extrato' }], ['app-sol', 'Solicitar', 'chat'], ['app-docs', 'Documentos', 'doc'], ['elora', 'Elora AI', 'ia']])}
+    ${axAtalhos([['app-aba', 'Extrato', 'extrato', { aba: 'extrato' }], ['app-sol', 'Solicitar', 'chat'], ['app-docs', 'Documentos', 'doc'], ['sim-m2', 'Quanto vale', 'predio'], ['elora', 'Elora AI', 'ia']])}
     ${axCardPortab(false)}
     ${rs.length + atras.length ? `<section class="ax-sec"><h2>Onde está o seu aluguel</h2>${[...atras.map(l => ({ l, r: rastreio(l, pid) })), ...rs].map(cartao).join('')}</section>` : ''}
     <section class="ax-sec" style="padding-inline:0"><h2 style="padding-inline:16px"><span>Seus imóveis · ${d.ims.length}</span><button type="button" data-act="app-aba" data-aba="imoveis">Ver todos</button></h2>
@@ -12984,7 +13188,7 @@ function axCorInicio(feed) {
         <p>${neg.length ? `É a sua comissão se ${neg.length === 1 ? 'o negócio em andamento fechar' : `os ${neg.length} negócios em andamento fecharem`}. Pela chance de cada etapa, ${brl(pondC)}. Estimativa, não garantia.` : 'Nenhum cliente em andamento com você agora.'}${apto(k) ? '' : ' Seu cadastro está pendente: os valores ficam retidos até a regularização.'}</p></div>
       <div class="rx-fatos"><div><b>${meus.length}</b><span>${meus.length === 1 ? 'cliente ativo' : 'clientes ativos'}</span></div><div><b>${visitas}</b><span>${visitas === 1 ? 'visita' : 'visitas'} em 7 dias</span></div><div><b>${cat.length}</b><span>${cat.length === 1 ? 'imóvel' : 'imóveis'} em oferta</span></div></div></section>
     ${axPendencias(feed)}
-    ${axAtalhos([['app-aba', 'Imóveis', 'predio', { aba: 'vender' }], ['app-aba', 'Clientes', 'pessoa', { aba: 'clientes' }], ['cor-sim', 'Simular', 'calc'], ['elora', 'Elora AI', 'ia']])}
+    ${axAtalhos([['app-aba', 'Imóveis', 'predio', { aba: 'vender' }], ['app-aba', 'Clientes', 'pessoa', { aba: 'clientes' }], ['cor-sim', 'Financiar', 'calc'], ['sim-m2', 'Valor m²', 'predio'], ['elora', 'Elora AI', 'ia']])}
     ${(rs => `<section class="ax-sec"><div class="ax-card"><div class="top"><div><h3>Captou um imóvel?</h3><small>Fotografe ou anexe prints, PDFs e anotações: a Elora AI monta o rascunho e você confere cada campo.</small></div></div>
       <div class="acts" style="justify-content:flex-start">${axBtn('cia', 'Cadastrar imóvel com IA', {}, 'sm')}</div>
       ${rs.length ? `<div class="ax-pend" style="margin-top:10px">${rs.slice(0, 1).map(r => `<div class="gold"><h3>${esc(ciaDescricao(r.campos || {}) || 'Imóvel')}${ciaV(r, 'bairro') ? ', ' + esc(ciaV(r, 'bairro')) : ''}</h3><p>Rascunho · revisão pendente</p></div>`).join('')}</div><div class="acts" style="justify-content:flex-start;margin-top:8px">${rs.slice(0, 1).map(r => axBtn('cia-abrir', 'Revisar', { id: r.id }, 'sm') + axBtn('cia-concluir', 'Registrar a captação', { id: r.id }, 'sm ghost')).join('')}${rs.length > 1 ? axBtn('ir', 'Ver todos', { view: 'capt-c' }, 'sm ghost') : ''}</div>` : ''}</div></section>`)(ciaRascunhosVisiveis())}
@@ -13128,6 +13332,7 @@ function axCorMais() {
       ${linha('elora', 'ia', 'Pergunte à Elora AI', 'Ela conhece os imóveis em oferta e os seus clientes')}
       ${linha('app-avisos', 'sino', 'Avisos', 'O que precisa de você e o que mudou na carteira')}
       ${linha('cor-sim', 'calc', 'Simular financiamento', 'Parcela fixa e decrescente, com a taxa do banco')}
+       ${linha('sim-m2', 'predio', 'Quanto vale: venda e aluguel', 'Valor pelo m² do bairro, com fonte e data, salva no CRM')}
       ${linha('cor-painel', 'extrato', 'Ganhos, carteira e extrato', 'Abre o painel do corretor no sistema')}
       ${linha('cia', 'doc', 'Cadastrar imóvel com IA', 'Prints, PDFs e anotações viram um rascunho para conferir')}
       ${linha('app-indicar', 'indicar', 'Indicar à Elora', 'Imóvel para captar ou contato que você não vai atender')}
@@ -14025,6 +14230,7 @@ function abasDoGrupo(p) {
 }
 // ---------- Buscar ou ir para (Ctrl+K): telas, imóveis, clientes e pessoas ----------
 const BUSCA_ATALHOS = [
+  [['m2', 'm²', 'metro quadrado', 'quanto vale', 'avaliar', 'avaliacao', 'valor do aluguel', 'simulador'], 'Quanto vale: venda e aluguel pelo m²', 'Imóveis', 'sim-m2', {}, ['equipe', 'corretor']],
   [['boleto', 'cobranca', 'aluguel', 'baixa', 'pagamento', 'pagou', 'recebimento', 'recibo', 'iptu', 'inadimpl', 'atraso'], 'Cobrança e baixa de aluguel', 'Aluguéis › Financeiro', 'ir-fechar', { view: 'financeiro' }, ['equipe']],
   [['repasse', 'proprietario pagar'], 'Repasses ao proprietário', 'Aluguéis › Financeiro', 'ir-fechar', { view: 'financeiro' }, ['equipe']],
   [['dimob', 'imposto', 'cbs', 'ibs', 'tributo'], 'Impostos e DIMOB', 'Aluguéis › Financeiro', 'ir-fechar', { view: 'financeiro' }, ['equipe']],
@@ -14050,7 +14256,7 @@ function resultadosBusca(q) {
   for (const [v, t] of itensMenu(p)) { if (v === '#') { area = t; continue; } const g = grupoDe(v), nome = g && g[0] !== t ? `${g[0]} · ${t}` : t;
     if (!n || tem(nome) || tem(area)) r.push(linha('Tela', nome, area, 'ir-fechar', { view: v })); }
   // Palavras do dia a dia levam à tela ou ação certa (boleto, inquilino, visita, chamado...).
-  if (n.length >= 3) for (const [ws, titulo, sub, act, d, perfis] of BUSCA_ATALHOS) if ((!perfis || perfis.includes(p)) && ws.some(w => w.startsWith(n) || n.includes(w)) && (act !== 'ir-fechar' || viewPermitida(d.view))) r.unshift(linha('Atalho', titulo, sub, act, d));
+  if (n.length >= 3 || BUSCA_ATALHOS.some(x => x[0].includes(n))) for (const [ws, titulo, sub, act, d, perfis] of BUSCA_ATALHOS) if ((!perfis || perfis.includes(p)) && ws.some(w => w.startsWith(n) || n.includes(w) || w === n) && (act !== 'ir-fechar' || viewPermitida(d.view))) r.unshift(linha('Atalho', titulo, sub, act, d));
   if (n.length >= 2) {
     lista('imoveis').filter(i => tem((soC ? [i.id, i.descricao, i.local, i.caracteristicas] : [i.id, i.descricao, i.local, i.endereco, i.cep, i.construtora, i.chave, i.placa, i.caracteristicas, i.referencia, i.matricula, i.inscricaoIptu, i.codLuz, i.codAgua, nomesDonos(i)]).join(' '))).slice(0, 6).forEach(i => r.push(linha('Imóvel', `${i.id} · ${i.descricao}`, i.local, soC ? 'imc-ficha' : 'im-resumo', { id: i.id })));
     lista('leads').filter(l => (!soC || l.corretorId === eu()) && (tem([l.nome, l.email, l.quer].join(' ')) || (dig.length >= 4 && soDigitos(l.telefone).includes(dig)))).slice(0, 6).forEach(l => r.push(linha('Cliente', l.nome, `${l.tipo || ''} · ${(ETAPAS[l.etapa] || l.etapa || '').toLowerCase()}`, 'atendimento', { id: l.id })));
@@ -14828,6 +15034,9 @@ Object.assign(ACOES, {
   'ent-ver': d => { if (d.lead) abrirAtendimento(d.lead); else if (d.view) ir(d.view); } });
 Object.assign(ACOES, { 'part-pagar': d => { if (!ehGestor || !DB.corretores[d.k]) return; const ch = 'pp' + d.k + d.comp; if (estado.confirmar !== ch) { estado.confirmar = ch; return render(); } estado.confirmar = null;
   salvarConfig({ partPagas: { ...((DB.config || {}).partPagas || {}), [d.k + '|' + d.comp]: REF } }); registrar('Financeiro', `Participação de ${fmtMes(d.comp)} paga a ${DB.corretores[d.k].nome} (registrado por ${quemOpera() || 'gestor'}).`); toast('Pagamento registrado.'); render(); } });
+Object.assign(ACOES, { 'conc-desfazer': d => desfazerConciliacao(d.lote), 'conc-ignorar': d => { salvarConfig({ ofxPend: ((DB.config || {}).ofxPend || []).filter(p => p.fitid !== d.f), ofxVistos: [...((DB.config || {}).ofxVistos || []), d.f].slice(-3000) }); render(); },
+  'regua-toggle': () => { salvarConfig({ reguaOff: !(DB.config || {}).reguaOff }); toast((DB.config || {}).reguaOff ? 'Régua de cobrança pausada.' : 'Régua de cobrança ligada.'); render(); } });
+document.addEventListener('change', e => { const t = e.target; if (!t || t.id !== 'conc-arq' || !t.files || !t.files[0]) return; const f = t.files[0]; if (f.size > 5 * 1024 * 1024) return toast('Extrato acima de 5 MB.'); const r = new FileReader(); r.onload = () => conciliarOFX(String(r.result || ''), f.name); r.readAsText(f, 'latin1'); });
 Object.assign(ACOES, { 'sub-mais': d => { estado.subMais = estado.subMais === d.g ? '' : d.g; render(); } });
 Object.assign(ACOES, { 'pre-entregar': d => abrirDistribuicao(d.id), 'pre-abrir': () => { estado.preAberto = !estado.preAberto; render(); }, 'pre-ver': () => { estado.preVer = !estado.preVer; render(); } });
 Object.assign(ACOES, { 'manual-pdf': d => baixarManual(d.t, d.id), manuais: () => abrirManuais() });
@@ -14891,6 +15100,156 @@ document.addEventListener('keydown', e => { const t = e.target; if (!t || t.id !
 document.addEventListener('submit', e => { const f = e.target; if (f.id !== 'frm-bv' && f.id !== 'frm-bv-int') return; e.preventDefault();
   if (f.id === 'frm-bv') { const i = $('bv-q'); clearTimeout(bvT); bvAtualizar(); if (i) i.blur(); return; }
   bvEnviarInteresse(f); });
+
+// ====================== Quanto vale: venda e aluguel pelo m² do bairro (CRM e App) ======================
+// Base: médias publicadas por bairro (A Corrida dos Bairros, QI dos Imóveis, Gruvia, Imóveis Pra Negócio, Viva Real, ZAP).
+// A cópia abaixo é o ponto de partida; a coleção m2ref do banco desta página, atualizada todo mês, substitui a cópia quando existe.
+const M2_BASE = [["São José dos Campos","Urbanova",8979.2,45.6,"casa","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/sao-jose-dos-campos.csv"],["São José dos Campos","Jardim Aquárius",11222.0,52.9,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/sao-jose-dos-campos.csv"],["São José dos Campos","Jardim Satélite",8088.2,43.6,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/sao-jose-dos-campos.csv"],["São José dos Campos","Jardim das Indústrias",8427.0,46.3,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/sao-jose-dos-campos.csv"],["São José dos Campos","Bosque dos Eucaliptos",6997.9,36.9,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/sao-jose-dos-campos.csv"],["São José dos Campos","Centro",6120.2,40.3,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/sao-jose-dos-campos.csv"],["São José dos Campos","Parque Residencial Aquarius",10989.0,54.5,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/sao-jose-dos-campos.csv"],["São José dos Campos","Vila Ema",10211.3,50.3,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/sao-jose-dos-campos.csv"],["São José dos Campos","Parque Industrial",7860.9,43.1,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/sao-jose-dos-campos.csv"],["São José dos Campos","Jardim das Colinas",12001.7,51.4,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/sao-jose-dos-campos.csv"],["Jacareí","Loteamento Villa Branca",8998.0,50.7,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/jacarei.csv"],["Jacareí","Jardim Califórnia",7424.3,42.2,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/jacarei.csv"],["Jacareí","Centro",6615.7,33.3,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/jacarei.csv"],["Jacareí","Jardim Paraíba",8277.9,null,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/jacarei.csv"],["Jacareí","Pagador de Andrade",7590.4,46.0,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/jacarei.csv"],["Jacareí","Vila Formosa",8484.3,null,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/jacarei.csv"],["Jacareí","Jardim Pereira do Amparo",6068.4,42.9,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/jacarei.csv"],["Jacareí","Jardim Flórida",5499.8,37.1,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/jacarei.csv"],["Jacareí","Jardim Coleginho",5357.1,31.1,"apartamento","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/jacarei.csv"],["Jacareí","Parque Mirante do Vale",6138.5,26.3,"casa","nov/2026","A Corrida dos Bairros","https://acorridadosbairros.com.br/historico/2026-11/jacarei.csv"],["Taubaté","Jardim das Nações",5546.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/taubate-sp"],["Taubaté","Vila Jaboticabeira",5796.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/taubate-sp"],["Taubaté","Esplanada Independência",5079.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/taubate-sp"],["Taubaté","Centro",4674.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/taubate-sp"],["Taubaté","Vila São José",4662.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/taubate-sp"],["Taubaté","Itapecerica",4614.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/taubate-sp"],["Taubaté","Parque Senhor do Bonfim",4229.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/taubate-sp"],["Taubaté","Parque São Luís",4202.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/taubate-sp"],["Taubaté","Quiririm",4130.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/taubate-sp"],["Taubaté","Jardim Gurilândia",3853.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/taubate-sp"],["Caçapava","Reserva do Vale",6158.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/cacapava-sp"],["Caçapava","Condomínio Terras do Vale",6031.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/cacapava-sp"],["Caçapava","Centro",4000.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/cacapava-sp"],["Caçapava","Vila Santos",3522.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/cacapava-sp"],["Caçapava","Vila Resende",3509.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/cacapava-sp"],["Caçapava","Borda da Mata",2258.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/cacapava-sp"],["Caçapava","Parque Residencial Maria Elmira",1796.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/cacapava-sp"],["Caçapava","Bairro do Grama",1097.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/cacapava-sp"],["Caçapava","Caçapava Velha",1056.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/cacapava-sp"],["Caçapava","Piedade",891.0,null,"tipo não especificado","dez/2026","QI dos Imóveis","https://qidosimoveis.com.br/mercado/cacapava-sp"],["Pindamonhangaba","Loteamento Residencial Reserva dos Lagos",7025.0,24.81,"tipo não especificado","dez/2026","Gruvia","https://gruvia.com.br/sp/pindamonhangaba/comprar-ou-alugar"],["Pindamonhangaba","Tabau",5978.0,null,"tipo não especificado","dez/2026","Gruvia","https://gruvia.com.br/sp/pindamonhangaba/comprar-ou-alugar"],["Pindamonhangaba","Centro",5667.0,34.29,"apartamento","dez/2026","Gruvia","https://gruvia.com.br/sp/pindamonhangaba/comprar-ou-alugar"],["Pindamonhangaba","Crispim",5023.0,24.0,"tipo não especificado","dez/2026","Gruvia","https://gruvia.com.br/sp/pindamonhangaba/comprar-ou-alugar"],["Caraguatatuba","Sumaré",10051.0,null,"apartamento ou casa","dez/2026","Gruvia","https://gruvia.com.br/sp/caraguatatuba/comprar-ou-alugar"],["Caraguatatuba","Indaiá",9648.0,null,"apartamento ou casa","dez/2026","Gruvia","https://gruvia.com.br/sp/caraguatatuba/comprar-ou-alugar"],["Caraguatatuba","Tabatinga",9432.0,66.34,"apartamento ou casa","dez/2026","Gruvia","https://gruvia.com.br/sp/caraguatatuba/comprar-ou-alugar"],["Caraguatatuba","Martim de Sá",8118.0,null,"apartamento ou casa","dez/2026","Gruvia","https://gruvia.com.br/sp/caraguatatuba/comprar-ou-alugar"],["Caraguatatuba","Jardim Aruan",7007.0,null,"apartamento ou casa","dez/2026","Gruvia","https://gruvia.com.br/sp/caraguatatuba/comprar-ou-alugar"],["Caraguatatuba","Centro",6633.0,35.71,"apartamento ou casa","dez/2026","Gruvia","https://gruvia.com.br/sp/caraguatatuba/comprar-ou-alugar"],["Caraguatatuba","Mar Verde",6421.0,17.5,"apartamento ou casa","dez/2026","Gruvia","https://gruvia.com.br/sp/caraguatatuba/comprar-ou-alugar"],["Caraguatatuba","Massaguaçu",5649.0,32.16,"apartamento ou casa","dez/2026","Gruvia","https://gruvia.com.br/sp/caraguatatuba/comprar-ou-alugar"],["Caraguatatuba","Pontal de Santa Marina",5618.0,32.94,"apartamento ou casa","dez/2026","Gruvia","https://gruvia.com.br/sp/caraguatatuba/comprar-ou-alugar"],["Caraguatatuba","Praia das Palmeiras",5446.0,null,"apartamento ou casa","dez/2026","Gruvia","https://gruvia.com.br/sp/caraguatatuba/comprar-ou-alugar"],["Ubatuba","Toninhas",11385.0,32.0,"apartamento ou casa","dez/2026","Gruvia","https://gruvia.com.br/sp/ubatuba/comprar-ou-alugar"],["Ubatuba","Itaguá",10981.0,61.2,"apartamento ou casa","dez/2026","Gruvia","https://gruvia.com.br/sp/ubatuba/comprar-ou-alugar"],["Ubatuba","Praia Grande",10011.0,53.19,"apartamento ou casa","dez/2026","Gruvia","https://gruvia.com.br/sp/ubatuba/comprar-ou-alugar"],["Ubatuba","Centro",7808.0,48.29,"apartamento ou casa","dez/2026","Gruvia","https://gruvia.com.br/sp/ubatuba/comprar-ou-alugar"],["Ubatuba","Maranduba",7276.0,42.0,"apartamento ou casa","dez/2026","Gruvia","https://gruvia.com.br/sp/ubatuba/comprar-ou-alugar"],["São Sebastião","Praia da Baleia",27291.0,null,"tipo não especificado","15/12/2026","Imóveis Pra Negócio","https://imoveispranegocio.com.br/mercado/sao-sebastiao"],["São Sebastião","Praia de Guaecá",19466.0,null,"tipo não especificado","15/12/2026","Imóveis Pra Negócio","https://imoveispranegocio.com.br/mercado/sao-sebastiao"],["São Sebastião","Praia de Juquehy",17643.0,null,"tipo não especificado","15/12/2026","Imóveis Pra Negócio","https://imoveispranegocio.com.br/mercado/sao-sebastiao"],["São Sebastião","Praia de Barra do Una",15963.0,null,"tipo não especificado","15/12/2026","Imóveis Pra Negócio","https://imoveispranegocio.com.br/mercado/sao-sebastiao"],["São Sebastião","Praia de Maresias",13790.0,null,"tipo não especificado","15/12/2026","Imóveis Pra Negócio","https://imoveispranegocio.com.br/mercado/sao-sebastiao"],["São Sebastião","Praia de Camburi",11355.0,null,"tipo não especificado","15/12/2026","Imóveis Pra Negócio","https://imoveispranegocio.com.br/mercado/sao-sebastiao"],["São Sebastião","Praia de Paúba",10315.0,null,"tipo não especificado","15/12/2026","Imóveis Pra Negócio","https://imoveispranegocio.com.br/mercado/sao-sebastiao"],["São Sebastião","Pontal da Cruz",9335.0,null,"tipo não especificado","15/12/2026","Imóveis Pra Negócio","https://imoveispranegocio.com.br/mercado/sao-sebastiao"],["São Sebastião","Centro",6638.0,null,"tipo não especificado","15/12/2026","Imóveis Pra Negócio","https://imoveispranegocio.com.br/mercado/sao-sebastiao"],["Guaratinguetá","Jardim Coelho Neto",6900.0,null,"tipo não especificado","sem data na fonte (consulta 18/12/2026)","Viva Real","https://www.vivareal.com.br/guia-de-bairros/sp/guaratingueta/jardim-coelho-neto/"],["Guaratinguetá","Centro",4500.0,21.0,"tipo não especificado","sem data na fonte (consulta 18/12/2026)","ZAP Imóveis","https://www.zapimoveis.com.br/guia-de-bairros/sp+guaratingueta+centro/"],["Guaratinguetá","Pedregulho",3700.0,14.0,"tipo não especificado","sem data na fonte (consulta 18/12/2026)","Viva Real","https://www.vivareal.com.br/guia-de-bairros/sp/guaratingueta/pedregulho/"],["Guaratinguetá","São Dimas",3000.0,null,"tipo não especificado","sem data na fonte (consulta 18/12/2026)","Viva Real","https://www.vivareal.com.br/guia-de-bairros/sp/guaratingueta/sao-dimas/"],["Guaratinguetá","São Benedito",2600.0,null,"tipo não especificado","sem data na fonte (consulta 18/12/2026)","Viva Real","https://www.vivareal.com.br/guia-de-bairros/sp/guaratingueta/sao-benedito/"],["Lorena","Vila Nunes",2800.0,null,"tipo não especificado","sem data na fonte (consulta 18/12/2026)","ZAP Imóveis","https://www.zapimoveis.com.br/guia-de-bairros/sp+lorena+vl-nunes/"],["Lorena","Centro",2000.0,26.0,"tipo não especificado","sem data na fonte (consulta 18/12/2026)","Viva Real","https://www.vivareal.com.br/guia-de-bairros/sp/lorena/centro/"],["Lorena","Santo Antonio",2000.0,null,"tipo não especificado","sem data na fonte (consulta 18/12/2026)","ZAP Imóveis","https://www.zapimoveis.com.br/guia-de-bairros/sp+lorena+sto-antonio/"]].map(([cidade, bairro, venda, aluguel, tipo, ref, fonte, url]) => ({ cidade, bairro, venda, aluguel, tipo, ref, fonte, url }));
+let M2_VIVO = null, m2Ligado = false;
+const m2Dados = () => (M2_VIVO && M2_VIVO.length ? M2_VIVO : M2_BASE);
+function m2Ligar() {
+  if (m2Ligado || !store.db || !store.db.collection) return; m2Ligado = true;
+  try { store.db.collection('m2ref').onSnapshot(s => { const r = (s.docs || []).map(d => d.data()).filter(x => x && x.cidade && x.bairro && (x.venda != null || x.aluguel != null)); if (r.length) { M2_VIVO = r; vlAtualizar(true); } }, () => {}); } catch (e) {}
+}
+estado.vl = { fin: 'aluguel', cid: 'São José dos Campos', bai: null, area: 70, tipo: 'apartamento', aj: 0, cond: 0, iptu: 0, lead: false };
+const vlMed = a => { a = a.filter(x => x != null && !isNaN(x)).sort((x, y) => x - y); if (!a.length) return null; const m = Math.floor(a.length / 2); return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+const vlR = v => (v == null || isNaN(v) ? '—' : Math.round(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }));
+const vlM2 = (v, fin) => (v == null ? '—' : fin === 'aluguel' ? v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 }) : vlR(v));
+const vlCidades = () => [...new Set(m2Dados().map(r => r.cidade))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+const vlBairros = c => m2Dados().filter(r => r.cidade === c).sort((a, b) => a.bairro.localeCompare(b.bairro, 'pt-BR'));
+const VL_ESTADO = [[-20, 'Precisa de reforma'], [-10, 'Abaixo do padrão'], [0, 'No padrão do bairro'], [10, 'Reformado'], [20, 'Reformado e mobiliado']];
+const vlEstadoTxt = aj => (VL_ESTADO.reduce((a, b) => (Math.abs(b[0] - aj) < Math.abs(a[0] - aj) ? b : a))[1]);
+
+function vlCalc() {
+  const v = estado.vl, cs = vlCidades(); if (!cs.includes(v.cid)) v.cid = cs.includes('São José dos Campos') ? 'São José dos Campos' : cs[0];
+  const bs = vlBairros(v.cid); if (v.bai == null || (v.bai !== '' && !bs.some(r => r.bairro === v.bai))) v.bai = bs.length ? bs[0].bairro : '';
+  const k = v.fin === 'aluguel' ? 'aluguel' : 'venda', com = bs.filter(r => r[k] != null), med = vlMed(com.map(r => r[k])), row = bs.find(r => r.bairro === v.bai) || null;
+  const avisos = []; let m2 = row ? row[k] : null, media = false;
+  if (!row || m2 == null) { m2 = med; media = true; if (med != null) avisos.push(row ? `Sem ${k === 'aluguel' ? 'aluguel' : 'preço de venda'} publicado para ${row.bairro}: usamos a média de ${v.cid}.` : `Bairro fora da lista: usamos a média de ${v.cid}.`); }
+  const area = +v.area;
+  if (!com.length) return { v, k, bs, com, vazio: `Ainda não há ${k === 'aluguel' ? 'aluguel' : 'preço de venda'} publicado para ${v.cid}. Tente a outra opção ou outra cidade.` };
+  if (!(area >= 10 && area <= 2000)) return { v, k, bs, com, vazio: 'Informe uma área entre 10 e 2.000 m².' };
+  const d = med ? (m2 / med - 1) * 100 : 0;
+  if (row && !media) {
+    if (/sem data/i.test(row.ref || '')) avisos.push('A fonte não informa a data. Confira com anúncios atuais antes de passar o valor.');
+    if (Math.abs(d) > 50) avisos.push(`${row.bairro} está ${d > 0 ? 'bem acima' : 'bem abaixo'} da média de ${v.cid} (${d > 0 ? '+' : ''}${d.toFixed(0)}%). Pode ser praia, condomínio fechado ou área rural: confirme antes.`);
+    if (row.tipo && /^(casa|apartamento)$/.test(row.tipo) && row.tipo !== v.tipo) avisos.push(`A média publicada para ${row.bairro} é de ${row.tipo === 'casa' ? 'casas' : 'apartamentos'}.`);
+  }
+  if (com.length < 5) avisos.push(`Só ${com.length} ${com.length === 1 ? 'bairro' : 'bairros'} de ${v.cid} com dado: a média da cidade é fraca.`);
+  const base = m2 * area * (1 + v.aj / 100), cond = +v.cond || 0, iptu = +v.iptu || 0;
+  return { v, k, bs, com, row, m2, med, media, d, area, base, lo: base * 0.9, hi: base * 1.1, cond, iptu, total: base + cond + iptu, avisos,
+    fonte: row && !media ? { nome: row.fonte, url: /^https:\/\//.test(row.url || '') ? row.url : '', ref: /sem data/i.test(row.ref || '') ? 'sem data na fonte' : row.ref } : { nome: `média de ${com.length} bairros de ${v.cid}`, url: '', ref: '' } };
+}
+
+// A régua: cada risco é um bairro da cidade, do m² mais baixo ao mais alto. Tocar num risco escolhe o bairro.
+function vlRegua(r) {
+  if (!r.com || !r.com.length) return '';
+  const vals = r.com.map(x => x[r.k]), mn = Math.min(...vals), mx = Math.max(...vals), pos = x => (mx > mn ? ((x - mn) / (mx - mn)) * 100 : 50);
+  const riscos = r.com.map(x => `<button type="button" class="vl-risco${!r.media && r.row && x.bairro === r.row.bairro ? ' on' : ''}" style="left:${pos(x[r.k]).toFixed(2)}%" data-act="vl-bai" data-b="${esc(x.bairro)}" aria-label="${esc(x.bairro)}: ${esc(vlM2(x[r.k], r.v.fin))} o m²" title="${esc(x.bairro)}: ${esc(vlM2(x[r.k], r.v.fin))}"></button>`).join('');
+  const pm = r.m2 != null ? pos(r.m2) : 50, marca = r.m2 != null && !r.media ? `<span class="vl-marca${pm < 22 ? ' ini' : pm > 78 ? ' fim' : ''}" style="left:${pm.toFixed(2)}%"><b>${esc(r.row.bairro)}</b></span>` : '';
+  return `<div class="vl-regua" aria-label="Bairros de ${esc(r.v.cid)} pelo preço do m²">
+    <div class="vl-trilho">${riscos}${r.med != null ? `<span class="vl-media" style="left:${pos(r.med).toFixed(2)}%"></span>` : ''}${marca}</div>
+    <div class="vl-pontas"><span>${vlM2(mn, r.v.fin)} o m²</span><span class="vl-pm" style="left:${(r.med != null ? pos(r.med) : 50).toFixed(2)}%">média ${vlM2(r.med, r.v.fin)}</span><span>${vlM2(mx, r.v.fin)}</span></div></div>`;
+}
+
+function vlResultado(r, app) {
+  const alug = r.v.fin === 'aluguel';
+  if (r.vazio) return `<div class="vl-num"><span class="vl-rot">${alug ? 'Aluguel estimado' : 'Valor de venda estimado'}</span><b class="vl-val">—</b><p class="vl-faixa">${esc(r.vazio)}</p></div>${vlRegua(r)}`;
+  const lin = [[`m² em ${r.media ? r.v.cid + ' (média)' : r.row.bairro}`, vlM2(r.m2, r.v.fin) + (alug ? ' por mês' : '')], ['Área', r.area.toLocaleString('pt-BR') + ' m²'], ['Estado do imóvel', `${vlEstadoTxt(r.v.aj)} (${r.v.aj > 0 ? '+' : ''}${r.v.aj}%)`]];
+  if (alug && (r.cond || r.iptu)) lin.push(['Com condomínio e IPTU', vlR(r.total) + ' por mês']);
+  if (!r.media && r.med) lin.push([`Comparado à média de ${r.v.cid}`, (r.d > 0 ? '+' : '') + r.d.toFixed(0) + '%']);
+  const f = r.fonte;
+  return `<div class="vl-num"><span class="vl-rot">${alug ? 'Aluguel estimado por mês' : 'Valor de venda estimado'}</span><b class="vl-val num">${vlR(r.base)}</b><p class="vl-faixa">Na negociação, entre ${vlR(r.lo)} e ${vlR(r.hi)}</p></div>
+    ${vlRegua(r)}
+    <dl class="vl-lin">${lin.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd class="num">${esc(b)}</dd></div>`).join('')}</dl>
+    ${r.avisos.length ? `<ul class="vl-avisos">${r.avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+    <p class="vl-fonte">Fonte: ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>` : esc(f.nome)}${f.ref ? `, ${esc(f.ref)}` : ''}. Preço anunciado, não é laudo de avaliação.</p>`;
+}
+
+function vlForm(r) {
+  const v = estado.vl, cs = vlCidades(), bs = vlBairros(v.cid), opt = (val, txt, sel) => `<option value="${esc(val)}"${sel ? ' selected' : ''}>${esc(txt)}</option>`;
+  return `<div class="vl-form">
+    <div class="vl-seg" role="group" aria-label="O que o cliente quer">${[['aluguel', 'Alugar'], ['venda', 'Comprar ou vender']].map(([k, t]) => `<button type="button" data-act="vl-fin" data-fin="${k}" aria-pressed="${v.fin === k}">${t}</button>`).join('')}</div>
+    <label class="vl-f"><span>Cidade</span><select data-vl="cid">${cs.map(c => opt(c, c, c === v.cid)).join('')}</select></label>
+    <label class="vl-f"><span>Bairro</span><select data-vl="bai">${bs.map(b => opt(b.bairro, b.bairro, b.bairro === v.bai)).join('')}${opt('', 'Não está na lista (usar a média da cidade)', v.bai === '')}</select></label>
+    <div class="vl-f"><label for="vl-area">Área útil</label><div class="vl-area"><input id="vl-area" data-vl="area" type="number" inputmode="numeric" min="10" max="2000" value="${esc(v.area)}"><span>m²</span></div>
+      <div class="vl-chips">${[40, 60, 80, 100, 150].map(a => `<button type="button" data-act="vl-area" data-a="${a}" aria-pressed="${+v.area === a}">${a} m²</button>`).join('')}</div></div>
+    <details class="vl-mais"${v.aberto ? ' open' : ''} data-vl-det><summary>Ajustar ao imóvel</summary>
+      <div class="vl-seg peq" role="group" aria-label="Tipo">${[['apartamento', 'Apartamento'], ['casa', 'Casa']].map(([k, t]) => `<button type="button" data-act="vl-tipo" data-t="${k}" aria-pressed="${v.tipo === k}">${t}</button>`).join('')}</div>
+      <label class="vl-f"><span>Estado do imóvel: <b id="vl-ajt">${vlEstadoTxt(v.aj)}</b></span><input type="range" data-vl="aj" min="-20" max="20" step="5" value="${esc(v.aj)}" aria-valuetext="${esc(vlEstadoTxt(v.aj))}"></label>
+      ${v.fin === 'aluguel' ? `<div class="vl-duo"><label class="vl-f"><span>Condomínio por mês</span><input data-vl="cond" type="number" inputmode="numeric" min="0" value="${esc(v.cond || '')}" placeholder="0"></label><label class="vl-f"><span>IPTU por mês</span><input data-vl="iptu" type="number" inputmode="numeric" min="0" value="${esc(v.iptu || '')}" placeholder="0"></label></div>` : ''}
+    </details></div>`;
+}
+
+function vlAcoes(app) {
+  const prop = app && estado.perfil === 'proprietario', podeLead = !prop && estado.perfil !== 'inquilino';
+  return `<div class="vl-acts">
+    <button type="button" class="btn" data-act="vl-copiar">${ic('doc', 16)}Copiar o texto</button>
+    <button type="button" class="btn ghost" data-act="vl-zap">${ic('zap', 16)}${prop ? 'Falar com a Elora' : 'Enviar no WhatsApp'}</button>
+    ${podeLead ? `<button type="button" class="btn ghost" data-act="vl-lead" aria-expanded="${!!estado.vl.lead}">${ic('pessoa', 16)}Salvar no CRM</button>` : ''}</div>
+    ${podeLead ? `<form class="vl-lead" id="vl-lead"${estado.vl.lead ? '' : ' hidden'}>
+      <label class="vl-f"><span>Nome do cliente</span><input name="nome" autocomplete="off" required></label>
+      <label class="vl-f"><span>WhatsApp com DDD</span><input name="tel" type="tel" inputmode="tel" placeholder="(12) 99999-0000" required></label>
+      <label class="vl-ck"><input type="checkbox" name="ok"><span>O cliente autorizou a Elora a guardar estes dados e falar com ele sobre este imóvel (LGPD).</span></label>
+      <div class="vl-acts"><button type="submit" class="btn">Salvar como lead</button></div><p class="vl-msg" id="vl-msg" role="status">${esc(estado.vl.msg || '')}</p></form>` : ''}`;
+}
+
+function viewValor(app) {
+  m2Ligar(); const r = vlCalc();
+  if (app) return `<div class="ax-tit"><h1>Quanto vale</h1><p>Venda e aluguel pelo m² do bairro, nas cidades do Vale do Paraíba e Litoral Norte.</p></div>
+    <section class="ax-sec vl vl-app">${vlForm(r)}<div class="vl-placa" id="vl-res" aria-live="polite">${vlResultado(r, true)}</div>${vlAcoes(true)}</section>`;
+  return `<div class="head"><div><h1>Quanto vale</h1><p>Venda e aluguel pelo m² do bairro. Escolha a cidade, o bairro e a área: o valor muda na hora.</p></div></div>
+    <div class="vl vl-crm">${vlForm(r)}<div><div class="vl-placa" id="vl-res" aria-live="polite">${vlResultado(r, false)}</div>${vlAcoes(false)}</div></div>`;
+}
+
+// Atualiza só o que muda, sem redesenhar a tela (o campo em foco continua em foco).
+function vlAtualizar(tudo) {
+  const res = $('vl-res'); if (!res) return; const r = vlCalc();
+  if (tudo) { const f = document.querySelector('.vl-form'); if (f) { const n = document.createElement('div'); n.innerHTML = vlForm(r); f.replaceWith(n.firstElementChild); } }
+  res.innerHTML = vlResultado(r, estado.app);
+  const t = $('vl-ajt'); if (t) t.textContent = vlEstadoTxt(estado.vl.aj);
+  document.querySelectorAll('[data-act="vl-area"]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.a === +estado.vl.area));
+}
+
+function vlTexto() {
+  const r = vlCalc(); if (r.vazio) return null; const alug = r.v.fin === 'aluguel', tp = r.v.tipo === 'casa' ? 'Casa' : 'Apartamento';
+  return [`Elora · estimativa de ${alug ? 'aluguel' : 'venda'}`, `${tp} de ${r.area.toLocaleString('pt-BR')} m² em ${r.media ? r.v.cid + ' (média da cidade)' : r.row.bairro + ', ' + r.v.cid}`,
+    `Valor estimado: ${vlR(r.base)}${alug ? ' por mês' : ''}`, `Na negociação: entre ${vlR(r.lo)} e ${vlR(r.hi)}`,
+    ...(alug && (r.cond || r.iptu) ? [`Com condomínio e IPTU: ${vlR(r.total)} por mês`] : []), ...r.avisos.map(a => 'Atenção: ' + a),
+    `Fonte: ${r.fonte.nome}${r.fonte.ref ? ', ' + r.fonte.ref : ''}. Preço anunciado, não é laudo de avaliação.`].join('\n');
+}
+
+Object.assign(RENDER, { valor: () => viewValor(false), 'valor-c': () => viewValor(false) });
+AX_VIEWS.corretor.valor = () => viewValor(true); AX_VIEWS.proprietario.valor = () => viewValor(true);
+Object.assign(ACOES, {
+  'sim-m2': () => { try { fecharDlg(); } catch (e) {} if (estado.app) { estado.appAba = 'valor'; render(); window.scrollTo(0, 0); return; } ir(estado.perfil === 'corretor' ? 'valor-c' : 'valor'); },
+  'vl-fin': d => { estado.vl.fin = d.fin; document.querySelectorAll('[data-act="vl-fin"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fin === d.fin)); vlAtualizar(true); },
+  'vl-tipo': d => { estado.vl.tipo = d.t; document.querySelectorAll('[data-act="vl-tipo"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === d.t)); vlAtualizar(); },
+  'vl-area': d => { estado.vl.area = +d.a; const i = $('vl-area'); if (i) i.value = d.a; vlAtualizar(); },
+  'vl-bai': d => { estado.vl.bai = d.b; const s = document.querySelector('[data-vl="bai"]'); if (s) s.value = d.b; vlAtualizar(); },
+  'vl-copiar': async () => { const t = vlTexto(); if (!t) return toast('Complete a cidade e a área primeiro.'); try { await navigator.clipboard.writeText(t); toast('Texto copiado. Cole na conversa com o cliente.'); } catch (e) { toast('Não foi possível copiar neste navegador.'); } },
+  'vl-zap': () => { const t = vlTexto(); if (!t) return toast('Complete a cidade e a área primeiro.'); const prop = estado.app && estado.perfil === 'proprietario';
+    const u = prop ? zap(DB.config.whatsapp, 'Olá! Fiz uma estimativa no app da Elora e quero falar sobre o meu imóvel.\n\n' + t) : 'https://wa.me/?text=' + encodeURIComponent(t);
+    if (!u) return toast('O WhatsApp da Elora não está cadastrado em Configurações.'); window.open(u, '_blank', 'noopener'); },
+  'vl-lead': () => { estado.vl.lead = !estado.vl.lead; const f = $('vl-lead'), b = document.querySelector('[data-act="vl-lead"]'); if (f) { f.hidden = !estado.vl.lead; if (estado.vl.lead) f.querySelector('input').focus(); } if (b) b.setAttribute('aria-expanded', estado.vl.lead); },
+});
+document.addEventListener('input', e => { const el = e.target.closest && e.target.closest('[data-vl]'); if (!el) return; const k = el.dataset.vl, v = estado.vl;
+  if (k === 'cid') { v.cid = el.value; v.bai = null; vlAtualizar(true); return; }
+  if (k === 'bai') v.bai = el.value; else if (k === 'area' || k === 'cond' || k === 'iptu') v[k] = el.value === '' ? '' : +el.value; else if (k === 'aj') { v.aj = +el.value; el.setAttribute('aria-valuetext', vlEstadoTxt(v.aj)); }
+  vlAtualizar(); });
+document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('[data-vl-det]')) estado.vl.aberto = e.target.open; }, true);
+document.addEventListener('submit', async e => { if (e.target.id !== 'vl-lead') return; e.preventDefault(); const f = e.target, m = $('vl-msg'), r = vlCalc(); estado.vl.msg = '';
+  const nome = f.nome.value.trim(), tel = soDigitos(f.tel.value).replace(/^55(?=\d{10,11}$)/, '');
+  if (r.vazio) { m.textContent = r.vazio; return; }
+  if (nome.length < 2) { m.textContent = 'Escreva o nome do cliente.'; f.nome.focus(); return; }
+  if (!/^\d{10,11}$/.test(tel)) { m.textContent = 'Escreva o WhatsApp com DDD, 10 ou 11 números.'; f.tel.focus(); return; }
+  if (!f.ok.checked) { m.textContent = 'Marque a autorização do cliente para salvar.'; return; }
+  const alug = r.v.fin === 'aluguel', onde = r.media ? r.v.cid : `${r.row.bairro}, ${r.v.cid}`, kid = estado.perfil === 'corretor' ? corEu() : null, id = novoId('leads');
+  await store.salvar('leads', id, { nome: nome.slice(0, 80), telefone: tel, tipo: alug ? 'Locação' : 'Compra', quer: `${r.v.tipo === 'casa' ? 'Casa' : 'Apartamento'} de ${r.area} m² em ${onde}`.slice(0, 160), regiao: onde.slice(0, 120), valorMax: Math.round(r.hi),
+    canal: 'Simulador Quanto vale', origem: kid ? 'corretor' : 'equipe', etapa: 'novo', prioridade: 'normal', contatoEm: REF, criadoEm: REF, consentimento: { em: new Date().toISOString(), txt: 'Autorizou contato sobre este imóvel (LGPD)' },
+    ...(kid ? { corretorId: kid, foraRodizio: true } : {}),
+    hist: [{ em: REF, t: 'origem', txt: `Simulador Quanto vale: ${vlR(r.base)}${alug ? ' por mês' : ''} (${vlR(r.lo)} a ${vlR(r.hi)}), m² ${vlM2(r.m2, r.v.fin)}, fonte ${r.fonte.nome}${r.fonte.ref ? ' ' + r.fonte.ref : ''}` }] });
+  estado.vl.msg = `Lead ${nome} salvo no funil, na etapa Novo.`; f.reset(); m.textContent = estado.vl.msg; toast('Lead salvo no CRM.'); });
 
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && ACOES[b.dataset.act]) ACOES[b.dataset.act](b.dataset); });
 document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest && e.target.closest('[role="link"][data-act]'); if (b && ACOES[b.dataset.act]) { e.preventDefault(); ACOES[b.dataset.act](b.dataset); } });
@@ -15275,8 +15634,4 @@ store.iniciar();
 (() => { let tok = null; try { tok = new URLSearchParams(location.search).get('e'); } catch (e) {} if (!tok || !/^[a-z0-9]{6,20}$/.test(tok)) return;
   const t = setInterval(async () => { if (!estado.pronto) return; clearInterval(t); const e = DB.envios[tok]; if (!e) return; await registrarAbertura(tok, navigator.userAgent); if (DB.imoveis[e.imovelId]) abrirAnuncio(e.imovelId); }, 300); })();
 </script>
-
-
-
-
 </body></html>

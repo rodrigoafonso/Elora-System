@@ -1,0 +1,7 @@
+# Backend trabalhando sozinho (v102)
+
+- **Cadastro completo das partes:** CPF/CNPJ conferido pelos dígitos verificadores, formatado, sem duplicar; RG, estado civil, profissão, endereço, banco/agência/conta/PIX; papel Fiador; contrato com fiador.
+- **Migração da carteira por planilha (Configurações › Dados › Importar › Contratos):** acha o imóvel pelo código EL, código antigo ou endereço; cria imóvel, proprietário e locatário que faltarem; datas dd/mm/aaaa; índice e garantia lidos do texto; barra imóvel já alugado, datas invertidas e aluguel vazio. `inicioGestao` impede que meses anteriores à Elora virem atraso.
+- **Conciliação automática do extrato (Financeiro › Cobrança):** lê OFX, casa cada crédito com boleto em aberto pelo valor exato (boleto inteiro ou só aluguel), competência dos 12 meses anteriores; empate se resolve pelo nome do locatário no histórico ou pelo mês mais antigo do mesmo contrato; sem match fica em "créditos sem boleto". Não baixa o mesmo crédito duas vezes (FITID). Lote pode ser desfeito (exceto o que já teve repasse).
+- **Régua de cobrança automática:** a cada 5 min (gestão logada): D+1 lembrete e D+5 cobrança (mensagens em Aprovações para a pessoa, nunca enviadas sozinhas) + ligação na Agenda; D+15 ticket de notificação extrajudicial (Financeiro); D+30 ticket para acionar a garantia (Jurídico). Cada passo uma vez só por boleto; pode pausar.
+- Teste: docs/testes/backend-v102.cjs (23 verificações).
