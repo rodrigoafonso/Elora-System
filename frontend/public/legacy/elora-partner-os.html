@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 102). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 103). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -1073,6 +1073,16 @@ body.modo-app .fgrid{grid-template-columns:minmax(0,1fr)}
 /* v97: no celular, alvo de toque de 44px e texto mínimo de 13px nos botões (dedo, não mouse). */
 @media (max-width:700px){.btn,.btn.sm,.subnav button,.chips button{min-height:44px;font-size:13px}.btn.sm{padding:8px 12px}}
 .conc .conc-h{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.conc details{margin-top:10px}.conc summary{cursor:pointer;font-weight:600}
+.sala-vz{display:flex;align-items:center;gap:16px;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.sala-vz-b{flex:0 0 auto;width:76px;height:76px;border-radius:50%;border:0;background:var(--green,#2f5d50);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 0 rgba(47,93,80,.45);transition:transform .15s}
+.sala-vz-b:disabled{opacity:.45;cursor:default}.sala-vz-b:not(:disabled):hover{transform:scale(1.04)}
+.sala-vz[data-st="ouvindo"] .sala-vz-b{background:#b3261e;animation:salaPulso 1.4s infinite}
+.sala-vz[data-st="pensando"] .sala-vz-b,.sala-vz[data-st="falando"] .sala-vz-b{background:var(--gold,#9a7b3c)}
+@keyframes salaPulso{0%{box-shadow:0 0 0 0 rgba(179,38,30,.5)}70%{box-shadow:0 0 0 18px rgba(179,38,30,0)}100%{box-shadow:0 0 0 0 rgba(179,38,30,0)}}
+@media (prefers-reduced-motion:reduce){.sala-vz[data-st="ouvindo"] .sala-vz-b{animation:none;outline:4px solid rgba(179,38,30,.4)}}
+.sala-vz-x{display:grid;gap:4px;min-width:0}.sala-vz-x p{margin:0}#sala-vz-t{font-weight:600}.sala-vz-p{font-size:15px;color:var(--muted);font-style:italic}
+.sala-vz-c{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+@media (max-width:600px){.sala-vz{flex-direction:column;text-align:center}.sala-vz-c{justify-content:center}}
 .md-rapido{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.md-rapido .btn{min-height:44px}
 .md-din{margin-bottom:14px}.md-din .kpis{margin:0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .ent-in textarea{width:100%;min-height:140px;resize:vertical;font-size:16px}
@@ -7858,7 +7868,7 @@ const SALA_AG = [
   { id: 'gestao', nome: 'Agente de Gestão', papel: 'Tickets, prazos e OKRs', foco: 'tickets por setor, prazos estourados, OKRs do trimestre e tarefas atrasadas', dados: ['tickets_por_departamento', 'tickets_com_prazo_estourado', 'okrs_do_trimestre', 'agenda_de_tarefas'], voz: [0.95, 1.03] },
   { id: 'tecnologia', nome: 'Agente de Tecnologia', papel: 'Integrações e sistema', foco: 'o que está ligado (WhatsApp, site, n8n, Google), o que falta configurar e o que trava a automação', dados: [], voz: [0.75, 1.05] }
 ];
-const SALA = { log: [], fila: [], falando: null, legenda: '', alvo: 'todos', ocupado: false, voz: true, rascunho: '', ouvindo: false, inicio: null, dit: null, ditOk: null, ataSalva: null };
+const SALA = { log: [], fila: [], falando: null, legenda: '', alvo: 'todos', ocupado: false, voz: true, rascunho: '', ouvindo: false, inicio: null, dit: null, ditOk: null, ataSalva: null, modo: 'voz', continua: true, parcial: '', ditFonte: '' };
 function salaTecnologia() {
   const c = DB.config || {};
   return { whatsapp_da_elora: !!c.whatsapp, site_configurado: !!c.site, google_places: !!(c.googleKey || c.placesKey), n8n_24h: false, whatsapp_oficial_api: false, ia_nesta_abertura: !!amostra, banco_da_pagina: store.modo === 'nuvem', robos_ativos: lista('automacoes').filter(a => a.ativo !== false).length };
@@ -7916,12 +7926,13 @@ function salaReserva(ids) {
 }
 // Fila de falas: acende o quadro, mostra a legenda e lê em voz alta (se a voz estiver ligada e o navegador tiver voz).
 function salaProxima() {
-  if (SALA.falando || !SALA.fila.length) return;
+  if (SALA.falando) return;
+  if (!SALA.fila.length) { if (SALA.modo === 'voz' && SALA.continua && !SALA.ocupado && !SALA.ouvindo && estado.view === 'sala') setTimeout(() => salaOuvir(false), 600); return; }
   const f = SALA.fila.shift(), a = SALA_AG.find(x => x.id === f.quem);
   SALA.falando = f.quem; SALA.legenda = f.texto; SALA.log.push({ quem: f.quem, texto: f.texto, em: new Date().toISOString() }); salaAtualizar();
   const fim = () => { SALA.falando = null; SALA.legenda = ''; salaAtualizar(); setTimeout(salaProxima, 350); };
   const tempo = Math.min(14000, 1800 + f.texto.length * 55);
-  if (SALA.voz && 'speechSynthesis' in window) {
+  if ((SALA.voz || SALA.modo === 'voz') && 'speechSynthesis' in window) {
     try {
       const u = new SpeechSynthesisUtterance(f.texto), vs = speechSynthesis.getVoices().filter(v => /^pt/i.test(v.lang));
       const br = vs.filter(v => /BR/i.test(v.lang)); const lista = br.length ? br : vs;
@@ -7939,6 +7950,16 @@ function salaAtualizar() {
   SALA_AG.forEach(a => { const el = $('sala-t-' + a.id); if (el) el.classList.toggle('fala', SALA.falando === a.id); });
   const lg = $('sala-leg'); if (lg) { const a = SALA_AG.find(x => x.id === SALA.falando); lg.innerHTML = a ? `<b>${esc(a.nome)}</b> ${esc(SALA.legenda)}` : SALA.ocupado ? '<i>Os agentes estão consultando os dados…</i>' : ''; lg.hidden = !a && !SALA.ocupado; }
   const tr = $('sala-tr'); if (tr) { tr.innerHTML = salaTranscricao(); tr.scrollTop = tr.scrollHeight; }
+  const vz = $('sala-vz'); if (vz) { const st = salaEstadoVoz(); vz.dataset.st = st[0]; const t = $('sala-vz-t'); if (t) t.textContent = st[1]; const pv = $('sala-vz-p'); if (pv) { pv.textContent = SALA.ouvindo ? (SALA.parcial || SALA.rascunho || '') : ''; pv.hidden = !SALA.ouvindo; } const bb = $('sala-vz-b'); if (bb) { bb.setAttribute('aria-pressed', String(SALA.ouvindo)); bb.setAttribute('aria-label', SALA.ouvindo ? 'Parar e enviar' : 'Falar com a sala'); } }
+  const eu = $('sala-eu'); if (eu) eu.classList.toggle('fala', SALA.ouvindo);
+}
+// Situação da reunião por voz, para o botão grande e a frase de status.
+function salaEstadoVoz() {
+  if (!SALA.dit) return ['sem', 'O microfone não está disponível nesta abertura. Use o texto abaixo; os agentes continuam respondendo em voz.'];
+  if (SALA.ouvindo) return ['ouvindo', 'Ouvindo você… pare de falar por um instante e eu envio.'];
+  if (SALA.ocupado) return ['pensando', 'Os agentes estão consultando os dados do setor…'];
+  if (SALA.falando || SALA.fila.length) return ['falando', 'Agentes respondendo. Toque no microfone para interromper e falar.'];
+  return ['vez', SALA.log.length ? 'Sua vez: toque no microfone e fale.' : 'Toque no microfone e comece a reunião falando.'];
 }
 const salaIniciais = n => n.replace(/^Agente (de |do )?/, '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
 function salaRosto(a) {
@@ -7955,8 +7976,8 @@ function salaTranscricao() {
 function viewSala() {
   const nomeEu = (DB.config || {}).donoNome || 'Rodrigo', a = SALA.alvo;
   setTimeout(() => { salaAtualizar(); salaDitado(); }, 0);
-  return `<div class="head"><div><h1>Sala Elora</h1><p>Uma chamada com os agentes de cada setor. Fale ou escreva: a Elora AI chama quem tem a resposta, e cada agente responde com os dados do próprio setor.</p></div>
-    <div class="acts"><button class="btn sm ghost" data-act="sala-voz" aria-pressed="${SALA.voz}">${SALA.voz ? 'Voz ligada' : 'Voz desligada'}</button><button class="btn sm elora" data-act="sala-ata"${SALA.log.length ? '' : ' disabled'}>Encerrar e gerar ata</button></div></div>
+  return `<div class="head"><div><h1>Sala Elora</h1><p>Uma reunião com os agentes de cada setor. Por voz: você fala, a Elora AI chama quem tem a resposta e cada agente responde em áudio, com os dados do próprio setor. Se preferir, escreva.</p></div>
+    <div class="acts"><div class="chips" role="group" aria-label="Tipo de reunião"><button type="button" data-act="sala-modo" data-m="voz" aria-pressed="${SALA.modo === 'voz'}">Reunião por voz</button><button type="button" data-act="sala-modo" data-m="texto" aria-pressed="${SALA.modo === 'texto'}">Por texto</button></div>${SALA.modo === 'texto' ? `<button class="btn sm ghost" data-act="sala-voz" aria-pressed="${SALA.voz}">${SALA.voz ? 'Agentes falando em voz' : 'Agentes só em texto'}</button>` : ''}<button class="btn sm elora" data-act="sala-ata"${SALA.log.length ? '' : ' disabled'}>Encerrar e gerar ata</button></div></div>
   <div class="sala">
     <section class="sala-palco" id="sala-palco" aria-label="Participantes">
       <div class="sala-grade">
@@ -7965,6 +7986,10 @@ function viewSala() {
         <div class="sala-t eu${SALA.ouvindo ? ' fala' : ''}" id="sala-eu" style="--c:#e8e4d9"><div class="sala-av">${esc(salaIniciais(nomeEu))}</div><span class="sala-n"><b>${esc(nomeEu)} (você)</b><small>${SALA.ouvindo ? 'Ouvindo…' : a === 'todos' ? 'Falando com todos' : 'Falando com ' + esc((SALA_AG.find(x => x.id === a) || {}).nome || '')}</small></span></div>
       </div>
       <div class="sala-leg" id="sala-leg" hidden></div>
+      ${SALA.modo === 'voz' ? `<div class="sala-vz" id="sala-vz" data-st="${salaEstadoVoz()[0]}">
+        <button type="button" class="sala-vz-b" id="sala-vz-b" data-act="sala-mic" aria-pressed="${SALA.ouvindo}" aria-label="${SALA.ouvindo ? 'Parar e enviar' : 'Falar com a sala'}"${SALA.dit ? '' : ' disabled'}><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <div class="sala-vz-x"><p id="sala-vz-t" aria-live="polite">${esc(salaEstadoVoz()[1])}</p><p class="sala-vz-p" id="sala-vz-p"${SALA.ouvindo ? '' : ' hidden'}>${esc(SALA.parcial || '')}</p>
+          <label class="sala-vz-c"><input type="checkbox" id="sala-cont"${SALA.continua ? ' checked' : ''}> Conversa contínua: reabrir o microfone quando os agentes terminarem</label></div></div>` : ''}
     </section>
     <aside class="panel sala-lado"><h2>Conversa</h2><div class="sala-tr" id="sala-tr">${salaTranscricao()}</div></aside>
   </div>
@@ -7977,15 +8002,44 @@ function viewSala() {
   ${amostra ? '' : '<p class="sub">A IA não está disponível nesta abertura: os agentes leem só os números principais de cada setor.</p>'}`;
 }
 // Microfone pelo ditado do Claude (quando a página oferece); sem ele, só o campo de texto.
+// Reconhecimento de voz do próprio navegador, com a mesma cara do ditado do Claude (usado quando o ditado não é oferecido).
+function salaReconhecedorNavegador() {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return null;
+  let rec = null; const ls = { p: [], f: [], s: [] }, emit = (k, x) => ls[k].forEach(fn => { try { fn(x); } catch (e) {} });
+  return { fonte: 'navegador', onPartial: fn => ls.p.push(fn), onFinal: fn => ls.f.push(fn), onState: fn => ls.s.push(fn),
+    start: () => new Promise((ok, no) => { try { rec = new R(); rec.lang = 'pt-BR'; rec.interimResults = true; rec.continuous = true;
+      rec.onstart = () => { emit('s', { state: 'listening' }); ok(); };
+      rec.onresult = ev => { let parc = ''; for (let i = ev.resultIndex; i < ev.results.length; i++) { const r = ev.results[i]; if (r.isFinal) emit('f', { text: r[0].transcript.trim() }); else parc += r[0].transcript; } if (parc) emit('p', { text: parc.trim() }); };
+      rec.onerror = ev => { const c = ev.error === 'not-allowed' || ev.error === 'service-not-allowed' ? 'not_granted' : ev.error; emit('s', { state: 'idle', reason: c }); no({ code: c }); };
+      rec.onend = () => emit('s', { state: 'idle', reason: 'stopped' }); rec.start(); } catch (e) { no({ code: 'unavailable' }); } }),
+    stop: () => { try { rec && rec.stop(); } catch (e) {} return Promise.resolve(); } };
+}
+let SALA_SIL = null;
+// Fim da sua fala: 1,6 s sem palavra nova fecha o microfone e envia à sala.
+function salaSilencio() { clearTimeout(SALA_SIL); if (SALA.modo !== 'voz') return; SALA_SIL = setTimeout(() => { if (SALA.ouvindo && (SALA.rascunho || SALA.parcial)) { if (!SALA.rascunho && SALA.parcial) SALA.rascunho = SALA.parcial; SALA.dit.stop().catch(() => {}); } }, 1600); }
 async function salaDitado() {
-  const b = $('sala-mic'); if (!b) return;
   if (SALA.ditOk === false) return;
-  if (!SALA.dit && SALA.ditOk == null) { try { SALA.dit = window.claude && window.claude.use ? await window.claude.use('dictation') : null; } catch (e) { SALA.dit = null; } SALA.ditOk = !!SALA.dit;
-    if (SALA.dit) { const d = SALA.dit;
-      d.onPartial(({ text }) => { if (window.__ditDono === 'ent') return; const i = $('sala-in'); if (i) i.value = (SALA.rascunho ? SALA.rascunho + ' ' : '') + text; });
-      d.onFinal(({ text }) => { if (window.__ditDono === 'ent') return; SALA.rascunho = ((SALA.rascunho ? SALA.rascunho + ' ' : '') + text).trim(); const i = $('sala-in'); if (i) i.value = SALA.rascunho; });
-      d.onState(({ state }) => { if (window.__ditDono === 'ent') return; const ouv = state === 'listening'; if (SALA.ouvindo && !ouv) { SALA.ouvindo = false; const t = SALA.rascunho; if (t) salaPerguntar(t); else render(); } else if (ouv !== SALA.ouvindo) { SALA.ouvindo = ouv; render(); } }); } }
-  if ($('sala-mic')) $('sala-mic').hidden = !SALA.dit;
+  if (!SALA.dit && SALA.ditOk == null) { SALA.ditOk = 'carregando';
+    let d = null; try { d = window.claude && window.claude.use ? await window.claude.use('dictation') : null; } catch (e) { d = null; }
+    if (d) SALA.ditFonte = 'claude'; else { d = salaReconhecedorNavegador(); SALA.ditFonte = d ? 'navegador' : ''; }
+    SALA.dit = d; SALA.ditOk = !!d;
+    if (d) {
+      d.onPartial(({ text }) => { if (window.__ditDono === 'ent') return; SALA.parcial = (SALA.rascunho ? SALA.rascunho + ' ' : '') + text; const i = $('sala-in'); if (i) i.value = SALA.parcial; salaAtualizar(); salaSilencio(); });
+      d.onFinal(({ text }) => { if (window.__ditDono === 'ent') return; SALA.rascunho = ((SALA.rascunho ? SALA.rascunho + ' ' : '') + text).trim(); SALA.parcial = SALA.rascunho; const i = $('sala-in'); if (i) i.value = SALA.rascunho; salaAtualizar(); salaSilencio(); });
+      d.onState(({ state, reason }) => { if (window.__ditDono === 'ent') return; const ouv = state === 'listening';
+        if (SALA.ouvindo && !ouv) { SALA.ouvindo = false; clearTimeout(SALA_SIL); const t = SALA.rascunho || SALA.parcial; SALA.parcial = ''; if (t) salaPerguntar(t); else salaAtualizar(); }
+        else if (ouv !== SALA.ouvindo) { SALA.ouvindo = ouv; if (ouv) { SALA.rascunho = ''; SALA.parcial = ''; } salaAtualizar(); } });
+    }
+    if (estado.view === 'sala') render(); return; }
+  if ($('sala-mic')) $('sala-mic').hidden = !SALA.dit || SALA.modo === 'voz';
+}
+// Abre o microfone. Pelo toque sempre funciona; sozinho (conversa contínua) pode ser recusado pelo app, e então a sala pede um toque.
+function salaOuvir(doToque) {
+  const d = SALA.dit; if (!d || SALA.ouvindo || SALA.ocupado) return;
+  if (SALA.falando || SALA.fila.length) { SALA.fila = []; SALA.falando = null; SALA.legenda = ''; }
+  try { speechSynthesis.cancel(); } catch (e) {}
+  window.__ditDono = 'sala'; SALA.rascunho = ''; SALA.parcial = '';
+  d.start().catch(e => { SALA.ouvindo = false; if (e && e.code === 'not_granted') { if (doToque) { SALA.ditOk = false; SALA.dit = null; toast('Microfone não autorizado: use o campo de texto. Os agentes seguem respondendo em voz.'); render(); } } salaAtualizar(); });
 }
 async function salaAta() {
   if (!SALA.log.length) return;
@@ -15000,7 +15054,10 @@ Object.assign(ACOES, { 'sala-voz': () => { SALA.voz = !SALA.voz; if (!SALA.voz) 
   'sala-alvo': d => { SALA.alvo = SALA.alvo === d.id && d.id !== 'todos' ? 'todos' : d.id; render(); setTimeout(() => { const i = $('sala-in'); if (i) i.focus(); }, 0); },
   'sala-rodada': () => { SALA.alvo = 'todos'; salaPerguntar('Rodada de status: como está cada setor hoje?'); },
   'sala-ata': () => salaAta(),
-  'sala-mic': () => { const d = SALA.dit; if (!d) return; if (SALA.ouvindo) { d.stop().catch(() => {}); return; } try { speechSynthesis.cancel(); } catch (e) {} window.__ditDono = 'sala'; SALA.rascunho = ''; d.start().catch(e => { SALA.ouvindo = false; if (e && e.code === 'not_granted') { SALA.ditOk = false; SALA.dit = null; toast('Microfone não autorizado: use o campo de texto.'); } render(); }); } });
+  'sala-mic': () => { const d = SALA.dit; if (!d) return; if (SALA.ouvindo) { if (!SALA.rascunho && SALA.parcial) SALA.rascunho = SALA.parcial; d.stop().catch(() => {}); return; } salaOuvir(true); },
+  'sala-modo': d => { SALA.modo = d.m === 'texto' ? 'texto' : 'voz'; if (SALA.modo === 'voz') SALA.voz = true; else if (SALA.ouvindo && SALA.dit) SALA.dit.stop().catch(() => {}); render(); } });
+document.addEventListener('change', e => { if (e.target && e.target.id === 'sala-cont') SALA.continua = e.target.checked; });
+if ('speechSynthesis' in window) try { speechSynthesis.onvoiceschanged = () => {}; speechSynthesis.getVoices(); } catch (e) {}
 document.addEventListener('submit', e => { const f = e.target; if (!f || f.id !== 'frm-sala') return; e.preventDefault(); e.stopImmediatePropagation(); const i = $('sala-in'); salaPerguntar(i ? i.value : ''); }, true);
 document.addEventListener('input', e => { if (e.target && e.target.id === 'sala-in') SALA.rascunho = e.target.value; });
 Object.assign(ACOES, { 'fe-funil8': () => { const atuais = estado.funilEd || funilCfg(), ids = FUNIL_8.map(e => e.id), extras = atuais.filter(e => !ids.includes(e.id) && lista('leads').some(l => l.etapa === e.id));

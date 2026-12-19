@@ -14,3 +14,12 @@ Chamada com os agentes de IA de cada setor: Elora AI (diretoria, conduz), Comerc
 Limites: não é vídeo real (os agentes são avatares animados); a chamada é de uma pessoa com os agentes, não entre pessoas; o microfone depende de o app oferecer o ditado (no app de desktop e celular pode não aparecer, e aí fica só o texto).
 
 Teste: `docs/testes/sala.cjs` (11 verificações).
+
+## Reunião por voz (v103)
+- Abre em **Reunião por voz** (padrão) com botão grande de microfone; **Por texto** continua disponível, e o campo de texto funciona nos dois modos.
+- Você fala; 1,6 s de silêncio fecha o microfone e envia. A frase aparece enquanto você fala.
+- Os agentes respondem em áudio (voz pt-BR do aparelho, timbre por agente) com legenda.
+- **Conversa contínua** (ligada): o microfone reabre sozinho quando os agentes terminam; se o app exigir toque, a sala pede "toque no microfone".
+- Tocar no microfone enquanto um agente fala interrompe e passa a vez para você.
+- Microfone: ditado do Claude quando a página oferece; senão, o reconhecimento de voz do navegador (Chrome/Edge); sem nenhum dos dois, só texto e os agentes seguem falando.
+- Teste: docs/testes/sala-voz.cjs (14 verificações).

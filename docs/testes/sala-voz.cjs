@@ -1,0 +1,46 @@
+const { chromium } = require('/opt/node-tools/node_modules/playwright'); const fs = require('fs');
+let ok = 0, fal = []; const chk = (c, m) => { c ? ok++ : fal.push(m); console.log(c ? 'OK ' : 'FALHA ', m); };
+const SP = '/tmp/claude-0/-home-claude/9d1e72e3-4704-580a-856c-bb9fb706fb1b/scratchpad/';
+(async () => { const seed = fs.readFileSync('/home/claude/elora/seed2.json', 'utf8'); const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 1000 } });
+  await ctx.addInitScript(s => { localStorage.clear(); localStorage.setItem('elora-partner-os-v1', s);
+    const L = { p: [], f: [], s: [] }; window.__dit = { starts: 0, stops: 0, emit: (k, x) => L[k].forEach(fn => fn(x)) };
+    const dict = { onPartial: fn => L.p.push(fn), onFinal: fn => L.f.push(fn), onState: fn => L.s.push(fn), start: async () => { window.__dit.starts++; setTimeout(() => window.__dit.emit('s', { state: 'listening' }), 10); }, stop: async () => { window.__dit.stops++; setTimeout(() => window.__dit.emit('s', { state: 'idle', reason: 'stopped' }), 10); } };
+    window.claude = { use: async n => n === 'dictation' ? dict : null };
+    window.__falado = []; const ss = { speak: u => { window.__falado.push(u.text); setTimeout(() => u.onend && u.onend(), 30); }, cancel: () => { window.__cancel = (window.__cancel || 0) + 1; }, getVoices: () => [{ lang: 'pt-BR', name: 'Luciana' }] };
+    Object.defineProperty(window, 'speechSynthesis', { value: ss, configurable: true }); window.SpeechSynthesisUtterance = function (t) { this.text = t; }; }, seed);
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto('file:///home/claude/elora/elora-partner-os.html#sala'); await p.waitForTimeout(2500);
+  await p.evaluate(() => { souDono = true; amostra = { json: async pr => { window.__prompt = pr; return { falas: [{ agente: 'operacoes', texto: 'Temos atraso a cobrar.' }, { agente: 'diretoria', texto: 'Prioridade: cobrança hoje.' }] }; } }; ir('sala'); }); await p.waitForTimeout(400);
+  chk(await p.evaluate(() => SALA.modo === 'voz' && !!document.getElementById('sala-vz-b') && !document.getElementById('sala-vz-b').disabled), 'Abre em reunião por voz com microfone grande ativo');
+  chk(/Toque no microfone/i.test(await p.locator('#sala-vz-t').innerText()), 'Status pede para tocar e falar');
+  await p.click('#sala-vz-b'); await p.waitForTimeout(100);
+  chk(await p.evaluate(() => SALA.ouvindo && window.__dit.starts === 1 && document.getElementById('sala-vz').dataset.st === 'ouvindo'), 'Toque abre o microfone (ouvindo)');
+  await p.evaluate(() => { window.__dit.emit('p', { text: 'como está a cobrança' }); }); await p.waitForTimeout(80);
+  chk(/como está a cobrança/.test(await p.locator('#sala-vz-p').innerText()), 'Mostra o que você está falando');
+  await p.evaluate(() => window.__dit.emit('f', { text: 'como está a cobrança deste mês?' }));
+  await p.waitForTimeout(2300);
+  chk(await p.evaluate(() => window.__dit.stops >= 1 && SALA.log.some(m => m.quem === 'voce' && /cobrança deste mês/.test(m.texto))), 'Silêncio de 1,6 s fecha o microfone e envia sua fala');
+  await p.waitForTimeout(1500);
+  chk(await p.evaluate(() => window.__falado.length === 2 && /atraso/.test(window.__falado[0])), 'Agentes respondem em áudio (2 falas)');
+  chk(await p.evaluate(() => window.__dit.starts === 2), 'Conversa contínua: microfone reabre sozinho depois das respostas');
+  // interromper
+  await p.evaluate(() => { SALA.ouvindo = false; SALA.fila = [{ quem: 'comercial', texto: 'fala longa '.repeat(30) }]; window.__falado = []; const ss = window.speechSynthesis; ss.speak = u => { window.__falado.push(u.text); window.__u = u; }; salaProxima(); }); await p.waitForTimeout(100);
+  chk(await p.evaluate(() => SALA.falando === 'comercial'), 'Agente falando');
+  await p.click('#sala-vz-b'); await p.waitForTimeout(100);
+  chk(await p.evaluate(() => window.__cancel > 0 && SALA.ouvindo && !SALA.fila.length), 'Tocar no microfone interrompe o agente e abre sua vez');
+  // texto
+  await p.evaluate(() => { window.__dit.emit('s', { state: 'idle' }); }); await p.waitForTimeout(100);
+  await p.click('[data-act="sala-modo"][data-m="texto"]'); await p.waitForTimeout(150);
+  chk(await p.evaluate(() => !document.getElementById('sala-vz') && !!document.getElementById('sala-in') && !document.getElementById('sala-mic').hidden), 'Modo texto: campo de texto e microfone pequeno');
+  await p.click('[data-act="sala-modo"][data-m="voz"]'); await p.waitForTimeout(150);
+  await p.fill('#sala-in', 'pergunta escrita'); await p.click('#frm-sala button[type=submit]'); await p.waitForTimeout(300);
+  chk(await p.evaluate(() => SALA.log.some(m => m.texto === 'pergunta escrita')), 'No modo voz o texto também funciona');
+  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(200);
+  chk(await p.evaluate('document.documentElement.scrollWidth') <= 391, 'Celular sem rolagem lateral');
+  await p.screenshot({ path: SP + 'sala-voz-cel.png' }); await p.setViewportSize({ width: 1440, height: 1000 }); await p.waitForTimeout(200); await p.screenshot({ path: SP + 'sala-voz.png' });
+  // sem ditado: navegador
+  const p2 = await ctx.newPage(); await p2.addInitScript(() => { window.claude = { use: async () => null }; class R { start() { setTimeout(() => this.onstart && this.onstart(), 5); } stop() { setTimeout(() => this.onend && this.onend(), 5); } } window.webkitSpeechRecognition = R; });
+  await p2.goto('file:///home/claude/elora/elora-partner-os.html#sala'); await p2.waitForTimeout(2500); await p2.evaluate(() => { souDono = true; ir('sala'); }); await p2.waitForTimeout(400);
+  chk(await p2.evaluate(() => SALA.ditFonte === 'navegador' && !document.getElementById('sala-vz-b').disabled), 'Sem o ditado do Claude, usa o reconhecimento de voz do navegador');
+  chk(!errs.length, 'Sem erros ' + errs.join(' | '));
+  console.log(`${ok} ok, ${fal.length} falhas`); await b.close(); })();

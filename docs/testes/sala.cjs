@@ -6,7 +6,7 @@ let ok = 0, fal = []; const chk = (c, m) => { c ? ok++ : fal.push(m); console.lo
   await p.goto('file:///home/claude/elora/elora-partner-os.html#sala'); await p.waitForTimeout(2500);
   await p.evaluate(() => { souDono = true; ir('sala'); }); await p.waitForTimeout(500);
   chk(await p.locator('.sala-t').count() === 9, 'Sala com 8 agentes e você');
-  await p.click('[data-act="sala-voz"]'); await p.waitForTimeout(200);
+  await p.evaluate(() => { SALA.modo = 'texto'; render(); }); await p.click('[data-act="sala-voz"]'); await p.waitForTimeout(200);
   chk(await p.evaluate(() => SALA.voz === false), 'Liga e desliga a voz');
   // sem IA: reserva com números
   await p.fill('#sala-in', 'Como está o financeiro?'); await p.click('#frm-sala button[type=submit]'); await p.waitForTimeout(800);
