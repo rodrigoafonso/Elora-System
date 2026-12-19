@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 103). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 104). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -1083,6 +1083,9 @@ body.modo-app .fgrid{grid-template-columns:minmax(0,1fr)}
 .sala-vz-x{display:grid;gap:4px;min-width:0}.sala-vz-x p{margin:0}#sala-vz-t{font-weight:600}.sala-vz-p{font-size:15px;color:var(--muted);font-style:italic}
 .sala-vz-c{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
 @media (max-width:600px){.sala-vz{flex-direction:column;text-align:center}.sala-vz-c{justify-content:center}}
+.op-ficha{border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px;display:grid;gap:10px}.op-ficha h3{margin:4px 0 0}
+.op-fat{list-style:none;margin:0;padding:0;display:grid;gap:4px}.op-fat li{font-size:13.5px;color:var(--muted)}.op-fat li b{display:inline-block;min-width:34px;color:var(--muted)}.op-fat li.ok{color:var(--ink)}.op-fat li.ok b{color:var(--green,#2f5d50)}
+.op-av{margin:0;padding-left:18px;font-size:13px;color:var(--gold,#9a7b3c)}.op-k{margin:0;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.op-hist{margin:0;padding-left:18px;font-size:13px}.op-met summary{cursor:pointer;font-size:13px}
 .md-rapido{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.md-rapido .btn{min-height:44px}
 .md-din{margin-bottom:14px}.md-din .kpis{margin:0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .ent-in textarea{width:100%;min-height:140px;resize:vertical;font-size:16px}
@@ -5124,12 +5127,12 @@ function itemProsp(p, fila) {
     ${p.obs ? `<p>${esc(p.obs)}</p>` : ''}
     <div class="acts">${prAberto(p) ? `${tel.length >= 10 ? `<a class="btn sm ghost" href="tel:+55${esc(tel.slice(-11))}">Ligar</a>` : ''}${zapBt(p.telefone, prMsg(p, quemSou()), 'WhatsApp')}
       ${bt('pr-res', 'Não atendeu', { id: p.id, r: 'sem_resposta' })}${bt('pr-res', 'Conversou', { id: p.id, r: 'conversou' }, '')}${bt('pr-res', 'Pediu retorno', { id: p.id, r: 'retornar' })}${bt('pr-res', 'Recusou', { id: p.id, r: 'recusou' })}${p.etapa === 'conversa' ? bt('pr-captar', 'Captado: cadastrar o imóvel', { id: p.id }, '') : ''}` : ''}${bt('pr-editar', 'Editar', { id: p.id })}</div>
-    <div class="side-r">${pill({ captado: 'ok', perdido: '', conversa: 'gold' }[p.etapa] || '', PR_ETAPA[p.etapa] || p.etapa)}${p.etapa === 'perdido' && p.perdaMotivo ? `<span class="sub">${esc(PR_PERDA[p.perdaMotivo] || '')}</span>` : ''}${fila && x && x.data < REF ? pill('bad', 'Atrasada') : ''}${(t => t && prAberto(p) ? pill(t[0], t[1]) : '')(cpTemp(p.filtro))}</div></div>`;
+    <div class="side-r">${(n => pill(n >= 60 ? 'ok' : n >= 35 ? 'gold' : '', 'Prioridade ' + n))(opPontuar(p).nota)}${bt('pr-ficha', 'Ficha', { id: p.id })}${pill({ captado: 'ok', perdido: '', conversa: 'gold' }[p.etapa] || '', PR_ETAPA[p.etapa] || p.etapa)}${p.etapa === 'perdido' && p.perdaMotivo ? `<span class="sub">${esc(PR_PERDA[p.perdaMotivo] || '')}</span>` : ''}${fila && x && x.data < REF ? pill('bad', 'Atrasada') : ''}${(t => t && prAberto(p) ? pill(t[0], t[1]) : '')(cpTemp(p.filtro))}</div></div>`;
 }
 function viewProsp(soC) {
   const k = soC ? DB.corretores[eu()] : null; if (soC && !k) return cab('Prospecção', 'Cadastre um corretor para ver este painel.');
   const r = prospResumo(30, k ? k.id : null), m = r.meta, f = estado.prF || 'abertos';
-  const todos = lista('prospects').filter(p => !k || p.resp === k.id).filter(p => f === 'todos' || (f === 'abertos' ? prAberto(p) : p.etapa === f)).sort((a, b) => String(b.criadoEm || '').localeCompare(String(a.criadoEm || '')));
+  const todos = lista('prospects').filter(p => !k || p.resp === k.id).filter(p => f === 'todos' || f === 'prioridade' || f === 'bairro' || (f === 'abertos' ? prAberto(p) : p.etapa === f)).filter(p => f !== 'prioridade' || prAberto(p)).sort((a, b) => f === 'prioridade' ? opPontuar(b).nota - opPontuar(a).nota : String(b.criadoEm || '').localeCompare(String(a.criadoEm || '')));
   return cab('Prospecção', 'Funil de captação: mapear imóveis e proprietários, tentar contato em sequência (ligação e WhatsApp, em dias alternados) e captar. Sem captação não existe locação.', bt('pr-novo', 'Mapear imóvel', {}, '')) + `
   <div class="kpis"><div><span>Contatos hoje</span><b class="num${r.contatosHoje >= m.contatos ? '' : ' neg'}">${r.contatosHoje} de ${m.contatos}</b><em>meta diária ${k ? 'sua' : 'por pessoa'}</em></div>
     <div><span>Mapeados hoje</span><b class="num">${r.mapeadosHoje} de ${m.mapear}</b><em>imóveis e proprietários novos</em></div>
@@ -5144,26 +5147,35 @@ function viewProsp(soC) {
     <section class="panel"><h2>Contatos na semana por pessoa</h2>${r.porPessoa.length ? barrasH(r.porPessoa.map(x => ({ nome: x.nome, v: x.n, sub: 'contatos' })), v => String(v)) : vazio('Nenhum contato registrado na semana.')}
       <p class="sub">Funções separadas aceleram: quem mapeia monta a lista, quem prospecta faz os contatos e quem capta visita o proprietário e fecha a autorização. Uma pessoa com ${m.contatos} contatos por dia útil tem cerca de ${m.contatos * 22} oportunidades no mês.</p>
       ${ehGestor && !soC ? `<form id="frm-pr-meta" class="acts" style="justify-content:flex-start;align-items:flex-end"><div class="f"><label for="pm-map">Meta: mapear por dia</label><input id="pm-map" type="number" min="1" max="200" value="${m.mapear}"></div><div class="f"><label for="pm-cont">Meta: contatos por dia</label><input id="pm-cont" type="number" min="1" max="100" value="${m.contatos}"></div><button class="btn sm" type="submit">Salvar metas</button></form>` : ''}</section></div>
-  <section class="panel"><h2>${k ? 'Seus imóveis mapeados' : 'Todos os mapeados'} · ${todos.length}</h2><div class="chips" role="group">${[['abertos', 'Em aberto'], ['mapeado', 'Mapeados'], ['prospeccao', 'Em prospecção'], ['conversa', 'Conversaram'], ['captado', 'Captados'], ['perdido', 'Perdidos'], ['todos', 'Todos']].map(([v, t]) => `<button type="button" data-act="pr-f" data-v="${v}" aria-pressed="${v === f}">${t}</button>`).join('')}</div>
-    ${todos.length ? `<div class="list">${todos.slice(0, 60).map(p => itemProsp(p, false)).join('')}</div>` : vazio('Nada neste filtro.')}
+  <section class="panel"><h2>${k ? 'Seus imóveis mapeados' : 'Todos os mapeados'} · ${todos.length}</h2><div class="chips" role="group">${[['abertos', 'Em aberto'], ['mapeado', 'Mapeados'], ['prospeccao', 'Em prospecção'], ['conversa', 'Conversaram'], ['captado', 'Captados'], ['perdido', 'Perdidos'], ['todos', 'Todos'], ['prioridade', 'Por prioridade'], ['bairro', 'Por bairro']].map(([v, t]) => `<button type="button" data-act="pr-f" data-v="${v}" aria-pressed="${v === f}">${t}</button>`).join('')}</div>
+    ${f === 'bairro' ? opPorBairro(todos) : todos.length ? `<div class="list">${todos.slice(0, 60).map(p => itemProsp(p, false)).join('')}</div>` : vazio('Nada neste filtro.')}
     <p class="sub">Cadência: até ${PR_CAD.length} tentativas (dias ${PR_CAD.join(', ')}), alternando ligação e WhatsApp. Quem pede para não ser contatado sai da lista na hora (LGPD). Use só contatos públicos do anúncio, da placa ou indicados com permissão.</p></section>`;
 }
 function abrirProsp(id) {
   const p = id ? DB.prospects[id] : {}; if (id && !p) return; const ks = lista('corretores'), opt = (o, cur) => Object.entries(o).map(([v, t]) => `<option value="${v}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`).join('');
   const respPadrao = p.resp || (estado.perfil === 'corretor' ? eu() : '');
-  abrirDlg(`<h2>${id ? 'Imóvel mapeado' : 'Mapear imóvel'}</h2><p class="sub">Cada imóvel mapeado entra na fila de contato com a cadência da Elora.</p>
+  abrirDlg(`<h2>${id ? 'Oportunidade ' + esc(id) : 'Mapear imóvel'}</h2><p class="sub">Cada imóvel mapeado entra na fila de contato com a cadência da Elora. Marque a situação de cada dado: confirmado, declarado, estimado ou não verificado.</p>
+    ${id ? opFichaHtml(p) : ''}
     <form id="frm-pr" data-id="${esc(id || '')}"><div class="fgrid">
       <div class="f"><label for="pr-desc">Imóvel *</label><input id="pr-desc" type="text" maxlength="100" required value="${esc(p.descricao || '')}" placeholder="Ex.: apartamento 2 dorm., casa 3 dorm."></div>
       <div class="f"><label for="pr-neg">Negócio</label><select id="pr-neg">${opt({ locacao: 'Locação', venda: 'Venda' }, p.negocio || 'locacao')}</select></div>
       <div class="f"><label for="pr-end">Endereço</label><input id="pr-end" type="text" maxlength="120" value="${esc(p.endereco || '')}" placeholder="Rua e número"></div>
       <div class="f"><label for="pr-bai">Bairro e cidade</label><input id="pr-bai" type="text" maxlength="80" value="${esc(p.bairro || '')}" placeholder="Ex.: Jardim Aquarius, São José dos Campos"></div>
+      <div class="f"><label for="pr-tipo">Tipo</label><select id="pr-tipo"><option value="">—</option>${opt({ casa: 'Casa', apartamento: 'Apartamento', terreno: 'Terreno', comercial: 'Comercial', outro: 'Outro' }, p.tipoImovel)}</select></div>
+      <div class="f"><label for="pr-q">Quartos</label><input id="pr-q" type="number" min="0" max="20" value="${esc(p.quartos != null ? String(p.quartos) : '')}"></div>
+      <div class="f"><label for="pr-area">Área (m²)</label><input id="pr-area" inputmode="decimal" value="${esc(p.area ? String(p.area).replace('.', ',') : '')}"></div>
+      <div class="f"><label for="pr-areasit">Situação da área</label><select id="pr-areasit">${opt(OP_SIT, p.areaSit || 'nao_verificado')}</select></div>
+      <div class="f"><label for="pr-preco">Preço pedido (R$${(p.negocio || 'locacao') === 'venda' ? '' : '/mês'})</label><input id="pr-preco" inputmode="decimal" value="${esc(p.preco ? String(p.preco).replace('.', ',') : '')}"></div>
+      <div class="f"><label for="pr-precosit">Situação do preço</label><select id="pr-precosit">${opt(OP_SIT, p.precoSit || 'nao_verificado')}</select></div>
+      <div class="f"><label for="pr-precof">Fonte do preço</label><select id="pr-precof"><option value="">—</option>${opt(OP_FONTE_PRECO, p.precoFonte)}</select></div>
+      <div class="f"><label for="pr-precod">Data do preço</label><input id="pr-precod" type="date" value="${esc(p.precoData || '')}"></div>
       <div class="f"><label for="pr-fonte">Como encontrou</label><select id="pr-fonte">${opt(PR_FONTE, p.fonte || 'placa')}</select></div>
       <div class="f"><label for="pr-link">Link do anúncio</label><input id="pr-link" type="url" maxlength="300" value="${esc(p.link || '')}" placeholder="https://"></div>
       <div class="f"><label for="pr-prop">Proprietário</label><input id="pr-prop" type="text" maxlength="80" value="${esc(p.proprietario || '')}"></div>
       <div class="f"><label for="pr-tel">Telefone ou WhatsApp</label><input id="pr-tel" type="text" maxlength="30" value="${esc(p.telefone || '')}"></div>
       <div class="f"><label for="pr-ind">Indicado por</label><input id="pr-ind" type="text" maxlength="60" value="${esc(p.indicadoPor || '')}"></div>
       <div class="f"><label for="pr-resp">Responsável pelo contato</label><select id="pr-resp"><option value="">Equipe Elora</option>${ks.map(x => `<option value="${esc(x.id)}"${x.id === respPadrao ? ' selected' : ''}>${esc(x.nome)}</option>`).join('')}</select></div>
-      ${id ? `<div class="f"><label for="pr-etapa">Etapa</label><select id="pr-etapa">${opt(PR_ETAPA, p.etapa)}</select></div><div class="f"><label for="pr-perda">Motivo da perda</label><select id="pr-perda"><option value="">—</option>${opt(PR_PERDA, p.perdaMotivo)}</select></div>` : ''}
+      ${id ? `<div class="f"><label for="pr-etapa">Etapa</label><select id="pr-etapa">${opt(PR_ETAPA, p.etapa)}</select></div><div class="f"><label for="pr-motivo">Motivo se mudar a etapa</label><input id="pr-motivo" maxlength="160" placeholder="Ex.: proprietário pediu para pensar"></div><div class="f"><label for="pr-perda">Motivo da perda</label><select id="pr-perda"><option value="">—</option>${opt(PR_PERDA, p.perdaMotivo)}</select></div>` : ''}
       ${cpFiltroForm(p)}
       <div class="f w"><label for="pr-obs">Observações</label><textarea id="pr-obs" rows="2" maxlength="400">${esc(p.obs || '')}</textarea></div></div>
       <div id="pr-dup"></div>
@@ -5173,8 +5185,13 @@ function salvarProsp(f) {
   const id = f.dataset.id, p0 = id ? DB.prospects[id] : null, g = x => ($(x) ? $(x).value.trim() : '');
   const o = { ...(p0 || { etapa: 'mapeado', criadoEm: new Date(AGORA()).toISOString(), mapeadoPor: prQuem(), tentativas: [] }), descricao: g('pr-desc').slice(0, 100), negocio: g('pr-neg') === 'venda' ? 'venda' : 'locacao', endereco: g('pr-end').slice(0, 120), bairro: g('pr-bai').slice(0, 80),
     fonte: PR_FONTE[g('pr-fonte')] ? g('pr-fonte') : 'outro', link: urlOk(g('pr-link')) ? g('pr-link') : '', proprietario: g('pr-prop').slice(0, 80), telefone: g('pr-tel').slice(0, 30), indicadoPor: g('pr-ind').slice(0, 60), resp: DB.corretores[g('pr-resp')] ? g('pr-resp') : '', obs: g('pr-obs').slice(0, 400), filtro: cpLerFiltro() };
+  const nd = x => { const v = parseFloat(String(x || '').replace(/[^\d,.-]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')); return v > 0 && isFinite(v) ? v : null; };
+  Object.assign(o, { tipoImovel: ['casa', 'apartamento', 'terreno', 'comercial', 'outro'].includes(g('pr-tipo')) ? g('pr-tipo') : '', quartos: g('pr-q') !== '' && +g('pr-q') >= 0 ? Math.round(+g('pr-q')) : null, area: nd(g('pr-area')), areaSit: OP_SIT[g('pr-areasit')] ? g('pr-areasit') : 'nao_verificado',
+    preco: nd(g('pr-preco')), precoSit: OP_SIT[g('pr-precosit')] ? g('pr-precosit') : 'nao_verificado', precoFonte: OP_FONTE_PRECO[g('pr-precof')] ? g('pr-precof') : '', precoData: /^\d{4}-\d{2}-\d{2}$/.test(g('pr-precod')) ? g('pr-precod') : '' });
+  if (o.preco && !o.precoData) o.precoData = REF;
   if (!o.descricao) return toast('Descreva o imóvel.');
-  if (id && $('pr-etapa')) { o.etapa = PR_ETAPA[g('pr-etapa')] ? g('pr-etapa') : o.etapa; o.perdaMotivo = PR_PERDA[g('pr-perda')] ? g('pr-perda') : ''; if (o.etapa === 'perdido' && !(p0 || {}).perdaEm) o.perdaEm = REF; }
+  if (id && $('pr-etapa') && g('pr-etapa') !== (p0 || {}).etapa && !g('pr-motivo')) return toast('Diga o motivo da mudança de etapa.');
+  if (id && $('pr-etapa')) { o.etapa = PR_ETAPA[g('pr-etapa')] ? g('pr-etapa') : o.etapa; o._motivo = g('pr-motivo').slice(0, 160); o.perdaMotivo = PR_PERDA[g('pr-perda')] ? g('pr-perda') : ''; if (o.etapa === 'perdido' && !(p0 || {}).perdaEm) o.perdaEm = REF; }
   const dup = prDuplicado(o, id);
   if (dup && f.dataset.ok !== '1') { f.dataset.ok = '1'; $('pr-dup').innerHTML = `<div class="banner"><span><b>Atenção:</b> ${esc(dup.txt)}. Salve de novo para gravar mesmo assim.</span></div>`; return; }
   const nid = id || 'PR-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
@@ -8443,6 +8460,106 @@ async function reguaVarredura() {
 }
 setInterval(() => { reguaVarredura().catch(() => {}); }, 300000);
 setTimeout(() => { reguaVarredura().catch(() => {}); }, 8000);
+
+// ---------- v104: Prospecção vira inteligência de oportunidades ----------
+// Ficha com a situação de cada dado (confirmado, declarado, estimado, não verificado), comparáveis com método
+// (preço anunciado separado do fechado), pontuação transparente SÓ com fatores do imóvel e do negócio,
+// e histórico de cada mudança de etapa (quem, quando, por quê). Nada é enviado a ninguém sem uma pessoa fazer.
+const n2 = v => (+v).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+const OP_SIT = { confirmado: 'Confirmado', declarado: 'Declarado pelo proprietário', estimado: 'Estimado', nao_verificado: 'Não verificado' };
+const OP_FONTE_PRECO = { anuncio: 'Anúncio (portal ou placa)', proprietario: 'Informado pelo proprietário', avaliacao: 'Avaliação profissional', outro: 'Outra fonte' };
+// Fatores permitidos na pontuação. Qualquer outro campo do prospect é ignorado de propósito:
+// nada de situação financeira, saúde, idade, família, origem ou religião do proprietário.
+const OP_FATORES = [
+  ['demanda', 'Clientes procurando algo parecido', 25], ['completo', 'Dados do imóvel completos', 20], ['atual', 'Preço com data recente (até 60 dias)', 15],
+  ['comparaveis', 'Comparáveis fechados suficientes (3+)', 15], ['documentado', 'Área e preço confirmados', 15], ['passo', 'Próximo passo viável e autorizado', 10]];
+const opPesos = () => ({ ...Object.fromEntries(OP_FATORES.map(f => [f[0], f[2]])), ...((DB.config || {}).opPesos || {}) });
+const opImovel = p => ({ id: 'PROSP-' + p.id, descricao: p.descricao || '', tipo: p.tipoImovel === 'comercial' ? 'comercial' : 'residencial', quartos: p.quartos != null && p.quartos !== '' ? +p.quartos : null, area: +p.area > 0 ? +p.area : null, local: p.bairro || '', pedido: p.negocio !== 'venda' ? +p.preco || 0 : 0, precoVenda: p.negocio === 'venda' ? +p.preco || 0 : 0 });
+// Comparáveis: imóveis da própria Elora (fechados e em oferta) + referências externas que a equipe anotou com link e data.
+function opComparar(p) {
+  const modo = p.negocio === 'venda' ? 'venda' : 'locacao', im = opImovel(p), r = comparaveis(im, modo, 12), lim = somaDias(REF, -365);
+  const ints = r.itens.map(x => ({ origem: 'Elora', nome: `${x.im.id} · ${x.im.descricao}`, bairro: bairro(x.im), area: x.im.area || null, valorC: x.valorC, tipo: x.sit === 'oferta' ? 'anunciado' : 'fechado', em: x.em, link: '', perto: x.perto }));
+  const exts = (p.refs || []).map(x => ({ origem: 'Referência externa', nome: x.obs || 'Referência', bairro: x.bairro || '', area: +x.area || null, valorC: cent(+x.valor || 0), tipo: x.tipo === 'fechado' ? 'fechado' : 'anunciado', em: x.data || null, link: x.link || '', perto: x.bairro && bairro(im) && semAcento(x.bairro) === semAcento(bairro(im)) ? 2 : 1 }));
+  const todos = [...ints, ...exts].filter(x => x.valorC > 0), m2 = x => x.area > 0 ? Math.round(x.valorC / x.area) : null;
+  const media = arr => { const v = arr.map(m2).filter(Boolean); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
+  const fech = todos.filter(x => x.tipo === 'fechado' && x.perto >= 1), anun = todos.filter(x => x.tipo === 'anunciado' && x.perto >= 1);
+  const avisos = [];
+  if (fech.filter(m2).length < 3) avisos.push(`Só ${fech.filter(m2).length} referência(s) de valor fechado com área: amostra pequena para concluir.`);
+  if (fech.some(x => x.em && x.em < lim)) avisos.push('Há referências com mais de 12 meses.');
+  const areas = todos.map(x => x.area).filter(Boolean); if (areas.length >= 2 && Math.max(...areas) / Math.min(...areas) > 2) avisos.push('As áreas das referências variam mais que o dobro: amostra heterogênea.');
+  if (!(im.area > 0)) avisos.push('Sem a área do imóvel não dá para comparar por m².');
+  if (!(+p.preco > 0)) avisos.push('Sem o preço pedido não dá para comparar.');
+  const mF = fech.filter(m2).length >= 3 ? media(fech) : null, mA = anun.filter(m2).length >= 2 ? media(anun) : null, meu = im.area > 0 && +p.preco > 0 ? Math.round(cent(+p.preco) / im.area) : null;
+  let leitura = 'Sem dados suficientes para uma leitura de preço.';
+  if (meu && mF) { const d = (meu / mF - 1) * 100; leitura = Math.abs(d) < 10 ? `O preço pedido por m² está perto da média dos valores fechados (${d > 0 ? '+' : ''}${d.toFixed(0)}%).` : d < 0 ? `O preço pedido por m² está ${Math.abs(d).toFixed(0)}% abaixo da média dos valores fechados: pode merecer análise (confira estado, documentação e se as referências são mesmo comparáveis).` : `O preço pedido por m² está ${d.toFixed(0)}% acima da média dos valores fechados: o proprietário pode precisar de argumentos para ajustar.`; }
+  else if (meu && mA) leitura = 'Só há preços anunciados para comparar. Anúncio não é valor de mercado: use como referência de concorrência, não de preço.';
+  return { modo, todos, fech, anun, mF, mA, meu, avisos, leitura, metodo: `Mesmo tipo de imóvel, mesmo bairro ou cidade, área parecida; m² = valor ÷ área. Média de fechados só com 3 ou mais referências; de anunciados só com 2 ou mais. Imóveis da Elora (contratos e vendas registrados) e referências externas anotadas pela equipe com link e data. Nada é raspado de portais.` };
+}
+function opDemanda(p) { const b = semAcento(String(p.bairro || '').split(',')[0]).trim(), venda = p.negocio === 'venda';
+  return lista('leads').filter(l => PROB[l.etapa] && (venda ? l.tipo === 'Compra' : l.tipo !== 'Compra') && (!b || semAcento(String(l.regiao || '') + ' ' + String(l.quer || '')).includes(b)) && (!p.quartos || !l.quartosMin || +l.quartosMin <= +p.quartos) && (!p.preco || !l.valorMax || +l.valorMax >= +p.preco * 0.9)).length; }
+// Pontuação: cada fator vale 0 ou o peso dele; mostra o que somou e o que faltou.
+function opPontuar(p) {
+  const pe = opPesos(), c = opComparar(p), dem = opDemanda(p), campos = ['descricao', 'bairro', 'tipoImovel', 'area', 'quartos', 'preco', 'endereco'];
+  const ok = { demanda: dem > 0, completo: campos.filter(k => p[k] != null && p[k] !== '').length >= 6, atual: !!p.precoData && p.precoData >= somaDias(REF, -60), comparaveis: c.fech.filter(x => x.area > 0).length >= 3,
+    documentado: p.areaSit === 'confirmado' && p.precoSit === 'confirmado', passo: prAberto(p) && !p.semContato && !!(p.telefone || p.link) && !!p.contatoOrigemOk };
+  const fat = OP_FATORES.map(([k, t]) => ({ k, t, ok: ok[k], pts: ok[k] ? +pe[k] || 0 : 0, max: +pe[k] || 0, det: k === 'demanda' ? `${dem} lead(s) ativo(s) compatível(is)` : k === 'comparaveis' ? `${c.fech.filter(x => x.area > 0).length} fechado(s) com área` : '' }));
+  const max = fat.reduce((s, f) => s + f.max, 0) || 1; return { nota: Math.round(fat.reduce((s, f) => s + f.pts, 0) / max * 100), fat, comp: c };
+}
+function opFichaHtml(p) {
+  const s = opPontuar(p), c = s.comp, linha = (r, v, sit) => `<tr><td>${r}</td><td>${v}</td><td>${sit ? pill(sit === 'confirmado' ? 'ok' : sit === 'nao_verificado' ? 'bad' : 'gold', OP_SIT[sit] || sit) : pill('bad', 'Não informado')}</td></tr>`;
+  return `<section class="op-ficha"><h3>Ficha da oportunidade · ${esc(p.id)}</h3>
+    <div class="tbl"><table><tr><th>Dado</th><th>Valor</th><th>Situação</th></tr>
+      ${linha('Tipo', esc({ casa: 'Casa', apartamento: 'Apartamento', terreno: 'Terreno', comercial: 'Comercial', outro: 'Outro' }[p.tipoImovel] || '—'), p.tipoImovel ? 'declarado' : '')}
+      ${linha('Área', p.area ? n2(p.area) + ' m²' : '—', p.area ? p.areaSit || 'nao_verificado' : '')}
+      ${linha('Quartos', p.quartos != null && p.quartos !== '' ? esc(String(p.quartos)) : '—', p.quartos != null && p.quartos !== '' ? 'declarado' : '')}
+      ${linha('Preço pedido', p.preco ? brl(cent(+p.preco)) + (p.negocio === 'venda' ? '' : '/mês') : '—', p.preco ? p.precoSit || 'nao_verificado' : '')}
+      <tr><td>Fonte e data do preço</td><td colspan="2">${esc(OP_FONTE_PRECO[p.precoFonte] || '—')}${p.precoData ? ' · ' + fmtData(p.precoData) : ''}${urlOk(p.link) ? ` · <a href="${esc(p.link)}" target="_blank" rel="noopener">anúncio</a>` : ''}</td></tr>
+      <tr><td>Origem do contato</td><td colspan="2">${esc(PR_FONTE[p.fonte] || '—')} · ${p.contatoOrigemOk ? pill('ok', `confirmado por ${esc(p.contatoOrigemOk.quem)} em ${fmtData(p.contatoOrigemOk.em)}`) : pill('gold', 'a confirmar antes do contato')}</td></tr></table></div>
+    <h3>Prioridade ${s.nota}/100</h3><ul class="op-fat">${s.fat.map(f => `<li class="${f.ok ? 'ok' : ''}"><b>${f.ok ? '+' + f.pts : '0'}</b> ${esc(f.t)}${f.det ? ` <span class="sub">(${esc(f.det)})</span>` : ''}</li>`).join('')}</ul>
+    <p class="sub">A prioridade só organiza a fila de análise. Usa apenas dados do imóvel e do negócio; nunca dados pessoais do proprietário.</p>
+    <h3>Comparação de preço</h3><p><b>${esc(c.leitura)}</b></p>
+    <div class="kpis op-k"><div><span>Seu preço por m²</span><b class="num">${c.meu ? brl(c.meu) : '—'}</b><em>${c.modo === 'venda' ? 'venda' : 'aluguel/mês'}</em></div><div><span>Média dos fechados</span><b class="num">${c.mF ? brl(c.mF) : '—'}</b><em>${c.fech.length} referência(s)</em></div><div><span>Média dos anunciados</span><b class="num">${c.mA ? brl(c.mA) : '—'}</b><em>anúncio não é valor de mercado</em></div></div>
+    ${c.avisos.length ? `<ul class="op-av">${c.avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+    ${c.todos.length ? `<div class="tbl"><table><tr><th>Referência</th><th>Tipo</th><th class="num">Valor</th><th class="num">m²</th><th>Data</th><th>Fonte</th></tr>${c.todos.slice(0, 15).map(x => `<tr><td>${esc(x.nome)}${x.bairro ? `<br><small>${esc(x.bairro)}</small>` : ''}</td><td>${x.tipo === 'fechado' ? pill('ok', 'Fechado') : pill('', 'Anunciado')}</td><td class="num">${brl(x.valorC)}</td><td class="num">${x.area ? n2(x.area) : '—'}</td><td>${x.em ? fmtData(String(x.em).slice(0, 10)) : '—'}</td><td>${x.link && urlOk(x.link) ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.origem)}</a>` : esc(x.origem)}</td></tr>`).join('')}</table></div>` : '<p class="sub">Nenhuma referência ainda. Anote referências dos portais (com link e data) ou espere a Elora ter negócios parecidos.</p>'}
+    <details class="op-met"><summary>Como foi calculado</summary><p class="sub">${esc(c.metodo)}</p></details>
+    <div class="acts">${bt('op-ref', '+ Referência externa', { id: p.id })}${bt('op-rel', 'Relatório de preço para a visita', { id: p.id }, 'elora')}${p.contatoOrigemOk ? '' : bt('op-origem', 'Confirmar origem do contato', { id: p.id })}</div>
+    ${(p.hist || []).length ? `<h3>Histórico de etapas</h3><ul class="op-hist">${p.hist.slice(-12).reverse().map(h => `<li>${fmtData(String(h.em).slice(0, 10))} · <b>${esc(PR_ETAPA[h.de] || h.de || 'novo')} → ${esc(PR_ETAPA[h.para] || h.para)}</b> · ${esc(h.quem || '')}${h.motivo ? ' · ' + esc(h.motivo) : ''}</li>`).join('')}</ul>` : ''}
+  </section>`;
+}
+function opRelatorio(p) {
+  const s = opPontuar(p), c = s.comp, L = [];
+  L.push(`RELATÓRIO DE PREÇO PARA A VISITA DE CAPTAÇÃO · ${EMPRESA}`, `Gerado em ${fmtData(REF)} · uso interno do corretor · não é laudo nem avaliação (avaliação formal: PTAM pelo corretor ou laudo pela NBR 14653)`, '');
+  L.push(`Imóvel: ${p.descricao}${p.bairro ? ' · ' + String(p.bairro).split(',')[0] : ''} (endereço exato omitido)`, `Negócio: ${c.modo === 'venda' ? 'venda' : 'locação'}`);
+  L.push(`Área: ${p.area ? n2(p.area) + ' m² (' + (OP_SIT[p.areaSit] || 'não verificado') + ')' : 'não informada'}`, `Preço pedido: ${p.preco ? brl(cent(+p.preco)) + ' (' + (OP_SIT[p.precoSit] || 'não verificado') + '; ' + (OP_FONTE_PRECO[p.precoFonte] || 'fonte não informada') + (p.precoData ? ', ' + fmtData(p.precoData) : '') + ')' : 'não informado'}`, '');
+  L.push('LEITURA', c.leitura, `Seu m²: ${c.meu ? brl(c.meu) : '—'} · média dos fechados: ${c.mF ? brl(c.mF) : '—'} (${c.fech.length} ref.) · média dos anunciados: ${c.mA ? brl(c.mA) : '—'}`, '');
+  if (c.avisos.length) L.push('LIMITAÇÕES', ...c.avisos.map(a => '- ' + a), '');
+  L.push('REFERÊNCIAS', ...c.todos.slice(0, 15).map(x => `- [${x.tipo === 'fechado' ? 'FECHADO' : 'ANUNCIADO'}] ${x.nome}${x.bairro ? ', ' + x.bairro : ''}: ${brl(x.valorC)}${x.area ? ', ' + n2(x.area) + ' m²' : ''}${x.em ? ', ' + fmtData(String(x.em).slice(0, 10)) : ''} · ${x.origem}${x.link ? ' · ' + x.link : ''}`), '');
+  L.push('MÉTODO', c.metodo, '', 'PERGUNTAS PARA CONFIRMAR NA VISITA', '- Área na matrícula e no IPTU', '- Estado de conservação e reformas (ano)', '- Documentação: matrícula atualizada, IPTU, condomínio, débitos', '- Prazo e motivo da decisão (só o que o proprietário quiser contar)', '- Exclusividade: prazo e comissão por escrito');
+  entregar(`relatorio-preco-${p.id}.txt`, L.join('\n')); registrar('Imóveis', `Relatório de preço para visita gerado: ${p.descricao} (${p.id}).`);
+}
+function opNovaRef(id) {
+  abrirDlg(`<h2>Referência externa</h2><p class="sub">Anote um imóvel parecido que você viu num portal ou soube por um colega. Copie à mão: nada é puxado automaticamente dos portais.</p>
+  <form id="frm-op-ref" data-id="${esc(id)}"><div class="fgrid">
+    <div class="f"><label for="or-tipo">O valor é</label><select id="or-tipo"><option value="anunciado">Preço anunciado</option><option value="fechado">Valor fechado (negócio feito)</option></select></div>
+    <div class="f"><label for="or-v">Valor (R$) *</label><input id="or-v" inputmode="decimal" required></div><div class="f"><label for="or-a">Área (m²)</label><input id="or-a" inputmode="decimal"></div>
+    <div class="f"><label for="or-b">Bairro</label><input id="or-b" maxlength="60"></div><div class="f"><label for="or-d">Data da consulta *</label><input id="or-d" type="date" required value="${REF}"></div>
+    <div class="f w"><label for="or-l">Link (fonte)</label><input id="or-l" type="url" maxlength="300" placeholder="https://"></div><div class="f w"><label for="or-o">Descrição curta</label><input id="or-o" maxlength="100" placeholder="Ex.: casa 3 dorm., rua paralela"></div></div>
+    <div class="acts" style="margin-top:12px">${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Salvar referência</button></div></form>`);
+}
+// Toda troca de etapa de prospect fica no histórico, venha de onde vier (formulário, botão "Conversou", captação).
+(function () { const orig = store.salvar.bind(store);
+  store.salvar = function (col, id, obj) {
+    if (col === 'prospects' && obj && DB.prospects[id] && DB.prospects[id].etapa !== obj.etapa) { const de = DB.prospects[id].etapa, motivo = obj._motivo || ''; delete obj._motivo;
+      obj = { ...obj, hist: [...(obj.hist || DB.prospects[id].hist || []), { em: new Date(AGORA()).toISOString(), quem: quemOpera() || prQuem(), de, para: obj.etapa, motivo: motivo || 'registrado pela ação na tela' }].slice(-60) }; }
+    else if (col === 'prospects' && obj && obj._motivo) delete obj._motivo;
+    return orig(col, id, obj); }; })();
+// Visão por bairro (o mapa por endereço depende da chave de geocodificação).
+function opPorBairro(ps) {
+  const g = {}; for (const p of ps) { const b = String(p.bairro || '').split(',')[0].trim() || 'Bairro não informado'; (g[b] = g[b] || []).push(p); }
+  const rows = Object.entries(g).map(([b, arr]) => ({ b, n: arr.length, ab: arr.filter(prAberto).length, cap: arr.filter(p => p.etapa === 'captado').length, nota: Math.round(arr.reduce((s, p) => s + opPontuar(p).nota, 0) / arr.length) })).sort((a, b) => b.ab - a.ab || b.n - a.n);
+  return `<div class="tbl"><table><tr><th>Bairro</th><th class="num">Mapeados</th><th class="num">Em aberto</th><th class="num">Captados</th><th class="num">Prioridade média</th></tr>${rows.map(r => `<tr><td>${esc(r.b)}</td><td class="num">${r.n}</td><td class="num">${r.ab}</td><td class="num">${r.cap}</td><td class="num">${r.nota}</td></tr>`).join('')}</table></div>
+  <p class="sub">Localização por bairro, sem o endereço exato. O mapa com marcadores entra quando houver uma chave de geocodificação (Google ou outro serviço) configurada.</p>`;
+}
 
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
@@ -15094,6 +15211,18 @@ Object.assign(ACOES, { 'part-pagar': d => { if (!ehGestor || !DB.corretores[d.k]
 Object.assign(ACOES, { 'conc-desfazer': d => desfazerConciliacao(d.lote), 'conc-ignorar': d => { salvarConfig({ ofxPend: ((DB.config || {}).ofxPend || []).filter(p => p.fitid !== d.f), ofxVistos: [...((DB.config || {}).ofxVistos || []), d.f].slice(-3000) }); render(); },
   'regua-toggle': () => { salvarConfig({ reguaOff: !(DB.config || {}).reguaOff }); toast((DB.config || {}).reguaOff ? 'Régua de cobrança pausada.' : 'Régua de cobrança ligada.'); render(); } });
 document.addEventListener('change', e => { const t = e.target; if (!t || t.id !== 'conc-arq' || !t.files || !t.files[0]) return; const f = t.files[0]; if (f.size > 5 * 1024 * 1024) return toast('Extrato acima de 5 MB.'); const r = new FileReader(); r.onload = () => conciliarOFX(String(r.result || ''), f.name); r.readAsText(f, 'latin1'); });
+Object.assign(ACOES, { 'pr-ficha': d => abrirProsp(d.id), 'op-ref': d => opNovaRef(d.id), 'op-rel': d => { const p = DB.prospects[d.id]; if (p) opRelatorio(p); },
+  'op-origem': d => { const p = DB.prospects[d.id]; if (!p) return; abrirDlg(`<h2>Origem do contato</h2><p class="sub">Antes de ligar ou escrever, confirme. Fica registrado quem confirmou.</p><form id="frm-op-or" data-id="${esc(d.id)}">
+    <label class="vl-ck"><input type="checkbox" required> O contato veio de ${esc(PR_FONTE[p.fonte] || 'fonte informada')}: público no anúncio ou na placa, ou indicado com permissão.</label>
+    <label class="vl-ck"><input type="checkbox" required> O canal (${p.telefone ? 'telefone/WhatsApp' : 'chat do portal'}) é o que o proprietário divulgou ou autorizou.</label>
+    <label class="vl-ck"><input type="checkbox" required> Ele não pediu para não ser contatado.</label>
+    <div class="acts" style="margin-top:12px">${bt('fechar', 'Cancelar')}<button class="btn" type="submit">Confirmar</button></div></form>`); } });
+document.addEventListener('submit', e => { const f = e.target; if (!f || !['frm-op-ref', 'frm-op-or'].includes(f.id)) return; e.preventDefault(); e.stopImmediatePropagation(); const p = DB.prospects[f.dataset.id]; if (!p) return;
+  if (f.id === 'frm-op-or') { store.salvar('prospects', p.id, { ...p, contatoOrigemOk: { quem: quemOpera() || prQuem(), em: REF } }); registrar('Imóveis', `Origem do contato confirmada: ${p.descricao} (${p.id}).`); return abrirProsp(p.id); }
+  const g = x => ($(x) ? $(x).value.trim() : ''), nd = x => { const v = parseFloat(String(x || '').replace(/[^\d,.-]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')); return v > 0 && isFinite(v) ? v : null; };
+  const v = nd(g('or-v')); if (!v) return toast('Informe o valor.'); if (!/^\d{4}-\d{2}-\d{2}$/.test(g('or-d'))) return toast('Informe a data da consulta.');
+  const ref = { tipo: g('or-tipo') === 'fechado' ? 'fechado' : 'anunciado', valor: v, area: nd(g('or-a')), bairro: g('or-b').slice(0, 60), data: g('or-d'), link: urlOk(g('or-l')) ? g('or-l') : '', obs: g('or-o').slice(0, 100), por: quemOpera() || prQuem() };
+  store.salvar('prospects', p.id, { ...p, refs: [...(p.refs || []), ref].slice(-40) }); toast('Referência anotada.'); abrirProsp(p.id); }, true);
 Object.assign(ACOES, { 'sub-mais': d => { estado.subMais = estado.subMais === d.g ? '' : d.g; render(); } });
 Object.assign(ACOES, { 'pre-entregar': d => abrirDistribuicao(d.id), 'pre-abrir': () => { estado.preAberto = !estado.preAberto; render(); }, 'pre-ver': () => { estado.preVer = !estado.preVer; render(); } });
 Object.assign(ACOES, { 'manual-pdf': d => baixarManual(d.t, d.id), manuais: () => abrirManuais() });
