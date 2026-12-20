@@ -27,8 +27,8 @@ public class JdbcJornadaRepository implements JornadaRepository {
     @Override
     public List<ClienteEmJornada> listar(TenantId tenant, LocalDate hoje) {
         return jdbc.sql(SELECT + """
-                where j.tenant_id = :t and j.desde <= :hoje
-                  and ((j.perfil = 'comprador' and j.desde >= :hoje - 180) or (j.perfil <> 'comprador' and j.desde >= :hoje - 90))
+                where j.tenant_id = :t and j.desde <= cast(:hoje as date)
+                  and ((j.perfil = 'comprador' and j.desde >= cast(:hoje as date) - 180) or (j.perfil <> 'comprador' and j.desde >= cast(:hoje as date) - 90))
                 order by j.desde desc
                 """).param("t", tenant.valor()).param("hoje", Date.valueOf(hoje)).query((rs, n) -> mapear(rs)).list();
     }
