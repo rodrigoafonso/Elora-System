@@ -49,4 +49,5 @@ O CI (`.github/workflows/ci.yml`) roda tudo isso em cada pull request.
 1. [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) — camadas, módulos e o caminho para escalar.
 2. [`docs/MIGRACAO.md`](docs/MIGRACAO.md) — quais telas já são React e como migrar a próxima.
 3. [`CONTRIBUTING.md`](CONTRIBUTING.md) — branches, commits e revisão.
-4. [`docs/estado-do-sistema-prototipo.md`](docs/estado-do-sistema-prototipo.md) — todas as regras do protótipo.
+4. [`docs/MCP.md`](docs/MCP.md) — conector do Claude (MCP): ferramentas, autenticação e como conectar.
+5. [`docs/estado-do-sistema-prototipo.md`](docs/estado-do-sistema-prototipo.md) — todas as regras do protótipo.

@@ -39,7 +39,7 @@ public final class CasaMaisDtos {
             LocalDate aprovadoEm, LocalDate executadoEm, OrcamentoDto orcamento, BigDecimal margemPct, BigDecimal margemRecebida,
             LocalDate recebidaEm, BigDecimal corretorPct, BigDecimal fundoPct, AvaliacaoDto avaliacao) {
 
-        static PedidoDto de(PedidoServico p) {
+        public static PedidoDto de(PedidoServico p) {
             var d = p.dados();
             var o = d.orcamento();
             var a = d.avaliacao();
@@ -54,21 +54,21 @@ public final class CasaMaisDtos {
 
     public record ParceiroDto(String id, String nome, List<String> categorias, BigDecimal comissaoPct, String whatsapp, String cidades,
                               String prazo, String apresentacao, boolean ativo) {
-        static ParceiroDto de(Parceiro p) {
+        public static ParceiroDto de(Parceiro p) {
             return new ParceiroDto(p.id(), p.nome(), p.chavesDasCategorias(), p.comissaoPct(), p.whatsapp(), p.cidades(), p.prazo(),
                     p.apresentacao(), p.ativo());
         }
     }
 
     public record RegrasDto(@NotNull BigDecimal corretorPct, @NotNull BigDecimal fundoBoaIdeiaPct, @NotNull BigDecimal taxaPlugPlay) {
-        static RegrasDto de(RegrasCasaMais r) {
+        public static RegrasDto de(RegrasCasaMais r) {
             return new RegrasDto(r.corretorPct(), r.fundoBoaIdeiaPct(), r.taxaPlugPlay().emReais());
         }
     }
 
     public record JornadaDto(String perfil, String referencia, String nome, String telefone, String imovelId, String corretorId,
                              String corretorNome, LocalDate desde, String rotulo, int pedidos) {
-        static JornadaDto de(ClienteEmJornada j) {
+        public static JornadaDto de(ClienteEmJornada j) {
             return new JornadaDto(j.perfil().chave(), j.referencia(), j.nome(), j.telefone(), j.imovelRef(), j.corretorRef(),
                     j.corretorNome(), j.desde(), j.rotulo(), j.pedidos());
         }

@@ -7,6 +7,14 @@ elora:
     aceitar-cabecalho: true
   seguranca:
     desligada: true
+  # Conector MCP local (valores só de desenvolvimento; em produção vêm de variáveis de ambiente).
+  mcp:
+    habilitado: ${MCP_HABILITADO:true}
+    url-publica: ${MCP_URL_PUBLICA:http://localhost:8080}
+    segredo: ${MCP_SEGREDO:dev-somente-local-segredo-de-assinatura-0123456789}
+    client-id: ${MCP_CLIENT_ID:elora-claude-dev}
+    client-secret: ${MCP_CLIENT_SECRET:dev-somente-local-client-secret}
+    chave-acesso: ${MCP_CHAVE_ACESSO:dev-chave-de-acesso-local}
 logging:
   level:
     br.com.elora: debug

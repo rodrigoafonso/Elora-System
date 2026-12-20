@@ -42,3 +42,12 @@ elora:
     aceitar-cabecalho: false
   seguranca:
     desligada: false
+  # Conector MCP para o Claude (docs/MCP.md). Desligado por padrão; ligado, exige todas as variáveis abaixo.
+  mcp:
+    habilitado: ${MCP_HABILITADO:false}
+    url-publica: ${MCP_URL_PUBLICA:}
+    segredo: ${MCP_SEGREDO:}
+    client-id: ${MCP_CLIENT_ID:}
+    client-secret: ${MCP_CLIENT_SECRET:}
+    chave-acesso: ${MCP_CHAVE_ACESSO:}
+    tenant: ${MCP_TENANT:elora}

@@ -41,6 +41,10 @@ public class CasaMaisCasosDeUso {
         return pedidos.listar(t).stream().sorted(Comparator.comparing((PedidoServico p) -> p.dados().criadoEm()).reversed()).toList();
     }
 
+    public PedidoServico buscarPedido(TenantId t, String pedidoId) {
+        return pedidos.buscar(t, pedidoId).orElseThrow(() -> new NaoEncontradoException("Pedido não encontrado."));
+    }
+
     public List<Parceiro> listarParceiros(TenantId t) {
         return parceiros.listar(t);
     }
