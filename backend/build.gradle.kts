@@ -42,5 +42,7 @@ tasks.withType<JavaCompile> {
 
 tasks.test {
     useJUnitPlatform()
+    // Docker 29+ recusa a API 1.32 que o Testcontainers 1.21 usa por padrão.
+    systemProperty("api.version", "1.44")
     testLogging { events("failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
 }
