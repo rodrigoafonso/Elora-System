@@ -46,6 +46,11 @@ class CasaMaisApiIT {
     }
 
     @Test
+    void clientesEmJornada() throws Exception {
+        mvc.perform(get("/api/v1/casamais/jornadas").header("X-Tenant-Id", "elora")).andExpect(status().isOk());
+    }
+
+    @Test
     void outraImobiliariaNaoVeOsDados() throws Exception {
         mvc.perform(get("/api/v1/casamais/pedidos").header("X-Tenant-Id", "outra-imob")).andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(0)));
     }
