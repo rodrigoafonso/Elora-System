@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Protótipo de referência (Elora Partner OS, versão 104). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
+<!-- Protótipo de referência (Elora Partner OS, versão 105). Não editar: é a especificação visual e de comportamento das telas ainda não migradas. -->
 <style>body.embed .side,body.embed .tabbar{display:none!important}body.embed .app{grid-template-columns:minmax(0,1fr)!important}</style>
 <script>
 /* Modo embutido (?embed=1): usado pelo front-end React enquanto a tela não é migrada.
@@ -1224,8 +1224,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 /*ENGINE-START*/
 const pad = n => String(n).padStart(2, '0');
 const hojeISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
-const COLS = ['corretores', 'pessoas', 'imoveis', 'contratos', 'leads', 'chamados', 'ideias', 'avaliacoes', 'tarefas', 'campanhas', 'lancamentos', 'tickets', 'okrs', 'cobrancas', 'concorrentes', 'prospects', 'reunioes', 'parceiros', 'servicos', 'pacotes', 'empresas', 'envios', 'rascunhos', 'inovacoes', 'apresentacoes', 'lotes', 'posts', 'fontes', 'automacoes', 'autoexec', 'aprovacoes', 'sinais', 'portab', 'atend', 'entradas'];
-const CONFIG_PADRAO = { custoDiretoPct: 25, participacaoPct: 40, gestaoPct: 5, margemMinPct: 55, vendaDeducaoPct: 0, vendaCaptPct: 40, vendaTetoPct: 50, divisaoCaptPct: 60, indicacaoMaxPct: 25, creciJ: '', responsavel: '', vendaPct: 6, vendaCorretorPct: 40, locCorretorPct: 20, pctLeadElora: 40, pctLeadProprio: 45, diaPagamento: 10, repasseDias: 5, soSeguroFianca: false,
+const COLS = ['corretores', 'pessoas', 'imoveis', 'contratos', 'leads', 'chamados', 'ideias', 'avaliacoes', 'tarefas', 'campanhas', 'lancamentos', 'tickets', 'okrs', 'cobrancas', 'concorrentes', 'prospects', 'reunioes', 'parceiros', 'servicos', 'pacotes', 'empresas', 'envios', 'rascunhos', 'inovacoes', 'apresentacoes', 'lotes', 'posts', 'fontes', 'automacoes', 'autoexec', 'aprovacoes', 'sinais', 'portab', 'atend', 'entradas', 'candidatos'];
+const CONFIG_PADRAO = { custoDiretoPct: 25, participacaoPct: 40, gestaoPct: 5, margemMinPct: 55, vendaDeducaoPct: 0, vendaCaptPct: 40, vendaTetoPct: 50, divisaoCaptPct: 60, indicacaoMaxPct: 25, saidaMeses: 12, creciJ: '', responsavel: '', vendaPct: 6, vendaCorretorPct: 40, locCorretorPct: 20, pctLeadElora: 40, pctLeadProprio: 45, diaPagamento: 10, repasseDias: 5, soSeguroFianca: false,
   aceiteMin: 15, rodizioAuto: false, rodizioPausado: false, whatsapp: '', site: '',
   rodizioHorario: false, rodizioDias: [1, 2, 3, 4, 5], rodizioIni: '08:00', rodizioFim: '18:00', cubValor: 0, cubMes: '', funil: [], pixTipo: '', pixChave: '', pixNome: '', pixCidade: '', cartaoLink: '' };
 const novoDB = () => ({ ...Object.fromEntries(COLS.map(c => [c, {}])), config: { ...CONFIG_PADRAO }, log: [] });
@@ -1264,7 +1264,7 @@ const fmtData = s => /^\d{4}-\d{2}-\d{2}/.test(s || '') ? s.slice(8, 10) + '/' +
 const brl = cent => (cent / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const pct = n => (+n).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%';
 
-const CHAVE_MIN = { atend: 'nome', portab: 'nome', sinais: 'texto', posts: 'tema', corretores: 'nome', pessoas: 'nome', leads: 'nome', imoveis: 'descricao', chamados: 'titulo', contratos: 'inicio', ideias: 'titulo', avaliacoes: 'status', tickets: 'titulo', okrs: 'objetivo', tarefas: 'titulo', campanhas: 'titulo', lancamentos: 'descricao', cobrancas: 'descricao', concorrentes: 'nome', prospects: 'etapa', reunioes: 'data', parceiros: 'nome', servicos: 'status', pacotes: 'tipo', empresas: 'nome', envios: 'imovelId', rascunhos: 'status', inovacoes: 'titulo', apresentacoes: 'leadId', lotes: 'comp', fontes: 'nome', automacoes: 'nome', autoexec: 'regra', aprovacoes: 'tipo', empresas: 'nome', entradas: 'texto' };
+const CHAVE_MIN = { atend: 'nome', portab: 'nome', sinais: 'texto', posts: 'tema', corretores: 'nome', pessoas: 'nome', leads: 'nome', imoveis: 'descricao', chamados: 'titulo', contratos: 'inicio', ideias: 'titulo', avaliacoes: 'status', tickets: 'titulo', okrs: 'objetivo', tarefas: 'titulo', campanhas: 'titulo', lancamentos: 'descricao', cobrancas: 'descricao', concorrentes: 'nome', prospects: 'etapa', reunioes: 'data', parceiros: 'nome', servicos: 'status', pacotes: 'tipo', empresas: 'nome', envios: 'imovelId', rascunhos: 'status', inovacoes: 'titulo', apresentacoes: 'leadId', lotes: 'comp', fontes: 'nome', automacoes: 'nome', autoexec: 'regra', aprovacoes: 'tipo', empresas: 'nome', entradas: 'texto', candidatos: 'nome' };
 // Cache por identidade: toda gravação troca o objeto da coleção (DB[col] = {...}), então o cache nunca fica velho.
 const LISTA_CACHE = new Map(), IDX_CACHE = new Map();
 const listaBase = col => { const src = DB[col] || {}, c = LISTA_CACHE.get(col); if (c && c.src === src) return c.arr;
@@ -1280,6 +1280,8 @@ const nomeP = id => (DB.pessoas[id] || {}).nome || '—';
 const imovelDe = c => DB.imoveis[c.imovelId] || {};
 const rot = id => { const c = DB.contratos[id] || {}, im = imovelDe(c); return `${im.descricao || 'Imóvel'}, ${bairro(im)} (${c.imovelId || id})`; };
 const apto = k => !!k && k.creciSit === 'ativo' && !!k.sindicato;
+// Saída do corretor: em bons termos, a recorrência segue por saidaMeses; com aliciamento de cliente ou proprietário, para no mês da saída.
+const saidaCorta = (k, comp) => !!k && !!k.saidaEm && comp > (k.saidaMotivo === 'aliciamento' ? k.saidaEm.slice(0, 7) : somaMeses(k.saidaEm, numCfg('saidaMeses', 12)).slice(0, 7));
 const paraLocacao = im => ['locacao', 'ambos'].includes(im.finalidade || 'locacao');
 const aVenda = im => im.finalidade === 'venda' || im.finalidade === 'ambos';
 const contratoAtivoDo = imovelId => indice('ativoPorImovel', 'contratos', cs => { const m = new Map(); for (const c of cs) if (c.status === 'ativo' && !m.has(c.imovelId)) m.set(c.imovelId, c); return m; }).get(imovelId);
@@ -1335,7 +1337,7 @@ function linhas(ms = meses()) {
       const p = (c.pag || {})[comp];
       const regra = p ? { taxa: p.taxa, custoPct: p.custoPct, partPct: p.partPct } : { taxa: c.taxa, custoPct: cfg.custoDiretoPct, partPct: partLocPct(im) };
       const k = calcular(p ? p.valor : aluguelEm(c, comp), regra.taxa, regra.custoPct, regra.partPct);
-      if (!cor) k.valorC = 0;                      // captação da própria Elora: sem participação
+      if (!cor || saidaCorta(cor, comp)) k.valorC = 0;   // captação da própria Elora, ou corretor que saiu além do prazo: sem participação
       const venc = comp + '-' + pad(Math.min(c.venc || 5, ultimoDia(comp)));
       if ((venc < c.inicio || (venc === c.inicio && !c.antecipada)) && !p) continue;   // o primeiro aluguel vence depois da entrada: no dia da assinatura seria cobrança antecipada (Lei 8.245/91, art. 20)
       const susp = cor ? suspensaoRec(c, venc) : null, ind = cor ? (p ? (p.ind && DB.corretores[p.ind.id] ? p.ind : null) : indDe(im)) : null, indC = ind ? fracao(k.valorC, ind.pct) : 0;
@@ -1410,7 +1412,7 @@ function repasses(ls, comp) {
 
 // Parte mensal de um corretor em um contrato, pela regra em vigor: como origem (sem a indicação) e como quem indicou.
 function recorrenciaC(c, kid, aluguel) {
-  const im = imovelDe(c); if (!DB.corretores[im.corretorId]) return 0;
+  const im = imovelDe(c); if (!DB.corretores[im.corretorId] || saidaCorta(DB.corretores[im.corretorId], mesRef())) return 0;
   const tot = calcular(aluguel != null ? aluguel : c.aluguel, c.taxa, DB.config.custoDiretoPct, partLocPct(im)).valorC, ind = indDe(im), indC = ind ? fracao(tot, ind.pct) : 0;
   return (im.corretorId === kid ? tot - indC : 0) + (ind && ind.id === kid ? indC : 0);
 }
@@ -1465,6 +1467,7 @@ function ranquearCorretores(l) {
   const acha = lista_ => String(lista_ || '').split(',').map(x => x.trim()).filter(Boolean).filter(x => alvo.includes(semAcento(x)));
   return lista('corretores').map(k => {
     if (!apto(k)) return { id: k.id, nome: k.nome, apto: false, pontos: -1, motivos: ['cadastro pendente: não pode receber leads (Lei 6.530/78, art. 20, II)'] };
+    if (k.saidaEm && k.saidaEm <= REF) return { id: k.id, nome: k.nome, apto: false, fora: true, pontos: -1, motivos: [`saiu da Elora em ${fmtData(k.saidaEm)}`] };
     if (k.folgaAte && k.folgaAte >= REF) return { id: k.id, nome: k.nome, apto: false, fora: true, pontos: -1, motivos: [`em folga até ${fmtData(k.folgaAte)}`] };
     if (DB.config.treinoExige && !treinoStatus(k).trilhaOk) return { id: k.id, nome: k.nome, apto: false, fora: true, pontos: -1, motivos: ['trilha obrigatória do treinamento pendente'] };
     const rec = (l.recusas || []).find(r => r.k === k.id);
@@ -8561,6 +8564,36 @@ function opPorBairro(ps) {
   <p class="sub">Localização por bairro, sem o endereço exato. O mapa com marcadores entra quando houver uma chave de geocodificação (Google ou outro serviço) configurada.</p>`;
 }
 
+// ---------- Candidatos a associado: da página Seja Associado até a rede ----------
+const CAND_ET = [['novo', 'Novo'], ['creci', 'CRECI conferido'], ['contrato', 'Contrato assinado'], ['treino', 'Em treinamento'], ['ativo', 'Ativo na rede']];
+const CAND_PROX = { novo: ['creci', 'Conferi o CRECI'], creci: ['contrato', 'Contrato assinado'], contrato: ['treino', 'Começou o treinamento'], treino: ['ativo', 'Ativar na rede'] };
+const EXP_C = { ate1: 'menos de 1 ano', '1a3': '1 a 3 anos', '3a10': '3 a 10 anos', mais10: 'mais de 10 anos' };
+function painelCandidatos() {
+  const cs = lista('candidatos'), abertos = cs.filter(c => !['ativo', 'recusado'].includes(c.etapa || 'novo')).sort((a, b) => String(a.entradaEm || '').localeCompare(String(b.entradaEm || '')));
+  const conta = e => cs.filter(c => (c.etapa || 'novo') === e).length, ativos = conta('ativo'), dec = ativos + conta('recusado');
+  const link = (DB.config || {}).recrutaLink || '';
+  return `<section class="panel" id="candidatos"><h2>Candidatos a associado · ${abertos.length} em andamento</h2>
+    <p class="sub">Quem veio da página Seja Associado, de indicação ou do Instagram. Cada etapa tem um botão; ao ativar, o candidato vira corretor da rede com o CRECI e a data de conferência.</p>
+    <div class="kpis">${CAND_ET.map(([e, r]) => `<div><span>${r}</span><b class="num">${conta(e)}</b></div>`).join('')}<div><span>Aprovação</span><b class="num">${dec ? Math.round(ativos / dec * 100) + '%' : '—'}</b><em>${ativos} ativo(s) de ${dec} decidido(s)</em></div></div>
+    ${abertos.length ? `<div class="tbl"><table><tr><th>Candidato</th><th>CRECI</th><th>Experiência</th><th>Etapa</th><th class="r">Dias</th><th></th></tr>
+    ${abertos.map(c => { const et = c.etapa || 'novo', px = CAND_PROX[et], d = c.entradaEm ? dias(c.entradaEm, REF) : null, ind = c.indicadoPor && DB.corretores[c.indicadoPor];
+      return `<tr><td><b>${esc(c.nome)}</b><small>${esc(c.cidade || 'cidade não informada')} · ${esc({ ambos: 'locação e venda', locacao: 'locação', venda: 'venda' }[c.atua] || '—')}${ind ? ' · indicado por ' + esc(ind.nome) : ''}</small></td>
+        <td>${c.creci ? `<b>${esc(c.creci)}</b><small>${c.creciOkEm ? 'conferido em ' + fmtData(c.creciOkEm) : 'a conferir na consulta pública do CRECI'}</small>` : pill('gold', 'Sem CRECI') + '<small>entra em formação: sem leads nem participação até a inscrição</small>'}</td>
+        <td>${esc(EXP_C[c.experiencia] || '—')}</td><td>${pill(et === 'treino' ? 'ok' : '', (CAND_ET.find(x => x[0] === et) || [0, et])[1])}</td>
+        <td class="r num">${d == null ? '—' : d}${d != null && d > 7 && et === 'novo' ? '<small>sem retorno há mais de 7 dias</small>' : ''}</td>
+        <td><div class="acts">${px ? bt('cand-av', px[1], { id: c.id }, et === 'treino' ? 'elora' : '') : ''}${zapBt(c.telefone, `Olá, ${tratar(c.nome)}! Aqui é a equipe da ${EMPRESA}, sobre o Programa Elora Associados.`)}${bt('editar', 'Editar', { col: 'candidatos', id: c.id })}${bt('cand-rec', estado.confirmar === 'cr' + c.id ? 'Confirmar recusa' : 'Recusar', { id: c.id }, estado.confirmar === 'cr' + c.id ? 'danger' : '')}</div></td></tr>`; }).join('')}
+    </table></div>` : vazio('Nenhum candidato em andamento.')}
+    <div class="acts" style="justify-content:flex-start;margin-top:12px">${bt('novo', 'Novo candidato', { col: 'candidatos' }, '')}
+      <input id="cand-link" type="url" placeholder="Link da página Seja Associado (https://...)" aria-label="Link da página Seja Associado" value="${esc(link)}" style="min-width:260px">${bt('cand-link', 'Salvar link')}${urlOk(link) ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Abrir a página</a>` : ''}</div>
+    <p class="sub">Confira a inscrição na consulta pública do CRECI-SP e registre a data. Sem CRECI, o candidato pode entrar em formação e indicar negócios; a participação fica retida até a inscrição ativa (Lei 6.530/78, art. 20, II).</p></section>`;
+}
+function ativarCandidato(c) {
+  const kid = novoId('corretores');
+  store.salvar('corretores', kid, { id: kid, nome: c.nome, telefone: c.telefone || '', creci: c.creci || 'Em formação', creciSit: c.creci && c.creciOkEm ? 'ativo' : 'em_verificacao', ...(c.creciOkEm ? { creciConferidoEm: c.creciOkEm } : {}),
+    nivel: 'Partner', regioes: c.cidade || '', especialidades: { ambos: 'locação, venda', locacao: 'locação', venda: 'venda' }[c.atua] || '', candidatoId: c.id, entradaEm: REF });
+  return kid;
+}
+
 // ---------- Chat interno ----------
 const CHAT_CANAIS = () => [['geral', 'Geral'], ...DEPTOS.map(d => [semAcento(d).replace(/[^a-z]/g, ''), nd(d)])];
 const chatNome = () => estado.perfil === 'corretor' && DB.corretores[eu()] ? DB.corretores[eu()].nome : (prefLer('chatNome') || '');
@@ -9646,7 +9679,7 @@ function viewPessoas() {
 
 // ---------- Corretores e regra ----------
 // ---------- Programa Elora Associados: regras, simulador, previsão e dicas ----------
-const PROG_PADRAO = { custoDiretoPct: 25, participacaoPct: 40, gestaoPct: 5, margemMinPct: 55, vendaDeducaoPct: 0, vendaCaptPct: 40, vendaTetoPct: 50, divisaoCaptPct: 60, indicacaoMaxPct: 25, pctLeadElora: 40, pctLeadProprio: 45 };
+const PROG_PADRAO = { custoDiretoPct: 25, participacaoPct: 40, gestaoPct: 5, margemMinPct: 55, vendaDeducaoPct: 0, vendaCaptPct: 40, vendaTetoPct: 50, divisaoCaptPct: 60, indicacaoMaxPct: 25, pctLeadElora: 40, pctLeadProprio: 45, saidaMeses: 12 };
 const CAMPOS_PROG = [
   ['custoDiretoPct', 'Custos diretos da locação (% da taxa de administração)', 0, 80, 0.5, 'O que sobra é a Receita Líquida Distribuível (RLD).'],
   ['participacaoPct', 'Corretor que originou o imóvel (% da RLD)', 0, 100, 1, ''],
@@ -9661,6 +9694,7 @@ const CAMPOS_PROG = [
   ['pctLeadElora', 'Primeiro aluguel, lead da imobiliária: parte do corretor (%)', 0, 100, 1, 'Taxa de intermediação da locação.'],
   ['pctLeadProprio', 'Primeiro aluguel, lead trazido pelo corretor (%)', 0, 100, 1, ''],
   ['locCorretorPct', 'Primeiro aluguel sem lead do funil: parte do corretor de origem (%)', 0, 100, 1, 'Quando o locatário não veio de um lead do sistema.'],
+  ['saidaMeses', 'Saída do corretor: meses em que a recorrência continua', 0, 60, 1, 'Saída em bons termos. Se levar cliente ou proprietário, a recorrência para no mês da saída.'],
   ['diaPagamento', 'Dia do pagamento ao corretor', 1, 28, 1, 'Do mês seguinte ao recebimento.']];
 const progDiferente = () => Object.entries(PROG_PADRAO).filter(([k, v]) => numCfg(k, v) !== v);
 // Exemplo do regulamento, com a regra em vigor: aluguel de R$ 3.000,00 a 8%.
@@ -9689,6 +9723,7 @@ function painelRegras() {
         `Corretor que originou o imóvel: <b>${pct(Math.min(teto, numCfg('participacaoPct', 40)))} da RLD</b> por mês.`,
         `Com gestão mensal aprovada no imóvel: <b>+${pct(Math.min(teto, numCfg('participacaoPct', 40) + numCfg('gestaoPct', 5)) - Math.min(teto, numCfg('participacaoPct', 40)))}</b>, até ${pct(teto)}. A Elora fica com no mínimo ${pct(100 - teto)}.`,
         `Indicação do proprietário: quem indicou recebe <b>até ${pct(indMaxPct())} da participação do corretor</b>, tirados da parte dele. Não é mais um percentual da receita líquida.`,
+        `Saída do corretor: em bons termos, a recorrência dos imóveis que ele captou segue por <b>${numCfg('saidaMeses', 12)} meses</b>; se levar cliente ou proprietário, para no mês da saída. Depois disso, a parte volta para a Elora.`,
         `Primeiro aluguel (taxa de intermediação): ${pct(numCfg('pctLeadElora', 40))} com lead da imobiliária, ${pct(numCfg('pctLeadProprio', 45))} com lead trazido pelo corretor e ${pct(numCfg('locCorretorPct', 50))} para o corretor de origem quando o locatário não veio do funil.`])}</div>
       <div><h3>Venda: sobre a comissão líquida</h3>${lista_([
         `Comissão líquida = comissão da Elora (${pct(numCfg('vendaPct', 6))} padrão) − ${pct(numCfg('vendaDeducaoPct', 0))} de impostos e taxas.`,
@@ -9827,12 +9862,13 @@ function viewRede() {
   const ks = lista('corretores'), ls = linhas(), kSim = estado.simK && DB.corretores[estado.simK] ? estado.simK : '';
   return cab('Corretores Elora', 'Rede de associados, situação de cadastro e as regras do Programa Elora Associados.', bt('novo', 'Novo corretor', { col: 'corretores' }, '')) + abasRede() + `
   ${painelDicas(kSim || null)}
+  ${painelCandidatos()}
   ${painelCaptacoes()}
   <section class="panel"><h2>Rede · ${ks.length}</h2>${ks.length ? `<div class="tbl"><table>
     <tr><th>Corretor</th><th>CRECI</th><th>Cadastro</th><th class="r">Imóveis</th><th class="r">Contratos ativos</th><th class="r">Participação em ${fmtMes(mesRef())}</th><th></th></tr>
     ${ks.map(k => { const m = resumoMes(linhasDe(k.id), mesRef()), rec = lista('contratos').filter(c => c.status === 'ativo').reduce((s, c) => s + recorrenciaC(c, k.id), 0); return `<tr><td><b>${esc(k.nome)}</b><small>Nível ${esc(k.nivel || '—')}</small></td>
       <td><b>${esc(k.creci)}</b><small>${{ ativo: 'Inscrição ativa', em_verificacao: 'Em verificação', suspenso: 'Suspensa ou cancelada' }[k.creciSit] || '—'}${k.creciConferidoEm ? ' · conferida em ' + fmtData(k.creciConferidoEm) : ' · sem data de conferência'}</small></td>
-      <td>${apto(k) ? pill('ok', 'Regular') : pill('gold', 'Pagamento retido')}<small>${k.creciSit !== 'ativo' ? 'CRECI não confirmado' : !k.sindicato ? 'Associação sem registro' : ''}${k.folgaAte && k.folgaAte >= REF ? ' Em folga até ' + fmtData(k.folgaAte) : ''}</small></td>
+      <td>${k.saidaEm && k.saidaEm <= REF ? pill('', 'Saiu em ' + fmtData(k.saidaEm)) + ' ' : ''}${apto(k) ? pill('ok', 'Regular') : pill('gold', 'Pagamento retido')}<small>${k.creciSit !== 'ativo' ? 'CRECI não confirmado' : !k.sindicato ? 'Associação sem registro' : ''}${k.folgaAte && k.folgaAte >= REF ? ' Em folga até ' + fmtData(k.folgaAte) : ''}</small></td>
       <td class="r num">${lista('imoveis').filter(i => i.corretorId === k.id).length}</td><td class="r num">${lista('contratos').filter(c => c.status === 'ativo' && imovelDe(c).corretorId === k.id).length}</td>
       <td class="r num">${brl(m.recebidaC + m.retidaC)}<small>${m.retidaC ? 'retida · ' : ''}recorrência estimada ${brl(rec)} por mês</small></td><td><div class="acts">${zapBt(k.telefone, `Olá, ${tratar(k.nome)}! Aqui é a equipe da ${EMPRESA}.`)}${bt('editar', 'Editar', { col: 'corretores', id: k.id })}${bt('sim-k', 'Simular', { id: k.id })}</div></td></tr>`; }).join('')}
   </table></div>` : vazio('Nenhum corretor cadastrado.')}
@@ -10935,8 +10971,21 @@ const CAMPOS = {
     { k: 'nivel', r: 'Nível no programa', t: 'sel', op: { Partner: 'Partner', Pro: 'Pro', Elite: 'Elite', Strategic: 'Strategic' } },
     { k: 'regioes', r: 'Cidades e bairros que atende', dica: 'Separe por vírgula. Usado na distribuição de leads.' }, { k: 'especialidades', r: 'Especialidades', dica: 'Ex.: residencial, comercial, industrial, venda.' },
     { k: 'folgaAte', r: 'Em folga até', t: 'date', dica: 'Até esta data o corretor não recebe leads do rodízio.' },
-    { k: 'sindicato', r: 'Contrato de associação registrado no sindicato (Lei 6.530/78, art. 6º, § 2º)', t: 'ck', w: 1 } ],
+    { k: 'sindicato', r: 'Contrato de associação registrado no sindicato (Lei 6.530/78, art. 6º, § 2º)', t: 'ck', w: 1 },
+    { k: 'saidaEm', r: 'Saiu da Elora em', t: 'date', dica: 'Deixe vazio enquanto estiver na rede. Para de receber leads a partir desta data.' },
+    { k: 'saidaMotivo', r: 'Como foi a saída', t: 'sel', op: { '': 'Não saiu', termos: 'Em bons termos (recorrência segue pelo prazo da regra)', aliciamento: 'Levou cliente ou proprietário (recorrência para no mês da saída)' } } ],
     padrao: { creciSit: 'em_verificacao', nivel: 'Partner' } },
+  candidatos: { titulo: 'candidato a associado', setor: 'Corretores', nome: o => o.nome, apagar: 1, campos: [
+    { k: 'nome', r: 'Nome completo', req: 1 }, { k: 'telefone', r: 'WhatsApp', dica: 'Com DDD.' }, { k: 'email', r: 'E-mail' },
+    { k: 'creci', r: 'Inscrição no CRECI', dica: 'Vazio se ainda não tem: pode entrar em formação, sem leads nem participação até a inscrição.' },
+    { k: 'cidade', r: 'Cidades e bairros onde atua' },
+    { k: 'atua', r: 'Atua com', t: 'sel', op: { ambos: 'Locação e venda', locacao: 'Locação', venda: 'Venda' } },
+    { k: 'experiencia', r: 'Experiência', t: 'sel', op: { '': 'Não informada', ate1: 'Menos de 1 ano', '1a3': '1 a 3 anos', '3a10': '3 a 10 anos', mais10: 'Mais de 10 anos' } },
+    { k: 'origem', r: 'Como chegou', t: 'sel', op: { pagina: 'Página Seja Associado', indicacao: 'Indicação', instagram: 'Instagram', outro: 'Outro' } },
+    { k: 'indicadoPor', r: 'Indicado por', t: 'ref', col: 'corretores', vazio: 'Ninguém' },
+    { k: 'etapa', r: 'Etapa', t: 'sel', op: { novo: 'Novo', creci: 'CRECI conferido', contrato: 'Contrato assinado', treino: 'Em treinamento', ativo: 'Ativo na rede', recusado: 'Recusado' } },
+    { k: 'obs', r: 'Observações', t: 'txt', w: 1 } ],
+    padrao: { etapa: 'novo', origem: 'pagina', atua: 'ambos' } },
   pessoas: { titulo: 'pessoa', setor: 'Pessoas', nome: o => o.nome, validar: validarPessoa, campos: [
     { k: 'nome', r: 'Nome ou razão social', req: 1, w: 1 }, { k: 'tipo', r: 'Tipo', t: 'sel', op: { PF: 'Pessoa física', PJ: 'Pessoa jurídica' } },
     { k: 'papel', r: 'Papel', t: 'sel', op: { proprietario: 'Proprietário', locatario: 'Locatário', fiador: 'Fiador' } }, { k: 'telefone', r: 'Telefone' }, { k: 'email', r: 'E-mail' },
@@ -11094,7 +11143,7 @@ function abrirForm(col, id, extra) {
 }
 function novoId(col) {
   if (col === 'imoveis' || col === 'contratos') { const pre = col === 'imoveis' ? 'EL-' : 'C-'; const n = Math.max(0, ...Object.keys(DB[col]).map(k => parseInt(k.replace(/\D/g, ''), 10) || 0)) + 1; return pre + String(n).padStart(4, '0'); }
-  return ({ corretores: 'k', pessoas: 'p', leads: 'L', chamados: 'M', tarefas: 'T', campanhas: 'CP', lancamentos: 'F', cobrancas: 'CB' }[col]) + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  return ({ corretores: 'k', candidatos: 'CD', pessoas: 'p', leads: 'L', chamados: 'M', tarefas: 'T', campanhas: 'CP', lancamentos: 'F', cobrancas: 'CB' }[col]) + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 }
 function salvarForm(f) {
   const col = f.dataset.col, id = f.dataset.id, def = CAMPOS[col], antes = id ? DB[col][id] : {}, o = { ...antes }, erros = [], novos = [];
@@ -11103,7 +11152,7 @@ function salvarForm(f) {
     if (c.novo && v === '__novo') { const nome = ($('f-' + c.k + '-novo').value || '').trim(); if (!nome) { erros.push({ titulo: 'Novo cadastro', msg: 'Informe o nome em ' + c.r + '.', art: '' }); v = ''; } else { v = novoId('pessoas'); novos.push({ id: v, nome: nome.slice(0, 120), papel: c.novo }); } }
     if (c.req && (v === '' || v == null)) erros.push({ titulo: 'Campo obrigatório', msg: c.r, art: '' });
     if (v === '' || v == null) delete o[c.k]; else o[c.k] = v; }
-  if (!id) { if (col === 'imoveis') o.origemEm = REF; }
+  if (!id) { if (col === 'imoveis') o.origemEm = REF; if (col === 'candidatos') o.entradaEm = REF; }
   const nid = id || novoId(col); o.id = nid;
   if (col === 'contratos' && !id && DB.imoveis[o.imovelId] && +DB.imoveis[o.imovelId].pedido > 0) o.pedidoImovel = +DB.imoveis[o.imovelId].pedido;   // aluguel pedido no dia: mede o desconto
   if (col === 'contratos' && o.status !== 'ativo' && !o.encerradoEm) o.encerradoEm = REF;
@@ -15224,6 +15273,19 @@ document.addEventListener('submit', e => { const f = e.target; if (!f || !['frm-
   const ref = { tipo: g('or-tipo') === 'fechado' ? 'fechado' : 'anunciado', valor: v, area: nd(g('or-a')), bairro: g('or-b').slice(0, 60), data: g('or-d'), link: urlOk(g('or-l')) ? g('or-l') : '', obs: g('or-o').slice(0, 100), por: quemOpera() || prQuem() };
   store.salvar('prospects', p.id, { ...p, refs: [...(p.refs || []), ref].slice(-40) }); toast('Referência anotada.'); abrirProsp(p.id); }, true);
 Object.assign(ACOES, { 'sub-mais': d => { estado.subMais = estado.subMais === d.g ? '' : d.g; render(); } });
+Object.assign(ACOES, {
+  'cand-av': d => { const c = DB.candidatos[d.id]; if (!c) return; const et = c.etapa || 'novo', px = CAND_PROX[et]; if (!px) return;
+    const o = { ...c, etapa: px[0], hist: [...(c.hist || []), { em: REF, de: et, para: px[0] }] };
+    if (px[0] === 'creci') { if (c.creci) o.creciOkEm = REF; else o.semCreci = true; }
+    if (px[0] === 'ativo') { o.corretorId = ativarCandidato(c); o.ativadoEm = REF; }
+    store.salvar('candidatos', c.id, o);
+    registrar('Corretores', px[0] === 'ativo' ? `Candidato ativado na rede: ${c.nome}${c.creci ? '' : ' (em formação, sem CRECI)'}.` : `Candidato ${c.nome}: ${px[1].toLowerCase()}${px[0] === 'creci' && !c.creci ? ' (sem CRECI, segue em formação)' : ''}.`);
+    toast(px[0] === 'ativo' ? `${c.nome} agora está na rede. Complete o cadastro em Editar.` : 'Etapa atualizada.'); render(); },
+  'cand-rec': d => { const c = DB.candidatos[d.id]; if (!c) return; if (estado.confirmar !== 'cr' + c.id) { estado.confirmar = 'cr' + c.id; return render(); }
+    estado.confirmar = null; store.salvar('candidatos', c.id, { ...c, etapa: 'recusado', recusadoEm: REF, hist: [...(c.hist || []), { em: REF, de: c.etapa || 'novo', para: 'recusado' }] });
+    registrar('Corretores', `Candidato recusado: ${c.nome}.`); toast('Candidato recusado. O histórico fica guardado.'); render(); },
+  'cand-link': () => { const u = (($('cand-link') || {}).value || '').trim(); if (u && !urlOk(u)) return toast('O link precisa começar com https://'); salvarConfig({ recrutaLink: u }); registrar('Corretores', u ? 'Link da página Seja Associado salvo.' : 'Link da página Seja Associado removido.'); toast('Salvo.'); render(); }
+});
 Object.assign(ACOES, { 'pre-entregar': d => abrirDistribuicao(d.id), 'pre-abrir': () => { estado.preAberto = !estado.preAberto; render(); }, 'pre-ver': () => { estado.preVer = !estado.preVer; render(); } });
 Object.assign(ACOES, { 'manual-pdf': d => baixarManual(d.t, d.id), manuais: () => abrirManuais() });
 Object.assign(ACOES, {
